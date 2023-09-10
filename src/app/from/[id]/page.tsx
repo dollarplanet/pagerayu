@@ -21,7 +21,7 @@ export default function FromIdPage(props: Props) {
 
   if (invitationData) {
     switch (invitationData.theme) {
-      case "luxury_moment": return <LuxuryMoment raw={JSON.stringify(invitationData)} id={props.params.id} />;
+      case "luxury_moment": return <LuxuryMoment data={invitationData} id={props.params.id} />;
       default: return (
         <div className="w-full h-screen flex justify-center items-center">
           <FullScreenMessage messageType="warning">Undangan ini tidak valid</FullScreenMessage>

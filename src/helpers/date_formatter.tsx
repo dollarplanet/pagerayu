@@ -1,14 +1,14 @@
-export function indonesianFormat(date: Date) {
-  function doubleNumber(value: number) {
-    return value.toString().length == 1 ? `0${value}` : value.toString();
-  }
+function doubleNumber(value: number) {
+  return value.toString().length == 1 ? `0${value}` : value.toString();
+}
+
+export function dateOnlyFormated(raw: number) {
+  const date = new Date(raw);
 
   const tahun = date.getFullYear();
   const bulanNum = date.getMonth();
   const tanggal = date.getDate();
   const hariNum = date.getDay();
-  const jam = doubleNumber(date.getHours());
-  const menit = doubleNumber(date.getMinutes());
   let hari = "Senin";
   let bulan = "Januari";
   switch (hariNum) {
@@ -34,7 +34,16 @@ export function indonesianFormat(date: Date) {
   case 10: bulan = "November"; break;
   case 11: bulan = "Desember"; break;
   }
-  const tampilTanggal = hari + ", " + tanggal + " " + bulan + " " + tahun;
-  const tampilWaktu = " " + jam + ":" + menit;
-  return tampilTanggal + tampilWaktu;
+  return hari + ", " + tanggal + " " + bulan + " " + tahun;
+}
+
+export function timeOnlyFormated(raw: number) {
+  const date = new Date(raw);
+  const jam = doubleNumber(date.getHours());
+  const menit = doubleNumber(date.getMinutes());
+  return jam + ":" + menit;
+}
+
+export function indonesianFormat(raw: number) {
+  return dateOnlyFormated(raw) + " " + timeOnlyFormated(raw);
 }
