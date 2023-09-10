@@ -7,6 +7,8 @@ import {toastOptions} from "@/components/toast_options";
 import {useGreetingSnap} from "@/repositories/client_invitation_repo";
 import {addGreeting} from "@/repositories/invitation_repo";
 import {GreetingCardContract} from "@/models/greeting_card_contract";
+import {motion} from "framer-motion";
+import {swipeLeftProp, swipeRightProp, swipeUpProp} from "@/components/animation_props";
 
 
 type Props = {
@@ -35,19 +37,20 @@ export default function GreetingBox(props: Props) {
       <div className="mb-12">
         <form onSubmit={handleSubmit(submitData)} className="flex flex-col gap-2 px-4 items-start">
           <div className="self-stretch">
-            <CardWrapper data={props.data}>
-              <p className="text-xs font-bold mr-2">Nama Kamu:</p>
-              <input
-                {...register("writer", {validate: emptyValidator})}
-                className="bg-transparent outline-none mb-4" />
-              <InputErrorMessage>{errors.writer?.message?.toString()}</InputErrorMessage>
-
-              <p className="text-xs font-bold mr-2 mt-2">Ucapan Kamu:</p>
-              <textarea
-                {...register("description", {validate: emptyValidator})}
-                className="h-28 w-full bg-transparent outline-none" />
-              <InputErrorMessage>{errors.description?.message?.toString()}</InputErrorMessage>
-            </CardWrapper>
+            <motion.div {...swipeUpProp}>
+              <CardWrapper data={props.data}>
+                <p className="text-xs font-bold mr-2">Nama Kamu:</p>
+                <input
+                  {...register("writer", {validate: emptyValidator})}
+                  className="bg-transparent outline-none mb-4" />
+                <InputErrorMessage>{errors.writer?.message?.toString()}</InputErrorMessage>
+                <p className="text-xs font-bold mr-2 mt-2">Ucapan Kamu:</p>
+                <textarea
+                  {...register("description", {validate: emptyValidator})}
+                  className="h-28 w-full bg-transparent outline-none" />
+                <InputErrorMessage>{errors.description?.message?.toString()}</InputErrorMessage>
+              </CardWrapper>
+            </motion.div>
           </div>
 
           <p className="text-xs text-gray-400">Kartu ucapan ini dapat dilihat oleh semua orang. Harap menjaga privasi dan tidak menulis informasi sensitif.</p>
@@ -63,10 +66,12 @@ export default function GreetingBox(props: Props) {
           const onRight = index % 2 == 0;
           return ((
             <div key={index} className={`w-full ${onRight ? "pl-20" : "pr-20"}`}>
-              <CardWrapper data={props.data} onRight={onRight}>
-                <p>{value.description}</p>
-                <p className="text-xs mt-8">Dari <span className="font-bold">{value.writer}</span> - {new Date(value.createDate?.toMillis()).toLocaleString()}</p>
-              </CardWrapper>
+              <motion.div {...(onRight ? swipeLeftProp : swipeRightProp)}>
+                <CardWrapper data={props.data} onRight={onRight}>
+                  <p>{value.description}</p>
+                  <p className="text-xs mt-8">Dari <span className="font-bold">{value.writer}</span> - {new Date(value.createDate?.toMillis()).toLocaleString()}</p>
+                </CardWrapper>
+              </motion.div>
             </div>
           ));
         })}
