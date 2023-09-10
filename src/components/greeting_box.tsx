@@ -9,12 +9,14 @@ import {addGreeting} from "@/repositories/invitation_repo";
 import {GreetingCardContract} from "@/models/greeting_card_contract";
 import {motion} from "framer-motion";
 import {swipeLeftProp, swipeRightProp, swipeUpProp} from "@/components/animation_props";
+import {indonesianFormatShorted} from "@/helpers/date_formatter";
 
 
 type Props = {
   cardWrapper: GreetingCardContract,
   id: string,
   data: any,
+  message: string,
 };
 
 export default function GreetingBox(props: Props) {
@@ -53,7 +55,7 @@ export default function GreetingBox(props: Props) {
             </motion.div>
           </div>
 
-          <p className="text-xs text-gray-400">Kartu ucapan ini dapat dilihat oleh semua orang. Harap menjaga privasi dan tidak menulis informasi sensitif.</p>
+          <p className="text-xs text-gray-400">{props.message}</p>
 
           <button disabled={isSubmitting} type="submit" className="form-button">
             Kirim
@@ -69,7 +71,7 @@ export default function GreetingBox(props: Props) {
               <motion.div {...(onRight ? swipeLeftProp : swipeRightProp)}>
                 <CardWrapper data={props.data} onRight={onRight}>
                   <p>{value.description}</p>
-                  <p className="text-xs mt-8">Dari <span className="font-bold">{value.writer}</span> - {new Date(value.createDate?.toMillis()).toLocaleString()}</p>
+                  <p className="text-[10px] mt-4">Dari <span className="font-bold text-xs">{value.writer}</span> - {indonesianFormatShorted(value.createDate.toMillis())}</p>
                 </CardWrapper>
               </motion.div>
             </div>

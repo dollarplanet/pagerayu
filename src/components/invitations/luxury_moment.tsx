@@ -216,7 +216,10 @@ export default function(props: Props) {
               <QuoteBox hideDecor={true} data={props.data} clockwise={false}>
                 {props.data.kalimat.forms.kalimatPembuka.value}
               </QuoteBox>
-              <div className="relative w-full py-24 -mt-10">
+              <motion.div {...swipeLeftProp} >
+                <p className={`${pacifico.className} text-center mt-16 text-xl`}>{props.data.kalimat.forms.judulAtas.value}</p>
+              </motion.div>
+              <div className="relative w-full pt-8 pb-24">
                 {/* PENGANTIN PRIA */}
                 <BrideSection
                   data={props.data}
@@ -245,7 +248,7 @@ export default function(props: Props) {
 
               {/* STORY */}
               <div className="relative flex flex-col justify-start px-4 -mt-10 mb-12 w-full pt-20 bg-cover">
-                <SectionTitle className="mb-4">Story</SectionTitle>
+                <SectionTitle className="mb-4">{props.data.kalimat.forms.judulStory.value}</SectionTitle>
                 {props.data.kisah.value.map(function(storyData: any, index: number) {
                   return <StoryBox key={index} storyData={storyData} />;
                 })}
@@ -300,8 +303,8 @@ export default function(props: Props) {
 
               {/* KOMENTAR PUBLIK */}
               <div className="relative w-full py-12 flex flex-col gap-8">
-                <SectionTitle>Kartu Ucapan</SectionTitle>
-                <GreetingBox data={props.data} cardWrapper={GreetingCard} id={props.id} />
+                <SectionTitle>{props.data.kalimat.forms.judulKartu.value}</SectionTitle>
+                <GreetingBox data={props.data} cardWrapper={GreetingCard} id={props.id} message={props.data.kalimat.forms.peringatanUcapan.value} />
               </div>
 
               <Divider data={props.data} />
