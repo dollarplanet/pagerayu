@@ -18,6 +18,7 @@ import Gallery from "@/components/gallery";
 import {dateOnlyFormated, timeOnlyFormated} from "@/helpers/date_formatter";
 import {Timestamp} from "firebase/firestore";
 import CountDown from "@/components/count_down";
+import useScrollHint from "@/components/scroll_hint";
 
 const loraBoldItalic = Lora({
   style: "italic",
@@ -196,6 +197,7 @@ type Props = {
 
 export default function(props: Props) {
   const {active: opened, enable: open} = useToggle();
+  const {ScrollHint, handleScroll} = useScrollHint();
 
   return (
     <Provider store={invitationStore}>
@@ -206,10 +208,12 @@ export default function(props: Props) {
             <Image width={500} height={500} alt="image" className="absolute h-full w-full object-cover" src={props.data.foto.forms.fotoSampul.value} />
           </div>
           {/* BODY */}
-          <div className={`relative ${opened ? "overflow-y-scroll" : "overflow-y-clip"} w-full overflow-x-clip md:w-96 h-full z-10 shadow-lg shadow-black`}>
+          <div className={`relative ${opened ? "overflow-y-scroll" : "overflow-y-clip"} w-full overflow-x-clip md:w-96 h-full z-10 shadow-lg shadow-black`} onScroll={handleScroll}>
             <div className="w-full flex flex-col items-center bg-opacity-10" style={{backgroundImage: `url('${props.data.assetTemplate.bg}')`}}>
               {/* AMPLOP */}
               <Envelope opened={opened} onClick={open} data={props.data} />
+
+              <ScrollHint />
 
               {/* FOTO UTAMA */}
               <Image width={200} height={200} alt="image" className="w-full" src={props.data.foto.forms.fotoSampul.value} />
