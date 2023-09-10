@@ -1,0 +1,53 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* width */
+::-webkit-scrollbar {
+  width: 0px;
+  height: 0px;
+}
+
+/* Track */
+::-webkit-scrollbar-track {
+  background: #f1f1f1;
+}
+
+/* Handle */
+::-webkit-scrollbar-thumb {
+  background: #888;
+  border-radius: 5px;
+}
+
+/* Handle on hover */
+::-webkit-scrollbar-thumb:hover {
+  background: #555;
+}
+
+.input-form {
+  @apply bg-white py-1 px-2 rounded-md border border-slate-300 shadow-md shadow-black/5 focus:outline-slate-400 w-full max-w-md
+}
+
+.form-button-base {
+  @apply disabled:text-white disabled:bg-gray-400 rounded-md px-4 font-semibold text-white py-1
+}
+
+.form-button {
+  @apply form-button-base hover:bg-blue-500 bg-blue-600 
+}
+
+.form-button-gray {
+  @apply form-button-base hover:bg-gray-300 bg-gray-400 
+}
+
+.form-button-orange {
+  @apply form-button-base hover:bg-orange-200 bg-orange-300 
+}
+
+.form-button-red {
+  @apply form-button-base hover:bg-red-200 bg-red-300 
+}
+
+.form-button-green {
+  @apply form-button-base hover:bg-green-300 bg-green-400 
+}

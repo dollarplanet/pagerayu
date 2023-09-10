@@ -1,0 +1,173 @@
+import {useForm} from "react-hook-form";
+import {BiCaretDown} from "react-icons/bi";
+import {createInvitation} from "@/helpers/firebase_setting";
+import {toast} from "react-toastify";
+import {toastOptions} from "@/components/toast_options";
+import FullScreenMessage from "@/components/full_screen_message";
+import InputAutoComplete from "@/components/input_autocomplete";
+import {useEffect, useState} from "react";
+import {getOptions} from "@/repositories/template_repo";
+import {SuccessData} from "@/models/common_model";
+import {isInvitationExist} from "@/repositories/invitation_repo";
+
+type Props = {
+  onClose: () => void;
+};
+
+export default function CreateInvitaionModal(props: Props): JSX.Element {
+  const {register, handleSubmit, formState: {isSubmitting}} = useForm();
+  const [loading, setLoading] = useState(true);
+  const [themeOptions, setThemeOptions] = useState([] as any);
+  const [theme, setTheme] = useState(undefined as any);
+
+  async function onSubmit(data: any): Promise<void> {
+    const toastId = toast.loading("Membuat undangan");
+    try {
+      if (!data.customerName) {
+        throw new Error("Nama pemesan harus diisi.");
+      } else {
+        if (!(/^[a-zA-Z]+(([',. -][a-zA-Z ])?[a-zA-Z]*)*$/).test(data.customerName)) {
+          throw new Error("Nama pemesan tidak valid.");
+        }
+      }
+
+      if (!data.url) {
+        throw new Error("URL harus diisi.");
+      } else {
+        if (!(/^[-a-z]+$/).test(data.url)) throw new Error("URL hanya boleh huruf kecil dan simbol min (-).");
+      }
+
+      if (!theme) {
+        throw new Error("Harap pilih tema.");
+      }
+
+      if (!data.level) {
+        throw new Error("Harap pilih paket.");
+      }
+
+      if (!data.resepsionDate) {
+        throw new Error("Harap isi tanggal resepsi.");
+      }
+
+      const exist = await isInvitationExist(data.url);
+      if (exist) throw new Error("URL sudah digunakan, ganti yang lain.");
+
+      const create = await createInvitation({
+        ...data,
+        resepsionDate: new Date(data.resepsionDate).toISOString(),
+        theme: theme.value,
+      });
+
+      toast.update(toastId, {
+        ...toastOptions,
+        render: create.data.message,
+        type: "success",
+        isLoading: false,
+      });
+      props.onClose();
+    } catch (err: any) {
+      toast.update(toastId, {
+        ...toastOptions,
+        render: err.message,
+        type: "error",
+        isLoading: false,
+      });
+    }
+  }
+
+  useEffect(function() {
+    async function fetchThemeOptions(): Promise<void> {
+      setLoading(true);
+      const res = await getOptions("theme");
+      if (res instanceof SuccessData) {
+        setThemeOptions(Object.values(res));
+        setLoading(false);
+      } else {
+        toast.error(res.value, toastOptions);
+        props.onClose();
+      }
+    }
+
+    fetchThemeOptions();
+  }, [props]);
+
+  function FormInput(props: any): JSX.Element {
+    return (
+      <div className="flex flex-col gap-1">
+        <div>
+          <h1 className="font-semibold">{props.label}</h1>
+          <p className="text-xs text-gray-400">{props.hint}</p>
+        </div>
+        <div className="flex flex-col gap-2 items-start">
+          <div className="w-full max-w-md">
+            <input className="input-form" placeholder={props.placeholder} {...props.register} />
+          </div>
+        </div>
+      </div>
+    );
+  }
+
+  function RadioItem(props: any): JSX.Element {
+    return (
+      <label className="flex justify-start items-center gap-2">
+        <input {...props.register} type="radio" value={props.value} className="input-form w-4" />
+        <span>{props.children}</span>
+      </label>
+    );
+  }
+
+  return (
+    <div className="w-screen h-screen absolute top-0 bottom-0 right-0 left-0 flex justify-center items-center">
+      {!loading && <div className="bg-white max-w-md rounded-md z-50 m-2">
+        <div className="flex justify-between p-2">
+          <h1 className="font-semibold">Buat Undangan</h1>
+          <button onClick={props.onClose}>
+            <BiCaretDown size={28} />
+          </button>
+        </div>
+        <hr />
+        <form onSubmit={handleSubmit(onSubmit)} className="px-12 pb-12 pt-6 flex flex-col gap-4">
+          <FormInput register={register("customerName")} label="Nama Pemesan" placeholder="Nama pemesan" hint="Nama orang yang memesan undangan." />
+
+          <FormInput register={register("url")} label="URL" placeholder="misal: budi-eva" hint="URL harus unik dan tidak bisa diganti setelah dibuat. URL akan menjadi misal: pagerayu.com/from/budi-eva" />
+
+          <div className="flex flex-col gap-1">
+            <div>
+              <h1 className="font-semibold">Tema</h1>
+              <p className="text-xs text-gray-400">Tema tidak bisa diganti setelah dibuat.</p>
+            </div>
+            <InputAutoComplete options={themeOptions} onSelect={setTheme} />
+          </div>
+
+          <div className="flex flex-col gap-1">
+            <div>
+              <h1 className="font-semibold">Paket</h1>
+              <p className="text-xs text-gray-400">Paket tidak bisa diganti setelah dibuat.</p>
+            </div>
+            <div className="flex gap-4 justify-between">
+              <RadioItem register={register("level")} value={1}>Standard</RadioItem>
+              <RadioItem register={register("level")} value={2}>Premium</RadioItem>
+            </div>
+          </div>
+
+          <div className="flex flex-col gap-1">
+            <div>
+              <h1 className="font-semibold">Tanggal Resepsi</h1>
+              <p className="text-xs text-gray-400">Tanggal resepsi hanya bisa diganti sekali setelah dibuat.</p>
+            </div>
+            <input className="input-form" {...register("resepsionDate")} type="datetime-local" />
+          </div>
+
+          <button disabled={isSubmitting} type="submit" className="form-button">
+            {isSubmitting ? "Loading..." : "Buat"}
+          </button>
+
+        </form>
+      </div>}
+
+      {loading && <FullScreenMessage messageType="loading" className="z-50">Mengambil data</FullScreenMessage>}
+
+      <div onClick={props.onClose} className=" w-screen h-screen top-0 bottom-0 right-0 left-0 fixed z-40 bg-black/80 flex justify-center items-center px-2" />
+    </div>
+  );
+}

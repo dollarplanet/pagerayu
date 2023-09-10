@@ -1,0 +1,313 @@
+"use client";
+
+import {Lora, Berkshire_Swash, Pacifico} from "next/font/google";
+import GreetingBox from "@/components/greeting_box";
+import YoutubePlayer from "@/components/youtube_player";
+import StoryBox from "@/components/story_box";
+import GiftBox from "@/components/gift_box";
+import StoryViewer from "@/components/story_viewer";
+import {Provider} from "react-redux";
+import {invitationStore} from "@/states/invitation_store";
+import {useToggle} from "@/helpers/toggle_hook";
+import {ReactNode} from "react";
+import Image from "next/image";
+import {GreetingCardContract, GreetingCardProps} from "@/models/greeting_card_contract";
+
+const loraBoldItalic = Lora({
+  style: "italic",
+  weight: "700",
+  subsets: ["latin"],
+});
+
+const berkshireSwash = Berkshire_Swash({
+  weight: "400",
+  subsets: ["latin"],
+});
+
+const pacifico = Pacifico({
+  weight: "400",
+  subsets: ["latin"],
+});
+
+type BridgeSectionProps = {
+  picture: string,
+  name: string,
+  mom: string,
+  dad: string,
+  isMan: boolean,
+  data: any,
+}
+
+// FRAME PENGANTIN
+function BrideSection(props: BridgeSectionProps) {
+  return (
+    <div className="relative z-20 flex flex-col items-center">
+      <div className="relative w-60 h-60">
+        <Image width={200} height={200} alt="image" className="absolute w-60 h-60 m-auto left-0 right-0" src={props.data.assetTemplate.framePengantin} />
+
+        <div className="absolute w-44 h-44 m-auto left-0 right-0 top-8 overflow-clip rounded-[50%] box-border">
+          <Image width={200} height={200} alt="image" className="relative object-cover h-full" src={props.picture} />
+        </div>
+      </div>
+      <p className={`${berkshireSwash.className} text-4xl`}>{props.name}</p>
+      <p className="font-bold blur-[0.5px] text-amber-600">{props.isMan ? "Putra dari" : "Putri dari"}</p>
+      <p className={`${loraBoldItalic.className} text-lg`}>{props.dad} &</p>
+      <p className={`${loraBoldItalic.className} text-lg`}>{props.mom}</p>
+    </div>
+  );
+}
+
+type DividerProps = {
+  data: any,
+}
+
+// DIVIDER
+function Divider(props: DividerProps) {
+  return (
+    <div className="w-full flex justify-center px-12 md:px-16 py-8">
+      <Image width={200} height={200} alt="image" className="w-full max-w-sm object-contain" src={props.data.assetTemplate.divider} />
+    </div>
+  );
+}
+
+type AddressBoxProps = {
+  title: string,
+  date: string,
+  time: string,
+  address: string,
+  data: any,
+}
+
+// ADDRESS BOX
+function AddressBox(props: AddressBoxProps) {
+  return (
+    <div className="relative">
+      <div className="absolute z-20 px-4">
+        <Image alt="Decoration" src={props.data.assetTemplate.decor_2} width={120} height={200} />
+      </div>
+      <div className="relative flex flex-col items-center m-4 p-4 bg-white/30 border-4 border-white/40 rounded-xl">
+        <p className={`${loraBoldItalic.className} font-bold text-2xl mb-4`}>{props.title}</p>
+        <p>{props.date}</p>
+        <p>Pukul <span className="font-bold">{props.time}</span></p>
+        <p className="mt-4 text-lg">Lokasi</p>
+        <p className="text-sm font-bold">{props.address}</p>
+        <p className="text-sm font-bold">Link Google Maps</p>
+      </div>
+    </div>
+  );
+}
+
+type QuoteBoxProps = {
+  clockwise: boolean,
+  children: ReactNode,
+  hideDecor?: boolean,
+  data: any,
+}
+
+// QUOTE BOX
+function QuoteBox(props: QuoteBoxProps) {
+  return (
+    <div className="relative flex justify-center items-center">
+      <div className={`relative px-96 py-12 flex justify-center items-center ${props.clockwise ? "rotate-6" : "-rotate-6"} -mt-10 bg-emerald-800 shadow-lg shadow-black/50 z-20`}>
+        <div className={`w-screen md:w-96 px-8 justify-center ${props.clockwise ? "-rotate-6" : "rotate-6"}`}>
+          <p className={`${loraBoldItalic.className} z-20 text-center text-white text-sm`}>{props.children}</p>
+        </div>
+      </div>
+      {!props.hideDecor && <div className={`absolute ${props.clockwise ? "right-96" : "left-96"} -top-32 z-10 h-28 px-4 overflow-clip`}>
+        <div className="w-42 overflow-clip">
+          <Image alt="Decoration" src={props.data.assetTemplate.decor_1} width={120} height={150} />
+        </div>
+      </div>}
+    </div>
+  );
+}
+
+// KARTU UCAPAN
+const GreetingCard: GreetingCardContract = function(props: GreetingCardProps) {
+  return (
+    <div className="w-full relative">
+      <div className="relative w-full p-4 bg-emerald-800 text-white rounded-md">
+        {props.children}
+      </div>
+      <div className={`absolute transform ${!props.onRight && "-scale-x-90"} z-20 -top-8 ${props.onRight ? "-left-6" : "-right-6"}`}>
+        <Image alt="Decoration" src={props.data.assetTemplate.decor_2} width={120} height={200} />
+      </div>
+    </div>
+  );
+};
+
+type EnvelopeProps = {
+  opened: boolean,
+  onClick: () => void,
+  data: any,
+}
+
+// Amplop
+function Envelope(props: EnvelopeProps) {
+  return (
+    <div className={`${props.opened ? "hidden" : "block"} text-white absolute left-0 top-0 w-full h-full bg-gradient-to-b from-black to-emerald-800 z-50`}>
+      <div className="w-full h-full absolute top-0 left-0 bg-cover bg-center opacity-30 z-10" style={{backgroundImage: `url('${props.data.foto.forms.fotoSampul.value}')`}} />
+      <div className="h-full w-full relative z-50 flex flex-col gap-8 justify-start items-center pb-40 pt-10">
+        <p className="grow">{props.data.kalimat.forms.judulAmplop.value}</p>
+        <div className={`${pacifico.className} text-2xl flex flex-col items-center`}>
+          <p>{props.data.pria.forms.panggilan.value} & {props.data.wanita.forms.panggilan.value}</p>
+        </div>
+        <button onClick={props.onClick} className="bg-transparent border-2 border-white rounded-md px-4 py-2 font-bold">
+          Buka Undangan
+        </button>
+      </div>
+    </div>
+  );
+}
+
+type Props = {
+  raw: string,
+  id: string,
+}
+
+export default function(props: Props) {
+  const data = JSON.parse(props.raw);
+  const {active: opened, enable: open} = useToggle();
+
+  return (
+    <Provider store={invitationStore}>
+      <main className="w-screen h-screen overflow-y-clip overflow-x-clip">
+        <div className="flex w-full h-full justify-end">
+          {/* BIG COVER */}
+          <div className="relative grow hidden md:block overflow-clip">
+            <Image width={500} height={500} alt="image" className="absolute h-full w-full object-cover" src={data.foto.forms.fotoSampul.value} />
+          </div>
+          {/* BODY */}
+          <div className={`relative ${opened ? "overflow-y-scroll" : "overflow-y-clip"} w-full overflow-x-clip md:w-96 h-full z-10 shadow-lg shadow-black`}>
+            <div className="w-full flex flex-col items-center bg-opacity-10" style={{backgroundImage: `url('${data.assetTemplate.bg}')`}}>
+              {/* AMPLOP */}
+              <Envelope opened={opened} onClick={open} data={data} />
+
+              {/* FOTO UTAMA */}
+              <Image width={200} height={200} alt="image" className="w-full" src={data.foto.forms.fotoSampul.value} />
+              {/* PEMBUKA */}
+              <QuoteBox hideDecor={true} data={data} clockwise={false}>
+                {data.kalimat.forms.kalimatPembuka.value}
+              </QuoteBox>
+              <div className="relative w-full py-24 -mt-10">
+                {/* PENGANTIN PRIA */}
+                <BrideSection
+                  data={data}
+                  name={data.pria.forms.nama.value}
+                  picture={data.pria.forms.foto.value}
+                  dad={data.pria.forms.ayah.value}
+                  mom={data.pria.forms.ibu.value}
+                  isMan={true} />
+
+                <Divider data={data} />
+
+                {/* PENGANTIN WANITA */}
+                <BrideSection
+                  data={data}
+                  name={data.wanita.forms.nama.value}
+                  picture={data.wanita.forms.foto.value}
+                  dad={data.wanita.forms.ayah.value}
+                  mom={data.wanita.forms.ibu.value}
+                  isMan={false} />
+              </div>
+
+              {/* QUOTE */}
+              <QuoteBox data={data} clockwise={true}>
+                {data.kalimat.forms.quote.value}
+              </QuoteBox>
+
+              {/* STORY */}
+              <div className="relative flex flex-col justify-start px-4 -mt-10 mb-12 w-full pt-20 bg-cover">
+                <p className={`${pacifico.className} text-center text-4xl mb-4`}>Story</p>
+                {data.kisah.value.map(function(storyData: any, index: number) {
+                  return <StoryBox key={index} storyData={storyData} />;
+                })}
+              </div>
+
+              {/* GALLERY */}
+              <div className="relative w-full mb-12">
+                <div className="grid grid-cols-2 m-2 gap-2">
+                  <div className="flex flex-col gap-2">
+                    <Image width={200} height={200} alt="image" src={data.foto.forms.galeri.value[0]} />
+                    <Image width={200} height={200} alt="image" src={data.foto.forms.galeri.value[2]} />
+                    <Image width={200} height={200} alt="image" src={data.foto.forms.galeri.value[4]} />
+                  </div>
+                  <div className="flex flex-col gap-2">
+                    <Image width={200} height={200} alt="image" src={data.foto.forms.galeri.value[1]} />
+                    <Image width={200} height={200} alt="image" src={data.foto.forms.galeri.value[3]} />
+                  </div>
+                </div>
+              </div>
+
+              {/* YOUTUBE */}
+              <YoutubePlayer videoId={data.foto.forms.youtube.value} />
+
+              {/* SAVE THE DATE */}
+              <div className="relative w-full bg-emerald-300 pt-16 pb-20">
+                <div className="relative w-full flex flex-col items-stretch">
+                  <p className={`${pacifico.className} text-center text-4xl mb-8`}>Save The Date</p>
+
+                  {/* RESEPSI */}
+                  <AddressBox
+                    data={data}
+                    title="Resepsi Pernikahan"
+                    date="25 September 2023"
+                    time="10:30"
+                    address={data.informasi.forms.alamatResepsi.value} />
+
+                  {/* AKAD */}
+                  <AddressBox
+                    data={data}
+                    title="Akad Nikah"
+                    date="25 September 2023"
+                    time="08:00"
+                    address={data.informasi.forms.alamatAkad.value} />
+                </div>
+              </div>
+
+              {/* PENUTUP */}
+              <QuoteBox data={data} clockwise={false}>
+                {data.kalimat.forms.kalimatPenutup.value}
+              </QuoteBox>
+
+              {/* KADO ONLINE */}
+              <div className="relative -mt-10 mb-16 w-full pt-28 pb-10">
+                <p className={`${pacifico.className} text-center text-4xl mb-8`}>{data.kalimat.forms.judulHadiah.value}</p>
+                <div className="flex flex-col gap-2 px-4">
+                  {data.gifts.value.map(function(giftData: any, index: number) {
+                    return <GiftBox key={index} giftData={giftData} />;
+                  })}
+                </div>
+              </div>
+
+              {/* UCAPAN KADO */}
+              <QuoteBox data={data} clockwise={true}>
+                {data.kalimat.forms.kalimatHadiah.value}
+              </QuoteBox>
+
+              {/* KOMENTAR PUBLIK */}
+              <div className="relative w-full py-12 flex flex-col gap-8">
+                <p className={`${pacifico.className} text-center text-4xl`}>Kartu Ucapan</p>
+                <GreetingBox data={data} cardWrapper={GreetingCard} id={props.id} />
+              </div>
+
+              <Divider data={data} />
+
+              {/* ATTRIBUTION */}
+              <div className="mt-20 text-xs text-gray-500 text-center">
+                <p><a href="https://www.freepik.com/free-vector/watercolor-green-leaves-wreath-with-gold-circle_18698254.htm#query=flower%20green&position=4&from_view=search&track=ais">Image by asrulaqroni</a> on Freepik</p>
+                <a href="https://www.freepik.com/free-photo/white-simple-textured-design-background_15550637.htm#query=surface%20white&position=6&from_view=search&track=ais">Image by rawpixel.com</a> on Freepik
+                <a href="https://www.freepik.com/free-vector/topographic-contour-lines-map-seamless-pattern_13381541.htm#query=pattern&position=30&from_view=search&track=sph">Image by macrovector</a> on Freepik
+                <p>Image by <a href="https://www.freepik.com/free-vector/golden-calligraphic-ornamental-element-set_12063864.htm#query=golden%20decor&position=11&from_view=search&track=ais">Freepik</a></p>
+                Image by <a href="https://www.freepik.com/free-vector/sketched-green-leaves_716067.htm#query=oranament%20green&position=34&from_view=search&track=ais">Freepik</a>
+                <a href="https://www.freepik.com/free-vector/hand-drawn-floral-decorative-elements_4588599.htm#query=flowers&position=0&from_view=search&track=sph">Image by pikisuperstar</a> on Freepik
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <StoryViewer />
+      </main>
+    </Provider>
+  );
+}
