@@ -37,6 +37,41 @@ export function dateOnlyFormated(raw: number) {
   return hari + ", " + tanggal + " " + bulan + " " + tahun;
 }
 
+export function dateOnlyFormatedShorted(raw: number) {
+  const date = new Date(raw);
+
+  const tahun = date.getFullYear();
+  const bulanNum = date.getMonth();
+  const tanggal = date.getDate();
+  const hariNum = date.getDay();
+  let hari = "Senin";
+  let bulan = "Januari";
+  switch (hariNum) {
+  case 0: hari = "Min"; break;
+  case 1: hari = "Sen"; break;
+  case 2: hari = "Sel"; break;
+  case 3: hari = "Rab"; break;
+  case 4: hari = "Kam"; break;
+  case 5: hari = "Jum"; break;
+  case 6: hari = "Sab"; break;
+  }
+  switch (bulanNum) {
+  case 0: bulan = "Jan"; break;
+  case 1: bulan = "Feb"; break;
+  case 2: bulan = "Mar"; break;
+  case 3: bulan = "Apr"; break;
+  case 4: bulan = "Mei"; break;
+  case 5: bulan = "Jun"; break;
+  case 6: bulan = "Jul"; break;
+  case 7: bulan = "Agu"; break;
+  case 8: bulan = "Sep"; break;
+  case 9: bulan = "Okt"; break;
+  case 10: bulan = "Nov"; break;
+  case 11: bulan = "Des"; break;
+  }
+  return hari + ", " + tanggal + " " + bulan + " " + tahun;
+}
+
 export function timeOnlyFormated(raw: number) {
   const date = new Date(raw);
   const jam = doubleNumber(date.getHours());
@@ -47,3 +82,8 @@ export function timeOnlyFormated(raw: number) {
 export function indonesianFormat(raw: number) {
   return dateOnlyFormated(raw) + " " + timeOnlyFormated(raw);
 }
+
+export function indonesianFormatShorted(raw: number) {
+  return dateOnlyFormatedShorted(raw) + " " + timeOnlyFormated(raw);
+}
+
