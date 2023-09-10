@@ -15,6 +15,8 @@ import {GreetingCardContract, GreetingCardProps} from "@/models/greeting_card_co
 import {motion} from "framer-motion";
 import {swipeLeftProp, swipeUpProp, wavingProp} from "@/components/animation_props";
 import Gallery from "@/components/gallery";
+import {dateOnlyFormated, timeOnlyFormated} from "@/helpers/date_formatter";
+import {Timestamp} from "firebase/firestore";
 
 const loraBoldItalic = Lora({
   style: "italic",
@@ -93,8 +95,7 @@ function Divider(props: DividerProps) {
 
 type AddressBoxProps = {
   title: string,
-  date: string,
-  time: string,
+  date: Timestamp,
   address: string,
   data: any,
 }
@@ -109,8 +110,8 @@ function AddressBox(props: AddressBoxProps) {
         </div>
         <div className="relative flex flex-col items-center m-4 p-4 bg-white/30 border-4 border-white/40 rounded-xl">
           <p className={`${loraBoldItalic.className} font-bold text-2xl mb-4`}>{props.title}</p>
-          <p>{props.date}</p>
-          <p>Pukul <span className="font-bold">{props.time}</span></p>
+          <p>{dateOnlyFormated(props.date.toMillis())}</p>
+          <p>Pukul <span className="font-bold">{timeOnlyFormated(props.date.toMillis())}</span></p>
           <p className="mt-4 text-lg">Lokasi</p>
           <p className="text-sm font-bold">{props.address}</p>
           <p className="text-sm font-bold">Link Google Maps</p>
@@ -188,12 +189,11 @@ function Envelope(props: EnvelopeProps) {
 }
 
 type Props = {
-  raw: string,
+  data: any,
   id: string,
 }
 
 export default function(props: Props) {
-  const data = JSON.parse(props.raw);
   const {active: opened, enable: open} = useToggle();
 
   return (
@@ -202,60 +202,60 @@ export default function(props: Props) {
         <div className="flex w-full h-full justify-end">
           {/* BIG COVER */}
           <div className="relative grow hidden md:block overflow-clip">
-            <Image width={500} height={500} alt="image" className="absolute h-full w-full object-cover" src={data.foto.forms.fotoSampul.value} />
+            <Image width={500} height={500} alt="image" className="absolute h-full w-full object-cover" src={props.data.foto.forms.fotoSampul.value} />
           </div>
           {/* BODY */}
           <div className={`relative ${opened ? "overflow-y-scroll" : "overflow-y-clip"} w-full overflow-x-clip md:w-96 h-full z-10 shadow-lg shadow-black`}>
-            <div className="w-full flex flex-col items-center bg-opacity-10" style={{backgroundImage: `url('${data.assetTemplate.bg}')`}}>
+            <div className="w-full flex flex-col items-center bg-opacity-10" style={{backgroundImage: `url('${props.data.assetTemplate.bg}')`}}>
               {/* AMPLOP */}
-              <Envelope opened={opened} onClick={open} data={data} />
+              <Envelope opened={opened} onClick={open} data={props.data} />
 
               {/* FOTO UTAMA */}
-              <Image width={200} height={200} alt="image" className="w-full" src={data.foto.forms.fotoSampul.value} />
+              <Image width={200} height={200} alt="image" className="w-full" src={props.data.foto.forms.fotoSampul.value} />
               {/* PEMBUKA */}
-              <QuoteBox hideDecor={true} data={data} clockwise={false}>
-                {data.kalimat.forms.kalimatPembuka.value}
+              <QuoteBox hideDecor={true} data={props.data} clockwise={false}>
+                {props.data.kalimat.forms.kalimatPembuka.value}
               </QuoteBox>
               <div className="relative w-full py-24 -mt-10">
                 {/* PENGANTIN PRIA */}
                 <BrideSection
-                  data={data}
-                  name={data.pria.forms.nama.value}
-                  picture={data.pria.forms.foto.value}
-                  dad={data.pria.forms.ayah.value}
-                  mom={data.pria.forms.ibu.value}
+                  data={props.data}
+                  name={props.data.pria.forms.nama.value}
+                  picture={props.data.pria.forms.foto.value}
+                  dad={props.data.pria.forms.ayah.value}
+                  mom={props.data.pria.forms.ibu.value}
                   isMan={true} />
 
-                <Divider data={data} />
+                <Divider data={props.data} />
 
                 {/* PENGANTIN WANITA */}
                 <BrideSection
-                  data={data}
-                  name={data.wanita.forms.nama.value}
-                  picture={data.wanita.forms.foto.value}
-                  dad={data.wanita.forms.ayah.value}
-                  mom={data.wanita.forms.ibu.value}
+                  data={props.data}
+                  name={props.data.wanita.forms.nama.value}
+                  picture={props.data.wanita.forms.foto.value}
+                  dad={props.data.wanita.forms.ayah.value}
+                  mom={props.data.wanita.forms.ibu.value}
                   isMan={false} />
               </div>
 
               {/* QUOTE */}
-              <QuoteBox data={data} clockwise={true}>
-                {data.kalimat.forms.quote.value}
+              <QuoteBox data={props.data} clockwise={true}>
+                {props.data.kalimat.forms.quote.value}
               </QuoteBox>
 
               {/* STORY */}
               <div className="relative flex flex-col justify-start px-4 -mt-10 mb-12 w-full pt-20 bg-cover">
                 <SectionTitle className="mb-4">Story</SectionTitle>
-                {data.kisah.value.map(function(storyData: any, index: number) {
+                {props.data.kisah.value.map(function(storyData: any, index: number) {
                   return <StoryBox key={index} storyData={storyData} />;
                 })}
               </div>
 
               {/* GALLERY */}
-              <Gallery photos={data.foto.forms.galeri.value} />
+              <Gallery photos={props.data.foto.forms.galeri.value} />
 
               {/* YOUTUBE */}
-              <YoutubePlayer videoId={data.foto.forms.youtube.value} />
+              <YoutubePlayer videoId={props.data.foto.forms.youtube.value} />
 
               {/* SAVE THE DATE */}
               <div className="relative w-full bg-emerald-300 pt-16 pb-20">
@@ -264,49 +264,47 @@ export default function(props: Props) {
 
                   {/* RESEPSI */}
                   <AddressBox
-                    data={data}
+                    data={props.data}
                     title="Resepsi Pernikahan"
-                    date="25 September 2023"
-                    time="10:30"
-                    address={data.informasi.forms.alamatResepsi.value} />
+                    date={props.data.informasi.forms.tanggalResepsi.value}
+                    address={props.data.informasi.forms.alamatResepsi.value} />
 
                   {/* AKAD */}
                   <AddressBox
-                    data={data}
+                    data={props.data}
                     title="Akad Nikah"
-                    date="25 September 2023"
-                    time="08:00"
-                    address={data.informasi.forms.alamatAkad.value} />
+                    date={props.data.informasi.forms.tanggalAkad.value}
+                    address={props.data.informasi.forms.alamatAkad.value} />
                 </div>
               </div>
 
               {/* PENUTUP */}
-              <QuoteBox data={data} clockwise={false}>
-                {data.kalimat.forms.kalimatPenutup.value}
+              <QuoteBox data={props.data} clockwise={false}>
+                {props.data.kalimat.forms.kalimatPenutup.value}
               </QuoteBox>
 
               {/* KADO ONLINE */}
               <div className="relative -mt-10 mb-16 w-full pt-28 pb-10">
-                <SectionTitle className="mb-8">{data.kalimat.forms.judulHadiah.value}</SectionTitle>
+                <SectionTitle className="mb-8">{props.data.kalimat.forms.judulHadiah.value}</SectionTitle>
                 <div className="flex flex-col gap-2 px-4">
-                  {data.gifts.value.map(function(giftData: any, index: number) {
+                  {props.data.gifts.value.map(function(giftData: any, index: number) {
                     return <GiftBox key={index} giftData={giftData} />;
                   })}
                 </div>
               </div>
 
               {/* UCAPAN KADO */}
-              <QuoteBox data={data} clockwise={true}>
-                {data.kalimat.forms.kalimatHadiah.value}
+              <QuoteBox data={props.data} clockwise={true}>
+                {props.data.kalimat.forms.kalimatHadiah.value}
               </QuoteBox>
 
               {/* KOMENTAR PUBLIK */}
               <div className="relative w-full py-12 flex flex-col gap-8">
                 <SectionTitle>Kartu Ucapan</SectionTitle>
-                <GreetingBox data={data} cardWrapper={GreetingCard} id={props.id} />
+                <GreetingBox data={props.data} cardWrapper={GreetingCard} id={props.id} />
               </div>
 
-              <Divider data={data} />
+              <Divider data={props.data} />
 
               {/* ATTRIBUTION */}
               <div className="mt-20 text-xs text-gray-500 text-center">

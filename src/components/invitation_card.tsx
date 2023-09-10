@@ -1,4 +1,5 @@
 import {indonesianFormat} from "@/helpers/date_formatter";
+import {Timestamp} from "firebase/firestore";
 import {BiSolidChevronLeftCircle, BiSolidUserCircle} from "react-icons/bi";
 
 type Props = {
@@ -20,7 +21,7 @@ export default function InvitationCard(props: Props): JSX.Element {
           </div>
           <div className='flex gap-1 items-center'>
             <BiSolidChevronLeftCircle className='text-gray-400' />
-            <p className='text-xs text-gray-400 font-medium'>Exp. {indonesianFormat(props.data.expiredDate.toDate())}</p>
+            <p className='text-xs text-gray-400 font-medium'>Exp. {indonesianFormat((props.data.expiredDate as Timestamp).toMillis())}</p>
           </div>
         </div>
         <div className='flex gap-2'>
