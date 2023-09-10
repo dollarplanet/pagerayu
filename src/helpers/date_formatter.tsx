@@ -87,3 +87,11 @@ export function indonesianFormatShorted(raw: number) {
   return dateOnlyFormatedShorted(raw) + " " + timeOnlyFormated(raw);
 }
 
+export function timeHoursFromStamp(stamp: number) {
+  const onSeconds = Math.floor(stamp / 1000);
+  const hours = Math.floor(onSeconds / 3600);
+  const minutes = Math.floor((onSeconds % 3600) / 60);
+  const seconds = Math.floor(onSeconds % 60);
+
+  return `${doubleNumber(hours)} : ${doubleNumber(minutes)} : ${doubleNumber(seconds)}`;
+}

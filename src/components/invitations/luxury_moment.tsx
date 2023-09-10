@@ -17,6 +17,7 @@ import {swipeLeftProp, swipeUpProp, wavingProp} from "@/components/animation_pro
 import Gallery from "@/components/gallery";
 import {dateOnlyFormated, timeOnlyFormated} from "@/helpers/date_formatter";
 import {Timestamp} from "firebase/firestore";
+import CountDown from "@/components/count_down";
 
 const loraBoldItalic = Lora({
   style: "italic",
@@ -60,7 +61,7 @@ type BridgeSectionProps = {
 function BrideSection(props: BridgeSectionProps) {
   return (
     <motion.div {...swipeUpProp}>
-      <div className="relative z-20 flex flex-col items-center">
+      <div className="relative z-20 flex flex-col items-center text-center">
         <div className="relative w-60 h-60">
           <motion.div {...wavingProp} className="absolute w-60 h-60 m-auto left-0 right-0">
             <Image width={200} height={200} alt="image" className="w-60 h-60 m-auto left-0 right-0" src={props.data.assetTemplate.framePengantin} />
@@ -264,6 +265,9 @@ export default function(props: Props) {
               <div className="relative w-full bg-emerald-300 pt-16 pb-20">
                 <div className="relative w-full flex flex-col items-stretch">
                   <SectionTitle className="mb-8">Save The Date</SectionTitle>
+
+                  <CountDown className="text-3xl font-bold w-full text-center mb-1" dateStamp={props.data.informasi.forms.tanggalResepsi.value.toMillis()} />
+                  <Divider data={props.data} />
 
                   {/* RESEPSI */}
                   <AddressBox
