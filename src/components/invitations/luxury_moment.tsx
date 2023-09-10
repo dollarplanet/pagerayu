@@ -12,6 +12,9 @@ import {useToggle} from "@/helpers/toggle_hook";
 import {ReactNode} from "react";
 import Image from "next/image";
 import {GreetingCardContract, GreetingCardProps} from "@/models/greeting_card_contract";
+import {motion} from "framer-motion";
+import {swipeLeftProp, swipeUpProp, wavingProp} from "@/components/animation_props";
+import Gallery from "@/components/gallery";
 
 const loraBoldItalic = Lora({
   style: "italic",
@@ -29,6 +32,19 @@ const pacifico = Pacifico({
   subsets: ["latin"],
 });
 
+type SectionTitleProps = {
+  children: ReactNode,
+  className?: string,
+}
+
+function SectionTitle(props: SectionTitleProps) {
+  return (
+    <motion.div {...swipeLeftProp} className={props.className}>
+      <p className={`${pacifico.className} text-center text-4xl`}>{props.children}</p>
+    </motion.div>
+  );
+}
+
 type BridgeSectionProps = {
   picture: string,
   name: string,
@@ -41,19 +57,22 @@ type BridgeSectionProps = {
 // FRAME PENGANTIN
 function BrideSection(props: BridgeSectionProps) {
   return (
-    <div className="relative z-20 flex flex-col items-center">
-      <div className="relative w-60 h-60">
-        <Image width={200} height={200} alt="image" className="absolute w-60 h-60 m-auto left-0 right-0" src={props.data.assetTemplate.framePengantin} />
-
-        <div className="absolute w-44 h-44 m-auto left-0 right-0 top-8 overflow-clip rounded-[50%] box-border">
-          <Image width={200} height={200} alt="image" className="relative object-cover h-full" src={props.picture} />
+    <motion.div {...swipeUpProp}>
+      <div className="relative z-20 flex flex-col items-center">
+        <div className="relative w-60 h-60">
+          <motion.div {...wavingProp} className="absolute w-60 h-60 m-auto left-0 right-0">
+            <Image width={200} height={200} alt="image" className="w-60 h-60 m-auto left-0 right-0" src={props.data.assetTemplate.framePengantin} />
+          </motion.div>
+          <div className="absolute w-44 h-44 m-auto left-0 right-0 top-8 overflow-clip rounded-[50%] box-border">
+            <Image width={200} height={200} alt="image" className="relative object-cover h-full" src={props.picture} />
+          </div>
         </div>
+        <p className={`${berkshireSwash.className} text-4xl`}>{props.name}</p>
+        <p className="font-bold blur-[0.5px] text-amber-600">{props.isMan ? "Putra dari" : "Putri dari"}</p>
+        <p className={`${loraBoldItalic.className} text-lg`}>{props.dad} &</p>
+        <p className={`${loraBoldItalic.className} text-lg`}>{props.mom}</p>
       </div>
-      <p className={`${berkshireSwash.className} text-4xl`}>{props.name}</p>
-      <p className="font-bold blur-[0.5px] text-amber-600">{props.isMan ? "Putra dari" : "Putri dari"}</p>
-      <p className={`${loraBoldItalic.className} text-lg`}>{props.dad} &</p>
-      <p className={`${loraBoldItalic.className} text-lg`}>{props.mom}</p>
-    </div>
+    </motion.div>
   );
 }
 
@@ -64,9 +83,11 @@ type DividerProps = {
 // DIVIDER
 function Divider(props: DividerProps) {
   return (
-    <div className="w-full flex justify-center px-12 md:px-16 py-8">
-      <Image width={200} height={200} alt="image" className="w-full max-w-sm object-contain" src={props.data.assetTemplate.divider} />
-    </div>
+    <motion.div {...swipeLeftProp}>
+      <div className="w-full flex justify-center px-12 md:px-16 py-8">
+        <Image width={200} height={200} alt="image" className="w-full max-w-sm object-contain" src={props.data.assetTemplate.divider} />
+      </div>
+    </motion.div>
   );
 }
 
@@ -81,19 +102,21 @@ type AddressBoxProps = {
 // ADDRESS BOX
 function AddressBox(props: AddressBoxProps) {
   return (
-    <div className="relative">
-      <div className="absolute z-20 px-4">
-        <Image alt="Decoration" src={props.data.assetTemplate.decor_2} width={120} height={200} />
+    <motion.div {...swipeUpProp}>
+      <div className="relative">
+        <div className="absolute z-20 px-4">
+          <Image alt="Decoration" src={props.data.assetTemplate.decor_2} width={120} height={200} />
+        </div>
+        <div className="relative flex flex-col items-center m-4 p-4 bg-white/30 border-4 border-white/40 rounded-xl">
+          <p className={`${loraBoldItalic.className} font-bold text-2xl mb-4`}>{props.title}</p>
+          <p>{props.date}</p>
+          <p>Pukul <span className="font-bold">{props.time}</span></p>
+          <p className="mt-4 text-lg">Lokasi</p>
+          <p className="text-sm font-bold">{props.address}</p>
+          <p className="text-sm font-bold">Link Google Maps</p>
+        </div>
       </div>
-      <div className="relative flex flex-col items-center m-4 p-4 bg-white/30 border-4 border-white/40 rounded-xl">
-        <p className={`${loraBoldItalic.className} font-bold text-2xl mb-4`}>{props.title}</p>
-        <p>{props.date}</p>
-        <p>Pukul <span className="font-bold">{props.time}</span></p>
-        <p className="mt-4 text-lg">Lokasi</p>
-        <p className="text-sm font-bold">{props.address}</p>
-        <p className="text-sm font-bold">Link Google Maps</p>
-      </div>
-    </div>
+    </motion.div>
   );
 }
 
@@ -107,18 +130,22 @@ type QuoteBoxProps = {
 // QUOTE BOX
 function QuoteBox(props: QuoteBoxProps) {
   return (
-    <div className="relative flex justify-center items-center">
-      <div className={`relative px-96 py-12 flex justify-center items-center ${props.clockwise ? "rotate-6" : "-rotate-6"} -mt-10 bg-emerald-800 shadow-lg shadow-black/50 z-20`}>
-        <div className={`w-screen md:w-96 px-8 justify-center ${props.clockwise ? "-rotate-6" : "rotate-6"}`}>
-          <p className={`${loraBoldItalic.className} z-20 text-center text-white text-sm`}>{props.children}</p>
+    <motion.div {...swipeUpProp}>
+      <div className="relative flex justify-center items-center">
+        <div className={`relative px-96 py-12 flex justify-center items-center ${props.clockwise ? "rotate-6" : "-rotate-6"} -mt-10 bg-gradient-to-bl from-green-400 from-[5%] via-emerald-600 via-[30%] to-green-950 to-[90%] shadow-lg shadow-black/50 z-20`}>
+          <div className={`w-screen md:w-96 px-8 justify-center ${props.clockwise ? "-rotate-6" : "rotate-6"}`}>
+            <p className={`${loraBoldItalic.className} z-20 text-center text-white text-sm`}>{props.children}</p>
+          </div>
         </div>
+        {!props.hideDecor && <div className={`absolute ${props.clockwise ? "right-96" : "left-96"} -top-32 z-10 h-28 px-4 overflow-clip`}>
+          <motion.div {...wavingProp}>
+            <div className="w-42 overflow-clip">
+              <Image alt="Decoration" src={props.data.assetTemplate.decor_1} width={120} height={150} />
+            </div>
+          </motion.div>
+        </div>}
       </div>
-      {!props.hideDecor && <div className={`absolute ${props.clockwise ? "right-96" : "left-96"} -top-32 z-10 h-28 px-4 overflow-clip`}>
-        <div className="w-42 overflow-clip">
-          <Image alt="Decoration" src={props.data.assetTemplate.decor_1} width={120} height={150} />
-        </div>
-      </div>}
-    </div>
+    </motion.div>
   );
 }
 
@@ -218,26 +245,14 @@ export default function(props: Props) {
 
               {/* STORY */}
               <div className="relative flex flex-col justify-start px-4 -mt-10 mb-12 w-full pt-20 bg-cover">
-                <p className={`${pacifico.className} text-center text-4xl mb-4`}>Story</p>
+                <SectionTitle className="mb-4">Story</SectionTitle>
                 {data.kisah.value.map(function(storyData: any, index: number) {
                   return <StoryBox key={index} storyData={storyData} />;
                 })}
               </div>
 
               {/* GALLERY */}
-              <div className="relative w-full mb-12">
-                <div className="grid grid-cols-2 m-2 gap-2">
-                  <div className="flex flex-col gap-2">
-                    <Image width={200} height={200} alt="image" src={data.foto.forms.galeri.value[0]} />
-                    <Image width={200} height={200} alt="image" src={data.foto.forms.galeri.value[2]} />
-                    <Image width={200} height={200} alt="image" src={data.foto.forms.galeri.value[4]} />
-                  </div>
-                  <div className="flex flex-col gap-2">
-                    <Image width={200} height={200} alt="image" src={data.foto.forms.galeri.value[1]} />
-                    <Image width={200} height={200} alt="image" src={data.foto.forms.galeri.value[3]} />
-                  </div>
-                </div>
-              </div>
+              <Gallery photos={data.foto.forms.galeri.value} />
 
               {/* YOUTUBE */}
               <YoutubePlayer videoId={data.foto.forms.youtube.value} />
@@ -245,7 +260,7 @@ export default function(props: Props) {
               {/* SAVE THE DATE */}
               <div className="relative w-full bg-emerald-300 pt-16 pb-20">
                 <div className="relative w-full flex flex-col items-stretch">
-                  <p className={`${pacifico.className} text-center text-4xl mb-8`}>Save The Date</p>
+                  <SectionTitle className="mb-8">Save The Date</SectionTitle>
 
                   {/* RESEPSI */}
                   <AddressBox
@@ -272,7 +287,7 @@ export default function(props: Props) {
 
               {/* KADO ONLINE */}
               <div className="relative -mt-10 mb-16 w-full pt-28 pb-10">
-                <p className={`${pacifico.className} text-center text-4xl mb-8`}>{data.kalimat.forms.judulHadiah.value}</p>
+                <SectionTitle className="mb-8">{data.kalimat.forms.judulHadiah.value}</SectionTitle>
                 <div className="flex flex-col gap-2 px-4">
                   {data.gifts.value.map(function(giftData: any, index: number) {
                     return <GiftBox key={index} giftData={giftData} />;
@@ -287,7 +302,7 @@ export default function(props: Props) {
 
               {/* KOMENTAR PUBLIK */}
               <div className="relative w-full py-12 flex flex-col gap-8">
-                <p className={`${pacifico.className} text-center text-4xl`}>Kartu Ucapan</p>
+                <SectionTitle>Kartu Ucapan</SectionTitle>
                 <GreetingBox data={data} cardWrapper={GreetingCard} id={props.id} />
               </div>
 
