@@ -1,0 +1,38 @@
+"use client";
+
+import {notFound} from "next/navigation";
+import {ErrorData} from "@/models/common_model";
+import {usePublicInvitationDocument} from "@/repositories/client_invitation_repo";
+import FullScreenMessage from "@/components/full_screen_message";
+import dynamic from "next/dynamic";
+
+type Props = {
+  params: any;
+};
+
+const LuxuryMoment = dynamic(function() {
+  return import("@/components/invitations/luxury_moment");
+}, {ssr: false});
+
+export default function FromIdPage(props: Props) {
+  const invitationData = usePublicInvitationDocument(props.params.id);
+
+  if (invitationData instanceof ErrorData) notFound();
+
+  if (invitationData) {
+    switch (invitationData.theme) {
+      case "luxury_moment": return <LuxuryMoment raw={JSON.stringify(invitationData)} id={props.params.id} />;
+      default: return (
+        <div className="w-full h-screen flex justify-center items-center">
+          <FullScreenMessage messageType="warning">Undangan ini tidak valid</FullScreenMessage>
+        </div>
+      );
+    }
+  }
+
+  return (
+    <div className="w-full h-screen flex justify-center items-center">
+      <FullScreenMessage messageType="invitation"></FullScreenMessage>
+    </div>
+  );
+}

@@ -1,0 +1,50 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function managementUser() {
+      return 
+        request.auth.token.owner || 
+        request.auth.token.admin || 
+        request.auth.token.seller
+    }
+
+    match /invitations/{invitationId} {
+      allow read: if request.auth.token.seller
+        
+      match /public/data {
+        allow read: if true
+        allow update: if
+          request.auth.token.seller && 
+          resource.data.owner == request.auth.uid &&
+          !request.resource.data.diff(resource.data).affectedKeys().hasAny([
+            "level", 
+            "expiredDate", 
+            "theme", 
+            "resepsionDate", 
+            "resepsionDateChanged", 
+            "owner",
+            "assetTemplate"
+          ])
+      }
+
+      match /greetings/{document=**} {
+        allow read: if true
+        allow create: if 
+          (request.resource.data.keys().hasOnly(["writer", "description", "createDate"])) &&
+          (request.resource.data.keys().hasAll(["writer", "description", "createDate"]))
+      }
+    }
+
+    match /templates/{templateId} {
+      allow read: if request.auth.token.seller
+      allow write: if request.auth.token.owner
+    }
+
+    match /optionWarehouse/{optionId} {
+      allow read: if managementUser()
+    }
+  }  
+}
+
