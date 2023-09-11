@@ -16,7 +16,7 @@ export default function StoryViewer() {
   const dispatch = useDispatch<InvitationDispatch>();
 
   return (
-    <div className={`${storyVisible ? "block" : "hidden"} w-screen h-screen absolute top-0 bottom-0 right-0 left-0 flex justify-center items-center`}>
+    <div className={`${storyVisible ? "block" : "hidden"} w-screen h-[100dvh] absolute top-0 bottom-0 right-0 left-0 flex justify-center items-center`}>
       <div className="relative flex flex-col items-center h-full w-full max-w-md bg-black/80 shadow-xl shadow-white/20 p-4 z-50 text-white">
         <button className="text-white self-end" onClick={function() {
           return dispatch(hideStory());
@@ -30,7 +30,7 @@ export default function StoryViewer() {
 
       <div onClick={function() {
         return dispatch(hideStory());
-      }} className="absolute top-0 left-0 w-screen h-screen z-40 bg-black/70" />
+      }} className="absolute top-0 left-0 w-screen h-[100dvh] z-40 bg-black/70" />
     </div>
   );
 }

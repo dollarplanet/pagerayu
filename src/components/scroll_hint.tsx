@@ -14,7 +14,7 @@ export default function useScrollHint() {
   function ScrollHint() {
     return (
       show && <div className="absolute bottom-0 left-0 w-full z-40 flex flex-col items-center">
-        <div className="w-full text-white h-48 flex flex-col items-center justify-start bg-gradient-to-b from-transparent to-black/90 -mb-12" ref={scrollRef}>
+        <div className="w-full text-white flex flex-col items-center justify-center pt-4 pb-24 bg-gradient-to-b from-transparent to-black/90 -mb-20" ref={scrollRef}>
           <div className="animate-bounce flex flex-col items-center justify-center mt-8">
             <p>Scroll Ke Bawah</p>
             <BiChevronsDown size={32} />
