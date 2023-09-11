@@ -19,19 +19,27 @@ export default function FromIdPage(props: Props) {
 
   if (invitationData instanceof ErrorData) notFound();
 
-  if (invitationData) {
+  function Content() {
     switch (invitationData.theme) {
       case "luxury_moment": return <LuxuryMoment data={invitationData} id={props.params.id} />;
       default: return (
-        <div className="w-full h-screen flex justify-center items-center">
+        <div className="flex justify-center items-center">
           <FullScreenMessage messageType="warning">Undangan ini tidak valid</FullScreenMessage>
         </div>
       );
     }
   }
 
+  if (invitationData) {
+    return (
+      <div className="w-full h-[100dvh] ">
+        <Content />
+      </div>
+    );
+  }
+
   return (
-    <div className="w-full h-screen flex justify-center items-center">
+    <div className="w-full h-[100dvh] flex justify-center items-center">
       <FullScreenMessage messageType="invitation"></FullScreenMessage>
     </div>
   );

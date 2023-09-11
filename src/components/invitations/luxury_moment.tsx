@@ -13,7 +13,7 @@ import {ReactNode} from "react";
 import Image from "next/image";
 import {GreetingCardContract, GreetingCardProps} from "@/models/greeting_card_contract";
 import {motion} from "framer-motion";
-import {swipeLeftProp, swipeUpProp, wavingProp} from "@/components/animation_props";
+import {pulseProp, swipeLeftProp, swipeUpProp, wavingProp} from "@/components/animation_props";
 import Gallery from "@/components/gallery";
 import {dateOnlyFormated, timeOnlyFormated} from "@/helpers/date_formatter";
 import {Timestamp} from "firebase/firestore";
@@ -177,14 +177,14 @@ function Envelope(props: EnvelopeProps) {
   return (
     <div className={`${props.opened ? "hidden" : "block"} text-white absolute left-0 top-0 w-full h-full bg-gradient-to-b from-black to-emerald-800 z-50`}>
       <div className="w-full h-full absolute top-0 left-0 bg-cover bg-center opacity-30 z-10" style={{backgroundImage: `url('${props.data.foto.forms.fotoSampul.value}')`}} />
-      <div className="h-full w-full relative z-50 flex flex-col gap-8 justify-start items-center pb-40 pt-10">
+      <div className="h-full w-full relative z-50 flex flex-col gap-8 justify-start items-center pb-20 pt-10">
         <p className="grow">{props.data.kalimat.forms.judulAmplop.value}</p>
         <div className={`${pacifico.className} text-2xl flex flex-col items-center`}>
           <p>{props.data.pria.forms.panggilan.value} & {props.data.wanita.forms.panggilan.value}</p>
         </div>
-        <button onClick={props.onClick} className="bg-transparent border-2 border-white rounded-md px-4 py-2 font-bold">
+        <motion.button {...pulseProp} onClick={props.onClick} className="bg-transparent border-2 border-white rounded-md px-4 py-2 font-bold">
           Buka Undangan
-        </button>
+        </motion.button>
       </div>
     </div>
   );
@@ -201,7 +201,7 @@ export default function(props: Props) {
 
   return (
     <Provider store={invitationStore}>
-      <main className="w-screen h-screen overflow-y-clip overflow-x-clip">
+      <main className="w-full h-full overflow-y-clip overflow-x-clip">
         <div className="flex w-full h-full justify-end">
           {/* BIG COVER */}
           <div className="relative grow hidden md:block overflow-clip">
@@ -221,9 +221,9 @@ export default function(props: Props) {
               <QuoteBox hideDecor={true} data={props.data} clockwise={false}>
                 {props.data.kalimat.forms.kalimatPembuka.value}
               </QuoteBox>
-              <motion.div {...swipeLeftProp} >
-                <p className={`${pacifico.className} text-center mt-16 text-xl`}>{props.data.kalimat.forms.judulAtas.value}</p>
-              </motion.div>
+
+              <motion.p {...swipeLeftProp} className={`${pacifico.className} text-center mt-16 text-xl`}>{props.data.kalimat.forms.judulAtas.value}</motion.p>
+
               <div className="relative w-full pt-8 pb-24">
                 {/* PENGANTIN PRIA */}
                 <BrideSection
