@@ -20,6 +20,8 @@ import {Timestamp} from "firebase/firestore";
 import CountDown from "@/components/count_down";
 import useScrollHint from "@/components/scroll_hint";
 import useFloatingNavigator from "@/components/floating_navigator";
+import useMusicPlayer from "@/components/music_player";
+import ReactPlayer from "react-player";
 
 const loraBoldItalic = Lora({
   style: "italic",
@@ -198,6 +200,9 @@ export default function(props: Props) {
   const {active: opened, enable: open} = useToggle();
   const {ScrollHint, handleScroll, show: scrollHintShowed} = useScrollHint();
   const {FloatingNavigator, handler1, handler2, handler3, handler4, handler5} = useFloatingNavigator();
+  const {MusicPlayerControl, playing} = useMusicPlayer();
+
+  console.log(props.data.foto.forms.music.value);
 
   return (
     <Provider store={invitationStore}>
@@ -208,12 +213,12 @@ export default function(props: Props) {
             <Image width={500} height={500} alt="image" className="absolute h-full w-full object-cover" src={props.data.foto.forms.fotoSampul.value} />
           </div>
 
-
           {/* BODY */}
           <div className="relative w-full md:w-[500px] h-full overflow-y-clip">
             {!scrollHintShowed && <FloatingNavigator />}
             <Envelope opened={opened} onClick={open} data={props.data} />
             <ScrollHint />
+            <MusicPlayerControl color="green" />
             <div className={`relative ${opened ? "overflow-y-scroll" : "overflow-y-clip"} w-full overflow-x-clip h-full z-10 shadow-lg shadow-black`} onScroll={handleScroll}>
               <div className={`${opened ? "overflow-y-scroll" : "overflow-y-clip"}w-full flex flex-col items-center bg-opacity-10`} style={{backgroundImage: `url('${props.data.assetTemplate.bg}')`}}>
                 {/* FOTO UTAMA */}
@@ -222,6 +227,9 @@ export default function(props: Props) {
                 <QuoteBox hideDecor={true} data={props.data} clockwise={false}>
                   {props.data.kalimat.forms.kalimatPembuka.value}
                 </QuoteBox>
+
+                <ReactPlayer url={props.data.foto.forms.music.value} loop={true} playing={playing} controls={true} height={0} />
+
                 <motion.p {...swipeLeftProp} className={`${pacifico.className} text-center mt-16 text-xl`}>{props.data.kalimat.forms.judulAtas.value}</motion.p>
                 <div id="section-1" className="relative w-full pt-8 pb-24">
                   {/* PENGANTIN PRIA */}
@@ -267,13 +275,13 @@ export default function(props: Props) {
                     {/* RESEPSI */}
                     <AddressBox
                       data={props.data}
-                      title="Resepsi Pernikahan"
+                      title={props.data.kalimat.forms.judulResepsi.value}
                       date={props.data.informasi.forms.tanggalResepsi.value}
                       address={props.data.informasi.forms.alamatResepsi.value} />
                     {/* AKAD */}
                     <AddressBox
                       data={props.data}
-                      title="Akad Nikah"
+                      title={props.data.kalimat.forms.judulAkad.value}
                       date={props.data.informasi.forms.tanggalAkad.value}
                       address={props.data.informasi.forms.alamatAkad.value} />
                   </div>
