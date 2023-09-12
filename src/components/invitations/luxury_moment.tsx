@@ -12,13 +12,14 @@ import {useToggle} from "@/helpers/toggle_hook";
 import {ReactNode} from "react";
 import Image from "next/image";
 import {GreetingCardContract, GreetingCardProps} from "@/models/greeting_card_contract";
-import {motion} from "framer-motion";
+import {ForwardRefComponent, HTMLMotionProps, motion} from "framer-motion";
 import {pulseProp, swipeLeftProp, swipeUpProp, wavingProp} from "@/components/animation_props";
 import Gallery from "@/components/gallery";
 import {dateOnlyFormated, timeOnlyFormated} from "@/helpers/date_formatter";
 import {Timestamp} from "firebase/firestore";
 import CountDown from "@/components/count_down";
 import useScrollHint from "@/components/scroll_hint";
+import useFloatingNavigator from "@/components/floating_navigator";
 
 const loraBoldItalic = Lora({
   style: "italic",
@@ -36,15 +37,12 @@ const pacifico = Pacifico({
   subsets: ["latin"],
 });
 
-type SectionTitleProps = {
-  children: ReactNode,
-  className?: string,
-}
+type SectionTitleProps = React.ComponentProps<ForwardRefComponent<HTMLDivElement, HTMLMotionProps<"div">>>;
 
 function SectionTitle(props: SectionTitleProps) {
   return (
-    <motion.div {...swipeLeftProp} className={props.className}>
-      <p className={`${pacifico.className} text-center text-4xl`}>{props.children}</p>
+    <motion.div onViewportEnter={props.onViewportEnter} id={props.id} {...swipeLeftProp} className={props.className}>
+      <p ref={props.ref} className={`${pacifico.className} text-center text-4xl`}>{props.children as ReactNode}</p>
     </motion.div>
   );
 }
@@ -56,13 +54,14 @@ type BridgeSectionProps = {
   dad: string,
   isMan: boolean,
   data: any,
+  id?: string,
 }
 
 // FRAME PENGANTIN
-function BrideSection(props: BridgeSectionProps) {
+function BrideSection(props: BridgeSectionProps & React.ComponentProps<ForwardRefComponent<HTMLDivElement, HTMLMotionProps<"div">>>) {
   return (
-    <motion.div {...swipeUpProp}>
-      <div className="relative z-20 flex flex-col items-center text-center">
+    <motion.div onViewportEnter={props.onViewportEnter} {...swipeUpProp}>
+      <div id={props.id} className="relative z-20 flex flex-col items-center text-center">
         <div className="relative w-60 h-60">
           <motion.div {...wavingProp} className="absolute w-60 h-60 m-auto left-0 right-0">
             <Image width={200} height={200} alt="image" className="w-60 h-60 m-auto left-0 right-0" src={props.data.assetTemplate.framePengantin} />
@@ -197,7 +196,8 @@ type Props = {
 
 export default function(props: Props) {
   const {active: opened, enable: open} = useToggle();
-  const {ScrollHint, handleScroll} = useScrollHint();
+  const {ScrollHint, handleScroll, show: scrollHintShowed} = useScrollHint();
+  const {FloatingNavigator, handler1, handler2, handler3, handler4, handler5} = useFloatingNavigator();
 
   return (
     <Provider store={invitationStore}>
@@ -207,124 +207,109 @@ export default function(props: Props) {
           <div className="relative grow hidden md:block overflow-clip">
             <Image width={500} height={500} alt="image" className="absolute h-full w-full object-cover" src={props.data.foto.forms.fotoSampul.value} />
           </div>
+
+
           {/* BODY */}
-          <div className={`relative ${opened ? "overflow-y-scroll" : "overflow-y-clip"} w-full overflow-x-clip md:w-96 h-full z-10 shadow-lg shadow-black`} onScroll={handleScroll}>
-            <div className="w-full flex flex-col items-center bg-opacity-10" style={{backgroundImage: `url('${props.data.assetTemplate.bg}')`}}>
-              {/* AMPLOP */}
-              <Envelope opened={opened} onClick={open} data={props.data} />
-
-              <ScrollHint />
-
-              {/* FOTO UTAMA */}
-              <Image width={200} height={200} alt="image" className="w-full" src={props.data.foto.forms.fotoSampul.value} />
-              {/* PEMBUKA */}
-              <QuoteBox hideDecor={true} data={props.data} clockwise={false}>
-                {props.data.kalimat.forms.kalimatPembuka.value}
-              </QuoteBox>
-
-              <motion.p {...swipeLeftProp} className={`${pacifico.className} text-center mt-16 text-xl`}>{props.data.kalimat.forms.judulAtas.value}</motion.p>
-
-              <div className="relative w-full pt-8 pb-24">
-                {/* PENGANTIN PRIA */}
-                <BrideSection
-                  data={props.data}
-                  name={props.data.pria.forms.nama.value}
-                  picture={props.data.pria.forms.foto.value}
-                  dad={props.data.pria.forms.ayah.value}
-                  mom={props.data.pria.forms.ibu.value}
-                  isMan={true} />
-
-                <Divider data={props.data} />
-
-                {/* PENGANTIN WANITA */}
-                <BrideSection
-                  data={props.data}
-                  name={props.data.wanita.forms.nama.value}
-                  picture={props.data.wanita.forms.foto.value}
-                  dad={props.data.wanita.forms.ayah.value}
-                  mom={props.data.wanita.forms.ibu.value}
-                  isMan={false} />
-              </div>
-
-              {/* QUOTE */}
-              <QuoteBox data={props.data} clockwise={true}>
-                {props.data.kalimat.forms.quote.value}
-              </QuoteBox>
-
-              {/* STORY */}
-              <div className="relative flex flex-col justify-start px-4 -mt-10 mb-12 w-full pt-20 bg-cover">
-                <SectionTitle className="mb-4">{props.data.kalimat.forms.judulStory.value}</SectionTitle>
-                {props.data.kisah.value.map(function(storyData: any, index: number) {
-                  return <StoryBox key={index} storyData={storyData} />;
-                })}
-              </div>
-
-              {/* GALLERY */}
-              <Gallery photos={props.data.foto.forms.galeri.value} />
-
-              {/* YOUTUBE */}
-              <YoutubePlayer videoId={props.data.foto.forms.youtube.value} />
-
-              {/* SAVE THE DATE */}
-              <div className="relative w-full bg-emerald-300 pt-16 pb-20">
-                <div className="relative w-full flex flex-col items-stretch">
-                  <SectionTitle className="mb-8">Save The Date</SectionTitle>
-
-                  <CountDown className="text-3xl font-bold w-full text-center mb-1" dateStamp={props.data.informasi.forms.tanggalResepsi.value.toMillis()} />
+          <div className="relative w-full md:w-[500px] h-full overflow-y-clip">
+            {!scrollHintShowed && <FloatingNavigator />}
+            <Envelope opened={opened} onClick={open} data={props.data} />
+            <ScrollHint />
+            <div className={`relative ${opened ? "overflow-y-scroll" : "overflow-y-clip"} w-full overflow-x-clip h-full z-10 shadow-lg shadow-black`} onScroll={handleScroll}>
+              <div className={`${opened ? "overflow-y-scroll" : "overflow-y-clip"}w-full flex flex-col items-center bg-opacity-10`} style={{backgroundImage: `url('${props.data.assetTemplate.bg}')`}}>
+                {/* FOTO UTAMA */}
+                <Image width={200} height={200} alt="image" className="w-full" src={props.data.foto.forms.fotoSampul.value} />
+                {/* PEMBUKA */}
+                <QuoteBox hideDecor={true} data={props.data} clockwise={false}>
+                  {props.data.kalimat.forms.kalimatPembuka.value}
+                </QuoteBox>
+                <motion.p {...swipeLeftProp} className={`${pacifico.className} text-center mt-16 text-xl`}>{props.data.kalimat.forms.judulAtas.value}</motion.p>
+                <div id="section-1" className="relative w-full pt-8 pb-24">
+                  {/* PENGANTIN PRIA */}
+                  <BrideSection
+                    onViewportEnter={handler1}
+                    data={props.data}
+                    name={props.data.pria.forms.nama.value}
+                    picture={props.data.pria.forms.foto.value}
+                    dad={props.data.pria.forms.ayah.value}
+                    mom={props.data.pria.forms.ibu.value}
+                    isMan={true} />
                   <Divider data={props.data} />
-
-                  {/* RESEPSI */}
-                  <AddressBox
+                  {/* PENGANTIN WANITA */}
+                  <BrideSection
                     data={props.data}
-                    title="Resepsi Pernikahan"
-                    date={props.data.informasi.forms.tanggalResepsi.value}
-                    address={props.data.informasi.forms.alamatResepsi.value} />
-
-                  {/* AKAD */}
-                  <AddressBox
-                    data={props.data}
-                    title="Akad Nikah"
-                    date={props.data.informasi.forms.tanggalAkad.value}
-                    address={props.data.informasi.forms.alamatAkad.value} />
+                    name={props.data.wanita.forms.nama.value}
+                    picture={props.data.wanita.forms.foto.value}
+                    dad={props.data.wanita.forms.ayah.value}
+                    mom={props.data.wanita.forms.ibu.value}
+                    isMan={false} />
                 </div>
-              </div>
-
-              {/* PENUTUP */}
-              <QuoteBox data={props.data} clockwise={false}>
-                {props.data.kalimat.forms.kalimatPenutup.value}
-              </QuoteBox>
-
-              {/* KADO ONLINE */}
-              <div className="relative -mt-10 mb-16 w-full pt-28 pb-10">
-                <SectionTitle className="mb-8">{props.data.kalimat.forms.judulHadiah.value}</SectionTitle>
-                <div className="flex flex-col gap-2 px-4">
-                  {props.data.gifts.value.map(function(giftData: any, index: number) {
-                    return <GiftBox key={index} giftData={giftData} />;
+                {/* QUOTE */}
+                <QuoteBox data={props.data} clockwise={true}>
+                  {props.data.kalimat.forms.quote.value}
+                </QuoteBox>
+                {/* STORY */}
+                <div id="section-2" className="relative flex flex-col justify-start px-4 -mt-10 mb-12 w-full pt-20 bg-cover">
+                  <SectionTitle onViewportEnter={handler2} className="mb-4">{props.data.kalimat.forms.judulStory.value}</SectionTitle>
+                  {props.data.kisah.value.map(function(storyData: any, index: number) {
+                    return <StoryBox key={index} storyData={storyData} />;
                   })}
                 </div>
-              </div>
-
-              {/* UCAPAN KADO */}
-              <QuoteBox data={props.data} clockwise={true}>
-                {props.data.kalimat.forms.kalimatHadiah.value}
-              </QuoteBox>
-
-              {/* KOMENTAR PUBLIK */}
-              <div className="relative w-full py-12 flex flex-col gap-8">
-                <SectionTitle>{props.data.kalimat.forms.judulKartu.value}</SectionTitle>
-                <GreetingBox data={props.data} cardWrapper={GreetingCard} id={props.id} message={props.data.kalimat.forms.peringatanUcapan.value} />
-              </div>
-
-              <Divider data={props.data} />
-
-              {/* ATTRIBUTION */}
-              <div className="mt-20 text-xs text-gray-500 text-center">
-                <p><a href="https://www.freepik.com/free-vector/watercolor-green-leaves-wreath-with-gold-circle_18698254.htm#query=flower%20green&position=4&from_view=search&track=ais">Image by asrulaqroni</a> on Freepik</p>
-                <a href="https://www.freepik.com/free-photo/white-simple-textured-design-background_15550637.htm#query=surface%20white&position=6&from_view=search&track=ais">Image by rawpixel.com</a> on Freepik
-                <a href="https://www.freepik.com/free-vector/topographic-contour-lines-map-seamless-pattern_13381541.htm#query=pattern&position=30&from_view=search&track=sph">Image by macrovector</a> on Freepik
-                <p>Image by <a href="https://www.freepik.com/free-vector/golden-calligraphic-ornamental-element-set_12063864.htm#query=golden%20decor&position=11&from_view=search&track=ais">Freepik</a></p>
-                Image by <a href="https://www.freepik.com/free-vector/sketched-green-leaves_716067.htm#query=oranament%20green&position=34&from_view=search&track=ais">Freepik</a>
-                <a href="https://www.freepik.com/free-vector/hand-drawn-floral-decorative-elements_4588599.htm#query=flowers&position=0&from_view=search&track=sph">Image by pikisuperstar</a> on Freepik
+                {/* GALLERY */}
+                <Gallery photos={props.data.foto.forms.galeri.value} />
+                {/* YOUTUBE */}
+                <YoutubePlayer videoId={props.data.foto.forms.youtube.value} />
+                {/* SAVE THE DATE */}
+                <div id="section-3" className="relative w-full bg-emerald-300 pt-16 pb-20">
+                  <div className="relative w-full flex flex-col items-stretch">
+                    <SectionTitle onViewportEnter={handler3} className="mb-8">Save The Date</SectionTitle>
+                    <CountDown className="text-3xl font-bold w-full text-center mb-1" dateStamp={props.data.informasi.forms.tanggalResepsi.value.toMillis()} />
+                    <Divider data={props.data} />
+                    {/* RESEPSI */}
+                    <AddressBox
+                      data={props.data}
+                      title="Resepsi Pernikahan"
+                      date={props.data.informasi.forms.tanggalResepsi.value}
+                      address={props.data.informasi.forms.alamatResepsi.value} />
+                    {/* AKAD */}
+                    <AddressBox
+                      data={props.data}
+                      title="Akad Nikah"
+                      date={props.data.informasi.forms.tanggalAkad.value}
+                      address={props.data.informasi.forms.alamatAkad.value} />
+                  </div>
+                </div>
+                {/* PENUTUP */}
+                <QuoteBox data={props.data} clockwise={false}>
+                  {props.data.kalimat.forms.kalimatPenutup.value}
+                </QuoteBox>
+                {/* KADO ONLINE */}
+                <div id="section-4" className="relative -mt-10 mb-16 w-full pt-28 pb-10">
+                  <SectionTitle onViewportEnter={handler4} className="mb-8">{props.data.kalimat.forms.judulHadiah.value}</SectionTitle>
+                  <div className="flex flex-col gap-2 px-4">
+                    {props.data.gifts.value.map(function(giftData: any, index: number) {
+                      return <GiftBox key={index} giftData={giftData} />;
+                    })}
+                  </div>
+                </div>
+                {/* UCAPAN KADO */}
+                <QuoteBox data={props.data} clockwise={true}>
+                  {props.data.kalimat.forms.kalimatHadiah.value}
+                </QuoteBox>
+                {/* KOMENTAR PUBLIK */}
+                <div id="section-5" className="relative w-full py-12 flex flex-col gap-8">
+                  <SectionTitle onViewportEnter={handler5}>{props.data.kalimat.forms.judulKartu.value}</SectionTitle>
+                  <GreetingBox data={props.data} cardWrapper={GreetingCard} id={props.id} message={props.data.kalimat.forms.peringatanUcapan.value} />
+                </div>
+                <Divider data={props.data} />
+                {/* ATTRIBUTION */}
+                <div className="mt-20 text-xs text-gray-500 text-center">
+                  <p><a href="https://www.freepik.com/free-vector/watercolor-green-leaves-wreath-with-gold-circle_18698254.htm#query=flower%20green&position=4&from_view=search&track=ais">Image by asrulaqroni</a> on Freepik</p>
+                  <a href="https://www.freepik.com/free-photo/white-simple-textured-design-background_15550637.htm#query=surface%20white&position=6&from_view=search&track=ais">Image by rawpixel.com</a> on Freepik
+                  <a href="https://www.freepik.com/free-vector/topographic-contour-lines-map-seamless-pattern_13381541.htm#query=pattern&position=30&from_view=search&track=sph">Image by macrovector</a> on Freepik
+                  <p>Image by <a href="https://www.freepik.com/free-vector/golden-calligraphic-ornamental-element-set_12063864.htm#query=golden%20decor&position=11&from_view=search&track=ais">Freepik</a></p>
+                  Image by <a href="https://www.freepik.com/free-vector/sketched-green-leaves_716067.htm#query=oranament%20green&position=34&from_view=search&track=ais">Freepik</a>
+                  <a href="https://www.freepik.com/free-vector/hand-drawn-floral-decorative-elements_4588599.htm#query=flowers&position=0&from_view=search&track=sph">Image by pikisuperstar</a> on Freepik
+                </div>
               </div>
             </div>
           </div>

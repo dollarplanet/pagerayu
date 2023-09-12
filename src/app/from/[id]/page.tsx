@@ -1,10 +1,12 @@
 "use client";
 
-import {notFound} from "next/navigation";
+import {notFound, redirect} from "next/navigation";
 import {ErrorData} from "@/models/common_model";
 import {usePublicInvitationDocument} from "@/repositories/client_invitation_repo";
 import FullScreenMessage from "@/components/full_screen_message";
 import dynamic from "next/dynamic";
+import {RedirectType} from "next/dist/client/components/redirect";
+import {useEffect} from "react";
 
 type Props = {
   params: any;
@@ -18,6 +20,12 @@ export default function FromIdPage(props: Props) {
   const invitationData = usePublicInvitationDocument(props.params.id);
 
   if (invitationData instanceof ErrorData) notFound();
+
+  useEffect(function() {
+    if (!window.location.href.includes("#section-0")) {
+      redirect("#section-0", RedirectType.replace);
+    }
+  }, []);
 
   function Content() {
     switch (invitationData.theme) {
