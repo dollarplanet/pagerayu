@@ -24,5 +24,5 @@ export default function useScrollHint() {
     );
   }
 
-  return {handleScroll, ScrollHint};
+  return {handleScroll, ScrollHint, show};
 }

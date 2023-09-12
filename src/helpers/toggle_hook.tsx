@@ -1,6 +1,13 @@
 import {useState} from "react";
 
-export function useToggle(init?: boolean) {
+export type UseToggleReturn = {
+  active: boolean,
+  toggle: () => void,
+  disable: () => void,
+  enable: () => void,
+}
+
+export function useToggle(init?: boolean): UseToggleReturn {
   const [active, setActive] = useState(init ?? false);
 
   function toggle() {
