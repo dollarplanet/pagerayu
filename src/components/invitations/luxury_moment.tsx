@@ -270,7 +270,7 @@ export default function(props: Props) {
                 {/* GALLERY */}
                 <Gallery photos={props.data.foto.forms.galeri.value} />
                 {/* YOUTUBE */}
-                <YoutubePlayer videoId={props.data.foto.forms.youtube.value} />
+                <YoutubePlayer url={props.data.foto.forms.youtube.value} />
                 {/* SAVE THE DATE */}
                 <div id="section-3" className="relative w-full bg-emerald-300 pt-16 pb-20">
                   <div className="relative w-full flex flex-col items-stretch">

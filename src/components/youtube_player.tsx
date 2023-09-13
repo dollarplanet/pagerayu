@@ -3,16 +3,17 @@ import {motion} from "framer-motion";
 import {swipeUpProp} from "@/components/animation_props";
 
 type Props = {
-  videoId: string
+  url: string
 }
 
 export default function YoutubePlayer(props: Props) {
+  const videoId = props.url.split("=")[1];
   return (
     <motion.div {...swipeUpProp}>
       <YouTube
         className="p-2 w-full h-72"
         iframeClassName="w-full h-60"
-        videoId={props.videoId} />
+        videoId={videoId} />
     </motion.div>
   );
 }
