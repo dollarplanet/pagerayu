@@ -22,6 +22,7 @@ import useScrollHint from "@/components/scroll_hint";
 import useFloatingNavigator from "@/components/floating_navigator";
 import useMusicPlayer from "@/components/music_player";
 import ReactPlayer from "react-player";
+import AudioCaution from "@/components/audio_caution";
 
 const loraBoldItalic = Lora({
   style: "italic",
@@ -186,6 +187,7 @@ function Envelope(props: EnvelopeProps) {
         <motion.button {...pulseProp} onClick={props.onClick} className="bg-transparent border-2 border-white rounded-md px-4 py-2 font-bold">
           Buka Undangan
         </motion.button>
+        <AudioCaution />
       </div>
     </div>
   );
@@ -200,7 +202,7 @@ export default function(props: Props) {
   const {active: opened, enable: open} = useToggle();
   const {ScrollHint, handleScroll, show: scrollHintShowed} = useScrollHint();
   const {FloatingNavigator, handler1, handler2, handler3, handler4, handler5} = useFloatingNavigator();
-  const {MusicPlayerControl, playing} = useMusicPlayer();
+  const {MusicPlayerControl, playing, play} = useMusicPlayer();
 
   console.log(props.data.foto.forms.music.value);
 
@@ -216,7 +218,10 @@ export default function(props: Props) {
           {/* BODY */}
           <div className="relative w-full md:w-[500px] h-full overflow-y-clip">
             {!scrollHintShowed && <FloatingNavigator />}
-            <Envelope opened={opened} onClick={open} data={props.data} />
+            <Envelope opened={opened} onClick={function() {
+              play();
+              open();
+            }} data={props.data} />
             <ScrollHint />
             <MusicPlayerControl color="green" />
             <div className={`relative ${opened ? "overflow-y-scroll" : "overflow-y-clip"} w-full overflow-x-clip h-full z-10 shadow-lg shadow-black`} onScroll={handleScroll}>
@@ -228,7 +233,7 @@ export default function(props: Props) {
                   {props.data.kalimat.forms.kalimatPembuka.value}
                 </QuoteBox>
 
-                <ReactPlayer url={props.data.foto.forms.music.value} loop={true} playing={playing} controls={true} height={0} />
+                <ReactPlayer url={props.data.foto.forms.music.value} loop={true} playing={playing} height={0} />
 
                 <motion.p {...swipeLeftProp} className={`${pacifico.className} text-center mt-16 text-xl`}>{props.data.kalimat.forms.judulAtas.value}</motion.p>
                 <div id="section-1" className="relative w-full pt-8 pb-24">
