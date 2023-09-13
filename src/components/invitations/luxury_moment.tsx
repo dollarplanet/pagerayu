@@ -204,8 +204,6 @@ export default function(props: Props) {
   const {FloatingNavigator, handler1, handler2, handler3, handler4, handler5} = useFloatingNavigator();
   const {MusicPlayerControl, playing, play} = useMusicPlayer();
 
-  console.log(props.data.foto.forms.music.value);
-
   return (
     <Provider store={invitationStore}>
       <main className="w-full h-full overflow-y-clip overflow-x-clip">
