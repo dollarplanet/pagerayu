@@ -17,7 +17,7 @@ import {pulseProp, swipeLeftProp, swipeUpProp, wavingProp} from "@/components/an
 import Gallery from "@/components/gallery";
 import {dateOnlyFormated, timeOnlyFormated} from "@/helpers/date_formatter";
 import {Timestamp} from "firebase/firestore";
-import CountDown from "@/components/count_down";
+import {CountDown} from "@/components/count_down/count_down";
 import useScrollHint from "@/components/scroll_hint";
 import useFloatingNavigator from "@/components/floating_navigator";
 import useMusicPlayer from "@/components/music_player";

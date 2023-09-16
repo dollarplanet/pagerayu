@@ -11,6 +11,7 @@ module.exports = {
     "plugin:import/typescript",
     "google",
     "plugin:@next/next/recommended",
+    "plugin:storybook/recommended"
   ],
   overrides: [
     {
