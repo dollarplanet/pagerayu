@@ -30,8 +30,8 @@ export default function FloatingNavigator(props: Props) {
   ];
 
   return (
-    <div className="absolute flex justify-center bottom-4 md:bottom-[120px] left-0 md:-left-[300px] md:rotate-90 w-full z-40">
-      <div className={"flex justify-center items-center px-4 py-1 rounded-lg shadow-lg shadow-black/30 " + props.bg}>
+    <div className="absolute flex justify-center md:justify-end bottom-0 left-0 w-full z-40">
+      <div className={"flex md:rotate-90 w-64 mb-4 md:mb-28 md:mr-[416px] px-4 py-1 rounded-lg shadow-lg shadow-black/30 " + props.bg}>
         {icons.map(function(value, index) {
           return (
             <button onClick={function() {

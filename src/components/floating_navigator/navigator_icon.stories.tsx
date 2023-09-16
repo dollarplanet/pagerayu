@@ -55,7 +55,7 @@ export const Desktop: Story = {
   },
   parameters: {
     viewport: {
-      defaultViewport: "tablet",
+      defaultViewport: "desktop",
     },
   },
 };

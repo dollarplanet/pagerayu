@@ -40,7 +40,17 @@ export const Desktop: Story = {
   },
   parameters: {
     viewport: {
-      defaultViewport: "tablet",
+      defaultViewport: "desktop",
     },
   },
+  decorators: [
+    function(Storys) {
+      return (
+        <div className="relative w-full h-[100dvh]">
+          <div className="w-[500px] bg-red-500 h-full absolute right-0 top-0" />
+          <Storys />
+        </div>
+      );
+    },
+  ],
 };
