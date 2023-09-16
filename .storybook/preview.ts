@@ -1,10 +1,28 @@
 import type {Preview} from "@storybook/react";
 import "../src/app/globals.css";
 import {INITIAL_VIEWPORTS} from '@storybook/addon-viewport';
+import INITIAL_BACKGROUND from "@storybook/addon-backgrounds";
 
 const preview: Preview = {
   parameters: {
     layout: "fullscreen",
+    backgrounds: {
+      default: "light",
+      values: [
+        {
+          name: "light",
+          value: "#fff",
+        },
+        {
+          name: "dark",
+          value: "#333",
+        },
+        {
+          name: "sky",
+          value: "#42c2f5",
+        },
+      ],
+    },
     viewport: {
       defaultViewport: "nexus6p",
       viewports: {

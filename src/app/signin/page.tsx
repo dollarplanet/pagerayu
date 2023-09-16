@@ -1,6 +1,6 @@
 "use client";
 
-import InputErrorMessage from "@/components/input_error_message";
+import InputErrorMessage from "@/components/input_error_message/input_error_message";
 import {toastOptions} from "@/components/toast_options";
 import {auth} from "@/helpers/firebase_setting";
 import {signInWithEmailAndPassword, getIdTokenResult} from "firebase/auth";

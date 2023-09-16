@@ -18,12 +18,13 @@ import Gallery from "@/components/gallery";
 import {dateOnlyFormated, timeOnlyFormated} from "@/helpers/date_formatter";
 import {Timestamp} from "firebase/firestore";
 import CountDown from "@/components/count_down/count_down";
-import useScrollHint from "@/components/scroll_hint";
+import useScrollHint from "@/components/scroll_hint/scroll_hint_hook";
 import useFloatingNavigator from "@/components/floating_navigator/floating_navigator_hook";
 import useMusicPlayer from "@/components/music_player";
 import ReactPlayer from "react-player";
 import AudioCaution from "@/components/audio_caution/audio_caution";
 import FloatingNavigator from "@/components/floating_navigator/floating_navigator";
+import ScrollHint from "@/components/scroll_hint/scroll_hint";
 
 const loraBoldItalic = Lora({
   style: "italic",
@@ -201,7 +202,7 @@ type Props = {
 
 export default function(props: Props) {
   const {active: opened, enable: open} = useToggle();
-  const {ScrollHint, handleScroll, show: scrollHintShowed} = useScrollHint();
+  const {handleScroll, scrollHintShowed, scrollRef} = useScrollHint();
   const {selectedNav, handler1, handler2, handler3, handler4, handler5} = useFloatingNavigator();
   const {MusicPlayerControl, playing, play} = useMusicPlayer();
 
@@ -221,7 +222,7 @@ export default function(props: Props) {
               play();
               open();
             }} data={props.data} />
-            <ScrollHint />
+            <ScrollHint scrollRef={scrollRef} show={scrollHintShowed} />
             <MusicPlayerControl color="green" />
             <div className={`relative ${opened ? "overflow-y-scroll" : "overflow-y-clip"} w-full overflow-x-clip h-full z-10 shadow-lg shadow-black`} onScroll={handleScroll}>
               <div className={`${opened ? "overflow-y-scroll" : "overflow-y-clip"}w-full flex flex-col items-center bg-opacity-10`} style={{backgroundImage: `url('${props.data.assetTemplate.bg}')`}}>

@@ -1,7 +1,7 @@
 "use client";
 
 import {useForm} from "react-hook-form";
-import InputErrorMessage from "@/components/input_error_message";
+import InputErrorMessage from "@/components/input_error_message/input_error_message";
 import {toast} from "react-toastify";
 import {toastOptions} from "@/components/toast_options";
 import {useGreetingSnap} from "@/repositories/client_invitation_repo";
