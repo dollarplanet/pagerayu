@@ -1,3 +1,9 @@
+/*
+!api
+!vercel.json
+!*.html
 functions
 .vs
 /mock_assets
+*.stories.tsx
+*.stories.ts

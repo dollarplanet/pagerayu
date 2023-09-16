@@ -27,3 +27,14 @@ export const Normal: Story = {
     },
   },
 };
+
+export const VeryLongName: Story = {
+  args: {
+    data: {
+      ...Normal.args!.data!,
+      atasNama: {
+        value: "Budi Gunawan Sentosa Sejahtera Selamanya",
+      },
+    },
+  },
+};
