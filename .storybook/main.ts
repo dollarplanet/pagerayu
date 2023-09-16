@@ -34,6 +34,19 @@ const config: StorybookConfig = {
     };
 
     return config;
-  }
+  },
+  typescript: {
+    reactDocgen: 'react-docgen-typescript',
+    reactDocgenTypescriptOptions: {
+      compilerOptions: {
+        allowSyntheticDefaultImports: false,
+        esModuleInterop: false,
+      },
+      shouldExtractLiteralValuesFromEnum: true,
+      shouldRemoveUndefinedFromOptional: true,
+      shouldExtractValuesFromUnion: true,
+      propFilter: () => true,
+    },
+  },
 };
 export default config;
