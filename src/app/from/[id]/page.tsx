@@ -3,7 +3,7 @@
 import {notFound} from "next/navigation";
 import {ErrorData} from "@/models/common_model";
 import {usePublicInvitationDocument} from "@/repositories/client_invitation_repo";
-import FullScreenMessage from "@/components/full_screen_message";
+import FullScreenMessage from "@/components/full_screen_message/full_screen_message";
 import dynamic from "next/dynamic";
 
 type Props = {
