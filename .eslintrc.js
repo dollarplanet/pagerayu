@@ -11,7 +11,7 @@ module.exports = {
     "plugin:import/typescript",
     "google",
     "plugin:@next/next/recommended",
-    "plugin:storybook/recommended"
+    "plugin:storybook/recommended",
   ],
   overrides: [
     {
@@ -58,7 +58,6 @@ module.exports = {
     "require-jsdoc": ["off"],
     "camelcase": ["off"],
     "new-cap": ["off"],
-    "es/no-arrow-functions": ["error"],
     "spaced-comment": ["off"],
     "no-restricted-imports": ["error", {
       "patterns": [".*"],

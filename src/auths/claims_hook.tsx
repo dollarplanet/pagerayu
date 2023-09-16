@@ -2,7 +2,9 @@ import {useState, useEffect} from "react";
 import {auth} from "@/helpers/firebase_setting";
 import {ParsedToken, getIdTokenResult} from "firebase/auth";
 
-export function useClaims() {
+export type UseClaimsType = () => ParsedToken | undefined;
+
+export const useClaims: UseClaimsType = function() {
   const [claims, setClaims] = useState(undefined as ParsedToken | undefined);
 
   useEffect(function() {
@@ -17,4 +19,4 @@ export function useClaims() {
   }, []);
 
   return claims;
-}
+};
