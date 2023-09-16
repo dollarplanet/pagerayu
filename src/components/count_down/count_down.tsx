@@ -6,9 +6,10 @@ import {swipeRightProp} from "@/components/animation_props";
 type Props = {
   dateStamp: number,
   className?: string,
+  static?: boolean,
 };
 
-export default function CountDown(props: Props) {
+export function CountDown(props: Props) {
   const [stamp, setStamp] = useState(props.dateStamp - Date.now());
 
   useEffect(function() {
@@ -24,7 +25,7 @@ export default function CountDown(props: Props) {
   }, []);
 
   return (
-    <motion.div {...swipeRightProp}>
+    <motion.div {...(!props.static && swipeRightProp)}>
       <p className={props.className}>{timeHoursFromStamp(stamp)}</p>
     </motion.div>
   );
