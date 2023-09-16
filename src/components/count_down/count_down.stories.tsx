@@ -28,3 +28,11 @@ export const Elapsed: Story = {
     dateStamp: Date.now() - 3600000,
   },
 };
+
+export const Styled: Story = {
+  args: {
+    static: true,
+    className: "font-bold text-red-800/50",
+    dateStamp: Date.now() + 3600000,
+  },
+};

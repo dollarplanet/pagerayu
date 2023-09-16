@@ -19,7 +19,7 @@ import {dateOnlyFormated, timeOnlyFormated} from "@/helpers/date_formatter";
 import {Timestamp} from "firebase/firestore";
 import CountDown from "@/components/count_down/count_down";
 import useScrollHint from "@/components/scroll_hint";
-import useFloatingNavigator from "@/components/floating_navigator";
+import useFloatingNavigator from "@/components/floating_navigator/floating_navigator_hook";
 import useMusicPlayer from "@/components/music_player";
 import ReactPlayer from "react-player";
 import AudioCaution from "@/components/audio_caution/audio_caution";

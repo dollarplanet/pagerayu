@@ -7,9 +7,6 @@ const meta: Meta<typeof AudioCaution> = {
   parameters: {
     backgrounds: {
       default: "dark",
-      values: [
-        {name: "dark", value: "#333", default: true},
-      ],
     },
   },
 };
