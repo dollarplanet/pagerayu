@@ -3,6 +3,9 @@ import "../src/app/globals.css";
 
 const preview: Preview = {
   parameters: {
+    viewport: {
+      defaultViewport: "mobile1",
+    },
     layout: 'centered',
     actions: {argTypesRegex: "^on[A-Z].*"},
     controls: {
