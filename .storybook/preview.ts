@@ -1,7 +1,9 @@
 import type {Preview} from "@storybook/react";
+import {withConsole} from '@storybook/addon-console';
 import "../src/app/globals.css";
 
 const preview: Preview = {
+  decorators: [(storyFn, context) => withConsole()(storyFn)(context)],
   parameters: {
     viewport: {
       defaultViewport: "mobile1",
