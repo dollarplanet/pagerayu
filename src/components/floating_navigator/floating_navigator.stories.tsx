@@ -11,6 +11,7 @@ type Story = typeof meta;
 
 export const Default: Story = {
   args: {
+    selected: 1,
     selectedColor: "bg-emerald-700",
     bg: "bg-emerald-800",
   },
@@ -18,23 +19,15 @@ export const Default: Story = {
 
 export const Red: Story = {
   args: {
+    selected: 1,
     selectedColor: "bg-red-700",
     bg: "bg-red-800",
-  },
-};
-
-export const OnChanged: Story = {
-  args: {
-    selectedColor: "bg-red-700",
-    bg: "bg-red-800",
-    onChanged: function(index: number) {
-      console.log(index);
-    },
   },
 };
 
 export const Desktop: Story = {
   args: {
+    selected: 1,
     selectedColor: "bg-emerald-700",
     bg: "bg-emerald-800",
   },

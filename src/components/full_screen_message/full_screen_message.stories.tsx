@@ -36,6 +36,13 @@ export const Empty: Story = {
   },
 };
 
+export const LongMessage: Story = {
+  args: {
+    children: "This long message just for example",
+    messageType: "loading",
+  },
+};
+
 export const Desktop: Story = {
   args: {
     children: "Message",
