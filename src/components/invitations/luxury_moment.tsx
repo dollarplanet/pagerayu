@@ -4,7 +4,7 @@ import {Lora, Berkshire_Swash, Pacifico} from "next/font/google";
 import GreetingBox from "@/components/greeting_box";
 import YoutubePlayer from "@/components/youtube_player";
 import StoryBox from "@/components/story_box";
-import GiftBox from "@/components/gift_box";
+import GiftBox from "@/components/gift_box/gift_box";
 import StoryViewer from "@/components/story_viewer";
 import {Provider} from "react-redux";
 import {invitationStore} from "@/states/invitation_store";
@@ -23,6 +23,7 @@ import useFloatingNavigator from "@/components/floating_navigator/floating_navig
 import useMusicPlayer from "@/components/music_player";
 import ReactPlayer from "react-player";
 import AudioCaution from "@/components/audio_caution/audio_caution";
+import FloatingNavigator from "@/components/floating_navigator/floating_navigator";
 
 const loraBoldItalic = Lora({
   style: "italic",
@@ -201,7 +202,7 @@ type Props = {
 export default function(props: Props) {
   const {active: opened, enable: open} = useToggle();
   const {ScrollHint, handleScroll, show: scrollHintShowed} = useScrollHint();
-  const {FloatingNavigator, handler1, handler2, handler3, handler4, handler5} = useFloatingNavigator();
+  const {selectedNav, handler1, handler2, handler3, handler4, handler5} = useFloatingNavigator();
   const {MusicPlayerControl, playing, play} = useMusicPlayer();
 
   return (
@@ -215,7 +216,7 @@ export default function(props: Props) {
 
           {/* BODY */}
           <div className="relative w-full md:w-[500px] h-full overflow-y-clip">
-            {!scrollHintShowed && <FloatingNavigator />}
+            {!scrollHintShowed && <FloatingNavigator bg="bg-emerald-800" selectedColor="bg-emerald-700" selected={selectedNav} />}
             <Envelope opened={opened} onClick={function() {
               play();
               open();
@@ -298,7 +299,7 @@ export default function(props: Props) {
                   <SectionTitle onViewportEnter={handler4} className="mb-8">{props.data.kalimat.forms.judulHadiah.value}</SectionTitle>
                   <div className="flex flex-col gap-2 px-4">
                     {props.data.gifts.value.map(function(giftData: any, index: number) {
-                      return <GiftBox key={index} giftData={giftData} />;
+                      return <GiftBox key={index} data={giftData} />;
                     })}
                   </div>
                 </div>

@@ -30,7 +30,6 @@
   "devDependencies": {
     "@reduxjs/toolkit": "^1.9.5",
     "@storybook/addon-actions": "^7.4.2",
-    "@storybook/addon-console": "^2.0.0",
     "@storybook/addon-essentials": "^7.4.2",
     "@storybook/addon-interactions": "^7.4.2",
     "@storybook/addon-links": "^7.4.2",

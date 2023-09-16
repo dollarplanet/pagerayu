@@ -23,10 +23,10 @@ export default function FullScreenMessage(props: Props) {
   }
 
   return (
-    <div className={"flex items-center justify-center h-full " + props.className}>
-      <div className={`${props.children && "shadow-lg shadow-black/10 border border-gray-400 bg-white rounded-md p-8 font-bold flex justify-center items-center gap-2"}`}>
+    <div className={"flex items-center justify-center h-[100dvh] " + props.className}>
+      <div className={`${props.children && "shadow-lg shadow-black/10 border m-4 border-gray-400 bg-white rounded-md p-8 font-bold flex justify-center items-center gap-2"}`}>
         {icon}
-        {props.children && <p className="text-xl text-center">{props.children}</p>}
+        {props.children && <p className="text-xl text-left pl-1">{props.children}</p>}
       </div>
     </div>
   );
