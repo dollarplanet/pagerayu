@@ -9,7 +9,7 @@ type Props = {
   static?: boolean,
 };
 
-export function CountDown(props: Props) {
+export default function CountDown(props: Props) {
   const [stamp, setStamp] = useState(props.dateStamp - Date.now());
 
   useEffect(function() {
