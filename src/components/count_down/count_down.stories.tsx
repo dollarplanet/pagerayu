@@ -1,5 +1,5 @@
 import {Meta, StoryObj} from "@storybook/react";
-import {CountDown} from "@/components/count_down/count_down";
+import CountDown from "@/components/count_down/count_down";
 
 const meta: Meta<typeof CountDown> = {
   title: "CountDown",
