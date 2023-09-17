@@ -97,8 +97,13 @@ export async function isInvitationExist(id: string): Promise<boolean> {
   }
 }
 
+export type AddGreetingProps = {
+  id: string,
+  data: Greeting,
+};
+
 /**Menambah greeting untuk invitation berdasarkan id.*/
-export async function addGreeting(id: string, data: any): Promise<boolean> {
+export async function addGreeting({id, data}: AddGreetingProps): Promise<boolean> {
   try {
     await addDoc(
       collection(firestore, "invitations", id, "greetings"),

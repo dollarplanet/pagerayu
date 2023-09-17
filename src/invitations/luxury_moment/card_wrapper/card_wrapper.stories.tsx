@@ -1,5 +1,5 @@
 import {Meta} from "@storybook/react";
-import {CardWrapper} from "@/invitations/luxury_moment/card_wrapper";
+import {CardWrapper} from "@/invitations/luxury_moment/card_wrapper/card_wrapper";
 
 const meta: Meta<typeof CardWrapper> = {
   title: "Invitations/Luxury Moment/CardWrapper",

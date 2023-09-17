@@ -1,7 +1,6 @@
 "use client";
 
 import {Lora, Berkshire_Swash, Pacifico} from "next/font/google";
-import GreetingBox from "@/components/greeting_input/greeting_box";
 import YoutubePlayer from "@/components/youtube_player/youtube_player";
 import StoryBox from "@/components/story_box/story_box";
 import GiftBox from "@/components/gift_box/gift_box";
@@ -11,7 +10,7 @@ import {ReactNode} from "react";
 import Image from "next/image";
 import {GreetingCardContract, GreetingCardProps} from "@/models/greeting_card_contract";
 import {ForwardRefComponent, HTMLMotionProps, motion} from "framer-motion";
-import {pulseProp, swipeLeftProp, swipeUpProp, wavingProp} from "@/components/animation_props";
+import {swipeLeftProp, swipeUpProp, wavingProp} from "@/components/animation_props";
 import Gallery from "@/components/gallery/gallery";
 import {dateOnlyFormated, timeOnlyFormated} from "@/helpers/date_formatter";
 import {Timestamp} from "firebase/firestore";
@@ -19,10 +18,13 @@ import CountDown from "@/components/count_down/count_down";
 import useScrollHint from "@/components/scroll_hint/scroll_hint_hook";
 import useFloatingNavigator from "@/components/floating_navigator/floating_navigator_hook";
 import useMusicPlayer from "@/components/music_player/music_player_hook";
-import AudioCaution from "@/components/audio_caution/audio_caution";
 import FloatingNavigator from "@/components/floating_navigator/floating_navigator";
 import ScrollHint from "@/components/scroll_hint/scroll_hint";
 import MusicPlayerControl from "@/components/music_player/music_player_control";
+import {GreetingInput} from "@/components/greeting_input/greeting_input";
+import {GreetingList} from "@/components/greeting_list/greeting_list";
+import {Envelope} from "@/invitations/luxury_moment/envelope/envelope";
+import {Bride} from "@/models/bride";
 
 const loraBoldItalic = Lora({
   style: "italic",
@@ -168,31 +170,6 @@ const GreetingCard: GreetingCardContract = function(props: GreetingCardProps) {
   );
 };
 
-type EnvelopeProps = {
-  opened: boolean,
-  onClick: () => void,
-  data: any,
-}
-
-// Amplop
-function Envelope(props: EnvelopeProps) {
-  return (
-    <div className={`${props.opened ? "hidden" : "block"} text-white absolute left-0 top-0 w-full h-full bg-gradient-to-b from-black to-emerald-800 z-50`}>
-      <div className="w-full h-full absolute top-0 left-0 bg-cover bg-center opacity-30 z-10" style={{backgroundImage: `url('${props.data.foto.forms.fotoSampul.value}')`}} />
-      <div className="h-full w-full relative z-50 flex flex-col gap-8 justify-start items-center pb-20 pt-10">
-        <p className="grow">{props.data.kalimat.forms.judulAmplop.value}</p>
-        <div className={`${pacifico.className} text-2xl flex flex-col items-center`}>
-          <p>{props.data.pria.forms.panggilan.value} & {props.data.wanita.forms.panggilan.value}</p>
-        </div>
-        <motion.button {...pulseProp} onClick={props.onClick} className="bg-transparent border-2 border-white rounded-md px-4 py-2 font-bold">
-          Buka Undangan
-        </motion.button>
-        <AudioCaution />
-      </div>
-    </div>
-  );
-}
-
 type Props = {
   data: any,
   id: string,
@@ -203,9 +180,17 @@ export default function(props: Props) {
   const {handleScroll, scrollHintShowed, scrollRef} = useScrollHint();
   const {selectedNav, handler1, handler2, handler3, handler4, handler5} = useFloatingNavigator();
   const {play, MusicPlayer, playing, togglePlayer} = useMusicPlayer();
+  const man = props.data.pria.forms as Bride;
+  const woman = props.data.wanita.forms as Bride;
+  const brides: [Bride, Bride] = [man, woman];
 
   return (
     <main className="w-full h-full overflow-y-clip overflow-x-clip">
+      <Envelope opened={opened} onClick={function() {
+        play();
+        open();
+      }} brides={brides} title={props.data.kalimat.forms.judulAmplop.value} cover={props.data.foto.forms.fotoSampul.value} />
+
       <div className="flex w-full h-full justify-end">
         {/* BIG COVER */}
         <div className="relative grow hidden md:block overflow-clip">
@@ -215,14 +200,10 @@ export default function(props: Props) {
         {/* BODY */}
         <div className="relative w-full md:w-[500px] h-full overflow-y-clip">
           {!scrollHintShowed && <FloatingNavigator bg="bg-emerald-800" selectedColor="bg-emerald-700" selected={selectedNav} />}
-          <Envelope opened={opened} onClick={function() {
-            play();
-            open();
-          }} data={props.data} />
           <ScrollHint scrollRef={scrollRef} show={scrollHintShowed} />
           <MusicPlayerControl onToggle={togglePlayer} playing={playing} color="bg-emerald-800" />
           <div className={`relative ${opened ? "overflow-y-scroll" : "overflow-y-clip"} w-full overflow-x-clip h-full z-10 shadow-lg shadow-black`} onScroll={handleScroll}>
-            <div className={`${opened ? "overflow-y-scroll" : "overflow-y-clip"}w-full flex flex-col items-center bg-opacity-10`} style={{backgroundImage: `url('${props.data.assetTemplate.bg}')`}}>
+            <div className={`${opened ? "overflow-y-scroll" : "overflow-y-clip"} w-full flex flex-col items-center bg-opacity-10`} style={{backgroundImage: `url('${props.data.assetTemplate.bg}')`}}>
               {/* FOTO UTAMA */}
               <Image width={200} height={200} alt="image" className="w-full" src={props.data.foto.forms.fotoSampul.value} />
               {/* PEMBUKA */}
@@ -308,7 +289,8 @@ export default function(props: Props) {
               {/* KOMENTAR PUBLIK */}
               <div id="section-5" className="relative w-full py-12 flex flex-col gap-8">
                 <SectionTitle onViewportEnter={handler5}>{props.data.kalimat.forms.judulKartu.value}</SectionTitle>
-                <GreetingBox decorator={props.data.assetTemplate.decor_2} cardWrapper={GreetingCard} id={props.id} message={props.data.kalimat.forms.peringatanUcapan.value} />
+                <GreetingInput decorator={props.data.assetTemplate.decor_2} Wrapper={GreetingCard} id={props.id} message={props.data.kalimat.forms.peringatanUcapan.value} />
+                <GreetingList decorator={props.data.assetTemplate.decor_2} Wrapper={GreetingCard} id={props.id} />
               </div>
               <Divider data={props.data} />
               {/* ATTRIBUTION */}
