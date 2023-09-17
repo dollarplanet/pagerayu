@@ -1,7 +1,6 @@
-import {type FieldValues, type SubmitHandler, useForm} from "react-hook-form";
 import {addSellerRole, deleteSellerRole} from "@/helpers/firebase_setting";
 import {toastOptions} from "@/components/toast_options";
-import SingleTextInputForm from "@/components/single_text_input_form";
+import SingleTextInputForm from "@/components/single_text_input_form/single_text_input_form";
 
 export default async function AdminContent(): Promise<JSX.Element> {
   const {toast} = await import("react-toastify");
@@ -20,13 +19,10 @@ export default async function AdminContent(): Promise<JSX.Element> {
   };
 
   function AddSellerForm(): JSX.Element {
-    const {register, reset, handleSubmit, formState: {isSubmitting, errors}} = useForm();
-
     async function addSeller(data: EmailData): Promise<void> {
       const toastId = toast.loading("Menambah seller");
       try {
         const res = await addSellerRole(data);
-        reset();
         toast.update(toastId, {
           ...toastOptions,
           render: res.data?.message,
@@ -45,26 +41,22 @@ export default async function AdminContent(): Promise<JSX.Element> {
 
     return (
       <SingleTextInputForm
-        label='Tambah Seller'
-        placeholder='Email'
-        hint='Perubahan ini akan berdampak saat seller login kembali.'
-        onSubmit={handleSubmit(addSeller as SubmitHandler<FieldValues>)}
-        register={register("email", {validate: emailValidator})}
-        isSubmitting={isSubmitting}
-        buttonLabel='Tambah'
-        errorMessage={errors?.email?.message}
+        label="Tambah Seller"
+        placeholder="Email"
+        hint="Perubahan ini akan berdampak saat seller login kembali."
+        onSubmit={addSeller}
+        buttonLabel="Tambah"
+        dataLabel="email"
+        validator={emailValidator}
       />
     );
   }
 
   function DeleteSellerForm(): JSX.Element {
-    const {register, reset, handleSubmit, formState: {isSubmitting, errors}} = useForm();
-
     async function deleteSeller(data: EmailData): Promise<void> {
       const toastId = toast.loading("Menghapus seller");
       try {
         const res = await deleteSellerRole(data);
-        reset();
         toast.update(toastId, {
           ...toastOptions,
           render: res.data?.message,
@@ -83,20 +75,19 @@ export default async function AdminContent(): Promise<JSX.Element> {
 
     return (
       <SingleTextInputForm
-        label='Hapus Seller'
-        placeholder='Email'
-        hint='Perubahan ini akan berdampak saat seller login kembali.'
-        onSubmit={handleSubmit(deleteSeller as SubmitHandler<FieldValues>)}
-        register={register("email", {validate: emailValidator})}
-        isSubmitting={isSubmitting}
-        buttonLabel='Hapus'
-        errorMessage={errors?.email?.message}
+        label="Hapus Seller"
+        placeholder="Email"
+        hint="Perubahan ini akan berdampak saat seller login kembali."
+        onSubmit={deleteSeller}
+        buttonLabel="Hapus"
+        dataLabel="email"
+        validator={emailValidator}
       />
     );
   }
 
   return (
-    <div className='h-full flex flex-col gap-4'>
+    <div className="h-full flex flex-col gap-4">
       <AddSellerForm />
       <DeleteSellerForm />
     </div>

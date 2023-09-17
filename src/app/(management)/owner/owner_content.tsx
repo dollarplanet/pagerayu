@@ -1,7 +1,6 @@
-import {FieldValues, SubmitHandler, useForm} from "react-hook-form";
 import {addAdminRole, deleteAdminRole} from "@/helpers/firebase_setting";
 import {toastOptions} from "@/components/toast_options";
-import SingleTextInputForm from "@/components/single_text_input_form";
+import SingleTextInputForm from "@/components/single_text_input_form/single_text_input_form";
 import {setTemplate} from "@/repositories/template_repo";
 import {CommonError} from "@/models/common_model";
 
@@ -31,13 +30,10 @@ export default async function OwnerContent(): Promise<JSX.Element> {
   };
 
   function AddAdminForm(): JSX.Element {
-    const {register, reset, handleSubmit, formState: {isSubmitting, errors}} = useForm();
-
     const addAdmin = async function(data: EmailData) {
       const toastId = toast.loading("Menambah admin");
       try {
         const res = await addAdminRole(data);
-        reset();
         toast.update(toastId, {
           ...toastOptions,
           render: res.data?.message,
@@ -59,23 +55,19 @@ export default async function OwnerContent(): Promise<JSX.Element> {
         label="Tambah Admin"
         placeholder="Email"
         hint="Perubahan ini akan berdampak saat admin login kembali."
-        onSubmit={handleSubmit(addAdmin as SubmitHandler<FieldValues>)}
-        register={register("email", {validate: emailValidator})}
-        isSubmitting={isSubmitting}
+        onSubmit={addAdmin}
         buttonLabel="Tambah"
-        errorMessage={errors?.email?.message}
+        dataLabel="email"
+        validator={emailValidator}
       />
     );
   }
 
   function DeleteAdminForm(): JSX.Element {
-    const {register, reset, handleSubmit, formState: {isSubmitting, errors}} = useForm();
-
     async function deleteAdmin(data: EmailData) {
       const toastId = toast.loading("Menghapus admin");
       try {
         const res = await deleteAdminRole(data);
-        reset();
         toast.update(toastId, {
           ...toastOptions,
           render: res.data?.message,
@@ -97,24 +89,20 @@ export default async function OwnerContent(): Promise<JSX.Element> {
         label="Hapus Admin"
         placeholder="Email"
         hint="Perubahan ini akan berdampak saat admin login kembali."
-        onSubmit={handleSubmit(deleteAdmin as SubmitHandler<FieldValues>)}
-        register={register("email", {validate: emailValidator})}
-        isSubmitting={isSubmitting}
+        onSubmit={deleteAdmin}
         buttonLabel="Hapus"
-        errorMessage={errors?.email?.message}
+        dataLabel="email"
+        validator={emailValidator}
       />
     );
   }
 
   function GenerateTemplateForm(): JSX.Element {
-    const {register, reset, handleSubmit, formState: {isSubmitting, errors}} = useForm();
-
     const createTemplate = async function(data: any) {
       const toastId = toast.loading("Membuat template");
       try {
         const result = await setTemplate(data.name, {});
         if (!result) throw new CommonError("Gagal membuat template");
-        reset();
         toast.update(toastId, {
           ...toastOptions,
           render: "Berhasil membuat template",
@@ -136,11 +124,10 @@ export default async function OwnerContent(): Promise<JSX.Element> {
         label="Buat Template"
         placeholder="Nama template"
         hint="Jangan gunakan spasi. Gunakan lower case dengan underscore."
-        onSubmit={handleSubmit(createTemplate)}
-        register={register("name", {validate: templateValidator})}
-        isSubmitting={isSubmitting}
+        onSubmit={createTemplate}
         buttonLabel="Buat"
-        errorMessage={errors?.name?.message}
+        dataLabel="name"
+        validator={templateValidator}
       />
     );
   }
