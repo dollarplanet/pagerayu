@@ -1,4 +1,4 @@
-import {addGreeting} from "@/repositories/invitation_repo";
+import {AddGreetingProps, addGreeting as addGreetingDI} from "@/repositories/invitation_repo";
 import {motion} from "framer-motion";
 import {useForm} from "react-hook-form";
 import {toast} from "react-toastify";
@@ -8,18 +8,18 @@ import InputErrorMessage from "@/components/input_error_message/input_error_mess
 import {GreetingCardContract} from "@/models/greeting_card_contract";
 
 type Props = {
-  cardWrapper: GreetingCardContract,
+  Wrapper: GreetingCardContract,
   id: string,
   decorator: string,
   message: string,
+  addGreeting?: (data: AddGreetingProps) => Promise<boolean>,
 };
 
-export function GreetingInput(props: Props) {
+export function GreetingInput({id, Wrapper, message, decorator, addGreeting = addGreetingDI}: Props) {
   const {register, reset, handleSubmit, formState: {errors, isSubmitting}} = useForm();
-  const CardWrapper = props.cardWrapper;
 
   async function submitData(data: any) {
-    const res = await addGreeting(props.id, data);
+    const res = await addGreeting({id: id, data: data});
     if (!res) toast.error("Gagal membuat kartu ucapan.", toastOptions);
     reset();
   }
@@ -27,13 +27,14 @@ export function GreetingInput(props: Props) {
   function emptyValidator(value: string) {
     if (value.length == 0) return "Kolom ini harus di isi";
   }
+
   return (
     <div className="relative w-full">
       <div className="mb-12">
         <form onSubmit={handleSubmit(submitData)} className="flex flex-col gap-2 px-4 items-start">
           <div className="self-stretch">
             <motion.div {...swipeUpProp}>
-              <CardWrapper decorator={props.decorator}>
+              <Wrapper decorator={decorator}>
                 <p className="text-xs font-bold mr-2">Nama Kamu:</p>
                 <input
                   {...register("writer", {validate: emptyValidator})}
@@ -44,11 +45,11 @@ export function GreetingInput(props: Props) {
                   {...register("description", {validate: emptyValidator})}
                   className="h-28 w-full bg-transparent outline-none" />
                 <InputErrorMessage>{errors.description?.message?.toString()}</InputErrorMessage>
-              </CardWrapper>
+              </Wrapper>
             </motion.div>
           </div>
 
-          <p className="text-xs text-gray-400">{props.message}</p>
+          <p className="text-xs text-gray-400">{message}</p>
 
           <button disabled={isSubmitting} type="submit" className="form-button">
             Kirim

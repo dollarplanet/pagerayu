@@ -24,7 +24,7 @@ export function GreetingList({id, Wrapper, decorator, useGreetingSnap = useGreet
             <motion.div {...(onRight ? swipeLeftProp : swipeRightProp)}>
               <Wrapper decorator={decorator} onRight={onRight}>
                 <p>{value.description}</p>
-                <p className="text-[10px] mt-4">Dari <span className="font-bold text-xs">{value.writer}</span> - {indonesianFormatShorted(value.createDate.toMillis())}</p>
+                <p className="text-[10px] mt-4">Dari <span className="font-bold text-xs">{value.writer}</span> - {indonesianFormatShorted(value.createDate?.toMillis() ?? 0)}</p>
               </Wrapper>
             </motion.div>
           </div>

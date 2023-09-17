@@ -1,6 +1,6 @@
 import {Meta} from "@storybook/react";
 import {GreetingList} from "@/components/greeting_list/greeting_list";
-import {CardWrapper} from "@/invitations/luxury_moment/card_wrapper";
+import {CardWrapper} from "@/invitations/luxury_moment/card_wrapper/card_wrapper";
 import {Timestamp} from "firebase/firestore";
 
 const meta: Meta<typeof GreetingList> = {

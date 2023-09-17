@@ -1,7 +1,7 @@
 import {Timestamp} from "firebase/firestore";
 
 export type Greeting = {
-  createDate: Timestamp,
+  createDate?: Timestamp,
   writer: string,
   description: string,
 };
