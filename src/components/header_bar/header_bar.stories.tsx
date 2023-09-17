@@ -2,7 +2,7 @@ import {Meta} from "@storybook/react";
 import HeaderBar from "@/components/header_bar/header_bar";
 
 const meta: Meta<typeof HeaderBar> = {
-  title: "HeaderBar",
+  title: "Components/HeaderBar",
   component: HeaderBar,
 };
 

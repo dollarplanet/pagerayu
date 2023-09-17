@@ -1,26 +1,20 @@
-"use client";
-
+import {addGreeting} from "@/repositories/invitation_repo";
+import {motion} from "framer-motion";
 import {useForm} from "react-hook-form";
-import InputErrorMessage from "@/components/input_error_message/input_error_message";
 import {toast} from "react-toastify";
 import {toastOptions} from "@/components/toast_options";
-import {useGreetingSnap} from "@/repositories/client_invitation_repo";
-import {addGreeting} from "@/repositories/invitation_repo";
+import {swipeUpProp} from "@/components/animation_props";
+import InputErrorMessage from "@/components/input_error_message/input_error_message";
 import {GreetingCardContract} from "@/models/greeting_card_contract";
-import {motion} from "framer-motion";
-import {swipeLeftProp, swipeRightProp, swipeUpProp} from "@/components/animation_props";
-import {indonesianFormatShorted} from "@/helpers/date_formatter";
-
 
 type Props = {
   cardWrapper: GreetingCardContract,
   id: string,
-  data: any,
+  decorator: string,
   message: string,
 };
 
-export default function GreetingBox(props: Props) {
-  const greetings = useGreetingSnap(props.id);
+export function GreetingInput(props: Props) {
   const {register, reset, handleSubmit, formState: {errors, isSubmitting}} = useForm();
   const CardWrapper = props.cardWrapper;
 
@@ -33,14 +27,13 @@ export default function GreetingBox(props: Props) {
   function emptyValidator(value: string) {
     if (value.length == 0) return "Kolom ini harus di isi";
   }
-
   return (
     <div className="relative w-full">
       <div className="mb-12">
         <form onSubmit={handleSubmit(submitData)} className="flex flex-col gap-2 px-4 items-start">
           <div className="self-stretch">
             <motion.div {...swipeUpProp}>
-              <CardWrapper data={props.data}>
+              <CardWrapper decorator={props.decorator}>
                 <p className="text-xs font-bold mr-2">Nama Kamu:</p>
                 <input
                   {...register("writer", {validate: emptyValidator})}
@@ -61,22 +54,6 @@ export default function GreetingBox(props: Props) {
             Kirim
           </button>
         </form>
-      </div>
-
-      <div className="flex flex-col gap-9 p-2">
-        {greetings.map(function(value, index) {
-          const onRight = index % 2 == 0;
-          return ((
-            <div key={index} className={`w-full ${onRight ? "pl-20" : "pr-20"}`}>
-              <motion.div {...(onRight ? swipeLeftProp : swipeRightProp)}>
-                <CardWrapper data={props.data} onRight={onRight}>
-                  <p>{value.description}</p>
-                  <p className="text-[10px] mt-4">Dari <span className="font-bold text-xs">{value.writer}</span> - {indonesianFormatShorted(value.createDate.toMillis())}</p>
-                </CardWrapper>
-              </motion.div>
-            </div>
-          ));
-        })}
       </div>
     </div>
   );

@@ -2,7 +2,7 @@ import {Meta} from "@storybook/react";
 import FloatingNavigator from "@/components/floating_navigator/floating_navigator";
 
 const meta: Meta<typeof FloatingNavigator> = {
-  title: "FloatingNavigator",
+  title: "Components/FloatingNavigator",
   component: FloatingNavigator,
 };
 

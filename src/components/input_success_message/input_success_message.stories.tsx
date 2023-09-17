@@ -2,7 +2,7 @@ import {Meta} from "@storybook/react";
 import InputSuccessMessage from "@/components/input_success_message/input_success_message";
 
 const meta: Meta<typeof InputSuccessMessage> = {
-  title: "InputSuccessMessage",
+  title: "Components/InputSuccessMessage",
   component: InputSuccessMessage,
 };
 

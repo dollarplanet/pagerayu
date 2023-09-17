@@ -2,7 +2,7 @@ import {Meta} from "@storybook/react";
 import Gallery from "@/components/gallery/gallery";
 
 const meta: Meta<typeof Gallery> = {
-  title: "Gallery",
+  title: "Components/Gallery",
   component: Gallery,
 };
 

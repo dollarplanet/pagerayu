@@ -1,7 +1,7 @@
 "use client";
 
 import {Lora, Berkshire_Swash, Pacifico} from "next/font/google";
-import GreetingBox from "@/components/greeting_box";
+import GreetingBox from "@/components/greeting_input/greeting_box";
 import YoutubePlayer from "@/components/youtube_player/youtube_player";
 import StoryBox from "@/components/story_box/story_box";
 import GiftBox from "@/components/gift_box/gift_box";
@@ -162,7 +162,7 @@ const GreetingCard: GreetingCardContract = function(props: GreetingCardProps) {
         {props.children}
       </div>
       <div className={`absolute transform ${!props.onRight && "-scale-x-90"} z-20 -top-8 ${props.onRight ? "-left-6" : "-right-6"}`}>
-        <Image alt="Decoration" src={props.data.assetTemplate.decor_2} width={120} height={200} />
+        <Image alt="Decoration" src={props.decorator} width={120} height={200} />
       </div>
     </div>
   );
@@ -308,7 +308,7 @@ export default function(props: Props) {
               {/* KOMENTAR PUBLIK */}
               <div id="section-5" className="relative w-full py-12 flex flex-col gap-8">
                 <SectionTitle onViewportEnter={handler5}>{props.data.kalimat.forms.judulKartu.value}</SectionTitle>
-                <GreetingBox data={props.data} cardWrapper={GreetingCard} id={props.id} message={props.data.kalimat.forms.peringatanUcapan.value} />
+                <GreetingBox decorator={props.data.assetTemplate.decor_2} cardWrapper={GreetingCard} id={props.id} message={props.data.kalimat.forms.peringatanUcapan.value} />
               </div>
               <Divider data={props.data} />
               {/* ATTRIBUTION */}

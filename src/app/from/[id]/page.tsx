@@ -2,7 +2,7 @@
 
 import {notFound} from "next/navigation";
 import {ErrorData} from "@/models/common_model";
-import {usePublicInvitationDocument} from "@/repositories/client_invitation_repo";
+import {usePublicInvitationDocument} from "@/repositories/invitation_repo";
 import FullScreenMessage from "@/components/full_screen_message/full_screen_message";
 import dynamic from "next/dynamic";
 
@@ -11,7 +11,7 @@ type Props = {
 };
 
 const LuxuryMoment = dynamic(function() {
-  return import("@/components/invitations/luxury_moment");
+  return import("@/invitations/luxury_moment/luxury_moment");
 }, {ssr: false});
 
 export default function FromIdPage(props: Props) {

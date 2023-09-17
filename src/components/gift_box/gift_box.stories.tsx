@@ -2,7 +2,7 @@ import {Meta} from "@storybook/react";
 import GiftBox from "@/components/gift_box/gift_box";
 
 const meta: Meta<typeof GiftBox> = {
-  title: "GiftBox",
+  title: "Components/GiftBox",
   component: GiftBox,
 };
 
