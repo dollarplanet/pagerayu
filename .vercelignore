@@ -1,9 +1,9 @@
 /*
-!api
-!vercel.json
-!*.html
-functions
-.vs
-/mock_assets
+!src
+!public
+!package.json
+!package-lock.json
+!*.config.js
+!tsconfig.json
 *.stories.tsx
 *.stories.ts
