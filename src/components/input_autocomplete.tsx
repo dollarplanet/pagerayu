@@ -1,4 +1,4 @@
-import {useEffect, useState} from "react";
+import {useState} from "react";
 import {Combobox} from "@headlessui/react";
 
 type Props = {
@@ -22,15 +22,10 @@ export default function InputAutoComplete(props: Props) {
           .includes(query.toLowerCase().replace(/\s+/g, "")));
       });
 
-
-  useEffect(function() {
-    props.onSelect(selected);
-  }, [selected]);
-
-
   return (
     <Combobox value={selected ?? ""} onChange={function(value) {
-      return setSelected(value);
+      setSelected(value);
+      props.onSelect(selected);
     }}>
       <div className="relative w-full">
         <Combobox.Input
