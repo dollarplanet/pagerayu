@@ -4,7 +4,7 @@ import {StoryData} from "@/models/story_data";
 import {StoryStore} from "@/states/story_state";
 
 const meta: Meta<typeof StoryViewer> = {
-  title: "StoryViewer",
+  title: "Components/StoryViewer",
   component: StoryViewer,
 };
 

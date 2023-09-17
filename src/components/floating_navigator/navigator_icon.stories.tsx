@@ -3,7 +3,7 @@ import NavigatorIcon from "@/components/floating_navigator/navigator_icon";
 import {BiSolidBookReader} from "react-icons/bi";
 
 const meta: Meta<typeof NavigatorIcon> = {
-  title: "NavigatorIcon",
+  title: "Components/NavigatorIcon",
   component: NavigatorIcon,
   parameters: {
     backgrounds: {

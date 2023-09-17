@@ -2,7 +2,7 @@ import {Meta} from "@storybook/react";
 import FullScreenMessage from "@/components/full_screen_message/full_screen_message";
 
 const meta: Meta<typeof FullScreenMessage> = {
-  title: "FullScreenMessage",
+  title: "Components/FullScreenMessage",
   component: FullScreenMessage,
 };
 

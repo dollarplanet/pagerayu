@@ -2,7 +2,7 @@ import {Meta} from "@storybook/react";
 import YoutubePlayer from "@/components/youtube_player/youtube_player";
 
 const meta: Meta<typeof YoutubePlayer> = {
-  title: "YoutubePlayer",
+  title: "Components/YoutubePlayer",
   component: YoutubePlayer,
 };
 

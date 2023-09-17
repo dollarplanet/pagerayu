@@ -3,7 +3,7 @@ import SidebarItem from "@/components/sidebar_item/sidebar_item";
 import {BiAccessibility} from "react-icons/bi";
 
 const meta: Meta<typeof SidebarItem> = {
-  title: "SidebarItem",
+  title: "Components/SidebarItem",
   component: SidebarItem,
 };
 

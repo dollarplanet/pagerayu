@@ -2,7 +2,7 @@ import {Meta} from "@storybook/react";
 import InputErrorMessage from "@/components/input_error_message/input_error_message";
 
 const meta: Meta<typeof InputErrorMessage> = {
-  title: "InputErrorMessage",
+  title: "Components/InputErrorMessage",
   component: InputErrorMessage,
 };
 

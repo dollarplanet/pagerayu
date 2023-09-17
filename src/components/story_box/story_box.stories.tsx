@@ -4,7 +4,7 @@ import {StoryData} from "@/models/story_data";
 import {StoryStore} from "@/states/story_state";
 
 const meta: Meta<typeof StoryBox> = {
-  title: "StoryBox",
+  title: "Components/StoryBox",
   component: StoryBox,
 };
 

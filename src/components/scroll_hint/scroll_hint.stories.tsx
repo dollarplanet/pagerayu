@@ -3,7 +3,7 @@ import ScrollHint from "@/components/scroll_hint/scroll_hint";
 import {createRef} from "react";
 
 const meta: Meta<typeof ScrollHint> = {
-  title: "ScrollHint",
+  title: "Components/ScrollHint",
   component: ScrollHint,
   parameters: {
     backgrounds: {

@@ -2,7 +2,7 @@ import {ReactNode} from "react";
 
 export type GreetingCardProps = {
   children: ReactNode,
-  data: any,
+  decorator: string,
   onRight?: boolean,
 }
 

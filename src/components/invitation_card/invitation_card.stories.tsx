@@ -3,7 +3,7 @@ import InvitationCard from "@/components/invitation_card/invitation_card";
 import {Timestamp} from "firebase/firestore";
 
 const meta: Meta<typeof InvitationCard> = {
-  title: "InvitationCard",
+  title: "Components/InvitationCard",
   component: InvitationCard,
 };
 

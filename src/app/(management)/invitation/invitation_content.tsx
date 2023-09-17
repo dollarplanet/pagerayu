@@ -4,7 +4,7 @@ import {BiSolidAddToQueue} from "react-icons/bi";
 import {useToggle} from "@/helpers/toggle_hook";
 import CreateInvitaionModal from "@/components/create_invitation_modal";
 import InvitationCard from "@/components/invitation_card/invitation_card";
-import {useSellerInvitationSnap} from "@/repositories/client_invitation_repo";
+import {useSellerInvitationSnap} from "@/repositories/invitation_repo";
 
 export default function InvitationContent(): JSX.Element {
   const createModalState = useToggle();

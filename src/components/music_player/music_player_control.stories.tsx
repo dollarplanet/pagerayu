@@ -2,7 +2,7 @@ import {Meta} from "@storybook/react";
 import MusicPlayerControl from "@/components/music_player/music_player_control";
 
 const meta: Meta<typeof MusicPlayerControl> = {
-  title: "MusicPlayerControl",
+  title: "Components/MusicPlayerControl",
   component: MusicPlayerControl,
 };
 

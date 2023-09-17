@@ -2,7 +2,7 @@ import {Meta, StoryObj} from "@storybook/react";
 import AudioCaution from "@/components/audio_caution/audio_caution";
 
 const meta: Meta<typeof AudioCaution> = {
-  title: "AudioCaution",
+  title: "Components/AudioCaution",
   component: AudioCaution,
   parameters: {
     backgrounds: {
