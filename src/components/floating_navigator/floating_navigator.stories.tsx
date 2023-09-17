@@ -25,6 +25,22 @@ export const Red: Story = {
   },
 };
 
+export const First: Story = {
+  args: {
+    selected: 0,
+    selectedColor: "bg-red-700",
+    bg: "bg-red-800",
+  },
+};
+
+export const Last: Story = {
+  args: {
+    selected: 4,
+    selectedColor: "bg-red-700",
+    bg: "bg-red-800",
+  },
+};
+
 export const Desktop: Story = {
   args: {
     selected: 1,
