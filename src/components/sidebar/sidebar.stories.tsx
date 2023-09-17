@@ -9,10 +9,18 @@ const meta: Meta<typeof Sidebar> = {
 export default meta;
 type Story = typeof meta;
 
-export const NotAuthorize: Story = {
+export const Undefined: Story = {
   args: {
     showed: true,
     useClaims: () => undefined,
+    itemOnClick: () => { },
+  },
+};
+
+export const NotAuthorize: Story = {
+  args: {
+    showed: true,
+    useClaims: () => ({}),
     itemOnClick: () => { },
   },
 };
@@ -54,11 +62,6 @@ export const All: Story = {
     showed: true,
     useClaims: () => ({owner: true, seller: true, admin: true}),
     itemOnClick: () => { },
-  },
-  parameters: {
-    viewport: {
-      defaultViewport: "desktop",
-    },
   },
 };
 

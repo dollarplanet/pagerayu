@@ -9,7 +9,7 @@ type Props = {
 export default function YoutubePlayer(props: Props) {
   const videoId = props.url.split("=")[1];
   return (
-    <motion.div {...swipeUpProp}>
+    <motion.div className="w-full" {...swipeUpProp}>
       <YouTube
         className="p-2 w-full h-72"
         iframeClassName="w-full h-60"
