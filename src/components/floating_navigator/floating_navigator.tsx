@@ -10,7 +10,7 @@ type Props = {
 export default function FloatingNavigator(props: Props) {
   return (
     <div className="absolute flex justify-center md:justify-end bottom-0 left-0 w-full z-40">
-      <div className={"flex md:rotate-90 w-64 mb-4 md:mb-28 md:mr-[416px] px-4 py-1 rounded-lg shadow-lg shadow-black/30 " + props.bg}>
+      <div className={"flex justify-center px-4 py-1 mb-4 md:rotate-90 w-64 md:mb-28 md:mr-[416px] rounded-lg shadow-lg shadow-black/30 " + props.bg}>
         <NavigatorIcon color={props.selectedColor} selected={props.selected === 0} href="#section-1">
           <BiSolidHeartCircle />
         </NavigatorIcon>
