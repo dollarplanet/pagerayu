@@ -4,7 +4,7 @@ import {createInvitation} from "@/helpers/firebase_setting";
 import {toast} from "react-toastify";
 import {toastOptions} from "@/components/toast_options";
 import FullScreenMessage from "@/components/full_screen_message/full_screen_message";
-import InputAutoComplete from "@/components/input_autocomplete";
+import InputAutoComplete from "@/components/input_autocomplete/input_autocomplete";
 import {useEffect, useState} from "react";
 import {getOptions} from "@/repositories/template_repo";
 import {SuccessData} from "@/models/common_model";
@@ -136,7 +136,7 @@ export default function CreateInvitaionModal(props: Props): JSX.Element {
               <h1 className="font-semibold">Tema</h1>
               <p className="text-xs text-gray-400">Tema tidak bisa diganti setelah dibuat.</p>
             </div>
-            <InputAutoComplete options={themeOptions} onSelect={setTheme} />
+            <InputAutoComplete<string> options={themeOptions} onSelect={setTheme} />
           </div>
 
           <div className="flex flex-col gap-1">

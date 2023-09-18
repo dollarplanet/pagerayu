@@ -1,20 +1,20 @@
 import {useState} from "react";
 import {Combobox} from "@headlessui/react";
+import {Option} from "@/models/option";
 
-type Props = {
-  options: any[]
-  onSelect: (value: any) => void
+type Props<T> = {
+  options: Option<T>[]
+  onSelect: (value?: T) => void
 }
 
-export default function InputAutoComplete(props: Props) {
-  const [selected, setSelected] = useState(undefined as any);
+export default function InputAutoComplete<T>(props: Props<T>) {
+  const [selected, setSelected] = useState(undefined as Option<T> | undefined);
   const [query, setQuery] = useState("");
-  const optionNames = Object.values(props.options);
 
   const filtered =
     query === "" ?
-      optionNames :
-      optionNames.filter(function(value) {
+      props.options :
+      props.options.filter(function(value) {
         return (value
           .name
           .toLowerCase()
@@ -23,15 +23,15 @@ export default function InputAutoComplete(props: Props) {
       });
 
   return (
-    <Combobox value={selected ?? ""} onChange={function(value) {
-      setSelected(value);
-      props.onSelect(selected);
+    <Combobox<Option<T>> value={selected} onChange={function(option) {
+      setSelected(option);
+      props.onSelect(option.value);
     }}>
       <div className="relative w-full">
         <Combobox.Input
           className="input-form"
           autoComplete="off"
-          displayValue={function(opt: any) {
+          displayValue={function(opt: Option<string>) {
             return opt.name;
           }}
           onChange={function(event) {
@@ -39,12 +39,12 @@ export default function InputAutoComplete(props: Props) {
           }}
         />
         <Combobox.Options className="absolute mt-1 max-h-48 w-full overflow-auto rounded-md bg-white py-1 text-base shadow-lg ring-1 ring-black ring-opacity-5 focus:outline-none">
-          {filtered?.length === 0 && query !== "" ? (
+          {filtered.length === 0 && query !== "" ? (
             <div className="relative cursor-default select-none py-2 px-4 text-gray-700">
               Nothing found.
             </div>
           ) : (
-            filtered?.map(function(opt2, ind) {
+            filtered.map(function(opt2, ind) {
               return ((
                 <Combobox.Option
                   key={ind}
