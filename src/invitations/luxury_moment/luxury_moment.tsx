@@ -1,19 +1,15 @@
 "use client";
 
-import {Lora, Berkshire_Swash, Pacifico} from "next/font/google";
+import {Pacifico} from "next/font/google";
 import YoutubePlayer from "@/components/youtube_player/youtube_player";
 import StoryBox from "@/components/story_box/story_box";
 import GiftBox from "@/components/gift_box/gift_box";
 import StoryViewer from "@/components/story_viewer/story_viewer";
 import {useToggle} from "@/helpers/toggle_hook";
-import {ReactNode} from "react";
 import Image from "next/image";
-import {GreetingCardContract, GreetingCardProps} from "@/models/greeting_card_contract";
-import {ForwardRefComponent, HTMLMotionProps, motion} from "framer-motion";
-import {swipeLeftProp, swipeUpProp, wavingProp} from "@/components/animation_props";
+import {motion} from "framer-motion";
+import {swipeLeftProp} from "@/components/animation_props";
 import Gallery from "@/components/gallery/gallery";
-import {dateOnlyFormated, timeOnlyFormated} from "@/helpers/date_formatter";
-import {Timestamp} from "firebase/firestore";
 import CountDown from "@/components/count_down/count_down";
 import useScrollHint from "@/components/scroll_hint/scroll_hint_hook";
 import useFloatingNavigator from "@/components/floating_navigator/floating_navigator_hook";
@@ -25,150 +21,17 @@ import {GreetingInput} from "@/components/greeting_input/greeting_input";
 import {GreetingList} from "@/components/greeting_list/greeting_list";
 import {Envelope} from "@/invitations/luxury_moment/envelope/envelope";
 import {Bride} from "@/models/bride";
-
-const loraBoldItalic = Lora({
-  style: "italic",
-  weight: "700",
-  subsets: ["latin"],
-});
-
-const berkshireSwash = Berkshire_Swash({
-  weight: "400",
-  subsets: ["latin"],
-});
+import {SectionTitle} from "@/invitations/luxury_moment/section_title/section_title";
+import {BrideSection} from "@/invitations/luxury_moment/bride_section/bride_section";
+import {Divider} from "@/invitations/luxury_moment/divider/divider";
+import {CardWrapper} from "@/invitations/luxury_moment/card_wrapper/card_wrapper";
+import {AddressBox} from "@/invitations/luxury_moment/address_box/address_box";
+import {QuoteBox} from "@/invitations/luxury_moment/quote_box/quote_box";
 
 const pacifico = Pacifico({
   weight: "400",
   subsets: ["latin"],
 });
-
-type SectionTitleProps = React.ComponentProps<ForwardRefComponent<HTMLDivElement, HTMLMotionProps<"div">>>;
-
-function SectionTitle(props: SectionTitleProps) {
-  return (
-    <motion.div onViewportEnter={props.onViewportEnter} id={props.id} {...swipeLeftProp} className={props.className}>
-      <p ref={props.ref} className={`${pacifico.className} text-center text-4xl`}>{props.children as ReactNode}</p>
-    </motion.div>
-  );
-}
-
-type BridgeSectionProps = {
-  picture: string,
-  name: string,
-  mom: string,
-  dad: string,
-  isMan: boolean,
-  data: any,
-  id?: string,
-}
-
-// FRAME PENGANTIN
-function BrideSection(props: BridgeSectionProps & React.ComponentProps<ForwardRefComponent<HTMLDivElement, HTMLMotionProps<"div">>>) {
-  return (
-    <motion.div onViewportEnter={props.onViewportEnter} {...swipeUpProp}>
-      <div id={props.id} className="relative z-20 flex flex-col items-center text-center">
-        <div className="relative w-60 h-60">
-          <motion.div {...wavingProp} className="absolute w-60 h-60 m-auto left-0 right-0">
-            <Image width={200} height={200} alt="image" className="w-60 h-60 m-auto left-0 right-0" src={props.data.assetTemplate.framePengantin} />
-          </motion.div>
-          <div className="absolute w-44 h-44 m-auto left-0 right-0 top-8 overflow-clip rounded-[50%] box-border">
-            <Image width={200} height={200} alt="image" className="relative object-cover h-full" src={props.picture} />
-          </div>
-        </div>
-        <p className={`${berkshireSwash.className} text-4xl`}>{props.name}</p>
-        <p className="font-bold blur-[0.5px] text-amber-600">{props.isMan ? "Putra dari" : "Putri dari"}</p>
-        <p className={`${loraBoldItalic.className} text-lg`}>{props.dad} &</p>
-        <p className={`${loraBoldItalic.className} text-lg`}>{props.mom}</p>
-      </div>
-    </motion.div>
-  );
-}
-
-type DividerProps = {
-  data: any,
-}
-
-// DIVIDER
-function Divider(props: DividerProps) {
-  return (
-    <motion.div {...swipeLeftProp}>
-      <div className="w-full flex justify-center px-12 md:px-16 py-8">
-        <Image width={200} height={200} alt="image" className="w-full max-w-sm object-contain" src={props.data.assetTemplate.divider} />
-      </div>
-    </motion.div>
-  );
-}
-
-type AddressBoxProps = {
-  title: string,
-  date: Timestamp,
-  address: string,
-  data: any,
-}
-
-// ADDRESS BOX
-function AddressBox(props: AddressBoxProps) {
-  return (
-    <motion.div {...swipeUpProp}>
-      <div className="relative">
-        <div className="absolute z-20 px-4">
-          <Image alt="Decoration" src={props.data.assetTemplate.decor_2} width={120} height={200} />
-        </div>
-        <div className="relative flex flex-col items-center m-4 p-4 bg-white/30 border-4 border-white/40 rounded-xl">
-          <p className={`${loraBoldItalic.className} font-bold text-2xl mb-4`}>{props.title}</p>
-          <p>{dateOnlyFormated(props.date.toMillis())}</p>
-          <p>Pukul <span className="font-bold">{timeOnlyFormated(props.date.toMillis())}</span></p>
-          <p className="mt-4 text-lg">Lokasi</p>
-          <p className="text-sm font-bold">{props.address}</p>
-          <p className="text-sm font-bold">Link Google Maps</p>
-        </div>
-      </div>
-    </motion.div>
-  );
-}
-
-type QuoteBoxProps = {
-  clockwise: boolean,
-  children: ReactNode,
-  hideDecor?: boolean,
-  data: any,
-}
-
-// QUOTE BOX
-function QuoteBox(props: QuoteBoxProps) {
-  return (
-    <motion.div {...swipeUpProp}>
-      <div className="relative flex justify-center items-center">
-        <div className={`relative px-96 py-12 flex justify-center items-center ${props.clockwise ? "rotate-6" : "-rotate-6"} -mt-10 bg-gradient-to-bl from-green-400 from-[5%] via-emerald-600 via-[30%] to-green-950 to-[90%] shadow-lg shadow-black/50 z-20`}>
-          <div className={`w-screen md:w-96 px-8 justify-center ${props.clockwise ? "-rotate-6" : "rotate-6"}`}>
-            <p className={`${loraBoldItalic.className} z-20 text-center text-white text-sm`}>{props.children}</p>
-          </div>
-        </div>
-        {!props.hideDecor && <div className={`absolute ${props.clockwise ? "right-96" : "left-96"} -top-32 z-10 h-28 px-4 overflow-clip`}>
-          <motion.div {...wavingProp}>
-            <div className="w-42 overflow-clip">
-              <Image alt="Decoration" src={props.data.assetTemplate.decor_1} width={120} height={150} />
-            </div>
-          </motion.div>
-        </div>}
-      </div>
-    </motion.div>
-  );
-}
-
-// KARTU UCAPAN
-const GreetingCard: GreetingCardContract = function(props: GreetingCardProps) {
-  return (
-    <div className="w-full relative">
-      <div className="relative w-full p-4 bg-emerald-800 text-white rounded-md">
-        {props.children}
-      </div>
-      <div className={`absolute transform ${!props.onRight && "-scale-x-90"} z-20 -top-8 ${props.onRight ? "-left-6" : "-right-6"}`}>
-        <Image alt="Decoration" src={props.decorator} width={120} height={200} />
-      </div>
-    </div>
-  );
-};
 
 type Props = {
   data: any,
@@ -207,7 +70,7 @@ export default function(props: Props) {
               {/* FOTO UTAMA */}
               <Image width={200} height={200} alt="image" className="w-full" src={props.data.foto.forms.fotoSampul.value} />
               {/* PEMBUKA */}
-              <QuoteBox hideDecor={true} data={props.data} clockwise={false}>
+              <QuoteBox clockwise={false}>
                 {props.data.kalimat.forms.kalimatPembuka.value}
               </QuoteBox>
 
@@ -218,24 +81,19 @@ export default function(props: Props) {
                 {/* PENGANTIN PRIA */}
                 <BrideSection
                   onViewportEnter={handler1}
-                  data={props.data}
-                  name={props.data.pria.forms.nama.value}
-                  picture={props.data.pria.forms.foto.value}
-                  dad={props.data.pria.forms.ayah.value}
-                  mom={props.data.pria.forms.ibu.value}
+                  data={props.data.pria.forms}
+                  frame={props.data.assetTemplate.framePengantin}
                   isMan={true} />
-                <Divider data={props.data} />
+                <Divider image={props.data.assetTemplate.divider} />
                 {/* PENGANTIN WANITA */}
                 <BrideSection
-                  data={props.data}
-                  name={props.data.wanita.forms.nama.value}
-                  picture={props.data.wanita.forms.foto.value}
-                  dad={props.data.wanita.forms.ayah.value}
-                  mom={props.data.wanita.forms.ibu.value}
-                  isMan={false} />
+                  onViewportEnter={handler1}
+                  data={props.data.wanita.forms}
+                  frame={props.data.assetTemplate.framePengantin}
+                  isMan={true} />
               </div>
               {/* QUOTE */}
-              <QuoteBox data={props.data} clockwise={true}>
+              <QuoteBox decor={props.data.assetTemplate.decor_1} clockwise={true}>
                 {props.data.kalimat.forms.quote.value}
               </QuoteBox>
               {/* STORY */}
@@ -254,23 +112,23 @@ export default function(props: Props) {
                 <div className="relative w-full flex flex-col items-stretch">
                   <SectionTitle onViewportEnter={handler3} className="mb-8">Save The Date</SectionTitle>
                   <CountDown className="text-3xl font-bold w-full text-center mb-1" dateStamp={props.data.informasi.forms.tanggalResepsi.value.toMillis()} />
-                  <Divider data={props.data} />
+                  <Divider image={props.data.assetTemplate.divider} />
                   {/* RESEPSI */}
                   <AddressBox
-                    data={props.data}
+                    decor={props.data.assetTemplate.decor_2}
                     title={props.data.kalimat.forms.judulResepsi.value}
                     date={props.data.informasi.forms.tanggalResepsi.value}
                     address={props.data.informasi.forms.alamatResepsi.value} />
                   {/* AKAD */}
                   <AddressBox
-                    data={props.data}
+                    decor={props.data.assetTemplate.decor_2}
                     title={props.data.kalimat.forms.judulAkad.value}
                     date={props.data.informasi.forms.tanggalAkad.value}
                     address={props.data.informasi.forms.alamatAkad.value} />
                 </div>
               </div>
               {/* PENUTUP */}
-              <QuoteBox data={props.data} clockwise={false}>
+              <QuoteBox decor={props.data.assetTemplate.decor_1} clockwise={false}>
                 {props.data.kalimat.forms.kalimatPenutup.value}
               </QuoteBox>
               {/* KADO ONLINE */}
@@ -283,16 +141,16 @@ export default function(props: Props) {
                 </div>
               </div>
               {/* UCAPAN KADO */}
-              <QuoteBox data={props.data} clockwise={true}>
+              <QuoteBox decor={props.data.assetTemplate.decor_1} clockwise={true}>
                 {props.data.kalimat.forms.kalimatHadiah.value}
               </QuoteBox>
               {/* KOMENTAR PUBLIK */}
               <div id="section-5" className="relative w-full py-12 flex flex-col gap-8">
                 <SectionTitle onViewportEnter={handler5}>{props.data.kalimat.forms.judulKartu.value}</SectionTitle>
-                <GreetingInput decorator={props.data.assetTemplate.decor_2} Wrapper={GreetingCard} id={props.id} message={props.data.kalimat.forms.peringatanUcapan.value} />
-                <GreetingList decorator={props.data.assetTemplate.decor_2} Wrapper={GreetingCard} id={props.id} />
+                <GreetingInput decorator={props.data.assetTemplate.decor_2} Wrapper={CardWrapper} id={props.id} message={props.data.kalimat.forms.peringatanUcapan.value} />
+                <GreetingList decorator={props.data.assetTemplate.decor_2} Wrapper={CardWrapper} id={props.id} />
               </div>
-              <Divider data={props.data} />
+              <Divider image={props.data.assetTemplate.divider} />
               {/* ATTRIBUTION */}
               <div className="mt-20 text-xs text-gray-500 text-center">
                 <p><a href="https://www.freepik.com/free-vector/watercolor-green-leaves-wreath-with-gold-circle_18698254.htm#query=flower%20green&position=4&from_view=search&track=ais">Image by asrulaqroni</a> on Freepik</p>
