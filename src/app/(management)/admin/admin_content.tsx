@@ -1,17 +1,14 @@
 import {addSellerRole, deleteSellerRole} from "@/helpers/firebase_setting";
 import {toastOptions} from "@/components/toast_options";
 import SingleTextInputForm from "@/components/single_text_input_form/single_text_input_form";
+import {notEmpty, validEmail} from "@/helpers/validators";
 
 export default async function AdminContent(): Promise<JSX.Element> {
   const {toast} = await import("react-toastify");
 
   const emailValidator = {
-    empty: function(value: string) {
-      if (value.length == 0) return "Email harus di isi";
-    },
-    notValid: function(value: string) {
-      if (!value.match(/^\w+([.-]?\w+)*@\w+([.-]?\w+)*(\.\w{2,3})+$/)) return "Email tidak valid";
-    },
+    empty: notEmpty,
+    notValid: validEmail,
   };
 
   type EmailData = {

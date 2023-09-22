@@ -6,6 +6,7 @@ import {toastOptions} from "@/components/toast_options";
 import {swipeUpProp} from "@/components/animation_props";
 import InputErrorMessage from "@/components/input_error_message/input_error_message";
 import {GreetingCardContract} from "@/models/greeting_card_contract";
+import {notEmpty} from "@/helpers/validators";
 
 type Props = {
   Wrapper: GreetingCardContract,
@@ -24,10 +25,6 @@ export function GreetingInput({id, Wrapper, message, decorator, addGreeting = ad
     reset();
   }
 
-  function emptyValidator(value: string) {
-    if (value.length == 0) return "Kolom ini harus di isi";
-  }
-
   return (
     <div className="relative w-full">
       <div className="mb-12">
@@ -37,12 +34,12 @@ export function GreetingInput({id, Wrapper, message, decorator, addGreeting = ad
               <Wrapper decorator={decorator}>
                 <p className="text-xs font-bold mr-2">Nama Kamu:</p>
                 <input
-                  {...register("writer", {validate: emptyValidator})}
+                  {...register("writer", {validate: notEmpty})}
                   className="bg-transparent outline-none mb-4" />
                 <InputErrorMessage>{errors.writer?.message?.toString()}</InputErrorMessage>
                 <p className="text-xs font-bold mr-2 mt-2">Ucapan Kamu:</p>
                 <textarea
-                  {...register("description", {validate: emptyValidator})}
+                  {...register("description", {validate: notEmpty})}
                   className="h-28 w-full bg-transparent outline-none" />
                 <InputErrorMessage>{errors.description?.message?.toString()}</InputErrorMessage>
               </Wrapper>

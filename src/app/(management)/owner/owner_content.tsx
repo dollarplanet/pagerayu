@@ -3,6 +3,7 @@ import {toastOptions} from "@/components/toast_options";
 import SingleTextInputForm from "@/components/single_text_input_form/single_text_input_form";
 import {setTemplate} from "@/repositories/template_repo";
 import {CommonError} from "@/models/common_model";
+import {notEmpty, templateName, validEmail} from "@/helpers/validators";
 
 type EmailData = {
   email: string;
@@ -12,21 +13,13 @@ export default async function OwnerContent(): Promise<JSX.Element> {
   const {toast} = await import("react-toastify");
 
   const emailValidator = {
-    empty: function(value: string) {
-      if (value.length == 0) return "Email harus di isi";
-    },
-    notValid: function(value: string) {
-      if (!value.match(/^\w+([.-]?\w+)*@\w+([\\.-]?\w+)*(\.\w{2,3})+$/)) return "Email tidak valid";
-    },
+    empty: notEmpty,
+    notValid: validEmail,
   };
 
   const templateValidator = {
-    empty: function(value: string) {
-      if (value.length == 0) return "Nama template harus di isi";
-    },
-    notValid: function(value: string) {
-      if (!value.match(/\s/g)) return "Nama tidak valid";
-    },
+    empty: notEmpty,
+    notValid: templateName,
   };
 
   function AddAdminForm(): JSX.Element {

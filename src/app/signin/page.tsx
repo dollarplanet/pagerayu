@@ -3,6 +3,7 @@
 import InputErrorMessage from "@/components/input_error_message/input_error_message";
 import {toastOptions} from "@/components/toast_options";
 import {auth} from "@/helpers/firebase_setting";
+import {notEmpty, validEmail} from "@/helpers/validators";
 import {signInWithEmailAndPassword, getIdTokenResult} from "firebase/auth";
 import {useRouter} from "next/navigation";
 import {ReactNode, useState} from "react";
@@ -54,18 +55,8 @@ export default function SigninPage() {
   }
 
   const emailValidation = {
-    empty: function(value: string) {
-      if (value.length == 0) return "Email harus di isi";
-    },
-    notValid: function(value: string) {
-      if (!value.match(/^\w+([.-]?\w+)*@\w+([.-]?\w+)*(\.\w{2,3})+$/)) return "Email tidak valid";
-    },
-  };
-
-  const passwordValidation = {
-    empty: function(value: string) {
-      return !(value == "") || "Password harus di isi";
-    },
+    empty: notEmpty,
+    notValid: validEmail,
   };
 
   return (
@@ -88,7 +79,7 @@ export default function SigninPage() {
                 className="input-form"
                 placeholder="password"
                 type="password"
-                {...register("password", {validate: passwordValidation})} />
+                {...register("password", {validate: notEmpty})} />
               <InputErrorMessage className="text-red-500">{errors?.password?.message as ReactNode}</InputErrorMessage>
             </div>
             <button disabled={loading} type="submit" className="form-button">
