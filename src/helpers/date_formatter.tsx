@@ -88,10 +88,10 @@ export function indonesianFormatShorted(raw: number) {
 }
 
 export function timeHoursFromStamp(stamp: number) {
-  const onSeconds = Math.floor(stamp / 1000);
-  const hours = Math.floor(onSeconds / 3600);
-  const minutes = Math.floor((onSeconds % 3600) / 60);
-  const seconds = Math.floor(onSeconds % 60);
+  const date = new Date(stamp);
+  const hours = doubleNumber(date.getHours());
+  const minutes = doubleNumber(date.getMinutes());
+  const seconds = doubleNumber(date.getSeconds());
 
-  return `${doubleNumber(hours)} : ${doubleNumber(minutes)} : ${doubleNumber(seconds)}`;
+  return `${hours} : ${minutes} : ${seconds}`;
 }
