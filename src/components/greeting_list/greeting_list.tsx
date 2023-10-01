@@ -8,7 +8,7 @@ import {Greeting} from "@/models/greeting";
 type Props = {
   id: string,
   Wrapper: GreetingCardContract,
-  decorator: string,
+  decorator?: string,
   useGreetingSnap?: (id: string) => Greeting[],
 };
 

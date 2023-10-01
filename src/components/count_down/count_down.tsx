@@ -4,12 +4,14 @@ import {motion} from "framer-motion";
 import {swipeRightProp} from "@/components/animation_props";
 
 type Props = {
-  dateStamp: number,
+  dateStamp?: number,
   className?: string,
   static?: boolean,
 };
 
 export default function CountDown(props: Props) {
+  if (!props.dateStamp) return undefined;
+
   const [stamp, setStamp] = useState(props.dateStamp - Date.now());
 
   useEffect(function() {

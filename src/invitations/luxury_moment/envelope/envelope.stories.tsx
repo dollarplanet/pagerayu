@@ -10,41 +10,15 @@ const meta: Meta<typeof Envelope> = {
 export default meta;
 type Story = typeof meta;
 
-const man: Bride = {
-  ayah: {
-    value: "Budiharto",
-  },
-  ibu: {
-    value: "Susi Wahyuningsih",
-  },
-  foto: {
-    value: "https://firebasestorage.googleapis.com/v0/b/pagerayu-ef573.appspot.com/o/templates%2FtemplatePotraits%2Ffoto_pria.jpg?alt=media&token=13412c7f-de6e-45d4-89a9-6b46aa3ece59",
-  },
-  nama: {
-    value: "Ardiansyah",
-  },
-  panggilan: {
-    value: "Ardi",
-  },
-};
+const man = new Bride();
+if (man.forms.panggilan !== undefined) {
+  man.forms.panggilan!.value = "Ardi";
+}
 
-const woman: Bride = {
-  ayah: {
-    value: "Budiharto",
-  },
-  ibu: {
-    value: "Susi Wahyuningsih",
-  },
-  foto: {
-    value: "https://firebasestorage.googleapis.com/v0/b/pagerayu-ef573.appspot.com/o/templates%2FtemplatePotraits%2Ffoto_pria.jpg?alt=media&token=13412c7f-de6e-45d4-89a9-6b46aa3ece59",
-  },
-  nama: {
-    value: "Jeni Yunianti",
-  },
-  panggilan: {
-    value: "Jeni",
-  },
-};
+const woman = new Bride();
+if (woman.forms.panggilan !== undefined) {
+  woman.forms.panggilan!.value = "Putri";
+}
 
 export const Mobile: Story = {
   args: {

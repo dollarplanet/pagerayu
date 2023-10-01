@@ -8,7 +8,7 @@ export const CardWrapper: GreetingCardContract = function(props: GreetingCardPro
         {props.children}
       </div>
       <div className={`absolute transform ${!props.onRight && "-scale-x-90"} z-20 -top-8 ${props.onRight ? "-left-6" : "-right-6"}`}>
-        <Image alt="Decoration" src={props.decorator} width={120} height={200} />
+        <Image alt="Decoration" src={props.decorator ?? ""} width={120} height={200} />
       </div>
     </div>
   );

@@ -4,8 +4,9 @@ import {useEffect, useState} from "react";
 import {useUser} from "@/auths/auth_hook";
 import {collection, onSnapshot, query, where, QueryDocumentSnapshot, DocumentData, getDoc, doc, addDoc, Timestamp, getCountFromServer, documentId} from "firebase/firestore";
 import {firestore} from "@/helpers/firebase_setting";
-import {ErrorData} from "@/models/common_model";
 import {Greeting} from "@/models/greeting";
+import {PublicData} from "@/models/public_data";
+import {notFound} from "next/navigation";
 
 /**Mendapatkan data invitation realtime berdasarkan seller.*/
 export function useSellerInvitationSnap(): QueryDocumentSnapshot<DocumentData, DocumentData>[] | undefined {
@@ -57,19 +58,19 @@ export function useGreetingSnap(id: string): Greeting[] {
 }
 
 /**Mendapatkan data public invitation.*/
-export function usePublicInvitationDocument(id: string): any | ErrorData<any> {
-  const [data, setData] = useState(undefined as any | ErrorData<any>);
+export function usePublicInvitationDocument(id: string): PublicData | undefined {
+  const [data, setData] = useState(undefined as PublicData | undefined);
 
   async function getData() {
     try {
       const snap = await getDoc(doc(firestore, "invitations", id, "public/data"));
       if (!snap.exists()) {
-        setData(new ErrorData(""));
-        return;
+        notFound();
       }
-      setData(snap.data());
+      console.log(snap.data());
+      setData(snap.data() as PublicData);
     } catch {
-      setData(new ErrorData(""));
+      throw new Error();
     }
   }
 

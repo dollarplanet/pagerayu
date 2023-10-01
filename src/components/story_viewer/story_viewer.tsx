@@ -19,9 +19,9 @@ export default function StoryViewer({useStoryData = useStoryDataDI}: Props) {
         }}>
           <BiCaretDown size={28} />
         </button>
-        <p>{data?.judul?.value ?? ""}</p>
-        <Image width={300} height={300} alt="image" className="grow object-contain w-full" src={data?.foto?.value ?? ""} />
-        <p>{data?.deskripsi?.value ?? ""}</p>
+        <p>{data?.forms?.judul?.value ?? ""}</p>
+        <Image width={300} height={300} alt="image" className="grow object-contain w-full" src={data?.forms?.foto?.value ?? ""} />
+        <p>{data?.forms?.deskripsi?.value ?? ""}</p>
       </div>
 
       <div onClick={function() {

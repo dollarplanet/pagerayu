@@ -1,7 +1,7 @@
 import Image from "next/image";
 import {motion} from "framer-motion";
 import {swipeLeftProp} from "@/components/animation_props";
-import {Gift} from "@/models/gift";
+import {Gift} from "@/models/gifts";
 
 type Props = {
   data: Gift

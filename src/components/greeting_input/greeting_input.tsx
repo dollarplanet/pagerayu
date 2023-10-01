@@ -11,8 +11,8 @@ import {notEmpty} from "@/helpers/validators";
 type Props = {
   Wrapper: GreetingCardContract,
   id: string,
-  decorator: string,
-  message: string,
+  decorator?: string,
+  message?: string,
   addGreeting?: (data: AddGreetingProps) => Promise<boolean>,
 };
 
