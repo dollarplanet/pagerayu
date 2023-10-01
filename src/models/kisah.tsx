@@ -1,6 +1,7 @@
 import {ArrayFormCommonData, FormType, ValueCommonData} from "@/models/common_model";
+import {ObjectBase} from "@/models/object_base";
 
-class KisahForms {
+class KisahForms extends ObjectBase {
   constructor(
     public foto: ValueCommonData<string> | undefined = {
       type: "SINGLEIMAGE",
@@ -17,18 +18,22 @@ class KisahForms {
       type: "TEXT",
       value: "2021 - SMA",
     },
-  ) { }
+  ) {
+    super();
+  }
 }
 
-export class Kisah implements ArrayFormCommonData<KisahForms> {
+export class Kisah extends ObjectBase implements ArrayFormCommonData<KisahForms> {
   constructor(
     public title: string = "Informasi",
     public type: FormType = "ARRAY",
-    public forms: KisahForms = new KisahForms(),
+    public forms: KisahForms = new KisahForms().object(),
     public value: KisahForms[] = [
-      new KisahForms(),
-      new KisahForms(),
-      new KisahForms(),
+      new KisahForms().object(),
+      new KisahForms().object(),
+      new KisahForms().object(),
     ],
-  ) { }
+  ) {
+    super();
+  }
 }

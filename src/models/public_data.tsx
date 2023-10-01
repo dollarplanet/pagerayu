@@ -7,20 +7,31 @@ import {Kalimat} from "@/models/kalimat";
 import {Kisah} from "@/models/kisah";
 import {Bride} from "@/models/bride";
 import {Setting} from "@/models/setting";
+import {ObjectBase} from "@/models/object_base";
 
-export type PublicData = {
-  assetTemplate: AssetTemplate,
+export class TemplatePublicData extends ObjectBase {
+  constructor(
+    public assetTemplate: AssetTemplate = new AssetTemplate().object(),
+    public foto: Foto = new Foto().object(),
+    public gifts: Gifts = new Gifts().object(),
+    public informasi: Informasi = new Informasi().object(),
+    public kalimat: Kalimat = new Kalimat().object(),
+    public kisah: Kisah = new Kisah().object(),
+    public pria: Bride = new Bride().object(),
+    public setting: Setting = new Setting().object(),
+    public wanita: Bride = new Bride().object(),
+  ) {
+    super();
+  }
+}
+
+type PublicAdditionalData = {
   expiredDate: Timestamp,
-  foto: Foto,
-  gifts: Gifts,
-  informasi: Informasi,
-  kalimat: Kalimat,
-  kisah: Kisah,
-  pria: Bride,
   seller: string,
   setting: Setting,
   theme: string,
-  wanita: Bride,
   namaPria: string,
   namaWanita: string,
 };
+
+export type PublicData = PublicAdditionalData & TemplatePublicData;

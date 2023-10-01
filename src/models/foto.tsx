@@ -1,6 +1,7 @@
 import {FormType, FormsCommonData, ValueCommonData} from "@/models/common_model";
+import {ObjectBase} from "@/models/object_base";
 
-class FotoForms {
+class FotoForms extends ObjectBase {
   constructor(
       public youtube: ValueCommonData<string> | undefined = {
           title: "Link Youtube",
@@ -28,13 +29,17 @@ class FotoForms {
               "https://firebasestorage.googleapis.com/v0/b/pagerayu-ef573.appspot.com/o/templates%2FtemplatePotraits%2Fbride-1255520_1280.jpg?alt=media&token=387d7b70-f806-4b8c-b79f-f2d6ad5b5d9c",
           ],
       },
-  ) {}
+  ) {
+    super();
+  }
 }
 
-export class Foto implements FormsCommonData<FotoForms> {
+export class Foto extends ObjectBase implements FormsCommonData<FotoForms> {
   constructor(
-    public forms: FotoForms = new FotoForms(),
+    public forms: FotoForms = new FotoForms().object(),
     public title: string = "Media",
     public type: FormType = "GROUP",
-  ) {}
+  ) {
+    super();
+  }
 }

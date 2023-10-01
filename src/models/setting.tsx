@@ -1,6 +1,7 @@
 import {FormType, FormsCommonData, OptionCommonData} from "@/models/common_model";
+import {ObjectBase} from "@/models/object_base";
 
-class SettingForms {
+class SettingForms extends ObjectBase {
   constructor(
     public urutan: OptionCommonData<string> = {
       title: "Urutan Mempelai",
@@ -16,13 +17,17 @@ class SettingForms {
         },
       ],
     },
-  ) { }
+  ) {
+    super();
+  }
 }
 
-export class Setting implements FormsCommonData<SettingForms> {
+export class Setting extends ObjectBase implements FormsCommonData<SettingForms> {
   constructor(
     public title: string = "Pengaturan",
     public type: FormType = "GROUP",
-    public forms: SettingForms = new SettingForms(),
-  ) { }
+    public forms: SettingForms = new SettingForms().object(),
+  ) {
+    super();
+  }
 }

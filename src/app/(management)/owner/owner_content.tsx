@@ -4,6 +4,7 @@ import SingleTextInputForm from "@/components/single_text_input_form/single_text
 import {setTemplate} from "@/repositories/template_repo";
 import {CommonError} from "@/models/common_model";
 import {notEmpty, templateName, validEmail} from "@/helpers/validators";
+import {TemplatePublicData} from "@/models/public_data";
 
 type EmailData = {
   email: string;
@@ -94,7 +95,10 @@ export default async function OwnerContent(): Promise<JSX.Element> {
     const createTemplate = async function(data: any) {
       const toastId = toast.loading("Membuat template");
       try {
-        const result = await setTemplate(data.name, {});
+        console.log(new TemplatePublicData());
+        console.log(data);
+        const result = await setTemplate(data.name, new TemplatePublicData().object());
+        console.log(result);
         if (!result) throw new CommonError("Gagal membuat template");
         toast.update(toastId, {
           ...toastOptions,

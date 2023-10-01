@@ -1,6 +1,7 @@
 import {FormType, FormsCommonData, ValueCommonData} from "@/models/common_model";
+import {ObjectBase} from "@/models/object_base";
 
-class KalimatForms {
+class KalimatForms extends ObjectBase {
   constructor(
     public kalimatPembuka: ValueCommonData<string> | undefined = {
       value: "Assalamualaikum Wr.Wb Dengan Memohon Rahmat Dan Ridho Allah SWT Yang Telah Menciptakan Makhluk-Nya Secara Berpasang-Pasangan, Kami Bermaksud Menyelenggarakan Pernikahan Kami.",
@@ -62,13 +63,17 @@ class KalimatForms {
       title: "Judul Hadiah",
       value: "Wedding Gift",
     },
-  ) { }
+  ) {
+    super();
+  }
 }
 
-export class Kalimat implements FormsCommonData<KalimatForms> {
+export class Kalimat extends ObjectBase implements FormsCommonData<KalimatForms> {
   constructor(
     public title: string = "Informasi",
     public type: FormType = "GROUP",
-    public forms: KalimatForms = new KalimatForms(),
-  ) { }
+    public forms: KalimatForms = new KalimatForms().object(),
+  ) {
+    super();
+  }
 }
