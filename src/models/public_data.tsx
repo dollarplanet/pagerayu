@@ -26,10 +26,10 @@ export class TemplatePublicData extends ObjectBase {
 }
 
 type PublicAdditionalData = {
+  level: number,
   expiredDate: Timestamp,
-  seller: string,
-  setting: Setting,
   theme: string,
+  seller: string,
   namaPria: string,
   namaWanita: string,
 };

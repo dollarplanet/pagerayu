@@ -14,19 +14,19 @@ export const Default: Story = {
     onSelect: () => {},
     options: [
       {
-        name: "Red Roses",
+        title: "Red Roses",
         value: "red_roses",
       },
       {
-        name: "White Lion",
+        title: "White Lion",
         value: "white_lion",
       },
       {
-        name: "Elegant Blue",
+        title: "Elegant Blue",
         value: "elegant_blue",
       },
       {
-        name: "Luxury Moment",
+        title: "Luxury Moment",
         value: "luxury_moment",
       },
     ],

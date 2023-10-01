@@ -67,7 +67,6 @@ export function usePublicInvitationDocument(id: string): PublicData | undefined 
       if (!snap.exists()) {
         notFound();
       }
-      console.log(snap.data());
       setData(snap.data() as PublicData);
     } catch {
       throw new Error();

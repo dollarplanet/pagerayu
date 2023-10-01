@@ -18,7 +18,6 @@ type Props = {
 }
 
 export function Envelope(props: Props) {
-  console.log(props.brides);
   return (
     <div className={`${props.opened ? "hidden" : "block"} text-white absolute left-0 top-0 w-full h-full bg-gradient-to-b from-black to-emerald-800 z-50`}>
       <div className="w-full h-full absolute top-0 left-0 bg-cover bg-center opacity-30 z-10" style={{backgroundImage: `url('${props.cover}')`}} />
