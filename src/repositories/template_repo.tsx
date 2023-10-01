@@ -7,7 +7,8 @@ export async function setTemplate(name: string, template: any): Promise<boolean>
   try {
     await setDoc(doc(firestore, "templates", name), template);
     return true;
-  } catch {
+  } catch (e) {
+    console.log(e);
     return false;
   }
 }
