@@ -12,9 +12,9 @@ const loraBoldItalic = Lora({
 });
 
 type AddressBoxProps = {
-  title: string,
-  date: Timestamp,
-  address: string,
+  title?: string,
+  date?: Timestamp,
+  address?: string,
   decor?: string,
 }
 
@@ -28,8 +28,8 @@ export function AddressBox(props: AddressBoxProps) {
         </div>
         <div className="relative flex flex-col items-center m-4 p-4 bg-white/30 border-4 border-white/40 rounded-xl">
           <p className={`${loraBoldItalic.className} font-bold text-2xl mb-4`}>{props.title}</p>
-          <p>{dateOnlyFormated(props.date.toMillis())}</p>
-          <p>Pukul <span className="font-bold">{timeOnlyFormated(props.date.toMillis())}</span></p>
+          <p>{dateOnlyFormated(props.date?.toMillis() ?? 0)}</p>
+          <p>Pukul <span className="font-bold">{timeOnlyFormated(props.date?.toMillis() ?? 0)}</span></p>
           <p className="mt-4 text-lg">Lokasi</p>
           <p className="text-sm font-bold">{props.address}</p>
           <p className="text-sm font-bold">Link Google Maps</p>

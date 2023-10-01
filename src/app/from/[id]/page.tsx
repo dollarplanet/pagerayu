@@ -1,7 +1,5 @@
 "use client";
 
-import {notFound} from "next/navigation";
-import {ErrorData} from "@/models/common_model";
 import {usePublicInvitationDocument} from "@/repositories/invitation_repo";
 import FullScreenMessage from "@/components/full_screen_message/full_screen_message";
 import dynamic from "next/dynamic";
@@ -15,13 +13,11 @@ const LuxuryMoment = dynamic(function() {
 }, {ssr: false});
 
 export default function FromIdPage(props: Props) {
-  const invitationData = usePublicInvitationDocument(props.params.id);
-
-  if (invitationData instanceof ErrorData) notFound();
+  const data = usePublicInvitationDocument(props.params.id);
 
   function Content() {
-    switch (invitationData.theme) {
-      case "luxury_moment": return <LuxuryMoment data={invitationData} id={props.params.id} />;
+    switch (data?.theme) {
+      case "luxury_moment": return <LuxuryMoment data={data} id={props.params.id} />;
       default: return (
         <div className="flex justify-center items-center">
           <FullScreenMessage messageType="warning">Undangan ini tidak valid</FullScreenMessage>
@@ -30,7 +26,7 @@ export default function FromIdPage(props: Props) {
     }
   }
 
-  if (invitationData) {
+  if (data) {
     return (
       <div className="w-full h-[100dvh] ">
         <Content />

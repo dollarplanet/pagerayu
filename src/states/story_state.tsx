@@ -1,10 +1,10 @@
-import {StoryData} from "@/models/story_data";
+import {Kisah} from "@/models/kisah";
 import {create} from "zustand";
 
 export type StoryStore = {
-  data?: StoryData,
+  data?: Kisah,
   showed?: boolean,
-  setState?: (newState: StoryData) => void,
+  setState?: (newState: Kisah) => void,
   show?: () => void,
   hide?: () => void,
 };

@@ -1,11 +1,11 @@
 import Image from "next/image";
 import {motion} from "framer-motion";
 import {swipeLeftProp} from "@/components/animation_props";
-import {StoryData} from "@/models/story_data";
 import {StoryStore, useStoryData as useStoryDataDI} from "@/states/story_state";
+import {Kisah} from "@/models/kisah";
 
 type Props = {
-  storyData: StoryData,
+  storyData: Kisah,
   useStoryData?: () => StoryStore
 };
 
@@ -20,11 +20,11 @@ export default function StoryBox({storyData, useStoryData = useStoryDataDI}: Pro
       }} className="w-full">
         <div className="w-full flex items-center">
           <div className="w-20 h-20 my-2 ml-2 min-w-max overflow-clip rounded-[50%] outline-2 outline-dashed outline-offset-2 outline-gray-500">
-            <Image width={300} height={300} alt="image" className="object-cover h-20 w-20" src={storyData.foto.value ?? ""} />
+            <Image width={300} height={300} alt="image" className="object-cover h-20 w-20" src={storyData.forms?.foto?.value ?? ""} />
           </div>
           <div className="grow ml-4">
-            <p className="font-bold text-xl">{storyData.judul.value}</p>
-            <p className="text-gray-500 overflow-clip text-ellipsis line-clamp-1">{storyData.deskripsi.value}</p>
+            <p className="font-bold text-xl">{storyData.forms?.judul?.value}</p>
+            <p className="text-gray-500 overflow-clip text-ellipsis line-clamp-1">{storyData.forms?.deskripsi?.value}</p>
           </div>
         </div>
       </div>

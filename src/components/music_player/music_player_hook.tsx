@@ -2,7 +2,7 @@ import {useToggle} from "@/helpers/toggle_hook";
 import ReactPlayer from "react-player";
 
 type Props = {
-  url: string,
+  url?: string,
 }
 
 export default function useMusicPlayer() {

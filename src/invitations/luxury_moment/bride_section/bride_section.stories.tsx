@@ -11,38 +11,36 @@ export default meta;
 type Story = typeof meta;
 
 const man: Bride = {
-  ayah: {
-    value: "Budiharto",
-  },
-  ibu: {
-    value: "Susi Wahyuningsih",
-  },
-  foto: {
-    value: "/dana.png",
-  },
-  nama: {
-    value: "Ardiansyah",
-  },
-  panggilan: {
-    value: "Ardi",
+  forms: {
+    ayah: {
+      value: "Budiharto",
+    },
+    ibu: {
+      value: "Susi Wahyuningsih",
+    },
+    foto: {
+      value: "/dana.png",
+    },
+    panggilan: {
+      value: "Ardi",
+    },
   },
 };
 
 const woman: Bride = {
-  ayah: {
-    value: "Budiharto",
-  },
-  ibu: {
-    value: "Susi Wahyuningsih",
-  },
-  foto: {
-    value: "/dana.png",
-  },
-  nama: {
-    value: "Jeni Yunianti",
-  },
-  panggilan: {
-    value: "Jeni",
+  forms: {
+    ayah: {
+      value: "Budiharto",
+    },
+    ibu: {
+      value: "Susi Wahyuningsih",
+    },
+    foto: {
+      value: "/dana.png",
+    },
+    panggilan: {
+      value: "Jeni",
+    },
   },
 };
 
