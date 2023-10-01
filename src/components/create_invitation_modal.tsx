@@ -127,14 +127,14 @@ export default function CreateInvitaionModal(props: Props): JSX.Element {
         </div>
         <hr />
         <form onSubmit={handleSubmit(onSubmit)} className="px-12 pb-12 pt-6 flex flex-col gap-4">
-          <FormInput register={register("customerName")} label="Nama Pemesan" placeholder="Nama pemesan" hint="Nama orang yang memesan undangan." />
-
           <FormInput register={register("url")} label="URL" placeholder="misal: budi-eva" hint="URL harus unik dan tidak bisa diganti setelah dibuat. URL akan menjadi misal: pagerayu.com/from/budi-eva" />
+          <FormInput register={register("namaPria")} label="Nama Lengkap Pria" placeholder="misal: Budi Santoso" hint="Nama tidak bisa diganti setelah dibuat." />
+          <FormInput register={register("namaWanita")} label="Nama Lengkap Wanita" placeholder="misal: Putri Asriani" hint="Nama tidak bisa diganti setelah dibuat." />
 
           <div className="flex flex-col gap-1">
             <div>
               <h1 className="font-semibold">Tema</h1>
-              <p className="text-xs text-gray-400">Tema tidak bisa diganti setelah dibuat.</p>
+              <p className="text-xs text-gray-400">Tema bisa diganti setelah dibuat.</p>
             </div>
             <InputAutoComplete<string> options={themeOptions} onSelect={setTheme} />
           </div>
@@ -144,19 +144,19 @@ export default function CreateInvitaionModal(props: Props): JSX.Element {
               <h1 className="font-semibold">Paket</h1>
               <p className="text-xs text-gray-400">Paket tidak bisa diganti setelah dibuat.</p>
             </div>
-            <div className="flex gap-4 justify-between">
-              <RadioItem register={register("level")} value={1}>Standard</RadioItem>
+            <div className="flex justify-between">
+              <RadioItem register={register("level")} value={1}>Biasa</RadioItem>
               <RadioItem register={register("level")} value={2}>Premium</RadioItem>
             </div>
           </div>
 
-          <div className="flex flex-col gap-1">
+          {/* <div className="flex flex-col gap-1">
             <div>
               <h1 className="font-semibold">Tanggal Resepsi</h1>
               <p className="text-xs text-gray-400">Tanggal resepsi hanya bisa diganti sekali setelah dibuat.</p>
             </div>
             <input className="input-form" {...register("resepsionDate")} type="datetime-local" />
-          </div>
+          </div> */}
 
           <button disabled={isSubmitting} type="submit" className="form-button">
             {isSubmitting ? "Loading..." : "Buat"}

@@ -95,10 +95,7 @@ export default async function OwnerContent(): Promise<JSX.Element> {
     const createTemplate = async function(data: any) {
       const toastId = toast.loading("Membuat template");
       try {
-        console.log(new TemplatePublicData());
-        console.log(data);
         const result = await setTemplate(data.name, new TemplatePublicData().object());
-        console.log(result);
         if (!result) throw new CommonError("Gagal membuat template");
         toast.update(toastId, {
           ...toastOptions,

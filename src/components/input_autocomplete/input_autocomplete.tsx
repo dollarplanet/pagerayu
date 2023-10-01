@@ -1,6 +1,6 @@
 import {useState} from "react";
 import {Combobox} from "@headlessui/react";
-import {Option} from "@/models/option";
+import {Option} from "@/models/common_model";
 
 type Props<T> = {
   options: Option<T>[]
@@ -16,7 +16,7 @@ export default function InputAutoComplete<T>(props: Props<T>) {
       props.options :
       props.options.filter(function(value) {
         return (value
-          .name
+          .title
           .toLowerCase()
           .replace(/\s+/g, "")
           .includes(query.toLowerCase().replace(/\s+/g, "")));
@@ -32,7 +32,7 @@ export default function InputAutoComplete<T>(props: Props<T>) {
           className="input-form"
           autoComplete="off"
           displayValue={function(opt: Option<string>) {
-            return opt.name;
+            return opt.title;
           }}
           onChange={function(event) {
             return setQuery(event.target.value);
@@ -62,7 +62,7 @@ export default function InputAutoComplete<T>(props: Props<T>) {
                           className={`block truncate ${selected ? "font-medium" : "font-normal"
                           }`}
                         >
-                          {opt2.name}
+                          {opt2.title}
                         </span>
                       </>
                     ));

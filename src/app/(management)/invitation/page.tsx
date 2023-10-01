@@ -16,7 +16,7 @@ export default function InvitationPage(): JSX.Element {
   }
 
   if (claims == undefined) {
-    return <FullScreenMessage messageType="loading">Tunggu sebentar ...</FullScreenMessage>;
+    return <FullScreenMessage messageType="loading">Tunggu sebentar</FullScreenMessage>;
   }
 
   return <FullScreenMessage messageType="warning">Anda bukan seller</FullScreenMessage>;
