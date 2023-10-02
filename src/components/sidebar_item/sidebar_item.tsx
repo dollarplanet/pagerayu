@@ -10,7 +10,7 @@ type Props = {
 
 export default function SidebarItem(props: Props) {
   return (
-    <Link href={props.href} onClick={props.onClick} className="hover:bg-teal-500 hover:text-white py-2 px-4 rounded-md font-semibold flex flex-row items-center">
+    <Link href={props.href} onClick={props.onClick} className="hover:bg-neutral-focus py-2 px-4 rounded-md font-semibold flex flex-row items-center">
       <div>
         {props.icon}
       </div>

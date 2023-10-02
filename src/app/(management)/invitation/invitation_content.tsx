@@ -14,9 +14,9 @@ export default function InvitationContent(): JSX.Element {
     <div className='h-full'>
       {createModalState.active && <CreateInvitaionModal onClose={createModalState.disable} />}
 
-      <div className='flex mb-2 items-end'>
+      <div className='flex p-4 rounded-lg items-center'>
         <h1 className='grow text-xl font-bold'>Undangan</h1>
-        <button onClick={createModalState.enable} type='button' className='form-button flex items-center gap-2'>
+        <button onClick={createModalState.enable} type='button' className='btn btn-accent'>
           <p>Buat</p>
           <BiSolidAddToQueue />
         </button>

@@ -18,7 +18,7 @@ export default function ManagementLayout(props: Props): JSX.Element {
         {sidebarState.active && <Sidebar itemOnClick={sidebarState.toggle} showed={sidebarState.active} />}
       </section>
       <section className="flex flex-row">
-        <Sidebar showed={true} />
+        <Sidebar isDesktop={true} showed={true} />
         <main className="grow w-full md:h-screen overflow-y-scroll p-4 pt-20 md:pt-4">
           {props.children}
         </main>

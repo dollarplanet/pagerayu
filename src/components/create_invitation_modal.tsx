@@ -4,10 +4,9 @@ import {createInvitation} from "@/helpers/firebase_setting";
 import {toast} from "react-toastify";
 import {toastOptions} from "@/components/toast_options";
 import FullScreenMessage from "@/components/full_screen_message/full_screen_message";
-import InputAutoComplete from "@/components/input_autocomplete/input_autocomplete";
 import {useEffect, useState} from "react";
 import {getOptions} from "@/repositories/template_repo";
-import {SuccessData} from "@/models/common_model";
+import {SuccessData, Option} from "@/models/common_model";
 import {isInvitationExist} from "@/repositories/invitation_repo";
 
 type Props = {
@@ -17,19 +16,15 @@ type Props = {
 export default function CreateInvitaionModal(props: Props): JSX.Element {
   const {register, handleSubmit, formState: {isSubmitting}} = useForm();
   const [loading, setLoading] = useState(true);
-  const [themeOptions, setThemeOptions] = useState([] as any);
+  const [themeOptions, setThemeOptions] = useState([] as Option<string>[]);
   const [theme, setTheme] = useState(undefined as any);
 
   async function onSubmit(data: any): Promise<void> {
     const toastId = toast.loading("Membuat undangan");
     try {
-      if (!data.customerName) {
-        throw new Error("Nama pemesan harus diisi.");
-      } else {
-        if (!(/^[a-zA-Z]+(([',. -][a-zA-Z ])?[a-zA-Z]*)*$/).test(data.customerName)) {
-          throw new Error("Nama pemesan tidak valid.");
-        }
-      }
+      data.url = data.url.trim();
+      data.namaPria = data.namaPria.trim();
+      data.namaWanita = data.namaWanita.trim();
 
       if (!data.url) {
         throw new Error("URL harus diisi.");
@@ -45,8 +40,20 @@ export default function CreateInvitaionModal(props: Props): JSX.Element {
         throw new Error("Harap pilih paket.");
       }
 
-      if (!data.resepsionDate) {
-        throw new Error("Harap isi tanggal resepsi.");
+      if (!data.namaPria) {
+        throw new Error("Nama Pria harus diisi.");
+      } else {
+        if (!(/^[a-zA-Z]+(([',. -][a-zA-Z ])?[a-zA-Z]*)*$/).test(data.namaPria)) {
+          throw new Error("Nama Pria tidak valid.");
+        }
+      }
+
+      if (!data.namaWanita) {
+        throw new Error("Nama Wanita harus diisi.");
+      } else {
+        if (!(/^[a-zA-Z]+(([',. -][a-zA-Z ])?[a-zA-Z]*)*$/).test(data.namaPria)) {
+          throw new Error("Nama Wanita tidak valid.");
+        }
       }
 
       const exist = await isInvitationExist(data.url);
@@ -54,8 +61,7 @@ export default function CreateInvitaionModal(props: Props): JSX.Element {
 
       const create = await createInvitation({
         ...data,
-        resepsionDate: new Date(data.resepsionDate).toISOString(),
-        theme: theme.value,
+        theme: theme,
       });
 
       toast.update(toastId, {
@@ -78,9 +84,10 @@ export default function CreateInvitaionModal(props: Props): JSX.Element {
   useEffect(function() {
     async function fetchThemeOptions(): Promise<void> {
       setLoading(true);
-      const res = await getOptions("theme");
+      const res = await getOptions<string>("theme");
       if (res instanceof SuccessData) {
-        setThemeOptions(Object.values(res));
+        console.log(res);
+        setThemeOptions(res.value);
         setLoading(false);
       } else {
         toast.error(res.value, toastOptions);
@@ -117,8 +124,8 @@ export default function CreateInvitaionModal(props: Props): JSX.Element {
   }
 
   return (
-    <div className="w-screen h-screen absolute top-0 bottom-0 right-0 left-0 flex justify-center items-center">
-      {!loading && <div className="bg-white max-w-md rounded-md z-50 m-2">
+    <div className="w-screen h-[100dvh] p-2 absolute top-0 bottom-0 right-0 left-0 flex justify-center items-center">
+      {!loading && <div className="realtive card h-full border overflow-scroll bg-white shadow-xl max-w-md z-50">
         <div className="flex justify-between p-2">
           <h1 className="font-semibold">Buat Undangan</h1>
           <button onClick={props.onClose}>
@@ -136,7 +143,13 @@ export default function CreateInvitaionModal(props: Props): JSX.Element {
               <h1 className="font-semibold">Tema</h1>
               <p className="text-xs text-gray-400">Tema bisa diganti setelah dibuat.</p>
             </div>
-            <InputAutoComplete<string> options={themeOptions} onSelect={setTheme} />
+            <select className="select select-bordered" onChange={(value) => setTheme(themeOptions[value.target.selectedIndex].value)}>
+              {themeOptions.map((option, index) => {
+                return (
+                  <option key={index}>{option.name}</option>
+                );
+              })}
+            </select>
           </div>
 
           <div className="flex flex-col gap-1">
@@ -158,7 +171,7 @@ export default function CreateInvitaionModal(props: Props): JSX.Element {
             <input className="input-form" {...register("resepsionDate")} type="datetime-local" />
           </div> */}
 
-          <button disabled={isSubmitting} type="submit" className="form-button">
+          <button disabled={isSubmitting} type="submit" className="btn btn-accent">
             {isSubmitting ? "Loading..." : "Buat"}
           </button>
 
@@ -167,7 +180,7 @@ export default function CreateInvitaionModal(props: Props): JSX.Element {
 
       {loading && <FullScreenMessage messageType="loading" className="z-50">Mengambil data</FullScreenMessage>}
 
-      <div onClick={props.onClose} className=" w-screen h-screen top-0 bottom-0 right-0 left-0 fixed z-40 bg-black/80 flex justify-center items-center px-2" />
+      <div onClick={props.onClose} className="glass w-screen h-screen top-0 bottom-0 right-0 left-0 fixed z-40 bg-white/10 flex justify-center items-center px-2" />
     </div>
   );
 }
