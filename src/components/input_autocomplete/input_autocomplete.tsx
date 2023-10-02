@@ -16,7 +16,7 @@ export default function InputAutoComplete<T>(props: Props<T>) {
       props.options :
       props.options.filter(function(value) {
         return (value
-          .title
+          .name
           .toLowerCase()
           .replace(/\s+/g, "")
           .includes(query.toLowerCase().replace(/\s+/g, "")));
@@ -32,7 +32,7 @@ export default function InputAutoComplete<T>(props: Props<T>) {
           className="input-form"
           autoComplete="off"
           displayValue={function(opt: Option<string>) {
-            return opt.title;
+            return opt.name;
           }}
           onChange={function(event) {
             return setQuery(event.target.value);
@@ -62,7 +62,7 @@ export default function InputAutoComplete<T>(props: Props<T>) {
                           className={`block truncate ${selected ? "font-medium" : "font-normal"
                           }`}
                         >
-                          {opt2.title}
+                          {opt2.name}
                         </span>
                       </>
                     ));

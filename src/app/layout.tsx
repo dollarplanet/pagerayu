@@ -16,7 +16,7 @@ type Props = {
 
 export default function RootLayout(props: Props) {
   return (
-    <html lang="en" className="text-slate-700">
+    <html data-theme="emerald" lang="en" className="text-base-content">
       <body className={inter.className}>
         {props.children}
         <ToastContainer />

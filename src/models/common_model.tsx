@@ -54,7 +54,7 @@ export interface ValueCommonData<T> extends CommonData {
 }
 
 export interface Option<T> {
-  title: string,
+  name: string,
   value: T,
 }
 
