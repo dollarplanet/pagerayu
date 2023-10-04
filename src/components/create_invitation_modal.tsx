@@ -86,7 +86,6 @@ export default function CreateInvitaionModal(props: Props): JSX.Element {
       setLoading(true);
       const res = await getOptions<string>("theme");
       if (res instanceof SuccessData) {
-        console.log(res);
         setThemeOptions(res.value);
         setLoading(false);
       } else {
@@ -171,7 +170,7 @@ export default function CreateInvitaionModal(props: Props): JSX.Element {
             <input className="input-form" {...register("resepsionDate")} type="datetime-local" />
           </div> */}
 
-          <button disabled={isSubmitting} type="submit" className="btn btn-accent">
+          <button disabled={isSubmitting} type="submit" className="btn btn-primary">
             {isSubmitting ? "Loading..." : "Buat"}
           </button>
 

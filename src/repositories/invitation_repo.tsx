@@ -7,6 +7,7 @@ import {firestore} from "@/helpers/firebase_setting";
 import {Greeting} from "@/models/greeting";
 import {PublicData} from "@/models/public_data";
 import {notFound} from "next/navigation";
+import {PrivateData} from "@/models/private_data";
 
 /**Mendapatkan data invitation realtime berdasarkan seller.*/
 export function useSellerInvitationSnap(): QueryDocumentSnapshot<DocumentData, DocumentData>[] | undefined {
@@ -18,7 +19,8 @@ export function useSellerInvitationSnap(): QueryDocumentSnapshot<DocumentData, D
     const unsub = onSnapshot(
       query(
         collection(firestore, "invitations"),
-        where("owner", "==", user.uid)), function(res) {
+        where("seller", "==", user.uid)), function(res) {
+          console.log(res.docs);
           setData(res.docs);
           return;
         });
@@ -63,7 +65,7 @@ export function usePublicInvitationDocument(id: string): PublicData | undefined 
 
   async function getData() {
     try {
-      const snap = await getDoc(doc(firestore, "invitations", id, "public/data"));
+      const snap = await getDoc(doc(firestore, "invitations", id, "public", "data"));
       if (!snap.exists()) {
         notFound();
       }
@@ -75,6 +77,50 @@ export function usePublicInvitationDocument(id: string): PublicData | undefined 
 
   useEffect(function() {
     getData();
+  }, []);
+
+  return data;
+}
+
+/**Mendapatkan data public invitation.*/
+export function usePrivateInvitationDocument(id: string): PrivateData | undefined {
+  const [data, setData] = useState(undefined as PrivateData | undefined);
+
+  async function getData() {
+    try {
+      const snap = await getDoc(doc(firestore, "invitations", id));
+      if (!snap.exists()) {
+        notFound();
+      }
+      setData(snap.data() as PrivateData);
+    } catch {
+      throw new Error();
+    }
+  }
+
+  useEffect(function() {
+    getData();
+  }, []);
+
+  return data;
+}
+
+/**Mendapatkan data public invitation realtime berdasarkan.*/
+export function usePublicInvitationSnap(id: string): DocumentData | undefined {
+  const [data, setData] = useState(undefined as DocumentData | undefined);
+
+  useEffect(function() {
+    const unsub = onSnapshot(
+      doc(firestore, "invitations", id, "public", "data"),
+      (res) => {
+        setData(res.data());
+        return;
+      },
+    );
+
+    return function() {
+      unsub();
+    };
   }, []);
 
   return data;
