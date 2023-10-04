@@ -37,7 +37,7 @@ export default function Sidebar({itemOnClick, useClaims = useClaimsDI, showed, i
 
   return (
     <div className={isDesktop ? "hidden md:block" : ""} style={{visibility: showed ? "visible" : "hidden"}}>
-      <div className="bg-neutral h-[100dvh] p-4 w-80 text-neutral-content">
+      <div className="bg-neutral z-50 glass h-[100dvh] p-4 w-80 text-neutral-content">
         {content}
       </div>
     </div>
