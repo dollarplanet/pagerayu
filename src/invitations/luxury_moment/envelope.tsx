@@ -1,5 +1,5 @@
 import {pulseProp} from "@/components/animation_props";
-import AudioCaution from "@/components/audio_caution/audio_caution";
+import AudioCaution from "@/components/audio_caution";
 import {Bride} from "@/models/bride";
 import {motion} from "framer-motion";
 import {Pacifico} from "next/font/google";

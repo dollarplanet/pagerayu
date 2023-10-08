@@ -1,7 +1,7 @@
 "use client";
 
 import {useClaims} from "@/auths/claims_hook";
-import FullScreenMessage from "@/components/full_screen_message/full_screen_message";
+import FullScreenMessage from "@/components/full_screen_message";
 import dynamic from "next/dynamic";
 
 const OwnerContentComponent = dynamic(function() {

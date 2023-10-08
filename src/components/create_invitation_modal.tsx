@@ -3,7 +3,7 @@ import {BiCaretDown} from "react-icons/bi";
 import {createInvitation} from "@/helpers/firebase_setting";
 import {toast} from "react-toastify";
 import {toastOptions} from "@/components/toast_options";
-import FullScreenMessage from "@/components/full_screen_message/full_screen_message";
+import FullScreenMessage from "@/components/full_screen_message";
 import {useEffect, useState} from "react";
 import {getOptions} from "@/repositories/template_repo";
 import {SuccessData, Option} from "@/models/common_model";

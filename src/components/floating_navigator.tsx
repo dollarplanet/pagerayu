@@ -1,5 +1,5 @@
 import {BiSolidBookReader, BiSolidCalendarStar, BiSolidChat, BiSolidGift, BiSolidHeartCircle} from "react-icons/bi";
-import NavigatorIcon from "@/components/floating_navigator/navigator_icon";
+import NavigatorIcon from "@/components/navigator_icon";
 
 type Props = {
   bg: string,

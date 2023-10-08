@@ -4,7 +4,7 @@ import {useForm} from "react-hook-form";
 import {toast} from "react-toastify";
 import {toastOptions} from "@/components/toast_options";
 import {swipeUpProp} from "@/components/animation_props";
-import InputErrorMessage from "@/components/input_error_message/input_error_message";
+import InputErrorMessage from "@/components/input_error_message";
 import {GreetingCardContract} from "@/models/greeting_card_contract";
 import {notEmpty} from "@/helpers/validators";
 

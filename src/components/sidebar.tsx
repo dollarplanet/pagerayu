@@ -1,5 +1,5 @@
 import {UseClaimsType, useClaims as useClaimsDI} from "@/auths/claims_hook";
-import SidebarItem from "@/components/sidebar_item/sidebar_item";
+import SidebarItem from "@/components/sidebar_item";
 import {BiBookBookmark, BiBadgeCheck, BiGame} from "react-icons/bi";
 
 type Props = {

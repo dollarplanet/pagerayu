@@ -1,6 +1,6 @@
 import {addAdminRole, deleteAdminRole} from "@/helpers/firebase_setting";
 import {toastOptions} from "@/components/toast_options";
-import SingleTextInputForm from "@/components/single_text_input_form/single_text_input_form";
+import SingleTextInputForm from "@/components/single_text_input_form";
 import {setTemplate} from "@/repositories/template_repo";
 import {CommonError} from "@/models/common_model";
 import {notEmpty, templateName, validEmail} from "@/helpers/validators";
