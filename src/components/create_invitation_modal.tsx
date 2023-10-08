@@ -17,7 +17,7 @@ export default function CreateInvitaionModal(props: Props): JSX.Element {
   const {register, handleSubmit, formState: {isSubmitting}} = useForm();
   const [loading, setLoading] = useState(true);
   const [themeOptions, setThemeOptions] = useState([] as Option<string>[]);
-  const [theme, setTheme] = useState(undefined as any);
+  const [theme, setTheme] = useState(undefined as undefined | Option<string>);
 
   async function onSubmit(data: any): Promise<void> {
     const toastId = toast.loading("Membuat undangan");
@@ -61,7 +61,8 @@ export default function CreateInvitaionModal(props: Props): JSX.Element {
 
       const create = await createInvitation({
         ...data,
-        theme: theme,
+        theme: theme.value,
+        themeName: theme.name,
       });
 
       toast.update(toastId, {
@@ -106,7 +107,7 @@ export default function CreateInvitaionModal(props: Props): JSX.Element {
         </div>
         <div className="flex flex-col gap-2 items-start">
           <div className="w-full max-w-md">
-            <input className="input-form" placeholder={props.placeholder} {...props.register} />
+            <input type="text" placeholder={props.placeholder} {...props.register} />
           </div>
         </div>
       </div>
@@ -116,7 +117,7 @@ export default function CreateInvitaionModal(props: Props): JSX.Element {
   function RadioItem(props: any): JSX.Element {
     return (
       <label className="flex justify-start items-center gap-2">
-        <input {...props.register} type="radio" value={props.value} className="input-form w-4" />
+        <input {...props.register} type="radio" value={props.value} className="w-4" />
         <span>{props.children}</span>
       </label>
     );
@@ -142,7 +143,7 @@ export default function CreateInvitaionModal(props: Props): JSX.Element {
               <h1 className="font-semibold">Tema</h1>
               <p className="text-xs text-gray-400">Tema bisa diganti setelah dibuat.</p>
             </div>
-            <select className="select select-bordered" onChange={(value) => setTheme(themeOptions[value.target.selectedIndex].value)}>
+            <select className="select select-bordered" onChange={(value) => setTheme(themeOptions[value.target.selectedIndex])}>
               {themeOptions.map((option, index) => {
                 return (
                   <option key={index}>{option.name}</option>

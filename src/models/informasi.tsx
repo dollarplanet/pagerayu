@@ -1,4 +1,3 @@
-import {FormType, FormsCommonData, ValueCommonData} from "@/models/common_model";
 import {Timestamp} from "firebase/firestore";
 import {ObjectBase} from "@/models/object_base";
 
@@ -11,48 +10,14 @@ class GPSLoc extends ObjectBase {
   }
 }
 
-class InformasiForms extends ObjectBase {
+export class Informasi extends ObjectBase {
   constructor(
-    public gpsResepsi: ValueCommonData<GPSLoc> | undefined = {
-      value: new GPSLoc().object(),
-      type: "LOCATION",
-      title: "Lokasi Resepsi",
-    },
-    public gpsAkad: ValueCommonData<GPSLoc> | undefined = {
-      title: "Lokasi Akad",
-      value: new GPSLoc().object(),
-      type: "LOCATION",
-    },
-    public alamatAkad: ValueCommonData<string> | undefined = {
-      title: "Alamat Akad Nikah",
-      value: "Masjid Raya Bekasi",
-      type: "TEXTAREA",
-    },
-    public tanggalResepsi: ValueCommonData<Timestamp> | undefined = {
-      title: "Tanggal Resepsi",
-      type: "DATETIME",
-      value: Timestamp.fromMillis(Date.now()),
-    },
-    public tanggalAkad: ValueCommonData<Timestamp> | undefined = {
-      type: "DATETIME",
-      title: "Tanggal Akad Nikah",
-      value: Timestamp.fromMillis(Date.now()),
-    },
-    public alamatResepsi: ValueCommonData<string> | undefined = {
-      title: "Alamat Resepsi",
-      value: "Kediaman mempelai wanita,",
-      type: "TEXTAREA",
-    },
-  ) {
-    super();
-  }
-}
-
-export class Informasi extends ObjectBase implements FormsCommonData<InformasiForms> {
-  constructor(
-    public title: string = "Informasi",
-    public type: FormType = "GROUP",
-    public forms: InformasiForms = new InformasiForms().object(),
+    public gpsResepsi: GPSLoc | undefined = new GPSLoc().object(),
+    public gpsAkad: GPSLoc | undefined = new GPSLoc().object(),
+    public alamatAkad: string | undefined = "Masjid Raya Bekasi",
+    public tanggalResepsi: Timestamp = Timestamp.fromMillis(Date.now()),
+    public tanggalAkad: Timestamp = Timestamp.fromMillis(Date.now()),
+    public alamatResepsi: string | undefined = "Kediaman mempelai wanita",
   ) {
     super();
   }

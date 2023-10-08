@@ -20,11 +20,11 @@ export default function StoryBox({storyData, useStoryData = useStoryDataDI}: Pro
       }} className="w-full">
         <div className="w-full flex items-center">
           <div className="w-20 h-20 my-2 ml-2 min-w-max overflow-clip rounded-[50%] outline-2 outline-dashed outline-offset-2 outline-gray-500">
-            <Image width={300} height={300} alt="image" className="object-cover h-20 w-20" src={storyData.forms?.foto?.value ?? ""} />
+            <Image width={300} height={300} alt="image" className="object-cover h-20 w-20" src={storyData.foto ?? ""} />
           </div>
           <div className="grow ml-4">
-            <p className="font-bold text-xl">{storyData.forms?.judul?.value}</p>
-            <p className="text-gray-500 overflow-clip text-ellipsis line-clamp-1">{storyData.forms?.deskripsi?.value}</p>
+            <p className="font-bold text-xl">{storyData.judul}</p>
+            <p className="text-gray-500 overflow-clip text-ellipsis line-clamp-1">{storyData.deskripsi}</p>
           </div>
         </div>
       </div>

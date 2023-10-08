@@ -69,14 +69,13 @@ export default function SigninPage() {
           <form onSubmit={handleSubmit(onSubmit)} className="flex flex-col gap-4 items-center justify-stretch w-full">
             <div className="w-full">
               <input
-                className="input-form"
+                type="text"
                 placeholder="email"
                 {...register("email", {validate: emailValidation})} />
               <InputErrorMessage className="text-red-500">{errors?.email?.message as ReactNode}</InputErrorMessage>
             </div>
             <div className="w-full">
               <input
-                className="input-form"
                 placeholder="password"
                 type="password"
                 {...register("password", {validate: notEmpty})} />
