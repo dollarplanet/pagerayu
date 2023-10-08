@@ -1,4 +1,3 @@
-import {ArrayFormCommonData, FormType, ValueCommonData} from "@/models/common_model";
 import {ObjectBase} from "@/models/object_base";
 
 class Payment extends ObjectBase {
@@ -12,31 +11,16 @@ class Payment extends ObjectBase {
 
 export class Gift extends ObjectBase {
   constructor(
-    public atasNama: ValueCommonData<string> | undefined = {
-      title: "Atas Nama",
-      type: "TEXT",
-      value: "Pemilik Rekening",
-    },
-    public nomor: ValueCommonData<string> | undefined = {
-      title: "Nomor Rekening",
-      type: "TEXT",
-      value: "3635464536",
-    },
-    public pembayaran: ValueCommonData<Payment> | undefined = {
-      title: "Nomor Rekening",
-      type: "TEXT",
-      value: new Payment().object(),
-    },
+    public atasNama: string = "Pemilik Rekening",
+    public nomor: string = "3635464536",
+    public pembayaran: Payment = new Payment().object(),
   ) {
     super();
   }
 }
 
-export class Gifts extends ObjectBase implements ArrayFormCommonData<Gift> {
+export class Gifts extends ObjectBase {
   constructor(
-    public title: string = "Kado Online",
-    public type: FormType = "ARRAY",
-    public forms: Gift = new Gift().object(),
     public value: Gift[] = [
       new Gift().object(),
     ],

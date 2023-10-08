@@ -33,13 +33,13 @@ export function BrideSection(props: BridgeSectionProps & React.ComponentProps<Fo
             <Image width={200} height={200} alt="image" className="w-60 h-60 m-auto left-0 right-0" src={props.frame ?? ""} />
           </motion.div>
           <div className="absolute w-44 h-44 m-auto left-0 right-0 top-8 overflow-clip rounded-[50%] box-border">
-            <Image width={200} height={200} alt="image" className="relative object-cover h-full" src={props.data.forms?.foto?.value ?? ""} />
+            <Image width={200} height={200} alt="image" className="relative object-cover h-full" src={props.data.foto ?? ""} />
           </div>
         </div>
         <p className={`${berkshireSwash.className} text-4xl`}>{props.name}</p>
         <p className="font-bold blur-[0.5px] text-amber-600">{props.isMan ? "Putra dari" : "Putri dari"}</p>
-        <p className={`${loraBoldItalic.className} text-lg`}>{props.data.forms?.ayah?.value} &</p>
-        <p className={`${loraBoldItalic.className} text-lg`}>{props.data.forms?.ibu?.value}</p>
+        <p className={`${loraBoldItalic.className} text-lg`}>{props.data.ayah} &</p>
+        <p className={`${loraBoldItalic.className} text-lg`}>{props.data.ibu}</p>
       </div>
     </motion.div>
   );

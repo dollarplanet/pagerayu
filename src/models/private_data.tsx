@@ -7,4 +7,7 @@ export type PrivateData = {
   level: number,
   theme: string,
   paid: boolean,
+  namaPria: string,
+  namaWanita: string,
+  themeName: string,
 };

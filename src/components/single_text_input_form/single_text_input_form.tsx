@@ -30,13 +30,13 @@ export default function SingleTextInputForm(props: Props) {
       })} className="flex flex-col gap-2 md:gap-4 md:flex-row items-start">
         <div className="w-full max-w-md">
           <input
-            className="input-form"
+            type="text"
             placeholder={props.placeholder}
             {...register(props.dataLabel, {validate: props.validator})} />
           {errors[props.dataLabel]?.message && <InputErrorMessage>{errors[props.dataLabel]?.message}</InputErrorMessage>}
           {props.successMessage && <InputSuccessMessage>{props.successMessage}</InputSuccessMessage>}
         </div>
-        <button disabled={isSubmitting} type="submit" className="form-button">
+        <button disabled={isSubmitting} type="submit" className="btn btn-primary">
           {isSubmitting ? "Loading..." : props.buttonLabel}
         </button>
       </form>

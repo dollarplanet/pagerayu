@@ -53,12 +53,12 @@ export default function(props: Props) {
       <Envelope opened={opened} onClick={function() {
         play();
         open();
-      }} brides={brides} title={props.data.kalimat?.forms?.judulAmplop?.value} cover={props.data.foto.forms?.fotoSampul?.value} />
+      }} brides={brides} title={props.data.kalimat?.judulAmplop} cover={props.data.foto.fotoSampul} />
 
       <div className="flex w-full h-full justify-end">
         {/* BIG COVER */}
         <div className="relative grow hidden md:block overflow-clip">
-          <Image width={500} height={500} alt="image" className="absolute h-full w-full object-cover" src={props.data.foto.forms?.fotoSampul?.value ?? ""} />
+          <Image width={500} height={500} alt="image" className="absolute h-full w-full object-cover" src={props.data.foto.fotoSampul ?? ""} />
         </div>
 
         {/* BODY */}
@@ -69,15 +69,15 @@ export default function(props: Props) {
           <div className={`relative ${opened ? "overflow-y-scroll" : "overflow-y-clip"} w-full overflow-x-clip h-full z-10 shadow-lg shadow-black`} onScroll={handleScroll}>
             <div className={`${opened ? "overflow-y-scroll" : "overflow-y-clip"} w-full flex flex-col items-center bg-opacity-10`} style={{backgroundImage: `url('${props.data.assetTemplate.bg}')`}}>
               {/* FOTO UTAMA */}
-              <Image width={200} height={200} alt="image" className="w-full" src={props.data.foto.forms?.fotoSampul?.value ?? ""} />
+              <Image width={200} height={200} alt="image" className="w-full" src={props.data.foto.fotoSampul ?? ""} />
               {/* PEMBUKA */}
               <QuoteBox clockwise={false}>
-                {props.data.kalimat.forms?.kalimatPembuka?.value}
+                {props.data.kalimat.kalimatPembuka}
               </QuoteBox>
 
-              <MusicPlayer url={props.data.foto.forms?.music?.value} />
+              <MusicPlayer url={props.data.foto.music} />
 
-              <motion.p {...swipeLeftProp} className={`${pacifico.className} text-center mt-16 text-xl`}>{props.data.kalimat.forms?.judulAtas?.value}</motion.p>
+              <motion.p {...swipeLeftProp} className={`${pacifico.className} text-center mt-16 text-xl`}>{props.data.kalimat.judulAtas}</motion.p>
               <div id="section-1" className="relative w-full pt-8 pb-24">
                 {/* PENGANTIN PRIA */}
                 <BrideSection
@@ -97,46 +97,46 @@ export default function(props: Props) {
               </div>
               {/* QUOTE */}
               <QuoteBox decor={props.data.assetTemplate.decor_1} clockwise={true}>
-                {props.data.kalimat.forms?.quote?.value}
+                {props.data.kalimat.quote}
               </QuoteBox>
               {/* STORY */}
               <div id="section-2" className="relative flex flex-col justify-start px-4 -mt-10 mb-12 w-full pt-20 bg-cover">
-                <SectionTitle onViewportEnter={handler2} className="mb-4">{props.data.kalimat.forms?.judulStory?.value}</SectionTitle>
+                <SectionTitle onViewportEnter={handler2} className="mb-4">{props.data.kalimat.judulStory}</SectionTitle>
                 {props.data.kisah.value?.map(function(storyData: any, index: number) {
                   return <StoryBox key={index} storyData={storyData} />;
                 })}
               </div>
               {/* GALLERY */}
-              <Gallery photos={props.data.foto.forms?.galeri?.value} />
+              <Gallery photos={props.data.foto.galeri} />
               {/* YOUTUBE */}
-              <YoutubePlayer url={props.data.foto.forms?.youtube?.value} />
+              <YoutubePlayer url={props.data.foto.youtube} />
               {/* SAVE THE DATE */}
               <div id="section-3" className="relative w-full bg-emerald-300 pt-16 pb-20">
                 <div className="relative w-full flex flex-col items-stretch">
                   <SectionTitle onViewportEnter={handler3} className="mb-8">Save The Date</SectionTitle>
-                  <CountDown className="text-3xl font-bold w-full text-center mb-1" dateStamp={props.data.informasi.forms?.tanggalResepsi?.value?.toMillis()} />
+                  <CountDown className="text-3xl font-bold w-full text-center mb-1" dateStamp={props.data.informasi.tanggalResepsi?.toMillis()} />
                   <Divider image={props.data.assetTemplate.divider} />
                   {/* RESEPSI */}
                   <AddressBox
                     decor={props.data.assetTemplate.decor_2}
-                    title={props.data.kalimat.forms?.judulResepsi?.value}
-                    date={props.data.informasi.forms?.tanggalResepsi?.value}
-                    address={props.data.informasi.forms?.alamatResepsi?.value} />
+                    title={props.data.kalimat.judulResepsi}
+                    date={props.data.informasi.tanggalResepsi}
+                    address={props.data.informasi.alamatResepsi} />
                   {/* AKAD */}
                   <AddressBox
                     decor={props.data.assetTemplate.decor_2}
-                    title={props.data.kalimat.forms?.judulAkad?.value}
-                    date={props.data.informasi.forms?.tanggalAkad?.value}
-                    address={props.data.informasi.forms?.alamatAkad?.value} />
+                    title={props.data.kalimat.judulAkad}
+                    date={props.data.informasi.tanggalAkad}
+                    address={props.data.informasi.alamatAkad} />
                 </div>
               </div>
               {/* PENUTUP */}
               <QuoteBox decor={props.data.assetTemplate.decor_1} clockwise={false}>
-                {props.data.kalimat.forms?.kalimatPenutup?.value}
+                {props.data.kalimat.kalimatPenutup}
               </QuoteBox>
               {/* KADO ONLINE */}
               <div id="section-4" className="relative -mt-10 mb-16 w-full pt-28 pb-10">
-                <SectionTitle onViewportEnter={handler4} className="mb-8">{props.data.kalimat.forms?.judulHadiah?.value}</SectionTitle>
+                <SectionTitle onViewportEnter={handler4} className="mb-8">{props.data.kalimat.judulHadiah}</SectionTitle>
                 <div className="flex flex-col gap-2 px-4">
                   {props.data.gifts.value?.map(function(giftData: any, index: number) {
                     return <GiftBox key={index} data={giftData} />;
@@ -145,12 +145,12 @@ export default function(props: Props) {
               </div>
               {/* UCAPAN KADO */}
               <QuoteBox decor={props.data.assetTemplate.decor_1} clockwise={true}>
-                {props.data.kalimat.forms?.kalimatHadiah?.value}
+                {props.data.kalimat.kalimatHadiah}
               </QuoteBox>
               {/* KOMENTAR PUBLIK */}
               <div id="section-5" className="relative w-full py-12 flex flex-col gap-8">
-                <SectionTitle onViewportEnter={handler5}>{props.data.kalimat.forms?.judulKartu?.value}</SectionTitle>
-                <GreetingInput decorator={props.data.assetTemplate.decor_2} Wrapper={CardWrapper} id={props.id} message={props.data.kalimat.forms?.peringatanUcapan?.value} />
+                <SectionTitle onViewportEnter={handler5}>{props.data.kalimat.judulKartu}</SectionTitle>
+                <GreetingInput decorator={props.data.assetTemplate.decor_2} Wrapper={CardWrapper} id={props.id} message={props.data.kalimat.peringatanUcapan} />
                 <GreetingList decorator={props.data.assetTemplate.decor_2} Wrapper={CardWrapper} id={props.id} />
               </div>
               <Divider image={props.data.assetTemplate.divider} />

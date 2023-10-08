@@ -13,7 +13,8 @@ type Story = typeof meta;
 export const Paid: Story = {
   args: {
     data: {
-      customerName: "Budi Hartono",
+      namaPria: "Budi Hartono",
+      namaWanita: "Putri Hartono",
       expiredDate: Timestamp.now(),
       paid: true,
     },
@@ -24,7 +25,8 @@ export const Paid: Story = {
 export const PaidDesktop: Story = {
   args: {
     data: {
-      customerName: "Budi Hartono",
+      namaPria: "Budi Hartono",
+      namaWanita: "Putri Hartono",
       expiredDate: Timestamp.now(),
       paid: true,
     },
