@@ -1,7 +1,7 @@
 "use client";
 
 import {useClaims} from "@/auths/claims_hook";
-import FullScreenMessage from "@/components/full_screen_message/full_screen_message";
+import FullScreenMessage from "@/components/full_screen_message";
 import {EditContent} from "@/app/(management)/edit/[id]/edit_content";
 
 type Props = {

@@ -1,7 +1,7 @@
 "use client";
 
-import Sidebar from "@/components/sidebar/sidebar";
-import HeaderBar from "@/components/header_bar/header_bar";
+import Sidebar from "@/components/sidebar";
+import HeaderBar from "@/components/header_bar";
 import {useToggle} from "@/helpers/toggle_hook";
 
 type Props = {

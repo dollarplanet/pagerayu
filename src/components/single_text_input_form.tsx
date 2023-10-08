@@ -1,7 +1,7 @@
 import {useForm} from "react-hook-form";
-import InputSuccessMessage from "@/components/input_success_message/input_success_message";
+import InputSuccessMessage from "@/components/input_success_message";
 
-import InputErrorMessage from "@/components/input_error_message/input_error_message";
+import InputErrorMessage from "@/components/input_error_message";
 
 type Props = {
   onSubmit: (data: any) => Promise<void>,

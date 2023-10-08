@@ -1,6 +1,6 @@
 import {addSellerRole, deleteSellerRole} from "@/helpers/firebase_setting";
 import {toastOptions} from "@/components/toast_options";
-import SingleTextInputForm from "@/components/single_text_input_form/single_text_input_form";
+import SingleTextInputForm from "@/components/single_text_input_form";
 import {notEmpty, validEmail} from "@/helpers/validators";
 
 export default async function AdminContent(): Promise<JSX.Element> {

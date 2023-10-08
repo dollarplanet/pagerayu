@@ -1,7 +1,7 @@
 "use client";
 
 import {useUser} from "@/auths/auth_hook";
-import FullScreenMessage from "@/components/full_screen_message/full_screen_message";
+import FullScreenMessage from "@/components/full_screen_message";
 import {usePublicInvitationSnap} from "@/repositories/invitation_repo";
 import {BiCloudUpload, BiCog} from "react-icons/bi";
 
