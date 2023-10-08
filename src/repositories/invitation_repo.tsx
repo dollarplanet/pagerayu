@@ -106,14 +106,14 @@ export function usePrivateInvitationDocument(id: string): PrivateData | undefine
 }
 
 /**Mendapatkan data public invitation realtime berdasarkan.*/
-export function usePublicInvitationSnap(id: string): DocumentData | undefined {
-  const [data, setData] = useState(undefined as DocumentData | undefined);
+export function usePublicInvitationSnap(id: string): PublicData | undefined {
+  const [data, setData] = useState(undefined as PublicData | undefined);
 
   useEffect(function() {
     const unsub = onSnapshot(
       doc(firestore, "invitations", id, "public", "data"),
       (res) => {
-        setData(res.data());
+        setData(res.data() as PublicData);
         return;
       },
     );

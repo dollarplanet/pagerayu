@@ -52,15 +52,15 @@ export function EditContent(props: Props) {
             <hr className="m-0 mb-4" />
             <div className="mb-4">
               <label className="label p-0 m-0">Nama Panggilan</label>
-              <input value={data?.pria.forms.panggilan?.value ?? ""} className="m-0 text-black font-bold" />
+              <input value={data?.pria.panggilan} className="m-0 text-black font-bold" />
             </div>
             <div className="mb-4">
               <label className="label p-0 m-0">Nama Ayah</label>
-              <input value={data?.pria.forms.ayah?.value ?? ""} className="m-0 text-black font-bold" />
+              <input value={data?.pria.ayah} className="m-0 text-black font-bold" />
             </div>
             <div className="mb-4">
               <label className="label p-0 m-0">Nama Ibu</label>
-              <input value={data?.pria.forms.ibu?.value ?? ""} className="m-0 text-black font-bold" />
+              <input value={data?.pria.ibu} className="m-0 text-black font-bold" />
             </div>
           </div>
         </div>
@@ -73,15 +73,15 @@ export function EditContent(props: Props) {
             <hr className="m-0 mb-4" />
             <div className="mb-4">
               <label className="label p-0 m-0">Nama Panggilan</label>
-              <input value={data?.wanita.forms.panggilan?.value ?? ""} className="m-0 text-black font-bold" />
+              <input value={data?.wanita.panggilan} className="m-0 text-black font-bold" />
             </div>
             <div className="mb-4">
               <label className="label p-0 m-0">Nama Ayah</label>
-              <input value={data?.pria.forms.ayah?.value ?? ""} className="m-0 text-black font-bold" />
+              <input value={data?.pria.ayah} className="m-0 text-black font-bold" />
             </div>
             <div className="mb-4">
               <label className="label p-0 m-0">Nama Ibu</label>
-              <input value={data?.pria.forms.ibu?.value ?? ""} className="m-0 text-black font-bold" />
+              <input value={data?.pria.ibu} className="m-0 text-black font-bold" />
             </div>
           </div>
         </div>
