@@ -25,7 +25,7 @@
 }
 
 input[type=text] {
-  @apply input input-bordered min-w-full;
+  @apply input input-bordered min-w-full font-bold;
 }
 
 input[type=password] {
