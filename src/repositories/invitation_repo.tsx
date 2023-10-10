@@ -2,7 +2,7 @@
 
 import {useEffect, useState} from "react";
 import {useUser} from "@/auths/auth_hook";
-import {collection, onSnapshot, query, where, QueryDocumentSnapshot, DocumentData, getDoc, doc, addDoc, Timestamp, getCountFromServer, documentId} from "firebase/firestore";
+import {collection, onSnapshot, query, where, QueryDocumentSnapshot, DocumentData, getDoc, doc, addDoc, Timestamp, getCountFromServer, documentId, orderBy} from "firebase/firestore";
 import {firestore} from "@/helpers/firebase_setting";
 import {Greeting} from "@/models/greeting";
 import {PublicData} from "@/models/public_data";
@@ -19,11 +19,14 @@ export function useSellerInvitationSnap(): QueryDocumentSnapshot<DocumentData, D
     const unsub = onSnapshot(
       query(
         collection(firestore, "invitations"),
-        where("seller", "==", user.uid)), function(res) {
-          console.log(res.docs);
-          setData(res.docs);
-          return;
-        });
+        where("seller", "==", user.uid),
+        orderBy("paid", "asc"),
+        orderBy("createdDate", "desc"),
+      ), (res) => {
+        setData(res.docs);
+        return;
+      },
+    );
 
     return function() {
       unsub();
