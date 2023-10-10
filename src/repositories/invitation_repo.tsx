@@ -2,7 +2,7 @@
 
 import {useEffect, useState} from "react";
 import {useUser} from "@/auths/auth_hook";
-import {collection, onSnapshot, query, where, QueryDocumentSnapshot, DocumentData, getDoc, doc, addDoc, Timestamp, getCountFromServer, documentId, orderBy} from "firebase/firestore";
+import {collection, onSnapshot, query, where, QueryDocumentSnapshot, DocumentData, getDoc, doc, addDoc, Timestamp, getCountFromServer, documentId, orderBy, updateDoc} from "firebase/firestore";
 import {firestore} from "@/helpers/firebase_setting";
 import {Greeting} from "@/models/greeting";
 import {PublicData} from "@/models/public_data";
@@ -168,3 +168,14 @@ export async function addGreeting({id, data}: AddGreetingProps): Promise<boolean
   }
 }
 
+/**Update public data berdasarkan ID.*/
+export async function updatePublicInvitationData(id: string, data: any) {
+  try {
+    const dataRef = doc(firestore, "invitations", id, "public", "data");
+
+    await updateDoc(dataRef, data);
+    return true;
+  } catch {
+    return false;
+  }
+}
