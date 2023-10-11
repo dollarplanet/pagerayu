@@ -8,7 +8,7 @@ export const useClaims: UseClaimsType = function() {
   const [claims, setClaims] = useState(undefined as ParsedToken | undefined);
 
   useEffect(function() {
-    auth.onAuthStateChanged(function(user) {
+    const unsub = auth.onAuthStateChanged(function(user) {
       if (!user) return;
       getIdTokenResult(user).then(function(value) {
         setClaims(value.claims);
@@ -16,6 +16,10 @@ export const useClaims: UseClaimsType = function() {
         setClaims(undefined);
       });
     });
+
+    return () => {
+      unsub();
+    };
   }, []);
 
   return claims;
