@@ -6,9 +6,13 @@ export function useUser() {
   const [user, setUser] = useState(null as UserInfo | null);
 
   useEffect(function() {
-    auth.onAuthStateChanged(function(user) {
+    const unsub = auth.onAuthStateChanged(function(user) {
       setUser(user);
     });
+
+    return () => {
+      unsub();
+    };
   }, []);
 
   return user;
