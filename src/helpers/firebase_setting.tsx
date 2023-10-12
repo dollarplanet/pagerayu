@@ -1,6 +1,6 @@
 import {initializeApp} from "firebase/app";
 import {getAuth} from "firebase/auth";
-import {connectFunctionsEmulator, getFunctions, httpsCallable} from "firebase/functions";
+import {getFunctions, httpsCallable} from "firebase/functions";
 import {getFirestore} from "firebase/firestore";
 
 const firebaseConfig = {
@@ -18,7 +18,7 @@ export const auth = getAuth(app);
 export const firestore = getFirestore(app);
 
 const functions = getFunctions(app, "asia-southeast2");
-connectFunctionsEmulator(functions, "127.0.0.1", 5001);
+// connectFunctionsEmulator(functions, "127.0.0.1", 5001);
 
 export const addAdminRole = httpsCallable<any, any>(functions, "addAdmin");
 export const deleteAdminRole = httpsCallable<any, any>(functions, "deleteAdmin");
