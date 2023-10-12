@@ -1,7 +1,7 @@
 import {Timestamp} from "firebase/firestore";
 import {ObjectBase} from "@/models/object_base";
 
-class GPSLoc extends ObjectBase {
+export class GPSLoc extends ObjectBase {
   constructor(
     public latitude: number = 0,
     public longitude: number = 0,

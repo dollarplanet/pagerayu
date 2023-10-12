@@ -10,6 +10,7 @@ import {toast} from "react-toastify";
 import {toastOptions} from "@/components/toast_options";
 import Link from "next/link";
 import {ChangeEvent, useState} from "react";
+import {GPSLoc} from "@/models/informasi";
 
 type Props = {
   url: string,
@@ -31,10 +32,12 @@ export function EditContent(props: Props) {
 
   async function onSubmit(data: any) {
     const updateData = firestoreUpdateData(getDirtyValues(data, publicData));
+
     if (Object.keys(updateData).length === 0) {
       toast.success("Semua perubahan sudah disimpan", toastOptions);
       return;
     }
+
     const toastId = toast.loading("Menyimpan data");
     const success = await updatePublicInvitationData(props.url, updateData);
     toast.update(toastId, {
@@ -92,6 +95,42 @@ export function EditContent(props: Props) {
         <div className="collapse-content">
           <hr className="m-0 mb-4" />
           {collapsableProps.children}
+        </div>
+      </div>
+    );
+  }
+
+  type GPSInputProps = {
+    label: string,
+    name: string,
+    children?: GPSLoc,
+  };
+
+  function GPSInput(gpsInputProps: GPSInputProps): JSX.Element {
+    return (
+      <div className="mb-4">
+        <label className="label p-0 m-0">{gpsInputProps.label}</label>
+
+        <div className="join mb-2">
+          <div className="min-w-[120px] join-item text-center bg-neutral text-neutral-content px-4 flex items-center">
+            Latitude
+          </div>
+          <input
+            {...register(`${gpsInputProps.name}.latitude`, {valueAsNumber: true})}
+            className="join-item"
+            type="number"
+            defaultValue={gpsInputProps.children?.latitude} />
+        </div>
+
+        <div className="join">
+          <div className="min-w-[120px] join-item text-center bg-neutral text-neutral-content px-4 flex items-center">
+            Longitude
+          </div>
+          <input
+            {...register(`${gpsInputProps.name}.longitude`, {valueAsNumber: true})}
+            className="join-item"
+            type="number"
+            defaultValue={gpsInputProps.children?.longitude} />
         </div>
       </div>
     );
@@ -156,6 +195,8 @@ export function EditContent(props: Props) {
           >
             <TextInput label="Alamat Akad" name="informasi.alamatAkad">{publicData?.informasi.alamatAkad}</TextInput>
             <TextInput label="Alamat Resepsi" name="informasi.alamatResepsi">{publicData?.informasi.alamatResepsi}</TextInput>
+            <GPSInput label="GPS Akad" name="informasi.gpsAkad">{publicData?.informasi.gpsAkad}</GPSInput>
+            <GPSInput label="GPS Resepsi" name="informasi.gpsResepsi">{publicData?.informasi.gpsResepsi}</GPSInput>
           </Collapsable>
         </form>
       </div>
