@@ -22,7 +22,22 @@ export function getDirtyValues(values: any, initialObject: any) {
     (keyValue) => {
       const childKeys = Object.keys(data[keyValue]);
       const childChecks = childKeys.filter(
-        (childKey) => data[keyValue][childKey] != initialObject[keyValue][childKey],
+        (childKey) => {
+          if (typeof data[keyValue][childKey] === "object") {
+            const thirdKeys = Object.keys(data[keyValue][childKey]);
+            const thirdChecks = thirdKeys.filter(
+              (thirdKey) => data[keyValue][childKey][thirdKey] != initialObject[keyValue][childKey][thirdKey],
+            );
+
+            thirdKeys.forEach((key) => {
+              if (!thirdChecks.includes(key)) delete data[keyValue][childKey][key];
+            });
+
+            return thirdChecks.length > 0;
+          } else {
+            return data[keyValue][childKey] != initialObject[keyValue][childKey];
+          }
+        },
       );
 
       childKeys.forEach((key) => {
