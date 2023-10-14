@@ -111,8 +111,8 @@ export function EditContent(props: Props) {
       <div className="mb-4">
         <label className="label p-0 m-0">{gpsInputProps.label}</label>
 
-        <div className="join mb-2">
-          <div className="min-w-[120px] join-item text-center bg-neutral text-neutral-content px-4 flex items-center">
+        <div className="join join-vertical md:join-horizontal flex mb-2">
+          <div className="min-w-[110px] join-item text-center bg-neutral text-neutral-content px-4 flex items-center">
             Latitude
           </div>
           <input
@@ -122,8 +122,8 @@ export function EditContent(props: Props) {
             defaultValue={gpsInputProps.children?.latitude} />
         </div>
 
-        <div className="join">
-          <div className="min-w-[120px] join-item text-center bg-neutral text-neutral-content px-4 flex items-center">
+        <div className="join join-vertical md:join-horizontal flex">
+          <div className="min-w-[110px] join-item text-center bg-neutral text-neutral-content px-4 flex items-center">
             Longitude
           </div>
           <input
