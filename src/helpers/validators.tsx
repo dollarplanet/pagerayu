@@ -1,3 +1,5 @@
+import {Timestamp} from "firebase/firestore";
+
 export function notEmpty(value?: string) {
   if (value?.length == 0 || value == undefined) return "Kolom ini tidak boleh kosong";
 }
@@ -23,10 +25,16 @@ export function getDirtyValues(values: any, initialObject: any) {
       const childKeys = Object.keys(data[keyValue]);
       const childChecks = childKeys.filter(
         (childKey) => {
-          if (typeof data[keyValue][childKey] === "object") {
+          if (typeof data[keyValue][childKey] === "object" && !(data[keyValue][childKey] instanceof Timestamp)) {
             const thirdKeys = Object.keys(data[keyValue][childKey]);
             const thirdChecks = thirdKeys.filter(
-              (thirdKey) => data[keyValue][childKey][thirdKey] != initialObject[keyValue][childKey][thirdKey],
+              (thirdKey) => {
+                if (data[keyValue][childKey][thirdKey] instanceof Timestamp) {
+                  return data[keyValue][childKey][thirdKey].toMillis() != initialObject[keyValue][childKey][thirdKey].toMillis();
+                } else {
+                  return data[keyValue][childKey][thirdKey] != initialObject[keyValue][childKey][thirdKey];
+                }
+              },
             );
 
             thirdKeys.forEach((key) => {
@@ -35,7 +43,11 @@ export function getDirtyValues(values: any, initialObject: any) {
 
             return thirdChecks.length > 0;
           } else {
-            return data[keyValue][childKey] != initialObject[keyValue][childKey];
+            if (data[keyValue][childKey] instanceof Timestamp) {
+              return data[keyValue][childKey].toMillis() != initialObject[keyValue][childKey].toMillis();
+            } else {
+              return data[keyValue][childKey] != initialObject[keyValue][childKey];
+            }
           }
         },
       );
@@ -59,25 +71,7 @@ export function firestoreUpdateData(data: any) {
   const result = new Map();
 
   function dataValid(check: any) {
-    // let valid = true;
-    // switch (typeof check) {
-    //   case "string":
-    //     valid = false;
-    //     break;
-    //   case "number":
-    //     valid = false;
-    //     break;
-    //   case "boolean":
-    //     valid = false;
-    //     break;
-    //   case "bigint":
-    //     valid = false;
-    //     break;
-    //   case "function":
-    //     valid = false;
-    //     break;
-    // }
-    return typeof check === "object";
+    return typeof check === "object" && !(check instanceof Timestamp);
   }
 
   Object.keys(data).forEach((first) => {

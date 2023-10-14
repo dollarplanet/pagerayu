@@ -11,6 +11,8 @@ import {toastOptions} from "@/components/toast_options";
 import Link from "next/link";
 import {ChangeEvent, useState} from "react";
 import {GPSLoc} from "@/models/informasi";
+import {Timestamp} from "firebase/firestore";
+import {toISOLocal} from "@/helpers/date_formatter";
 
 type Props = {
   url: string,
@@ -31,6 +33,9 @@ export function EditContent(props: Props) {
   }
 
   async function onSubmit(data: any) {
+    data.informasi.tanggalAkad = Timestamp.fromMillis(Date.parse(data.informasi.tanggalAkad));
+    data.informasi.tanggalResepsi = Timestamp.fromMillis(Date.parse(data.informasi.tanggalResepsi));
+
     const updateData = firestoreUpdateData(getDirtyValues(data, publicData));
 
     if (Object.keys(updateData).length === 0) {
@@ -62,6 +67,24 @@ export function EditContent(props: Props) {
           {...register(textInputProps.name)}
           type="text"
           defaultValue={textInputProps.children} />
+      </div>
+    );
+  }
+
+  type DateTimeInputProps = {
+    label: string,
+    name: string,
+    children: Timestamp,
+  };
+
+  function DateTimeInput(datetimeInputProps: DateTimeInputProps): JSX.Element {
+    return (
+      <div className="mb-4">
+        <label className="label p-0 m-0">{datetimeInputProps.label}</label>
+        <input
+          {...register(datetimeInputProps.name)}
+          type="datetime-local"
+          defaultValue={toISOLocal(datetimeInputProps.children.toMillis())} />
       </div>
     );
   }
@@ -152,7 +175,7 @@ export function EditContent(props: Props) {
       </div>
 
       <div className="prose mt-4">
-        <p>Tekan <strong>Enter</strong> pada form atau klik tombol <strong>Simpan</strong> untuk menyimpan perubahan.</p>
+        <p>Jangan lupa klik <strong>Simpan</strong> sebelum keluar halaman atau perubahan anda tidak akan tersimpan.</p>
 
         <form onSubmit={handleSubmit(onSubmit)}>
           <button type="submit" className="fixed z-20 bottom-4 right-4 btn bg-accent btn-accent text-accent-content glass">
@@ -197,6 +220,8 @@ export function EditContent(props: Props) {
             <TextInput label="Alamat Resepsi" name="informasi.alamatResepsi">{publicData?.informasi.alamatResepsi}</TextInput>
             <GPSInput label="GPS Akad" name="informasi.gpsAkad">{publicData?.informasi.gpsAkad}</GPSInput>
             <GPSInput label="GPS Resepsi" name="informasi.gpsResepsi">{publicData?.informasi.gpsResepsi}</GPSInput>
+            <DateTimeInput label="Tanggal Akad" name="informasi.tanggalAkad">{publicData?.informasi.tanggalAkad}</DateTimeInput>
+            <DateTimeInput label="Tanggal Resepsi" name="informasi.tanggalResepsi">{publicData?.informasi.tanggalResepsi}</DateTimeInput>
           </Collapsable>
         </form>
       </div>

@@ -87,11 +87,19 @@ export function indonesianFormatShorted(raw: number) {
   return dateOnlyFormatedShorted(raw) + " " + timeOnlyFormated(raw);
 }
 
-export function timeHoursFromStamp(stamp: number) {
-  const date = new Date(stamp);
+export function timeHoursFromStamp(raw: number) {
+  const date = new Date(raw);
   const hours = doubleNumber(date.getHours());
   const minutes = doubleNumber(date.getMinutes());
   const seconds = doubleNumber(date.getSeconds());
 
   return `${hours} : ${minutes} : ${seconds}`;
+}
+
+export function toISOLocal(raw: number) {
+  const date = new Date(raw);
+  const hours = doubleNumber(date.getHours());
+  const minutes = doubleNumber(date.getMinutes());
+
+  return date.toISOString().split("T")[0] + "T" + hours + ":" + minutes;
 }
