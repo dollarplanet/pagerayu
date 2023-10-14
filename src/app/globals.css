@@ -28,6 +28,10 @@ input[type=text] {
   @apply input input-bordered min-w-full font-bold;
 }
 
+textarea {
+  @apply textarea text-base textarea-bordered leading-tight min-w-full font-bold;
+}
+
 input[type=datetime-local] {
   @apply input input-bordered min-w-full font-bold;
 }
