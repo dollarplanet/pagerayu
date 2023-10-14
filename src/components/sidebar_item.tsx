@@ -14,7 +14,7 @@ export default function SidebarItem(props: Props) {
       <div>
         {props.icon}
       </div>
-      <h1 className="grow ml-2">{props.children}</h1>
+      <h1 className="grow ml-2 text-xl md:text-lg">{props.children}</h1>
     </Link>
   );
 }
