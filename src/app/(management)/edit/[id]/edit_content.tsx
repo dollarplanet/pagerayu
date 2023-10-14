@@ -5,7 +5,7 @@ import FullScreenMessage from "@/components/full_screen_message";
 import {firestoreUpdateData, getDirtyValues} from "@/helpers/validators";
 import {updatePublicInvitationData, usePublicInvitationSnap} from "@/repositories/invitation_repo";
 import {useForm} from "react-hook-form";
-import {BiCloudUpload, BiCog, BiExpandAlt} from "react-icons/bi";
+import {BiCloudUpload, BiCog, BiExpandAlt, BiSolidCircle} from "react-icons/bi";
 import {toast} from "react-toastify";
 import {toastOptions} from "@/components/toast_options";
 import Link from "next/link";
@@ -62,11 +62,38 @@ export function EditContent(props: Props) {
   function TextInput(textInputProps: TextInputProps): JSX.Element {
     return (
       <div className="mb-4">
-        <label className="label p-0 m-0">{textInputProps.label}</label>
+        <div className="flex text-primary gap-1 items-center">
+          <BiSolidCircle />
+          <label className="label text-sm p-0 m-0">{textInputProps.label}</label>
+        </div>
         <input
           {...register(textInputProps.name)}
+          spellCheck={false}
           type="text"
           defaultValue={textInputProps.children} />
+      </div>
+    );
+  }
+
+  type TextAreaInputProps = {
+    label: string,
+    name: string,
+    children?: string | number,
+    rows?: number,
+  };
+
+  function TextAreaInput(textAreaInputProps: TextAreaInputProps): JSX.Element {
+    return (
+      <div className="mb-4">
+        <div className="flex text-primary gap-1 items-center">
+          <BiSolidCircle />
+          <label className="label text-primary text-sm p-0 m-0">{textAreaInputProps.label}</label>
+        </div>
+        <textarea
+          {...register(textAreaInputProps.name)}
+          spellCheck={false}
+          rows={textAreaInputProps.rows ?? 3}
+          defaultValue={textAreaInputProps.children} />
       </div>
     );
   }
@@ -80,45 +107,15 @@ export function EditContent(props: Props) {
   function DateTimeInput(datetimeInputProps: DateTimeInputProps): JSX.Element {
     return (
       <div className="mb-4">
-        <label className="label p-0 m-0">{datetimeInputProps.label}</label>
+        <div className="flex text-primary gap-1 items-center">
+          <BiSolidCircle />
+          <label className="label text-primary text-sm p-0 m-0">{datetimeInputProps.label}</label>
+        </div>
         <input
           {...register(datetimeInputProps.name)}
+          spellCheck={false}
           type="datetime-local"
           defaultValue={toISOLocal(datetimeInputProps.children.toMillis())} />
-      </div>
-    );
-  }
-
-  function accordionChanged(e: ChangeEvent<HTMLInputElement>) {
-    setSelectedAccordion(e.target.id);
-  }
-
-  type CollapsableProps = {
-    children: any,
-    title: string,
-    id: string,
-    name?: string,
-    selected?: string,
-    onChange?: (e: ChangeEvent<HTMLInputElement>) => void,
-  };
-
-  function Collapsable(collapsableProps: CollapsableProps): JSX.Element {
-    return (
-      <div className="collapse collapse-arrow">
-        <input
-          id={collapsableProps.id}
-          className="m-0 p-0" type="radio"
-          onChange={collapsableProps.onChange}
-          name={collapsableProps.name ?? "accordion-1"}
-          checked={collapsableProps.selected === collapsableProps.id} />
-
-        <div className="collapse-title">
-          <h2 className="m-0">{collapsableProps.title}</h2>
-        </div>
-        <div className="collapse-content">
-          <hr className="m-0 mb-4" />
-          {collapsableProps.children}
-        </div>
       </div>
     );
   }
@@ -132,7 +129,10 @@ export function EditContent(props: Props) {
   function GPSInput(gpsInputProps: GPSInputProps): JSX.Element {
     return (
       <div className="mb-4">
-        <label className="label p-0 m-0">{gpsInputProps.label}</label>
+        <div className="flex text-primary gap-1 items-center">
+          <BiSolidCircle />
+          <label className="label text-primary text-sm p-0 m-0">{gpsInputProps.label}</label>
+        </div>
 
         <div className="join join-vertical md:join-horizontal flex mb-2">
           <div className="min-w-[110px] join-item text-center bg-neutral text-neutral-content px-4 flex items-center">
@@ -154,6 +154,38 @@ export function EditContent(props: Props) {
             className="join-item"
             type="number"
             defaultValue={gpsInputProps.children?.longitude} />
+        </div>
+      </div>
+    );
+  }
+
+  function accordionChanged(e: ChangeEvent<HTMLInputElement>) {
+    setSelectedAccordion(e.target.id);
+  }
+
+  type CollapsableProps = {
+    children: any,
+    title: string,
+    id: string,
+    name?: string,
+  };
+
+  function Collapsable(collapsableProps: CollapsableProps): JSX.Element {
+    return (
+      <div className="collapse collapse-arrow hover:bg-neutral/5">
+        <input
+          id={collapsableProps.id}
+          className="m-0 p-0" type="radio"
+          onChange={accordionChanged}
+          name={collapsableProps.name ?? "accordion-1"}
+          checked={selectedAccordion === collapsableProps.id} />
+
+        <div className="collapse-title">
+          <h2 className="m-0">{collapsableProps.title}</h2>
+        </div>
+        <div className="collapse-content">
+          <hr className="m-0 mb-4" />
+          {collapsableProps.children}
         </div>
       </div>
     );
@@ -191,8 +223,6 @@ export function EditContent(props: Props) {
           <Collapsable
             title="Mempelai Pria"
             id="mempelaiPria"
-            onChange={accordionChanged}
-            selected={selectedAccordion}
           >
             <TextInput label="Nama Panggilan" name="pria.panggilan">{publicData?.pria.panggilan}</TextInput>
             <TextInput label="Nama Ayah" name="pria.ayah">{publicData?.pria.ayah}</TextInput>
@@ -202,8 +232,6 @@ export function EditContent(props: Props) {
           <Collapsable
             title="Mempelai Wanita"
             id="mempelaiWanita"
-            onChange={accordionChanged}
-            selected={selectedAccordion}
           >
             <TextInput label="Nama Panggilan" name="wanita.panggilan">{publicData?.wanita.panggilan}</TextInput>
             <TextInput label="Nama Ayah" name="wanita.ayah">{publicData?.wanita.ayah}</TextInput>
@@ -213,15 +241,30 @@ export function EditContent(props: Props) {
           <Collapsable
             title="Informasi Pernikahan"
             id="informasi"
-            onChange={accordionChanged}
-            selected={selectedAccordion}
           >
-            <TextInput label="Alamat Akad" name="informasi.alamatAkad">{publicData?.informasi.alamatAkad}</TextInput>
-            <TextInput label="Alamat Resepsi" name="informasi.alamatResepsi">{publicData?.informasi.alamatResepsi}</TextInput>
+            <TextAreaInput label="Alamat Akad" name="informasi.alamatAkad">{publicData?.informasi.alamatAkad}</TextAreaInput>
+            <TextAreaInput label="Alamat Resepsi" name="informasi.alamatResepsi">{publicData?.informasi.alamatResepsi}</TextAreaInput>
             <GPSInput label="GPS Akad" name="informasi.gpsAkad">{publicData?.informasi.gpsAkad}</GPSInput>
             <GPSInput label="GPS Resepsi" name="informasi.gpsResepsi">{publicData?.informasi.gpsResepsi}</GPSInput>
             <DateTimeInput label="Tanggal Akad" name="informasi.tanggalAkad">{publicData?.informasi.tanggalAkad}</DateTimeInput>
             <DateTimeInput label="Tanggal Resepsi" name="informasi.tanggalResepsi">{publicData?.informasi.tanggalResepsi}</DateTimeInput>
+          </Collapsable>
+
+          <Collapsable
+            title="Kalimat Blanko"
+            id="kalimat"
+          >
+            <TextInput label="Judul Amplop" name="kalimat.judulAmplop">{publicData?.kalimat.judulAmplop}</TextInput>
+            <TextAreaInput rows={5} label="Kalimat Pembuka" name="informasi.kalimatPembuka">{publicData?.kalimat.kalimatPembuka}</TextAreaInput>
+            <TextAreaInput rows={5} label="Quote" name="informasi.quote">{publicData?.kalimat.quote}</TextAreaInput>
+            <TextInput label="Judul Atas" name="kalimat.judulAtas">{publicData?.kalimat.judulAtas}</TextInput>
+            <TextInput label="Judul Story" name="kalimat.judulStory">{publicData?.kalimat.judulStory}</TextInput>
+            <TextInput label="Judul Akad" name="kalimat.judulAkad">{publicData?.kalimat.judulAkad}</TextInput>
+            <TextInput label="Judul Resepsi" name="kalimat.judulResepsi">{publicData?.kalimat.judulResepsi}</TextInput>
+            <TextInput label="Judul Hadiah" name="kalimat.judulHadiah">{publicData?.kalimat.judulHadiah}</TextInput>
+            <TextAreaInput rows={5} label="Kalimat Hadiah" name="informasi.kalimatHadiah">{publicData?.kalimat.kalimatHadiah}</TextAreaInput>
+            <TextInput label="Judul Kartu" name="kalimat.judulKartu">{publicData?.kalimat.judulKartu}</TextInput>
+            <TextAreaInput rows={5} label="Peringatan Ucapan" name="informasi.peringatanUcapan">{publicData?.kalimat.peringatanUcapan}</TextAreaInput>
           </Collapsable>
         </form>
       </div>
