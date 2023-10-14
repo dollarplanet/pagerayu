@@ -29,7 +29,7 @@ input[type=text] {
 }
 
 input[type=number] {
-  @apply input input-bordered min-w-full font-bold;
+  @apply input input-bordered font-bold grow;
 }
 
 input[type=password] {
