@@ -1,6 +1,5 @@
 "use client";
 
-import Image from "next/image";
 import {BiCaretDown} from "react-icons/bi";
 import {StoryStore, useStoryData as useStoryDataDI} from "@/states/story_state";
 
@@ -20,7 +19,6 @@ export default function StoryViewer({useStoryData = useStoryDataDI}: Props) {
           <BiCaretDown size={28} />
         </button>
         <p>{data?.judul}</p>
-        <Image width={300} height={300} alt="image" className="grow object-contain w-full" src={data?.foto ?? ""} />
         <p>{data?.deskripsi}</p>
       </div>
 
