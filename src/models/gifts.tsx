@@ -2,7 +2,7 @@ import {ObjectBase} from "@/models/object_base";
 
 class Payment extends ObjectBase {
   constructor(
-    public logo: string = "https://firebasestorage.googleapis.com/v0/b/pagerayu-ef573.appspot.com/o/payments%2Fmandiri.png?alt=media&token=a5182fad-75c8-4d32-93c1-5ceb5d92388d",
+    public logo: string = "/payments/mandiri.png",
     public name: string = "Mandiri",
   ) {
     super();

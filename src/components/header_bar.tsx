@@ -13,7 +13,7 @@ export default function HeaderBar(props: Props) {
           <BiCategory size={30} />
         </button>
         <Image
-          src="https://firebasestorage.googleapis.com/v0/b/pagerayu-ef573.appspot.com/o/static%2FAsset%201.png?alt=media&token=d0218ddf-07ef-4838-8d1d-9d38055e175f"
+          src="/logo.png"
           width={72}
           height={72}
           className="p-4"
