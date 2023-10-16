@@ -62,7 +62,7 @@ export function EditContent(props: Props) {
   function TextInput(textInputProps: TextInputProps): JSX.Element {
     return (
       <div className="mb-4">
-        <div className="flex text-primary gap-1 items-center">
+        <div className="flex text-accent gap-1 items-center">
           <BiSolidCircle />
           <label className="label text-sm p-0 m-0">{textInputProps.label}</label>
         </div>
@@ -85,9 +85,9 @@ export function EditContent(props: Props) {
   function TextAreaInput(textAreaInputProps: TextAreaInputProps): JSX.Element {
     return (
       <div className="mb-4">
-        <div className="flex text-primary gap-1 items-center">
+        <div className="flex text-accent gap-1 items-center">
           <BiSolidCircle />
-          <label className="label text-primary text-sm p-0 m-0">{textAreaInputProps.label}</label>
+          <label className="label text-sm p-0 m-0">{textAreaInputProps.label}</label>
         </div>
         <textarea
           {...register(textAreaInputProps.name)}
@@ -107,9 +107,9 @@ export function EditContent(props: Props) {
   function DateTimeInput(datetimeInputProps: DateTimeInputProps): JSX.Element {
     return (
       <div className="mb-4">
-        <div className="flex text-primary gap-1 items-center">
+        <div className="flex text-accent gap-1 items-center">
           <BiSolidCircle />
-          <label className="label text-primary text-sm p-0 m-0">{datetimeInputProps.label}</label>
+          <label className="label text-sm p-0 m-0">{datetimeInputProps.label}</label>
         </div>
         <input
           {...register(datetimeInputProps.name)}
@@ -129,9 +129,9 @@ export function EditContent(props: Props) {
   function GPSInput(gpsInputProps: GPSInputProps): JSX.Element {
     return (
       <div className="mb-4">
-        <div className="flex text-primary gap-1 items-center">
+        <div className="flex text-accent gap-1 items-center">
           <BiSolidCircle />
-          <label className="label text-primary text-sm p-0 m-0">{gpsInputProps.label}</label>
+          <label className="label text-sm p-0 m-0">{gpsInputProps.label}</label>
         </div>
 
         <div className="join join-vertical md:join-horizontal flex mb-2">
@@ -167,25 +167,34 @@ export function EditContent(props: Props) {
     children: any,
     title: string,
     id: string,
+    index: number,
     name?: string,
+    last?: boolean,
   };
 
   function Collapsable(collapsableProps: CollapsableProps): JSX.Element {
     return (
-      <div className="collapse collapse-arrow hover:bg-neutral/5">
-        <input
-          id={collapsableProps.id}
-          className="m-0 p-0" type="radio"
-          onChange={accordionChanged}
-          name={collapsableProps.name ?? "accordion-1"}
-          checked={selectedAccordion === collapsableProps.id} />
-
-        <div className="collapse-title">
-          <h2 className="m-0">{collapsableProps.title}</h2>
+      <div className="flex">
+        <div className={`w-1 bg-secondary ${(collapsableProps.index == 1) && "mt-6"} ${collapsableProps.last && "mb-6"}`} />
+        <div className="avatar -ml-3 mt-5">
+          <div className="w-5 h-5 bg-secondary text-[10px] font-bold text-center pt-[2px] text-secondary-content rounded-full">
+            {collapsableProps.index}
+          </div>
         </div>
-        <div className="collapse-content">
-          <hr className="m-0 mb-4" />
-          {collapsableProps.children}
+        <div className="grow collapse collapse-arrow hover:bg-neutral/5">
+          <input
+            id={collapsableProps.id}
+            className="m-0 p-0" type="radio"
+            onChange={accordionChanged}
+            name={collapsableProps.name ?? "accordion-1"}
+            checked={selectedAccordion === collapsableProps.id} />
+          <div className="collapse-title">
+            <h2 className="m-0">{collapsableProps.title}</h2>
+          </div>
+          <div className="collapse-content">
+              <hr className="m-0 mb-4" />
+              {collapsableProps.children}
+            </div>
         </div>
       </div>
     );
@@ -220,28 +229,19 @@ export function EditContent(props: Props) {
             <BiExpandAlt size={24} />
           </Link>
 
-          <Collapsable
-            title="Mempelai Pria"
-            id="mempelaiPria"
-          >
+          <Collapsable index={1} title="Mempelai Pria" id="mempelaiPria">
             <TextInput label="Nama Panggilan" name="pria.panggilan">{publicData?.pria.panggilan}</TextInput>
             <TextInput label="Nama Ayah" name="pria.ayah">{publicData?.pria.ayah}</TextInput>
             <TextInput label="Nama Ibu" name="pria.ibu">{publicData?.pria.ibu}</TextInput>
           </Collapsable>
 
-          <Collapsable
-            title="Mempelai Wanita"
-            id="mempelaiWanita"
-          >
+          <Collapsable index={2} title="Mempelai Wanita" id="mempelaiWanita">
             <TextInput label="Nama Panggilan" name="wanita.panggilan">{publicData?.wanita.panggilan}</TextInput>
             <TextInput label="Nama Ayah" name="wanita.ayah">{publicData?.wanita.ayah}</TextInput>
             <TextInput label="Nama Ibu" name="wanita.ibu">{publicData?.wanita.ibu}</TextInput>
           </Collapsable>
 
-          <Collapsable
-            title="Informasi Pernikahan"
-            id="informasi"
-          >
+          <Collapsable index={3} title="Informasi Pernikahan" id="informasi">
             <TextAreaInput label="Alamat Akad" name="informasi.alamatAkad">{publicData?.informasi.alamatAkad}</TextAreaInput>
             <TextAreaInput label="Alamat Resepsi" name="informasi.alamatResepsi">{publicData?.informasi.alamatResepsi}</TextAreaInput>
             <GPSInput label="GPS Akad" name="informasi.gpsAkad">{publicData?.informasi.gpsAkad}</GPSInput>
@@ -250,10 +250,28 @@ export function EditContent(props: Props) {
             <DateTimeInput label="Tanggal Resepsi" name="informasi.tanggalResepsi">{publicData?.informasi.tanggalResepsi}</DateTimeInput>
           </Collapsable>
 
-          <Collapsable
-            title="Kalimat Blanko"
-            id="kalimat"
-          >
+          <Collapsable index={4} title="Story" id="story">
+            <div className="card card-compact shadow-md glass bg-accent/30 my-4">
+              <div className="card-body">
+                <span className="card-title">Card Title</span>
+                <span>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua</span>
+              </div>
+            </div>
+            <div className="card card-compact shadow-md glass bg-accent/30 my-4">
+              <div className="card-body">
+                <span className="card-title">Card Title</span>
+                <span>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua</span>
+              </div>
+            </div>
+            <div className="card card-compact shadow-md glass bg-accent/30 my-4">
+              <div className="card-body">
+                <span className="card-title">Card Title</span>
+                <span>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua</span>
+              </div>
+            </div>
+          </Collapsable>
+
+          <Collapsable index={5} title="Kalimat Blanko" id="kalimat" last={true}>
             <TextInput label="Judul Amplop" name="kalimat.judulAmplop">{publicData?.kalimat.judulAmplop}</TextInput>
             <TextAreaInput rows={5} label="Kalimat Pembuka" name="informasi.kalimatPembuka">{publicData?.kalimat.kalimatPembuka}</TextAreaInput>
             <TextAreaInput rows={5} label="Quote" name="informasi.quote">{publicData?.kalimat.quote}</TextAreaInput>
