@@ -2,8 +2,8 @@ import {ObjectBase} from "@/models/object_base";
 
 export class Kisah extends ObjectBase {
   constructor(
-    public deskripsi: string | undefined = "Awal pertemuan di sekolah",
     public judul: string = "2021 - SMA",
+    public deskripsi: string | undefined = "Awal pertemuan di sekolah",
   ) {
     super();
   }

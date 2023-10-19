@@ -16,6 +16,10 @@ export function templateName(value?: string) {
   }
 }
 
+function dataValid(check: any) {
+  return typeof check === "object" && !(check instanceof Timestamp) && !(check instanceof Array);
+}
+
 export function getDirtyValues(values: any, initialObject: any) {
   const data = {...values};
   const keyValues = Object.keys(data);
@@ -25,7 +29,7 @@ export function getDirtyValues(values: any, initialObject: any) {
       const childKeys = Object.keys(data[keyValue]);
       const childChecks = childKeys.filter(
         (childKey) => {
-          if (typeof data[keyValue][childKey] === "object" && !(data[keyValue][childKey] instanceof Timestamp)) {
+          if (dataValid(data[keyValue][childKey])) {
             const thirdKeys = Object.keys(data[keyValue][childKey]);
             const thirdChecks = thirdKeys.filter(
               (thirdKey) => {
@@ -69,10 +73,6 @@ export function getDirtyValues(values: any, initialObject: any) {
 
 export function firestoreUpdateData(data: any) {
   const result = new Map();
-
-  function dataValid(check: any) {
-    return typeof check === "object" && !(check instanceof Timestamp);
-  }
 
   Object.keys(data).forEach((first) => {
     const secondKeys = Object.keys(data[first]);
