@@ -1,0 +1,40 @@
+import {Dispatch, SetStateAction} from "react";
+
+
+type Props = {
+  children: any,
+  title: string,
+  id: string,
+  index: number,
+  name?: string,
+  last?: boolean,
+  state: [string, Dispatch<SetStateAction<string>>],
+};
+
+export function Collapsible(props: Props): JSX.Element {
+  return (
+    <div className="flex">
+      <div className={`w-1 bg-secondary ${(props.index == 1) && "mt-6"} ${props.last && "mb-6"}`} />
+      <div className="avatar -ml-3 mt-5">
+        <div className="w-5 h-5 bg-secondary text-[10px] font-bold text-center pt-[2px] text-secondary-content rounded-full">
+          {props.index}
+        </div>
+      </div>
+      <div className="grow collapse collapse-arrow hover:bg-neutral/5">
+        <input
+          id={props.id}
+          className="m-0 p-0" type="radio"
+          onChange={(e) => props.state[1](e.target.id)}
+          name={props.name ?? "accordion-1"}
+          checked={props.state[0] === props.id} />
+        <div className="collapse-title">
+          <h2 className="m-0">{props.title}</h2>
+        </div>
+        <div className="collapse-content">
+          <hr className="m-0 mb-4" />
+          {props.children}
+        </div>
+      </div>
+    </div>
+  );
+}
