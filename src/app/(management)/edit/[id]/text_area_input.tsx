@@ -1,3 +1,4 @@
+import {notEmpty} from "@/helpers/validators";
 import {FieldValues, UseFormReturn} from "react-hook-form";
 
 type Props = {
@@ -15,7 +16,7 @@ export function TextAreaInput(props: Props): JSX.Element {
         <label className="label text-sm p-0 m-0">{props.label}</label>
       </div>
       <textarea
-        {...props.formHook.register(props.name)}
+        {...props.formHook.register(props.name, {validate: notEmpty})}
         spellCheck={false}
         rows={props.rows ?? 3}
         defaultValue={props.children} />

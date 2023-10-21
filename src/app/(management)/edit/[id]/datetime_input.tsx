@@ -1,4 +1,5 @@
 import {toISOLocal} from "@/helpers/date_formatter";
+import {notEmpty} from "@/helpers/validators";
 import {Timestamp} from "firebase/firestore";
 import {FieldValues, UseFormReturn} from "react-hook-form";
 
@@ -16,7 +17,7 @@ export function DateTimeInput(props: Props): JSX.Element {
         <label className="label text-sm p-0 m-0">{props.label}</label>
       </div>
       <input
-        {...props.formHook.register(props.name)}
+        {...props.formHook.register(props.name, {validate: notEmpty})}
         spellCheck={false}
         type="datetime-local"
         defaultValue={toISOLocal(props.children.toMillis())} />
