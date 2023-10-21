@@ -63,5 +63,6 @@ module.exports = {
       "patterns": [".*"],
     }],
     "valid-jsdoc": ["off"],
+    "guard-for-in": ["off"],
   },
 };
