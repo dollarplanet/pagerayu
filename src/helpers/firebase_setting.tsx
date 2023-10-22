@@ -2,6 +2,7 @@ import {initializeApp} from "firebase/app";
 import {getAuth} from "firebase/auth";
 import {getFunctions, httpsCallable} from "firebase/functions";
 import {getFirestore} from "firebase/firestore";
+import {getStorage} from "firebase/storage";
 
 const firebaseConfig = {
   apiKey: process.env.NEXT_PUBLIC_API_KEY,
@@ -16,9 +17,11 @@ const firebaseConfig = {
 const app = initializeApp(firebaseConfig);
 export const auth = getAuth(app);
 export const firestore = getFirestore(app);
+export const invitationBucket = getStorage(app, "gs://pagerayu-invitation");
 
 const functions = getFunctions(app, "asia-southeast2");
 // connectFunctionsEmulator(functions, "127.0.0.1", 5001);
+// connectStorageEmulator(invitationBucket, "127.0.0.1", 5002);
 
 export const addAdminRole = httpsCallable<any, any>(functions, "addAdmin");
 export const deleteAdminRole = httpsCallable<any, any>(functions, "deleteAdmin");

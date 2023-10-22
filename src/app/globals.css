@@ -28,6 +28,10 @@ input[type=text] {
   @apply input input-bordered min-w-full font-bold;
 }
 
+input[type=file] {
+  @apply w-64 file-input file-input-bordered min-w-full font-bold;
+}
+
 textarea {
   @apply textarea text-base textarea-bordered leading-tight min-w-full font-bold;
 }
@@ -37,7 +41,7 @@ input[type=datetime-local] {
 }
 
 input[type=number] {
-  @apply input input-bordered font-bold grow;
+  @apply w-36 max-w-min input input-bordered font-bold;
 }
 
 input[type=password] {
