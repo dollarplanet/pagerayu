@@ -3,6 +3,7 @@
 import {useClaims} from "@/auths/claims_hook";
 import FullScreenMessage from "@/components/full_screen_message";
 import {EditContent} from "@/app/(management)/edit/[id]/edit_content";
+import {useUser} from "@/auths/auth_hook";
 
 type Props = {
   params: any;
@@ -10,8 +11,9 @@ type Props = {
 
 export default function EditPage(props: Props) {
   const claims = useClaims();
+  const user = useUser();
 
-  if (claims == undefined) {
+  if (claims == undefined || user == null) {
     return <FullScreenMessage messageType="loading">Tunggu sebentar</FullScreenMessage>;
   }
 
@@ -19,5 +21,5 @@ export default function EditPage(props: Props) {
     return <FullScreenMessage messageType="warning">Anda bukan seller</FullScreenMessage>;
   }
 
-  return <EditContent url={props.params.id} />;
+  return <EditContent url={props.params.id} uid={user.uid} />;
 }

@@ -8,15 +8,16 @@ type Props = {
   index: number,
   name?: string,
   last?: boolean,
+  premium?: boolean,
   state: [string, Dispatch<SetStateAction<string>>],
 };
 
 export function Collapsible(props: Props): JSX.Element {
   return (
     <div className="flex">
-      <div className={`w-1 bg-secondary ${(props.index == 1) && "mt-6"} ${props.last && "mb-6"}`} />
+      <div className={`w-1 ${props.premium ? "bg-amber-500" : "bg-secondary"} ${(props.index == 1) && "mt-6"} ${props.last && "mb-6"}`} />
       <div className="avatar -ml-3 mt-5">
-        <div className="w-5 h-5 bg-secondary text-[10px] font-bold text-center pt-[2px] text-secondary-content rounded-full">
+        <div className={`w-5 h-5 ${props.premium ? "bg-amber-500" : "bg-secondary"} ${props.premium ? "text-white" : "text-secondary-content"} text-[10px] font-bold text-center pt-[2px] rounded-full`}>
           {props.index}
         </div>
       </div>

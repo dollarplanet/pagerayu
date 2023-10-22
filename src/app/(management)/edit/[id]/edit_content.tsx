@@ -19,9 +19,13 @@ import {TextAreaInput} from "@/app/(management)/edit/[id]/text_area_input";
 import {DateTimeInput} from "@/app/(management)/edit/[id]/datetime_input";
 import {GPSInput} from "@/app/(management)/edit/[id]/gps_input";
 import {StoryCard} from "@/app/(management)/edit/[id]/story_card";
+import {uploadMainPhoto, uploadManPhoto, uploadWomanPhoto} from "@/repositories/invitation_storage";
+import {PhotoInput} from "@/app/(management)/edit/[id]/photo_input";
+import {UploadTask} from "firebase/storage";
 
 type Props = {
   url: string,
+  uid: string,
 }
 
 export function EditContent(props: Props) {
@@ -30,6 +34,9 @@ export function EditContent(props: Props) {
   const user = useUser();
   const mainForm = useForm();
   const storyForm = useForm();
+  const manPhotoForm = useForm();
+  const womanPhotoForm = useForm();
+  const mainPhotoForm = useForm();
   const accordionState = useState("");
   const [stories, setStories] = useState([] as Kisah[]);
   const storiesRef = useRef([] as Kisah[]);
@@ -103,6 +110,65 @@ export function EditContent(props: Props) {
     });
   }
 
+  function photoUploadProgress(task: UploadTask) {
+    const toastId = toast.loading("Mengupload foto 0%", toastOptions);
+
+    task.on(
+      "state_changed",
+      (snap) => {
+        toast.update(toastId, {
+          ...toastOptions,
+          render: `Mengupload foto ${Math.ceil((snap.bytesTransferred == 0 ? 1 : snap.bytesTransferred) / snap.totalBytes * 100)} %`,
+        });
+      },
+      () => {
+        toast.update(toastId, {
+          ...toastOptions,
+          render: "Gagal mengupload foto",
+          type: "error",
+          isLoading: false,
+        });
+      },
+      () => {
+        toast.update(toastId, {
+          ...toastOptions,
+          render: "Berhasil mengupload foto",
+          type: "success",
+          isLoading: false,
+        });
+      });
+  }
+
+  function manPhotoFormSubmit(data: any) {
+    const task = uploadManPhoto({
+      file: data.picture[0],
+      id: props.url,
+      uid: props.uid,
+    });
+    photoUploadProgress(task);
+    manPhotoForm.reset();
+  }
+
+  function womanPhotoFormSubmit(data: any) {
+    const task = uploadWomanPhoto({
+      file: data.picture[0],
+      id: props.url,
+      uid: props.uid,
+    });
+    photoUploadProgress(task);
+    womanPhotoForm.reset();
+  }
+
+  function mainPhotoFormSubmit(data: any) {
+    const task = uploadMainPhoto({
+      file: data.picture[0],
+      id: props.url,
+      uid: props.uid,
+    });
+    photoUploadProgress(task);
+    mainPhotoForm.reset();
+  }
+
   return (
     <div className="mb-20">
       <div className="flex flex-col md:flex-row">
@@ -119,18 +185,16 @@ export function EditContent(props: Props) {
       </div>
 
       <div className="prose mt-4">
-        <p>Jangan lupa klik <strong>Simpan</strong> sebelum keluar halaman atau perubahan anda tidak akan tersimpan.</p>
-
-        <form onSubmit={mainForm.handleSubmit(mainFormSubmit)} id="mainForm">
-          <button form="mainForm" type="submit" className="fixed z-20 bottom-4 right-4 btn bg-accent btn-accent text-accent-content glass">
-            Simpan
-            <BiCloudUpload size={24} />
-          </button>
-
-          <Link href={`/from/${props.url}`} className="fixed z-20 bottom-4 right-36 btn bg-neutral btn-neutral text-neutral-content glass">
-            Lihat Undangan
+        <form onSubmit={mainForm.handleSubmit(mainFormSubmit)}>
+          <Link href={`/from/${props.url}`} className="fixed z-20 bottom-4 right-4 btn bg-neutral btn-neutral text-neutral-content glass">
+            Lihat
             <BiExpandAlt size={24} />
           </Link>
+
+          {accordionState[0] != "foto" && <button type="submit" className="fixed z-20 bottom-4 right-32 btn bg-accent btn-accent text-accent-content glass">
+            Simpan
+            <BiCloudUpload size={24} />
+          </button>}
 
           <Collapsible state={accordionState} index={1} title="Kalimat Blanko" id="kalimat">
             <TextInput formHook={mainForm} label="Judul Amplop" name="kalimat.judulAmplop">{publicData?.kalimat.judulAmplop}</TextInput>
@@ -168,20 +232,26 @@ export function EditContent(props: Props) {
           </Collapsible>
         </form>
 
-        <Collapsible state={accordionState} index={5} last={true} title="Story" id="story">
+        <Collapsible state={accordionState} index={5} title="Story" id="story">
           {stories?.map((story, index) => {
             return (
               <StoryCard deleteStory={deleteStory} key={index} index={index} story={story} />
             );
           })}
 
-          <form onSubmit={storyForm.handleSubmit(storyFormSubmit)} id="storyForm">
+          <form onSubmit={storyForm.handleSubmit(storyFormSubmit)}>
             <TextInput formHook={storyForm} label="Judul" name="judul" />
             <TextAreaInput formHook={storyForm} label="Deskripsi" name="deskripsi" />
-            <button form="storyForm" type="submit" className="btn btn-secondary bg-secondary text-secondary-content glass">
+            <button type="submit" className="btn btn-secondary bg-secondary text-secondary-content glass">
               Tambah
             </button>
           </form>
+        </Collapsible>
+
+        <Collapsible premium state={accordionState} index={6} last title="Foto" id="foto">
+          <PhotoInput formHook={mainPhotoForm} label="Foto Utama" onSubmit={mainPhotoFormSubmit} />
+          <PhotoInput formHook={manPhotoForm} label="Foto Pria" onSubmit={manPhotoFormSubmit} />
+          <PhotoInput formHook={womanPhotoForm} label="Foto Wanita" onSubmit={womanPhotoFormSubmit} />
         </Collapsible>
       </div>
     </div>

@@ -10,12 +10,12 @@ type Props = {
 
 export function GPSInput(props: Props): JSX.Element {
   return (
-    <div className="mb-4">
+    <div className="mb-4 flex flex-col">
       <div className="flex text-accent gap-1 items-center">
         <label className="label text-sm p-0 m-0">{props.label}</label>
       </div>
 
-      <div className="join join-vertical md:join-horizontal flex mb-2">
+      <div className="join mb-2">
         <div className="min-w-[110px] join-item text-center bg-neutral text-neutral-content px-4 flex items-center">
           Latitude
         </div>
@@ -26,7 +26,7 @@ export function GPSInput(props: Props): JSX.Element {
           defaultValue={props.children?.latitude} />
       </div>
 
-      <div className="join join-vertical md:join-horizontal flex">
+      <div className="join">
         <div className="min-w-[110px] join-item text-center bg-neutral text-neutral-content px-4 flex items-center">
           Longitude
         </div>
