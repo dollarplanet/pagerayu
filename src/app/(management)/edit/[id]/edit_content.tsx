@@ -22,6 +22,7 @@ import {StoryCard} from "@/app/(management)/edit/[id]/story_card";
 import {uploadMainPhoto, uploadManPhoto, uploadWomanPhoto} from "@/repositories/invitation_storage";
 import {PhotoInput} from "@/app/(management)/edit/[id]/photo_input";
 import {UploadTask} from "firebase/storage";
+import {Accordion} from "@fluentui/react-components";
 
 type Props = {
   url: string,
@@ -37,7 +38,6 @@ export function EditContent(props: Props) {
   const manPhotoForm = useForm();
   const womanPhotoForm = useForm();
   const mainPhotoForm = useForm();
-  const accordionState = useState("");
   const [stories, setStories] = useState([] as Kisah[]);
   const storiesRef = useRef([] as Kisah[]);
 
@@ -173,9 +173,7 @@ export function EditContent(props: Props) {
     <div className="mb-20">
       <div className="flex flex-col md:flex-row">
         <div className="grow">
-          <div className="prose">
-            <h1 className="text-primary">Edit Undangan</h1>
-          </div>
+          <h1 className="text-primary">Edit Undangan</h1>
         </div>
 
         <button className="m-4 md:m-0 btn bg-secondary btn-secondary text-secondary-content glass">
@@ -184,19 +182,19 @@ export function EditContent(props: Props) {
         </button>
       </div>
 
-      <div className="prose mt-4">
+      <Accordion collapsible className="mt-4 max-w-lg">
         <form onSubmit={mainForm.handleSubmit(mainFormSubmit)}>
           <Link href={`/from/${props.url}`} className="fixed z-20 bottom-4 right-4 btn bg-neutral btn-neutral text-neutral-content glass">
             Lihat
             <BiExpandAlt size={24} />
           </Link>
 
-          {accordionState[0] != "foto" && <button type="submit" className="fixed z-20 bottom-4 right-32 btn bg-accent btn-accent text-accent-content glass">
+          <button type="submit" className="fixed z-20 bottom-4 right-32 btn bg-accent btn-accent text-accent-content glass">
             Simpan
             <BiCloudUpload size={24} />
-          </button>}
+          </button>
 
-          <Collapsible state={accordionState} index={1} title="Kalimat Blanko" id="kalimat">
+          <Collapsible index={1} title="Kalimat Blanko" id="kalimat">
             <TextInput formHook={mainForm} label="Judul Amplop" name="kalimat.judulAmplop">{publicData?.kalimat.judulAmplop}</TextInput>
             <TextAreaInput formHook={mainForm} rows={5} label="Kalimat Pembuka" name="informasi.kalimatPembuka">{publicData?.kalimat.kalimatPembuka}</TextAreaInput>
             <TextAreaInput formHook={mainForm} rows={5} label="Quote" name="informasi.quote">{publicData?.kalimat.quote}</TextAreaInput>
@@ -210,19 +208,19 @@ export function EditContent(props: Props) {
             <TextAreaInput formHook={mainForm} rows={5} label="Peringatan Ucapan" name="informasi.peringatanUcapan">{publicData?.kalimat.peringatanUcapan}</TextAreaInput>
           </Collapsible>
 
-          <Collapsible state={accordionState} index={2} title="Mempelai Pria" id="mempelaiPria">
+          <Collapsible index={2} title="Mempelai Pria" id="mempelaiPria">
             <TextInput formHook={mainForm} label="Nama Panggilan" name="pria.panggilan">{publicData?.pria.panggilan}</TextInput>
             <TextInput formHook={mainForm} label="Nama Ayah" name="pria.ayah">{publicData?.pria.ayah}</TextInput>
             <TextInput formHook={mainForm} label="Nama Ibu" name="pria.ibu">{publicData?.pria.ibu}</TextInput>
           </Collapsible>
 
-          <Collapsible state={accordionState} index={3} title="Mempelai Wanita" id="mempelaiWanita">
+          <Collapsible index={3} title="Mempelai Wanita" id="mempelaiWanita">
             <TextInput formHook={mainForm} label="Nama Panggilan" name="wanita.panggilan">{publicData?.wanita.panggilan}</TextInput>
             <TextInput formHook={mainForm} label="Nama Ayah" name="wanita.ayah">{publicData?.wanita.ayah}</TextInput>
             <TextInput formHook={mainForm} label="Nama Ibu" name="wanita.ibu">{publicData?.wanita.ibu}</TextInput>
           </Collapsible>
 
-          <Collapsible state={accordionState} index={4} title="Informasi Pernikahan" id="informasi">
+          <Collapsible index={4} title="Informasi Pernikahan" id="informasi">
             <TextAreaInput formHook={mainForm} label="Alamat Akad" name="informasi.alamatAkad">{publicData?.informasi.alamatAkad}</TextAreaInput>
             <TextAreaInput formHook={mainForm} label="Alamat Resepsi" name="informasi.alamatResepsi">{publicData?.informasi.alamatResepsi}</TextAreaInput>
             <GPSInput formHook={mainForm} label="GPS Akad" name="informasi.gpsAkad">{publicData?.informasi.gpsAkad}</GPSInput>
@@ -232,7 +230,7 @@ export function EditContent(props: Props) {
           </Collapsible>
         </form>
 
-        <Collapsible state={accordionState} index={5} title="Story" id="story">
+        <Collapsible index={5} title="Story" id="story">
           {stories?.map((story, index) => {
             return (
               <StoryCard deleteStory={deleteStory} key={index} index={index} story={story} />
@@ -248,12 +246,12 @@ export function EditContent(props: Props) {
           </form>
         </Collapsible>
 
-        <Collapsible premium state={accordionState} index={6} last title="Foto" id="foto">
+        <Collapsible premium index={6} last title="Foto" id="foto">
           <PhotoInput formHook={mainPhotoForm} label="Foto Utama" onSubmit={mainPhotoFormSubmit} />
           <PhotoInput formHook={manPhotoForm} label="Foto Pria" onSubmit={manPhotoFormSubmit} />
           <PhotoInput formHook={womanPhotoForm} label="Foto Wanita" onSubmit={womanPhotoFormSubmit} />
         </Collapsible>
-      </div>
+      </Accordion>
     </div>
   );
 }

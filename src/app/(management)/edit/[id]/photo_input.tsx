@@ -1,3 +1,4 @@
+import {Button, Field, Label} from "@fluentui/react-components";
 import {FieldValues, UseFormReturn} from "react-hook-form";
 
 type Props = {
@@ -8,14 +9,16 @@ type Props = {
 
 export function PhotoInput(props: Props) {
   return (
-    <form className="mt-6" onSubmit={props.formHook.handleSubmit(props.onSubmit)}>
-      <label className="label text-accent text-sm p-0 m-0">{props.label}</label>
-
-      <input type="file" accept="image/*" {...props.formHook.register("picture")} />
-
-      <button type="submit" className="mt-2 btn btn-secondary bg-secondary text-secondary-content glass">
-        Upload
-      </button>
+    <form onSubmit={props.formHook.handleSubmit(props.onSubmit)}>
+      <Field>
+        <Label className="font-semibold text-sm">{props.label}</Label>
+        <div className="flex gap-2">
+          <input className="border grow p-1" type="file" accept="image/*" {...props.formHook.register("picture")} />
+          <Button appearance="primary" type="submit">
+            Upload
+          </Button>
+        </div>
+      </Field>
     </form>
   );
 }
