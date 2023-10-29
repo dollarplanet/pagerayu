@@ -12,6 +12,7 @@
     "build-storybook": "storybook build"
   },
   "dependencies": {
+    "@fluentui/react-components": "^9.36.0",
     "@headlessui/react": "^1.7.15",
     "@types/react": "^18.2.20",
     "@types/react-dom": "^18.2.7",
