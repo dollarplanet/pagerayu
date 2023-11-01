@@ -23,7 +23,7 @@
 ::-webkit-scrollbar-thumb:hover {
   background: #555;
 }
-/* 
+
 input[type=text] {
   @apply input input-bordered min-w-full font-bold;
 }
@@ -46,4 +46,4 @@ input[type=number] {
 
 input[type=password] {
   @apply input input-bordered min-w-full;
-} */
+}
