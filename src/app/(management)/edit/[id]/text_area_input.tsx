@@ -1,5 +1,4 @@
 import {notEmpty} from "@/helpers/validators";
-import {Field, Label, Textarea} from "@fluentui/react-components";
 import {FieldValues, UseFormReturn} from "react-hook-form";
 
 type Props = {
@@ -12,13 +11,15 @@ type Props = {
 
 export function TextAreaInput(props: Props): JSX.Element {
   return (
-    <Field>
-      <Label className="font-semibold text-sm">{props.label}</Label>
-      <Textarea
+    <div className="mb-4">
+      <div className="flex text-accent gap-1 items-center">
+        <label className="label text-sm p-0 m-0">{props.label}</label>
+      </div>
+      <textarea
         {...props.formHook.register(props.name, {validate: notEmpty})}
         spellCheck={false}
-        rows={props.rows}
-        defaultValue={props.children?.toString()} />
-    </Field>
+        rows={props.rows ?? 3}
+        defaultValue={props.children} />
+    </div>
   );
 }
