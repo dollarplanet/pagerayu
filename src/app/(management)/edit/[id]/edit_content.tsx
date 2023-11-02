@@ -2,7 +2,7 @@
 
 import {useUser} from "@/auths/auth_hook";
 import FullScreenMessage from "@/components/full_screen_message";
-import {firestoreUpdateData, getDirtyValues} from "@/helpers/validators";
+import {firestoreUpdateData, getDirtyValues, mediaSizeValid} from "@/helpers/validators";
 import {updatePublicInvitationData, usePublicInvitationSnap} from "@/repositories/invitation_repo";
 import {useForm} from "react-hook-form";
 import {BiCloudUpload, BiCog, BiExpandAlt} from "react-icons/bi";
@@ -19,9 +19,10 @@ import {TextAreaInput} from "@/app/(management)/edit/[id]/text_area_input";
 import {DateTimeInput} from "@/app/(management)/edit/[id]/datetime_input";
 import {GPSInput} from "@/app/(management)/edit/[id]/gps_input";
 import {StoryCard} from "@/app/(management)/edit/[id]/story_card";
-import {uploadMainPhoto, uploadManPhoto, uploadWomanPhoto} from "@/repositories/invitation_storage";
+import {uploadGaleryPhoto, uploadMainPhoto, uploadManPhoto, uploadWomanPhoto} from "@/repositories/invitation_storage";
 import {PhotoInput} from "@/app/(management)/edit/[id]/photo_input";
 import {UploadTask} from "firebase/storage";
+import Image from "next/image";
 
 type Props = {
   url: string,
@@ -37,6 +38,7 @@ export function EditContent(props: Props) {
   const manPhotoForm = useForm();
   const womanPhotoForm = useForm();
   const mainPhotoForm = useForm();
+  const galeryPhotoForm = useForm();
   const accordionState = useState("");
   const [stories, setStories] = useState([] as Kisah[]);
   const storiesRef = useRef([] as Kisah[]);
@@ -121,10 +123,10 @@ export function EditContent(props: Props) {
           render: `Mengupload foto ${Math.ceil((snap.bytesTransferred == 0 ? 1 : snap.bytesTransferred) / snap.totalBytes * 100)} %`,
         });
       },
-      () => {
+      (err) => {
         toast.update(toastId, {
           ...toastOptions,
-          render: "Gagal mengupload foto",
+          render: err.message,
           type: "error",
           isLoading: false,
         });
@@ -140,6 +142,12 @@ export function EditContent(props: Props) {
   }
 
   function manPhotoFormSubmit(data: any) {
+    if (!mediaSizeValid(data.picture[0])) {
+      toast.error("Maximal 3MB", toastOptions);
+      manPhotoForm.reset();
+      return;
+    }
+
     const task = uploadManPhoto({
       file: data.picture[0],
       id: props.url,
@@ -150,6 +158,12 @@ export function EditContent(props: Props) {
   }
 
   function womanPhotoFormSubmit(data: any) {
+    if (!mediaSizeValid(data.picture[0])) {
+      toast.error("Maximal 3MB", toastOptions);
+      womanPhotoForm.reset();
+      return;
+    }
+
     const task = uploadWomanPhoto({
       file: data.picture[0],
       id: props.url,
@@ -160,6 +174,12 @@ export function EditContent(props: Props) {
   }
 
   function mainPhotoFormSubmit(data: any) {
+    if (!mediaSizeValid(data.picture[0])) {
+      toast.error("Maximal 3MB", toastOptions);
+      mainPhotoForm.reset();
+      return;
+    }
+
     const task = uploadMainPhoto({
       file: data.picture[0],
       id: props.url,
@@ -167,6 +187,28 @@ export function EditContent(props: Props) {
     });
     photoUploadProgress(task);
     mainPhotoForm.reset();
+  }
+
+  function galeryPhotoFormSubmit(data: any) {
+    if ((publicData?.foto.galeri.length ?? 0) > 9) {
+      toast.error("Maximal 10 Foto", toastOptions);
+      galeryPhotoForm.reset();
+      return;
+    }
+
+    if (!mediaSizeValid(data.picture[0])) {
+      toast.error("Maximal 3MB", toastOptions);
+      galeryPhotoForm.reset();
+      return;
+    }
+
+    const task = uploadGaleryPhoto({
+      file: data.picture[0],
+      id: props.url,
+      uid: props.uid,
+    });
+    photoUploadProgress(task);
+    galeryPhotoForm.reset();
   }
 
   return (
@@ -252,6 +294,14 @@ export function EditContent(props: Props) {
           <PhotoInput formHook={mainPhotoForm} label="Foto Utama" onSubmit={mainPhotoFormSubmit} />
           <PhotoInput formHook={manPhotoForm} label="Foto Pria" onSubmit={manPhotoFormSubmit} />
           <PhotoInput formHook={womanPhotoForm} label="Foto Wanita" onSubmit={womanPhotoFormSubmit} />
+
+          {publicData.foto.galeri.map((imageSrc, index) => {
+            return (
+              <Image key={index} width={200} height={200} alt="image" className="h-16 max-w-min" src={imageSrc.source} />
+            );
+          })}
+
+          <PhotoInput formHook={galeryPhotoForm} label="Tambah Galeri" onSubmit={galeryPhotoFormSubmit} />
         </Collapsible>
       </div>
     </div>
