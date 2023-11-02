@@ -1,9 +1,10 @@
 import Image from "next/image";
 import {motion} from "framer-motion";
 import {swipeUpProp} from "@/components/animation_props";
+import {GalleryPhoto} from "@/models/media";
 
 type Props = {
-  photos?: string[],
+  photos?: GalleryPhoto[],
 };
 
 export default function Gallery(props: Props) {
@@ -12,7 +13,7 @@ export default function Gallery(props: Props) {
       return isEven ? i % 2 === 0 : i % 2 !== 0;
     }).map(function(photo) {
       return (
-          <Image className="w-full" key={photo} width={200} height={200} alt="image" src={photo} />
+          <Image className="w-full" key={photo.path} width={200} height={200} alt="image" src={photo.source} />
       );
     });
   }

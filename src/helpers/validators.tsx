@@ -107,3 +107,8 @@ export function firestoreUpdateData(data: any) {
 
   return Object.fromEntries(result);
 }
+
+export function mediaSizeValid(file: File) {
+  if (file.size > 3 * 1024 * 1024) return false;
+  return true;
+}
