@@ -23,6 +23,7 @@ import {uploadGaleryPhoto, uploadMainPhoto, uploadManPhoto, uploadWomanPhoto} fr
 import {PhotoInput} from "@/app/(management)/edit/[id]/photo_input";
 import {UploadTask} from "firebase/storage";
 import Image from "next/image";
+import {PhotoInputThumbed} from "@/app/(management)/edit/[id]/photo_input_thumbed";
 
 type Props = {
   url: string,
@@ -275,11 +276,13 @@ export function EditContent(props: Props) {
         </form>
 
         <Collapsible state={accordionState} index={5} title="Story" id="story">
-          {stories?.map((story, index) => {
-            return (
-              <StoryCard deleteStory={deleteStory} key={index} index={index} story={story} />
-            );
-          })}
+          <div className="flex flex-col gap-4">
+            {stories?.map((story, index) => {
+              return (
+                <StoryCard deleteStory={deleteStory} key={index} index={index} story={story} />
+              );
+            })}
+          </div>
 
           <form onSubmit={storyForm.handleSubmit(storyFormSubmit)}>
             <TextInput formHook={storyForm} label="Judul" name="judul" />
@@ -291,15 +294,19 @@ export function EditContent(props: Props) {
         </Collapsible>
 
         <Collapsible premium state={accordionState} index={6} last title="Foto" id="foto">
-          <PhotoInput formHook={mainPhotoForm} label="Foto Utama" onSubmit={mainPhotoFormSubmit} />
-          <PhotoInput formHook={manPhotoForm} label="Foto Pria" onSubmit={manPhotoFormSubmit} />
-          <PhotoInput formHook={womanPhotoForm} label="Foto Wanita" onSubmit={womanPhotoFormSubmit} />
+          <PhotoInputThumbed src={publicData.foto.fotoSampul} formHook={mainPhotoForm} label="Foto Utama" onSubmit={mainPhotoFormSubmit} />
+          <PhotoInputThumbed src={publicData.pria.foto} formHook={manPhotoForm} label="Foto Pria" onSubmit={manPhotoFormSubmit} />
+          <PhotoInputThumbed src={publicData.wanita.foto} formHook={womanPhotoForm} label="Foto Wanita" onSubmit={womanPhotoFormSubmit} />
 
-          {publicData.foto.galeri.map((imageSrc, index) => {
-            return (
-              <Image key={index} width={200} height={200} alt="image" className="h-16 max-w-min" src={imageSrc.source} />
-            );
-          })}
+          <hr className="h-4 m-0 p-0"/>
+
+          <div className="grid gap-2 grid-cols-2 xs:grid-cols-3 sm:grid-cols-4">
+            {publicData.foto.galeri.map((imageSrc, index) => {
+              return (
+                <Image key={index} width={200} height={200} alt="image" className="rounded-lg m-0 h-32 w-full object-cover" src={imageSrc.source} />
+              );
+            })}
+          </div>
 
           <PhotoInput formHook={galeryPhotoForm} label="Tambah Galeri" onSubmit={galeryPhotoFormSubmit} />
         </Collapsible>

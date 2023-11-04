@@ -31,8 +31,8 @@ export function Collapsible(props: Props): JSX.Element {
         <div className="collapse-title">
           <h2 className="m-0">{props.title}</h2>
         </div>
-        <div className="collapse-content">
-          <hr className="m-0 mb-4" />
+        <div className="collapse-content flex flex-col gap-4">
+          <hr className="m-0" />
           {props.children}
         </div>
       </div>
