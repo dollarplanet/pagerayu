@@ -17,7 +17,7 @@ export default async function AdminContent(): Promise<JSX.Element> {
 
   function AddSellerForm(): JSX.Element {
     async function addSeller(data: EmailData): Promise<void> {
-      const toastId = toast.loading("Menambah seller");
+      const toastId = toast.loading("Menambah seller", toastOptions);
       try {
         const res = await addSellerRole(data);
         toast.update(toastId, {
@@ -51,7 +51,7 @@ export default async function AdminContent(): Promise<JSX.Element> {
 
   function DeleteSellerForm(): JSX.Element {
     async function deleteSeller(data: EmailData): Promise<void> {
-      const toastId = toast.loading("Menghapus seller");
+      const toastId = toast.loading("Menghapus seller", toastOptions);
       try {
         const res = await deleteSellerRole(data);
         toast.update(toastId, {
