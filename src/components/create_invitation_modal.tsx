@@ -20,7 +20,7 @@ export default function CreateInvitaionModal(props: Props): JSX.Element {
   const [theme, setTheme] = useState(undefined as undefined | Option<string>);
 
   async function onSubmit(data: any): Promise<void> {
-    const toastId = toast.loading("Membuat undangan");
+    const toastId = toast.loading("Membuat undangan", toastOptions);
     try {
       data.url = data.url.trim();
       data.namaPria = data.namaPria.trim();

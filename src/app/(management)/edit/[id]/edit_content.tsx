@@ -19,11 +19,11 @@ import {TextAreaInput} from "@/app/(management)/edit/[id]/text_area_input";
 import {DateTimeInput} from "@/app/(management)/edit/[id]/datetime_input";
 import {GPSInput} from "@/app/(management)/edit/[id]/gps_input";
 import {StoryCard} from "@/app/(management)/edit/[id]/story_card";
-import {uploadGaleryPhoto, uploadMainPhoto, uploadManPhoto, uploadWomanPhoto} from "@/repositories/invitation_storage";
+import {uploadGalleryPhoto, uploadMainPhoto, uploadManPhoto, uploadWomanPhoto} from "@/repositories/invitation_storage";
 import {PhotoInput} from "@/app/(management)/edit/[id]/photo_input";
 import {UploadTask} from "firebase/storage";
-import Image from "next/image";
 import {PhotoInputThumbed} from "@/app/(management)/edit/[id]/photo_input_thumbed";
+import {GalleryPhotoCard} from "@/app/(management)/edit/[id]/gallery_photo_card";
 
 type Props = {
   url: string,
@@ -84,7 +84,7 @@ export function EditContent(props: Props) {
       return;
     }
 
-    const toastId = toast.loading("Menyimpan data");
+    const toastId = toast.loading("Menyimpan data", toastOptions);
     const success = await updatePublicInvitationData(props.url, updateData);
     toast.update(toastId, {
       ...toastOptions,
@@ -203,7 +203,7 @@ export function EditContent(props: Props) {
       return;
     }
 
-    const task = uploadGaleryPhoto({
+    const task = uploadGalleryPhoto({
       file: data.picture[0],
       id: props.url,
       uid: props.uid,
@@ -301,9 +301,9 @@ export function EditContent(props: Props) {
           <hr className="h-4 m-0 p-0"/>
 
           <div className="grid gap-2 grid-cols-2 xs:grid-cols-3 sm:grid-cols-4">
-            {publicData.foto.galeri.map((imageSrc, index) => {
+            {publicData.foto.galeri.map((photo, index) => {
               return (
-                <Image key={index} width={200} height={200} alt="image" className="rounded-lg m-0 h-32 w-full object-cover" src={imageSrc.source} />
+                <GalleryPhotoCard index={index} photo={photo} />
               );
             })}
           </div>

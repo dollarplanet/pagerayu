@@ -25,7 +25,7 @@ export default async function OwnerContent(): Promise<JSX.Element> {
 
   function AddAdminForm(): JSX.Element {
     const addAdmin = async function(data: EmailData) {
-      const toastId = toast.loading("Menambah admin");
+      const toastId = toast.loading("Menambah admin", toastOptions);
       try {
         const res = await addAdminRole(data);
         toast.update(toastId, {
@@ -59,7 +59,7 @@ export default async function OwnerContent(): Promise<JSX.Element> {
 
   function DeleteAdminForm(): JSX.Element {
     async function deleteAdmin(data: EmailData) {
-      const toastId = toast.loading("Menghapus admin");
+      const toastId = toast.loading("Menghapus admin", toastOptions);
       try {
         const res = await deleteAdminRole(data);
         toast.update(toastId, {
@@ -93,7 +93,7 @@ export default async function OwnerContent(): Promise<JSX.Element> {
 
   function GenerateTemplateForm(): JSX.Element {
     const createTemplate = async function(data: any) {
-      const toastId = toast.loading("Membuat template");
+      const toastId = toast.loading("Membuat template", toastOptions);
       try {
         const result = await setTemplate(data.name, new TemplatePublicData().object());
         if (!result) throw new CommonError("Gagal membuat template");
