@@ -12,7 +12,7 @@ type Props = {
 
 export function DateTimeInput(props: Props): JSX.Element {
   return (
-    <div className="mb-4">
+    <div>
       <div className="flex text-accent gap-1 items-center">
         <label className="label text-sm p-0 m-0">{props.label}</label>
       </div>

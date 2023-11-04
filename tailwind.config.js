@@ -15,6 +15,9 @@ module.exports = {
           'conic-gradient(from 180deg at 50% 50%, var(--tw-gradient-stops))',
         'gradient-teal': 'linear-gradient(to right, #b6ff47, #eeff00)',
       },
+      screens: {
+        xs: '480px',
+      },
     },
   },
   plugins: [

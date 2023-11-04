@@ -9,7 +9,7 @@ type Props = {
 
 export function StoryCard(props: Props) {
   return (
-    <div className="card card-compact shadow-md glass bg-accent/30 my-4">
+    <div className="card card-compact shadow-md glass bg-accent/30">
       <div className="card-body">
         <div className="flex">
           <div className="grow">
