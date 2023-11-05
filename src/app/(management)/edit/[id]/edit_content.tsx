@@ -303,7 +303,7 @@ export function EditContent(props: Props) {
           <div className="grid gap-2 grid-cols-2 xs:grid-cols-3 sm:grid-cols-4">
             {publicData.foto.galeri.map((photo, index) => {
               return (
-                <GalleryPhotoCard index={index} photo={photo} />
+                <GalleryPhotoCard index={index} photo={photo} url={props.url} />
               );
             })}
           </div>

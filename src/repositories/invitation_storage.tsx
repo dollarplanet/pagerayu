@@ -1,7 +1,6 @@
 import {invitationBucket} from "@/helpers/firebase_setting";
 import {uniqueNameMaker} from "@/helpers/utils";
-import {GalleryPhoto} from "@/models/media";
-import {deleteObject, ref, uploadBytesResumable} from "firebase/storage";
+import {ref, uploadBytesResumable} from "firebase/storage";
 
 type UploadPhotoProps = {
   file: File,
@@ -37,9 +36,4 @@ export function uploadGalleryPhoto(props: UploadPhotoProps) {
       seller: props.uid,
     },
   });
-}
-
-export async function deleteGalleryPhoto(photo: GalleryPhoto) {
-  const storageRef = ref(invitationBucket, photo.path);
-  await deleteObject(storageRef);
 }
