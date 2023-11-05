@@ -1,6 +1,6 @@
 import {toastOptions} from "@/components/toast_options";
+import {deletePhotoGallery} from "@/helpers/firebase_setting";
 import {GalleryPhoto} from "@/models/media";
-import {deleteGalleryPhoto} from "@/repositories/invitation_storage";
 import Image from "next/image";
 import {BiSolidTrash} from "react-icons/bi";
 import {toast} from "react-toastify";
@@ -8,16 +8,20 @@ import {toast} from "react-toastify";
 type Props = {
   index: number,
   photo: GalleryPhoto,
+  url: string,
 };
 
 export function GalleryPhotoCard(props: Props) {
   async function deleteImage() {
     const toastId = toast.loading("Menghapus foto", toastOptions);
     try {
-      await deleteGalleryPhoto(props.photo);
+      const res = await deletePhotoGallery({
+        path: props.photo.path,
+        url: props.url,
+      });
       toast.update(toastId, {
         ...toastOptions,
-        render: "Berhasil menghapus foto",
+        render: res.data?.message,
         type: "success",
         isLoading: false,
       });
