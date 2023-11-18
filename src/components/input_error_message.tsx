@@ -9,7 +9,7 @@ type Props = {
 export default function InputErrorMessage(props: Props) {
   return (
     <div className={props.className}>
-      <p className="text-sm font-semibold text-red-500 py-1">{props.children as ReactNode}</p>
+      <p className="text-sm my-1 font-semibold text-error">{props.children as ReactNode}</p>
     </div>
   );
 }
