@@ -5,6 +5,7 @@ import {setTemplate} from "@/repositories/template_repo";
 import {CommonError} from "@/models/common_model";
 import {notEmpty, templateName, validEmail} from "@/helpers/validators";
 import {TemplatePublicData} from "@/models/public_data";
+import {ToastLoadingContent} from "@/components/toast_loading_content";
 
 type EmailData = {
   email: string;
@@ -25,21 +26,19 @@ export default async function OwnerContent(): Promise<JSX.Element> {
 
   function AddAdminForm(): JSX.Element {
     const addAdmin = async function(data: EmailData) {
-      const toastId = toast.loading("Menambah admin", toastOptions);
+      const toastId = toast.loading(<ToastLoadingContent message="Menambah admin" />, toastOptions);
       try {
         const res = await addAdminRole(data);
         toast.update(toastId, {
           ...toastOptions,
           render: res.data?.message,
           type: "success",
-          isLoading: false,
         });
       } catch (err: any) {
         toast.update(toastId, {
           ...toastOptions,
           render: err?.message,
           type: "error",
-          isLoading: false,
         });
       }
     };
@@ -59,21 +58,19 @@ export default async function OwnerContent(): Promise<JSX.Element> {
 
   function DeleteAdminForm(): JSX.Element {
     async function deleteAdmin(data: EmailData) {
-      const toastId = toast.loading("Menghapus admin", toastOptions);
+      const toastId = toast.loading(<ToastLoadingContent message="Menghapus admin" />, toastOptions);
       try {
         const res = await deleteAdminRole(data);
         toast.update(toastId, {
           ...toastOptions,
           render: res.data?.message,
           type: "success",
-          isLoading: false,
         });
       } catch (err: any) {
         toast.update(toastId, {
           ...toastOptions,
           render: err?.message,
           type: "error",
-          isLoading: false,
         });
       }
     }
@@ -93,7 +90,7 @@ export default async function OwnerContent(): Promise<JSX.Element> {
 
   function GenerateTemplateForm(): JSX.Element {
     const createTemplate = async function(data: any) {
-      const toastId = toast.loading("Membuat template", toastOptions);
+      const toastId = toast.loading(<ToastLoadingContent message="Membuat template" />, toastOptions);
       try {
         const result = await setTemplate(data.name, new TemplatePublicData().object());
         if (!result) throw new CommonError("Gagal membuat template");
@@ -101,14 +98,12 @@ export default async function OwnerContent(): Promise<JSX.Element> {
           ...toastOptions,
           render: "Berhasil membuat template",
           type: "success",
-          isLoading: false,
         });
       } catch (err: any) {
         toast.update(toastId, {
           ...toastOptions,
           render: err?.message,
           type: "error",
-          isLoading: false,
         });
       }
     };

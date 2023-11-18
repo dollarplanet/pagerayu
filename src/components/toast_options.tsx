@@ -9,4 +9,5 @@ export const toastOptions: ToastOptions = {
   theme: "colored",
   bodyClassName: "glass !m-0 !p-4",
   className: "!p-0",
+  isLoading: false,
 };

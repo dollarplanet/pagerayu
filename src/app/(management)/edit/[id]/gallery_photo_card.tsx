@@ -1,3 +1,4 @@
+import {ToastLoadingContent} from "@/components/toast_loading_content";
 import {toastOptions} from "@/components/toast_options";
 import {deletePhotoGallery} from "@/helpers/firebase_setting";
 import {GalleryPhoto} from "@/models/media";
@@ -13,7 +14,7 @@ type Props = {
 
 export function GalleryPhotoCard(props: Props) {
   async function deleteImage() {
-    const toastId = toast.loading("Menghapus foto", toastOptions);
+    const toastId = toast.loading(<ToastLoadingContent message="Menghapus seller" />, toastOptions);
     try {
       const res = await deletePhotoGallery({
         path: props.photo.path,
@@ -23,14 +24,12 @@ export function GalleryPhotoCard(props: Props) {
         ...toastOptions,
         render: res.data?.message,
         type: "success",
-        isLoading: false,
       });
     } catch (err: any) {
       toast.update(toastId, {
         ...toastOptions,
         render: err?.message,
         type: "error",
-        isLoading: false,
       });
     }
   }
