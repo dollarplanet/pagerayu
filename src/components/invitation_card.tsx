@@ -1,7 +1,7 @@
 import {indonesianFormat} from "@/helpers/date_formatter";
 import {PrivateData} from "@/models/private_data";
 import Link from "next/link";
-import {BiBeer, BiEdit, BiSolidCoffee, BiSolidCoupon, BiSolidCrown, BiSolidHappyHeartEyes, BiSolidLeaf, BiTrash} from "react-icons/bi";
+import {BiBeer, BiComment, BiEdit, BiSolidCoffee, BiSolidCoupon, BiSolidCrown, BiSolidHappyHeartEyes, BiSolidLeaf, BiTrash} from "react-icons/bi";
 
 type Props = {
   data: PrivateData;
@@ -41,6 +41,10 @@ export default function InvitationCard(props: Props): JSX.Element {
             </div>}
         </div>
         <div className='flex gap-2'>
+          <Link href={`edit/${props.url}`} className='but-accent'>
+            <BiComment />
+            <span>Komentar</span>
+          </Link>
           <Link href={`edit/${props.url}`} className='but-secondary'>
             <BiEdit />
             <span>Edit</span>

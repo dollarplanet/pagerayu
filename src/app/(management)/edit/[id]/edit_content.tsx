@@ -5,7 +5,7 @@ import FullScreenMessage from "@/components/full_screen_message";
 import {firestoreUpdateData, getDirtyValues, mediaSizeValid} from "@/helpers/validators";
 import {updatePublicInvitationData, usePublicInvitationSnap} from "@/repositories/invitation_repo";
 import {useForm} from "react-hook-form";
-import {BiCloudUpload, BiCog, BiExpandAlt} from "react-icons/bi";
+import {BiCloudUpload, BiExpandAlt} from "react-icons/bi";
 import {toast} from "react-toastify";
 import {toastOptions} from "@/components/toast_options";
 import Link from "next/link";
@@ -213,104 +213,94 @@ export function EditContent(props: Props) {
   }
 
   return (
-    <div className="mb-20">
-      <div className="flex flex-col md:flex-row">
-        <div className="grow">
-          <div className="prose">
-            <h1 className="text-primary">Edit Undangan</h1>
-          </div>
+    <div className="prose mb-20">
+      <h1 className="text-primary">Edit Undangan</h1>
+      <form onSubmit={mainForm.handleSubmit(mainFormSubmit)}>
+        <Link href={`/from/${props.url}`} className="fixed z-20 bottom-4 right-4 but-neutral">
+          Lihat
+          <BiExpandAlt size={24} />
+        </Link>
+
+        {accordionState[0] != "foto" && <button type="submit" className="fixed z-20 bottom-4 right-32 but-accent">
+          Simpan
+          <BiCloudUpload size={24} />
+        </button>}
+
+        <Collapsible state={accordionState} index={1} title="Kalimat Blanko" id="kalimat">
+          <TextInput formHook={mainForm} label="Judul Amplop" name="kalimat.judulAmplop">{publicData?.kalimat.judulAmplop}</TextInput>
+          <TextAreaInput formHook={mainForm} rows={5} label="Kalimat Pembuka" name="informasi.kalimatPembuka">{publicData?.kalimat.kalimatPembuka}</TextAreaInput>
+          <TextAreaInput formHook={mainForm} rows={5} label="Quote" name="informasi.quote">{publicData?.kalimat.quote}</TextAreaInput>
+          <TextInput formHook={mainForm} label="Judul Atas" name="kalimat.judulAtas">{publicData?.kalimat.judulAtas}</TextInput>
+          <TextInput formHook={mainForm} label="Judul Story" name="kalimat.judulStory">{publicData?.kalimat.judulStory}</TextInput>
+          <TextInput formHook={mainForm} label="Judul Akad" name="kalimat.judulAkad">{publicData?.kalimat.judulAkad}</TextInput>
+          <TextInput formHook={mainForm} label="Judul Resepsi" name="kalimat.judulResepsi">{publicData?.kalimat.judulResepsi}</TextInput>
+          <TextInput formHook={mainForm} label="Judul Hadiah" name="kalimat.judulHadiah">{publicData?.kalimat.judulHadiah}</TextInput>
+          <TextAreaInput formHook={mainForm} rows={5} label="Kalimat Hadiah" name="informasi.kalimatHadiah">{publicData?.kalimat.kalimatHadiah}</TextAreaInput>
+          <TextInput formHook={mainForm} label="Judul Kartu" name="kalimat.judulKartu">{publicData?.kalimat.judulKartu}</TextInput>
+          <TextAreaInput formHook={mainForm} rows={5} label="Peringatan Ucapan" name="informasi.peringatanUcapan">{publicData?.kalimat.peringatanUcapan}</TextAreaInput>
+        </Collapsible>
+
+        <Collapsible state={accordionState} index={2} title="Mempelai Pria" id="mempelaiPria">
+          <TextInput formHook={mainForm} label="Nama Panggilan" name="pria.panggilan">{publicData?.pria.panggilan}</TextInput>
+          <TextInput formHook={mainForm} label="Nama Ayah" name="pria.ayah">{publicData?.pria.ayah}</TextInput>
+          <TextInput formHook={mainForm} label="Nama Ibu" name="pria.ibu">{publicData?.pria.ibu}</TextInput>
+        </Collapsible>
+
+        <Collapsible state={accordionState} index={3} title="Mempelai Wanita" id="mempelaiWanita">
+          <TextInput formHook={mainForm} label="Nama Panggilan" name="wanita.panggilan">{publicData?.wanita.panggilan}</TextInput>
+          <TextInput formHook={mainForm} label="Nama Ayah" name="wanita.ayah">{publicData?.wanita.ayah}</TextInput>
+          <TextInput formHook={mainForm} label="Nama Ibu" name="wanita.ibu">{publicData?.wanita.ibu}</TextInput>
+        </Collapsible>
+
+        <Collapsible state={accordionState} index={4} title="Informasi Pernikahan" id="informasi">
+          <TextAreaInput formHook={mainForm} label="Alamat Akad" name="informasi.alamatAkad">{publicData?.informasi.alamatAkad}</TextAreaInput>
+          <TextAreaInput formHook={mainForm} label="Alamat Resepsi" name="informasi.alamatResepsi">{publicData?.informasi.alamatResepsi}</TextAreaInput>
+          <GPSInput formHook={mainForm} label="GPS Akad" name="informasi.gpsAkad">{publicData?.informasi.gpsAkad}</GPSInput>
+          <GPSInput formHook={mainForm} label="GPS Resepsi" name="informasi.gpsResepsi">{publicData?.informasi.gpsResepsi}</GPSInput>
+          <DateTimeInput formHook={mainForm} label="Tanggal Akad" name="informasi.tanggalAkad">{publicData?.informasi.tanggalAkad}</DateTimeInput>
+          <DateTimeInput formHook={mainForm} label="Tanggal Resepsi" name="informasi.tanggalResepsi">{publicData?.informasi.tanggalResepsi}</DateTimeInput>
+        </Collapsible>
+      </form>
+
+      <Collapsible state={accordionState} index={5} title="Story" id="story">
+        <div className="flex flex-col gap-4">
+          {stories?.map((story, index) => {
+            return (
+              <StoryCard deleteStory={deleteStory} key={index} index={index} story={story} />
+            );
+          })}
         </div>
 
-        <button className="m-4 md:m-0 but-secondary">
-          Pengaturan
-          <BiCog size={24} />
-        </button>
-      </div>
-
-      <div className="prose mt-4">
-        <form onSubmit={mainForm.handleSubmit(mainFormSubmit)}>
-          <Link href={`/from/${props.url}`} className="fixed z-20 bottom-4 right-4 but-neutral">
-            Lihat
-            <BiExpandAlt size={24} />
-          </Link>
-
-          {accordionState[0] != "foto" && <button type="submit" className="fixed z-20 bottom-4 right-32 but-accent">
-            Simpan
-            <BiCloudUpload size={24} />
-          </button>}
-
-          <Collapsible state={accordionState} index={1} title="Kalimat Blanko" id="kalimat">
-            <TextInput formHook={mainForm} label="Judul Amplop" name="kalimat.judulAmplop">{publicData?.kalimat.judulAmplop}</TextInput>
-            <TextAreaInput formHook={mainForm} rows={5} label="Kalimat Pembuka" name="informasi.kalimatPembuka">{publicData?.kalimat.kalimatPembuka}</TextAreaInput>
-            <TextAreaInput formHook={mainForm} rows={5} label="Quote" name="informasi.quote">{publicData?.kalimat.quote}</TextAreaInput>
-            <TextInput formHook={mainForm} label="Judul Atas" name="kalimat.judulAtas">{publicData?.kalimat.judulAtas}</TextInput>
-            <TextInput formHook={mainForm} label="Judul Story" name="kalimat.judulStory">{publicData?.kalimat.judulStory}</TextInput>
-            <TextInput formHook={mainForm} label="Judul Akad" name="kalimat.judulAkad">{publicData?.kalimat.judulAkad}</TextInput>
-            <TextInput formHook={mainForm} label="Judul Resepsi" name="kalimat.judulResepsi">{publicData?.kalimat.judulResepsi}</TextInput>
-            <TextInput formHook={mainForm} label="Judul Hadiah" name="kalimat.judulHadiah">{publicData?.kalimat.judulHadiah}</TextInput>
-            <TextAreaInput formHook={mainForm} rows={5} label="Kalimat Hadiah" name="informasi.kalimatHadiah">{publicData?.kalimat.kalimatHadiah}</TextAreaInput>
-            <TextInput formHook={mainForm} label="Judul Kartu" name="kalimat.judulKartu">{publicData?.kalimat.judulKartu}</TextInput>
-            <TextAreaInput formHook={mainForm} rows={5} label="Peringatan Ucapan" name="informasi.peringatanUcapan">{publicData?.kalimat.peringatanUcapan}</TextAreaInput>
-          </Collapsible>
-
-          <Collapsible state={accordionState} index={2} title="Mempelai Pria" id="mempelaiPria">
-            <TextInput formHook={mainForm} label="Nama Panggilan" name="pria.panggilan">{publicData?.pria.panggilan}</TextInput>
-            <TextInput formHook={mainForm} label="Nama Ayah" name="pria.ayah">{publicData?.pria.ayah}</TextInput>
-            <TextInput formHook={mainForm} label="Nama Ibu" name="pria.ibu">{publicData?.pria.ibu}</TextInput>
-          </Collapsible>
-
-          <Collapsible state={accordionState} index={3} title="Mempelai Wanita" id="mempelaiWanita">
-            <TextInput formHook={mainForm} label="Nama Panggilan" name="wanita.panggilan">{publicData?.wanita.panggilan}</TextInput>
-            <TextInput formHook={mainForm} label="Nama Ayah" name="wanita.ayah">{publicData?.wanita.ayah}</TextInput>
-            <TextInput formHook={mainForm} label="Nama Ibu" name="wanita.ibu">{publicData?.wanita.ibu}</TextInput>
-          </Collapsible>
-
-          <Collapsible state={accordionState} index={4} title="Informasi Pernikahan" id="informasi">
-            <TextAreaInput formHook={mainForm} label="Alamat Akad" name="informasi.alamatAkad">{publicData?.informasi.alamatAkad}</TextAreaInput>
-            <TextAreaInput formHook={mainForm} label="Alamat Resepsi" name="informasi.alamatResepsi">{publicData?.informasi.alamatResepsi}</TextAreaInput>
-            <GPSInput formHook={mainForm} label="GPS Akad" name="informasi.gpsAkad">{publicData?.informasi.gpsAkad}</GPSInput>
-            <GPSInput formHook={mainForm} label="GPS Resepsi" name="informasi.gpsResepsi">{publicData?.informasi.gpsResepsi}</GPSInput>
-            <DateTimeInput formHook={mainForm} label="Tanggal Akad" name="informasi.tanggalAkad">{publicData?.informasi.tanggalAkad}</DateTimeInput>
-            <DateTimeInput formHook={mainForm} label="Tanggal Resepsi" name="informasi.tanggalResepsi">{publicData?.informasi.tanggalResepsi}</DateTimeInput>
-          </Collapsible>
+        <form onSubmit={storyForm.handleSubmit(storyFormSubmit)}>
+          <TextInput formHook={storyForm} label="Judul" name="judul" />
+          <TextAreaInput formHook={storyForm} label="Deskripsi" name="deskripsi" />
+          <button type="submit" className="but-secondary">
+            Tambah
+          </button>
         </form>
+      </Collapsible>
 
-        <Collapsible state={accordionState} index={5} title="Story" id="story">
-          <div className="flex flex-col gap-4">
-            {stories?.map((story, index) => {
-              return (
-                <StoryCard deleteStory={deleteStory} key={index} index={index} story={story} />
-              );
-            })}
-          </div>
+      <Collapsible state={accordionState} index={6} title="Foto" id="foto">
+        <PhotoInputThumbed src={publicData.foto.fotoSampul} formHook={mainPhotoForm} label="Foto Utama" onSubmit={mainPhotoFormSubmit} />
+        <PhotoInputThumbed src={publicData.pria.foto} formHook={manPhotoForm} label="Foto Pria" onSubmit={manPhotoFormSubmit} />
+        <PhotoInputThumbed src={publicData.wanita.foto} formHook={womanPhotoForm} label="Foto Wanita" onSubmit={womanPhotoFormSubmit} />
 
-          <form onSubmit={storyForm.handleSubmit(storyFormSubmit)}>
-            <TextInput formHook={storyForm} label="Judul" name="judul" />
-            <TextAreaInput formHook={storyForm} label="Deskripsi" name="deskripsi" />
-            <button type="submit" className="but-secondary">
-              Tambah
-            </button>
-          </form>
-        </Collapsible>
+        <hr className="h-4 m-0 p-0" />
 
-        <Collapsible premium state={accordionState} index={6} last title="Foto" id="foto">
-          <PhotoInputThumbed src={publicData.foto.fotoSampul} formHook={mainPhotoForm} label="Foto Utama" onSubmit={mainPhotoFormSubmit} />
-          <PhotoInputThumbed src={publicData.pria.foto} formHook={manPhotoForm} label="Foto Pria" onSubmit={manPhotoFormSubmit} />
-          <PhotoInputThumbed src={publicData.wanita.foto} formHook={womanPhotoForm} label="Foto Wanita" onSubmit={womanPhotoFormSubmit} />
+        <div className="grid gap-2 grid-cols-2 xs:grid-cols-3 sm:grid-cols-4">
+          {publicData.foto.galeri.map((photo, index) => {
+            return (
+              <GalleryPhotoCard index={index} photo={photo} url={props.url} />
+            );
+          })}
+        </div>
 
-          <hr className="h-4 m-0 p-0"/>
+        <PhotoInput formHook={galeryPhotoForm} label="Tambah Galeri" onSubmit={galeryPhotoFormSubmit} />
+      </Collapsible>
 
-          <div className="grid gap-2 grid-cols-2 xs:grid-cols-3 sm:grid-cols-4">
-            {publicData.foto.galeri.map((photo, index) => {
-              return (
-                <GalleryPhotoCard index={index} photo={photo} url={props.url} />
-              );
-            })}
-          </div>
-
-          <PhotoInput formHook={galeryPhotoForm} label="Tambah Galeri" onSubmit={galeryPhotoFormSubmit} />
-        </Collapsible>
-      </div>
+      <Collapsible state={accordionState} last index={7} title="Pengaturan" id="pengaturan">
+        <GPSInput formHook={mainForm} label="GPS Akad" name="informasi.gpsAkad">{publicData?.informasi.gpsAkad}</GPSInput>
+      </Collapsible>
     </div>
   );
 }

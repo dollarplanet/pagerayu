@@ -1,5 +1,5 @@
 import {ReactNode} from "react";
-import {BiDislike, BiEnvelope, BiLoader} from "react-icons/bi";
+import {BiDislike} from "react-icons/bi";
 
 type Props = {
   children?: ReactNode,
@@ -12,13 +12,13 @@ export default function FullScreenMessage(props: Props) {
 
   switch (props.messageType) {
     case "loading":
-      icon = <BiLoader size={30} className="animate-spin" />;
+      icon = <span className="loading loading-bars loading-md"></span>;
       break;
     case "warning":
       icon = <BiDislike size={30} className="animate-bounce" />;
       break;
     case "invitation":
-      icon = <BiEnvelope size={30} className="animate-ping" />;
+      icon = <span className="loading loading-bars loading-md"></span>;
       break;
   }
 
