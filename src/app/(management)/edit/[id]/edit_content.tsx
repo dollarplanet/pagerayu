@@ -420,10 +420,12 @@ export function EditContent(props: Props) {
           onSubmit={storyForm.handleSubmit(storyFormSubmit)}>
           <TextInput
             formHook={storyForm}
+            error={storyForm.formState.errors?.judul?.message as any}
             label="Judul"
             name="judul" />
           <TextAreaInput
             formHook={storyForm}
+            error={storyForm.formState.errors?.deskripsi?.message as any}
             label="Deskripsi"
             name="deskripsi" />
           <button type="submit" className="but-secondary">
