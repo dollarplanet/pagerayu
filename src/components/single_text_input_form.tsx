@@ -36,7 +36,7 @@ export default function SingleTextInputForm(props: Props) {
           {errors[props.dataLabel]?.message && <InputErrorMessage>{errors[props.dataLabel]?.message}</InputErrorMessage>}
           {props.successMessage && <InputSuccessMessage>{props.successMessage}</InputSuccessMessage>}
         </div>
-        <button disabled={isSubmitting} type="submit" className="btn btn-primary">
+        <button disabled={isSubmitting} type="submit" className="but-primary">
           {isSubmitting ? "Loading..." : props.buttonLabel}
         </button>
       </form>

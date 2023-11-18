@@ -41,12 +41,11 @@ export default function InvitationCard(props: Props): JSX.Element {
             </div>}
         </div>
         <div className='flex gap-2'>
-          {/* {!props.data.paid && <button className='btn btn-accent'>Bayar</button>} */}
-          <Link href={`edit/${props.url}`} className='btn btn-secondary'>
+          <Link href={`edit/${props.url}`} className='but-secondary'>
             <BiEdit />
             <span>Edit</span>
           </Link>
-          <button className='btn btn-neutral'>
+          <button className='but-neutral'>
             <BiTrash />
             <span>Buang</span>
           </button>

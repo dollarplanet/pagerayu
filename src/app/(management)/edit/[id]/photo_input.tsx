@@ -13,7 +13,7 @@ export function PhotoInput(props: PhotoInputProps) {
 
       <input type="file" accept="image/*" {...props.formHook.register("picture")} />
 
-      <button type="submit" className="mt-2 btn btn-secondary bg-secondary text-secondary-content glass">
+      <button type="submit" className="mt-2 but-secondary">
         Upload
       </button>
     </form>
