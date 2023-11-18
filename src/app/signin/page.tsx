@@ -81,7 +81,7 @@ export default function SigninPage() {
                 {...register("password", {validate: notEmpty})} />
               <InputErrorMessage className="text-red-500">{errors?.password?.message as ReactNode}</InputErrorMessage>
             </div>
-            <button disabled={loading} type="submit" className="form-button">
+            <button disabled={loading} type="submit" className="but-primary">
               {loading ? "Loading" : "Masuk"}
             </button>
           </form>

@@ -24,6 +24,7 @@ import {PhotoInput} from "@/app/(management)/edit/[id]/photo_input";
 import {UploadTask} from "firebase/storage";
 import {PhotoInputThumbed} from "@/app/(management)/edit/[id]/photo_input_thumbed";
 import {GalleryPhotoCard} from "@/app/(management)/edit/[id]/gallery_photo_card";
+import {ToggleInput} from "@/app/(management)/edit/[id]/toggle_input";
 
 type Props = {
   url: string,
@@ -280,7 +281,11 @@ export function EditContent(props: Props) {
         </form>
       </Collapsible>
 
-      <Collapsible state={accordionState} index={6} title="Foto" id="foto">
+      <Collapsible state={accordionState} index={6} title="Pengaturan" id="pengaturan">
+        <ToggleInput formHook={mainForm} label="Wanita dulu" name="setting.ladiesFirst" default={publicData.setting.ladiesFirst} />
+      </Collapsible>
+
+      <Collapsible state={accordionState} last index={7} title="Foto" id="foto">
         <PhotoInputThumbed src={publicData.foto.fotoSampul} formHook={mainPhotoForm} label="Foto Utama" onSubmit={mainPhotoFormSubmit} />
         <PhotoInputThumbed src={publicData.pria.foto} formHook={manPhotoForm} label="Foto Pria" onSubmit={manPhotoFormSubmit} />
         <PhotoInputThumbed src={publicData.wanita.foto} formHook={womanPhotoForm} label="Foto Wanita" onSubmit={womanPhotoFormSubmit} />
@@ -296,10 +301,6 @@ export function EditContent(props: Props) {
         </div>
 
         <PhotoInput formHook={galeryPhotoForm} label="Tambah Galeri" onSubmit={galeryPhotoFormSubmit} />
-      </Collapsible>
-
-      <Collapsible state={accordionState} last index={7} title="Pengaturan" id="pengaturan">
-        <GPSInput formHook={mainForm} label="GPS Akad" name="informasi.gpsAkad">{publicData?.informasi.gpsAkad}</GPSInput>
       </Collapsible>
     </div>
   );
