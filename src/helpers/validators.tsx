@@ -2,7 +2,7 @@ import {Timestamp} from "firebase/firestore";
 
 export function notEmpty(value?: string | number) {
   if (typeof value == "string") {
-    if (value?.length == 0 || value == undefined) {
+    if (value?.trim().length == 0 || value == undefined) {
       return "Kolom ini tidak boleh kosong";
     }
   } else if (typeof value == "number") {
