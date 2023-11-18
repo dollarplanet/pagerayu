@@ -24,6 +24,8 @@
   background: #555;
 }
 
+/* Input Style */
+
 input[type=text] {
   @apply input input-bordered min-w-full font-bold;
 }
@@ -46,4 +48,42 @@ input[type=number] {
 
 input[type=password] {
   @apply input input-bordered min-w-full;
+}
+
+/* Button Style */
+
+.but-base {
+  @apply btn bg-base-300 text-base-content glass;
+}
+
+.but-neutral {
+  @apply btn bg-neutral btn-neutral text-neutral-content glass;
+}
+
+.but-secondary {
+  @apply btn bg-secondary btn-secondary text-secondary-content glass;
+}
+
+.but-primary {
+  @apply btn bg-primary btn-primary text-primary-content glass;
+}
+
+.but-accent {
+  @apply btn bg-accent btn-accent text-accent-content glass;
+}
+
+.but-info {
+  @apply btn bg-info btn-info text-info-content glass;
+}
+
+.but-success {
+  @apply btn bg-success btn-success text-success-content glass;
+}
+
+.but-error {
+  @apply btn bg-error btn-error text-error-content glass;
+}
+
+.but-warning {
+  @apply btn bg-warning btn-warning text-warning-content glass;
 }

@@ -221,7 +221,7 @@ export function EditContent(props: Props) {
           </div>
         </div>
 
-        <button className="m-4 md:m-0 btn bg-secondary btn-secondary text-secondary-content glass">
+        <button className="m-4 md:m-0 but-secondary">
           Pengaturan
           <BiCog size={24} />
         </button>
@@ -229,12 +229,12 @@ export function EditContent(props: Props) {
 
       <div className="prose mt-4">
         <form onSubmit={mainForm.handleSubmit(mainFormSubmit)}>
-          <Link href={`/from/${props.url}`} className="fixed z-20 bottom-4 right-4 btn bg-neutral btn-neutral text-neutral-content glass">
+          <Link href={`/from/${props.url}`} className="fixed z-20 bottom-4 right-4 but-neutral">
             Lihat
             <BiExpandAlt size={24} />
           </Link>
 
-          {accordionState[0] != "foto" && <button type="submit" className="fixed z-20 bottom-4 right-32 btn bg-accent btn-accent text-accent-content glass">
+          {accordionState[0] != "foto" && <button type="submit" className="fixed z-20 bottom-4 right-32 but-accent">
             Simpan
             <BiCloudUpload size={24} />
           </button>}
@@ -287,7 +287,7 @@ export function EditContent(props: Props) {
           <form onSubmit={storyForm.handleSubmit(storyFormSubmit)}>
             <TextInput formHook={storyForm} label="Judul" name="judul" />
             <TextAreaInput formHook={storyForm} label="Deskripsi" name="deskripsi" />
-            <button type="submit" className="btn btn-secondary bg-secondary text-secondary-content glass">
+            <button type="submit" className="but-secondary">
               Tambah
             </button>
           </form>

@@ -171,7 +171,7 @@ export default function CreateInvitaionModal(props: Props): JSX.Element {
             <input className="input-form" {...register("resepsionDate")} type="datetime-local" />
           </div> */}
 
-          <button disabled={isSubmitting} type="submit" className="btn btn-primary">
+          <button disabled={isSubmitting} type="submit" className="but-primary">
             {isSubmitting ? "Loading..." : "Buat"}
           </button>
 
