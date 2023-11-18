@@ -8,6 +8,7 @@ import {useEffect, useState} from "react";
 import {getOptions} from "@/repositories/template_repo";
 import {SuccessData, Option} from "@/models/common_model";
 import {isInvitationExist} from "@/repositories/invitation_repo";
+import {ToastLoadingContent} from "@/components/toast_loading_content";
 
 type Props = {
   onClose: () => void;
@@ -20,7 +21,7 @@ export default function CreateInvitaionModal(props: Props): JSX.Element {
   const [theme, setTheme] = useState(undefined as undefined | Option<string>);
 
   async function onSubmit(data: any): Promise<void> {
-    const toastId = toast.loading("Membuat undangan", toastOptions);
+    const toastId = toast.loading(<ToastLoadingContent message="Membuat undangan" />, toastOptions);
     try {
       data.url = data.url.trim();
       data.namaPria = data.namaPria.trim();
@@ -69,7 +70,6 @@ export default function CreateInvitaionModal(props: Props): JSX.Element {
         ...toastOptions,
         render: create.data.message,
         type: "success",
-        isLoading: false,
       });
       props.onClose();
     } catch (err: any) {
@@ -77,7 +77,6 @@ export default function CreateInvitaionModal(props: Props): JSX.Element {
         ...toastOptions,
         render: err.message,
         type: "error",
-        isLoading: false,
       });
     }
   }

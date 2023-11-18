@@ -25,6 +25,7 @@ import {UploadTask} from "firebase/storage";
 import {PhotoInputThumbed} from "@/app/(management)/edit/[id]/photo_input_thumbed";
 import {GalleryPhotoCard} from "@/app/(management)/edit/[id]/gallery_photo_card";
 import {ToggleInput} from "@/app/(management)/edit/[id]/toggle_input";
+import {ToastLoadingContent} from "@/components/toast_loading_content";
 
 type Props = {
   url: string,
@@ -85,11 +86,10 @@ export function EditContent(props: Props) {
       return;
     }
 
-    const toastId = toast.loading("Menyimpan data", toastOptions);
+    const toastId = toast.loading(<ToastLoadingContent message="Menyimpan data" />, toastOptions);
     const success = await updatePublicInvitationData(props.url, updateData);
     toast.update(toastId, {
       ...toastOptions,
-      isLoading: false,
       render: success ? "Berhasil menyimpan data" : "Gagal menyimpan data",
       type: success ? "success" : "error",
     });
@@ -114,15 +114,17 @@ export function EditContent(props: Props) {
     });
   }
 
-  function photoUploadProgress(task: UploadTask) {
-    const toastId = toast.loading("Mengupload foto 0%", toastOptions);
+  function photoUploadProgress(task: UploadTask, label: string) {
+    const toastId = toast.loading(<ToastLoadingContent message={`Mengupload foto ${label}`} />, {
+      ...toastOptions,
+    });
 
     task.on(
       "state_changed",
       (snap) => {
         toast.update(toastId, {
           ...toastOptions,
-          render: `Mengupload foto ${Math.ceil((snap.bytesTransferred == 0 ? 1 : snap.bytesTransferred) / snap.totalBytes * 100)} %`,
+          render: <ToastLoadingContent message={`Mengupload foto ${label}`} value={snap.bytesTransferred} max={snap.totalBytes} />,
         });
       },
       (err) => {
@@ -130,15 +132,13 @@ export function EditContent(props: Props) {
           ...toastOptions,
           render: err.message,
           type: "error",
-          isLoading: false,
         });
       },
       () => {
         toast.update(toastId, {
           ...toastOptions,
-          render: "Berhasil mengupload foto",
+          render: `Berhasil mengupload foto ${label}`,
           type: "success",
-          isLoading: false,
         });
       });
   }
@@ -155,7 +155,7 @@ export function EditContent(props: Props) {
       id: props.url,
       uid: props.uid,
     });
-    photoUploadProgress(task);
+    photoUploadProgress(task, "pria");
     manPhotoForm.reset();
   }
 
@@ -171,7 +171,7 @@ export function EditContent(props: Props) {
       id: props.url,
       uid: props.uid,
     });
-    photoUploadProgress(task);
+    photoUploadProgress(task, "wanita");
     womanPhotoForm.reset();
   }
 
@@ -187,7 +187,7 @@ export function EditContent(props: Props) {
       id: props.url,
       uid: props.uid,
     });
-    photoUploadProgress(task);
+    photoUploadProgress(task, "utama");
     mainPhotoForm.reset();
   }
 
@@ -209,7 +209,7 @@ export function EditContent(props: Props) {
       id: props.url,
       uid: props.uid,
     });
-    photoUploadProgress(task);
+    photoUploadProgress(task, "galeri");
     galeryPhotoForm.reset();
   }
 

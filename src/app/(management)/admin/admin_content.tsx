@@ -2,6 +2,7 @@ import {addSellerRole, deleteSellerRole} from "@/helpers/firebase_setting";
 import {toastOptions} from "@/components/toast_options";
 import SingleTextInputForm from "@/components/single_text_input_form";
 import {notEmpty, validEmail} from "@/helpers/validators";
+import {ToastLoadingContent} from "@/components/toast_loading_content";
 
 export default async function AdminContent(): Promise<JSX.Element> {
   const {toast} = await import("react-toastify");
@@ -17,21 +18,19 @@ export default async function AdminContent(): Promise<JSX.Element> {
 
   function AddSellerForm(): JSX.Element {
     async function addSeller(data: EmailData): Promise<void> {
-      const toastId = toast.loading("Menambah seller", toastOptions);
+      const toastId = toast.loading(<ToastLoadingContent message="Menambah seller" />, toastOptions);
       try {
         const res = await addSellerRole(data);
         toast.update(toastId, {
           ...toastOptions,
           render: res.data?.message,
           type: "success",
-          isLoading: false,
         });
       } catch (err: any) {
         toast.update(toastId, {
           ...toastOptions,
           render: err?.message,
           type: "error",
-          isLoading: false,
         });
       }
     }
@@ -51,21 +50,19 @@ export default async function AdminContent(): Promise<JSX.Element> {
 
   function DeleteSellerForm(): JSX.Element {
     async function deleteSeller(data: EmailData): Promise<void> {
-      const toastId = toast.loading("Menghapus seller", toastOptions);
+      const toastId = toast.loading(<ToastLoadingContent message="Menghapus seller" />, toastOptions);
       try {
         const res = await deleteSellerRole(data);
         toast.update(toastId, {
           ...toastOptions,
           render: res.data?.message,
           type: "success",
-          isLoading: false,
         });
       } catch (err: any) {
         toast.update(toastId, {
           ...toastOptions,
           render: err?.message,
           type: "error",
-          isLoading: false,
         });
       }
     }
