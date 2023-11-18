@@ -37,6 +37,7 @@ export function EditContent(props: Props) {
   const publicDataRef = useRef(undefined as PublicData | undefined);
   const user = useUser();
   const mainForm = useForm();
+  const mainError = mainForm.formState.errors as any;
   const storyForm = useForm();
   const manPhotoForm = useForm();
   const womanPhotoForm = useForm();
@@ -213,53 +214,196 @@ export function EditContent(props: Props) {
     galeryPhotoForm.reset();
   }
 
+  function onMainFormInvalid(error: any) {
+    let sectionTitle = "";
+    const errorSection = Object.keys(error)[0];
+
+    switch (errorSection) {
+      case "kalimat":
+        sectionTitle = "Kalimat Blanko";
+        break;
+      case "pria":
+        sectionTitle = "Mempelai Pria";
+        break;
+      case "wanita":
+        sectionTitle = "Mempelai Wanita";
+        break;
+      case "informasi":
+        sectionTitle = "Informasi Pernikahan";
+        break;
+      case "setting":
+        sectionTitle = "Pengaturan";
+        break;
+    }
+
+    toast.error(`Periksa ${sectionTitle}`, toastOptions);
+  }
+
   return (
     <div className="prose mb-20">
       <h1 className="text-primary">Edit Undangan</h1>
-      <form onSubmit={mainForm.handleSubmit(mainFormSubmit)}>
+      <form id="mainForm"
+        onSubmit={mainForm.handleSubmit(mainFormSubmit, onMainFormInvalid)}>
         <Link href={`/from/${props.url}`} className="fixed z-20 bottom-4 right-4 but-neutral">
           Lihat
           <BiExpandAlt size={24} />
         </Link>
 
-        {accordionState[0] != "foto" && <button type="submit" className="fixed z-20 bottom-4 right-32 but-accent">
+        {accordionState[0] != "foto" && <button form="mainForm" type="submit" className="fixed z-20 bottom-4 right-32 but-accent">
           Simpan
           <BiCloudUpload size={24} />
         </button>}
 
         <Collapsible state={accordionState} index={1} title="Kalimat Blanko" id="kalimat">
-          <TextInput formHook={mainForm} label="Judul Amplop" name="kalimat.judulAmplop">{publicData?.kalimat.judulAmplop}</TextInput>
-          <TextAreaInput formHook={mainForm} rows={5} label="Kalimat Pembuka" name="informasi.kalimatPembuka">{publicData?.kalimat.kalimatPembuka}</TextAreaInput>
-          <TextAreaInput formHook={mainForm} rows={5} label="Quote" name="informasi.quote">{publicData?.kalimat.quote}</TextAreaInput>
-          <TextInput formHook={mainForm} label="Judul Atas" name="kalimat.judulAtas">{publicData?.kalimat.judulAtas}</TextInput>
-          <TextInput formHook={mainForm} label="Judul Story" name="kalimat.judulStory">{publicData?.kalimat.judulStory}</TextInput>
-          <TextInput formHook={mainForm} label="Judul Akad" name="kalimat.judulAkad">{publicData?.kalimat.judulAkad}</TextInput>
-          <TextInput formHook={mainForm} label="Judul Resepsi" name="kalimat.judulResepsi">{publicData?.kalimat.judulResepsi}</TextInput>
-          <TextInput formHook={mainForm} label="Judul Hadiah" name="kalimat.judulHadiah">{publicData?.kalimat.judulHadiah}</TextInput>
-          <TextAreaInput formHook={mainForm} rows={5} label="Kalimat Hadiah" name="informasi.kalimatHadiah">{publicData?.kalimat.kalimatHadiah}</TextAreaInput>
-          <TextInput formHook={mainForm} label="Judul Kartu" name="kalimat.judulKartu">{publicData?.kalimat.judulKartu}</TextInput>
-          <TextAreaInput formHook={mainForm} rows={5} label="Peringatan Ucapan" name="informasi.peringatanUcapan">{publicData?.kalimat.peringatanUcapan}</TextAreaInput>
+          <TextInput
+            formHook={mainForm}
+            label="Judul Amplop"
+            name="kalimat.judulAmplop"
+            error={mainError?.kalimat?.judulAmplop?.message}>
+            {publicData?.kalimat.judulAmplop}</TextInput>
+          <TextAreaInput
+            formHook={mainForm} rows={5}
+            label="Kalimat Pembuka"
+            name="kalimat.kalimatPembuka"
+            error={mainError?.kalimat?.kalimatPembuka?.message}>
+            {publicData?.kalimat.kalimatPembuka}</TextAreaInput>
+          <TextAreaInput
+            formHook={mainForm} rows={5}
+            label="Quote"
+            name="kalimat.quote"
+            error={mainError?.kalimat?.quote?.message}>
+            {publicData?.kalimat.quote}</TextAreaInput>
+          <TextInput
+            formHook={mainForm}
+            label="Judul Atas"
+            name="kalimat.judulAtas"
+            error={mainError?.kalimat?.judulAtas?.message}>
+            {publicData?.kalimat.judulAtas}</TextInput>
+          <TextInput
+            formHook={mainForm}
+            label="Judul Story"
+            name="kalimat.judulStory"
+            error={mainError?.kalimat?.judulStory?.message}>
+            {publicData?.kalimat.judulStory}</TextInput>
+          <TextInput
+            formHook={mainForm}
+            label="Judul Akad"
+            name="kalimat.judulAkad"
+            error={mainError?.kalimat?.judulAkad?.message}>
+            {publicData?.kalimat.judulAkad}</TextInput>
+          <TextInput
+            formHook={mainForm}
+            label="Judul Resepsi"
+            name="kalimat.judulResepsi"
+            error={mainError?.kalimat?.judulResepsi?.message}>
+            {publicData?.kalimat.judulResepsi}</TextInput>
+          <TextInput
+            formHook={mainForm}
+            label="Judul Hadiah"
+            name="kalimat.judulHadiah"
+            error={mainError?.kalimat?.judulHadiah?.message}>
+            {publicData?.kalimat.judulHadiah}</TextInput>
+          <TextAreaInput
+            formHook={mainForm} rows={5}
+            label="Kalimat Hadiah"
+            name="kalimat.kalimatHadiah"
+            error={mainError?.kalimat?.kalimatHadiah?.message}>
+            {publicData?.kalimat.kalimatHadiah}</TextAreaInput>
+          <TextInput
+            formHook={mainForm}
+            label="Judul Kartu"
+            name="kalimat.judulKartu"
+            error={mainError?.kalimat?.judulKartu?.message}>
+            {publicData?.kalimat.judulKartu}</TextInput>
+          <TextAreaInput
+            formHook={mainForm} rows={5}
+            label="Peringatan Ucapan"
+            name="kalimat.peringatanUcapan"
+            error={mainError?.kalimat?.peringatanUcapan?.message}>
+            {publicData?.kalimat.peringatanUcapan}</TextAreaInput>
         </Collapsible>
 
         <Collapsible state={accordionState} index={2} title="Mempelai Pria" id="mempelaiPria">
-          <TextInput formHook={mainForm} label="Nama Panggilan" name="pria.panggilan">{publicData?.pria.panggilan}</TextInput>
-          <TextInput formHook={mainForm} label="Nama Ayah" name="pria.ayah">{publicData?.pria.ayah}</TextInput>
-          <TextInput formHook={mainForm} label="Nama Ibu" name="pria.ibu">{publicData?.pria.ibu}</TextInput>
+          <TextInput
+            formHook={mainForm}
+            label="Nama Panggilan"
+            name="pria.panggilan"
+            error={mainError?.pria?.panggilan?.message}>
+            {publicData?.pria.panggilan}</TextInput>
+          <TextInput
+            formHook={mainForm}
+            label="Nama Ayah"
+            name="pria.ayah"
+            error={mainError?.pria?.ayah?.message}>
+            {publicData?.pria.ayah}</TextInput>
+          <TextInput
+            formHook={mainForm}
+            label="Nama Ibu"
+            name="pria.ibu"
+            error={mainError?.pria?.ibu?.message}>
+            {publicData?.pria.ibu}</TextInput>
         </Collapsible>
 
         <Collapsible state={accordionState} index={3} title="Mempelai Wanita" id="mempelaiWanita">
-          <TextInput formHook={mainForm} label="Nama Panggilan" name="wanita.panggilan">{publicData?.wanita.panggilan}</TextInput>
-          <TextInput formHook={mainForm} label="Nama Ayah" name="wanita.ayah">{publicData?.wanita.ayah}</TextInput>
-          <TextInput formHook={mainForm} label="Nama Ibu" name="wanita.ibu">{publicData?.wanita.ibu}</TextInput>
+          <TextInput
+            formHook={mainForm}
+            label="Nama Panggilan"
+            name="wanita.panggilan"
+            error={mainError?.wanita?.panggilan?.message}>
+            {publicData?.wanita.panggilan}</TextInput>
+          <TextInput
+            formHook={mainForm}
+            label="Nama Ayah"
+            name="wanita.ayah"
+            error={mainError?.wanita?.ayah?.message}>
+            {publicData?.wanita.ayah}</TextInput>
+          <TextInput
+            formHook={mainForm}
+            label="Nama Ibu"
+            name="wanita.ibu"
+            error={mainError?.wanita?.ibu?.message}>
+            {publicData?.wanita.ibu}</TextInput>
         </Collapsible>
 
         <Collapsible state={accordionState} index={4} title="Informasi Pernikahan" id="informasi">
-          <TextAreaInput formHook={mainForm} label="Alamat Akad" name="informasi.alamatAkad">{publicData?.informasi.alamatAkad}</TextAreaInput>
-          <TextAreaInput formHook={mainForm} label="Alamat Resepsi" name="informasi.alamatResepsi">{publicData?.informasi.alamatResepsi}</TextAreaInput>
-          <GPSInput formHook={mainForm} label="GPS Akad" name="informasi.gpsAkad">{publicData?.informasi.gpsAkad}</GPSInput>
-          <GPSInput formHook={mainForm} label="GPS Resepsi" name="informasi.gpsResepsi">{publicData?.informasi.gpsResepsi}</GPSInput>
-          <DateTimeInput formHook={mainForm} label="Tanggal Akad" name="informasi.tanggalAkad">{publicData?.informasi.tanggalAkad}</DateTimeInput>
-          <DateTimeInput formHook={mainForm} label="Tanggal Resepsi" name="informasi.tanggalResepsi">{publicData?.informasi.tanggalResepsi}</DateTimeInput>
+          <TextAreaInput
+            formHook={mainForm}
+            label="Alamat Akad"
+            name="informasi.alamatAkad"
+            error={mainError?.informasi?.alamatAkad?.message}>
+            {publicData?.informasi.alamatAkad}</TextAreaInput>
+          <TextAreaInput
+            formHook={mainForm}
+            label="Alamat Resepsi"
+            name="informasi.alamatResepsi"
+            error={mainError?.informasi?.alamatResepsi?.message}>
+            {publicData?.informasi.alamatResepsi}</TextAreaInput>
+          <GPSInput
+            formHook={mainForm}
+            label="GPS Akad"
+            name="informasi.gpsAkad"
+            errorLat={mainError?.informasi?.gpsAkad?.latitude?.message}
+            errorLong={mainError?.informasi?.gpsAkad?.longitude?.message}>
+            {publicData?.informasi.gpsAkad}</GPSInput>
+          <GPSInput
+            formHook={mainForm}
+            label="GPS Resepsi"
+            name="informasi.gpsResepsi"
+            errorLat={mainError?.informasi?.gpsResepsi?.latitude?.message}
+            errorLong={mainError?.informasi?.gpsResepsi?.longitude?.message}>
+            {publicData?.informasi.gpsResepsi}</GPSInput>
+          <DateTimeInput
+            formHook={mainForm}
+            label="Tanggal Akad"
+            name="informasi.tanggalAkad"
+            error={mainError?.informasi?.tanggalAkad?.message}>
+            {publicData?.informasi.tanggalAkad}</DateTimeInput>
+          <DateTimeInput
+            formHook={mainForm}
+            label="Tanggal Resepsi"
+            name="informasi.tanggalResepsi"
+            error={mainError?.informasi?.tanggalResepsi?.message}>
+            {publicData?.informasi.tanggalResepsi}</DateTimeInput>
         </Collapsible>
       </form>
 
@@ -272,9 +416,16 @@ export function EditContent(props: Props) {
           })}
         </div>
 
-        <form onSubmit={storyForm.handleSubmit(storyFormSubmit)}>
-          <TextInput formHook={storyForm} label="Judul" name="judul" />
-          <TextAreaInput formHook={storyForm} label="Deskripsi" name="deskripsi" />
+        <form
+          onSubmit={storyForm.handleSubmit(storyFormSubmit)}>
+          <TextInput
+            formHook={storyForm}
+            label="Judul"
+            name="judul" />
+          <TextAreaInput
+            formHook={storyForm}
+            label="Deskripsi"
+            name="deskripsi" />
           <button type="submit" className="but-secondary">
             Tambah
           </button>
@@ -282,13 +433,25 @@ export function EditContent(props: Props) {
       </Collapsible>
 
       <Collapsible state={accordionState} index={6} title="Pengaturan" id="pengaturan">
-        <ToggleInput formHook={mainForm} label="Wanita dulu" name="setting.ladiesFirst" default={publicData.setting.ladiesFirst} />
+        <ToggleInput
+          formHook={mainForm}
+          label="Wanita dulu"
+          name="setting.ladiesFirst" default={publicData.setting.ladiesFirst} />
       </Collapsible>
 
       <Collapsible state={accordionState} last index={7} title="Foto" id="foto">
-        <PhotoInputThumbed src={publicData.foto.fotoSampul} formHook={mainPhotoForm} label="Foto Utama" onSubmit={mainPhotoFormSubmit} />
-        <PhotoInputThumbed src={publicData.pria.foto} formHook={manPhotoForm} label="Foto Pria" onSubmit={manPhotoFormSubmit} />
-        <PhotoInputThumbed src={publicData.wanita.foto} formHook={womanPhotoForm} label="Foto Wanita" onSubmit={womanPhotoFormSubmit} />
+        <PhotoInputThumbed src={publicData.foto.fotoSampul}
+          formHook={mainPhotoForm}
+          label="Foto Utama"
+          onSubmit={mainPhotoFormSubmit} />
+        <PhotoInputThumbed src={publicData.pria.foto}
+          formHook={manPhotoForm}
+          label="Foto Pria"
+          onSubmit={manPhotoFormSubmit} />
+        <PhotoInputThumbed src={publicData.wanita.foto}
+          formHook={womanPhotoForm}
+          label="Foto Wanita"
+          onSubmit={womanPhotoFormSubmit} />
 
         <hr className="h-4 m-0 p-0" />
 
@@ -300,7 +463,10 @@ export function EditContent(props: Props) {
           })}
         </div>
 
-        <PhotoInput formHook={galeryPhotoForm} label="Tambah Galeri" onSubmit={galeryPhotoFormSubmit} />
+        <PhotoInput
+          formHook={galeryPhotoForm}
+          label="Tambah Galeri"
+          onSubmit={galeryPhotoFormSubmit} />
       </Collapsible>
     </div>
   );

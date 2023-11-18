@@ -1,28 +1,25 @@
-import {toastOptions} from "@/components/toast_options";
 import {Timestamp} from "firebase/firestore";
-import {toast} from "react-toastify";
 
-function showWarningToast(message?: string) {
-  toast.error(message ?? "Harap lengkapi data", toastOptions);
-}
-
-export function notEmpty(value?: string) {
-  if (value?.length == 0 || value == undefined) {
-    showWarningToast();
-    return "Kolom ini tidak boleh kosong";
+export function notEmpty(value?: string | number) {
+  if (typeof value == "string") {
+    if (value?.length == 0 || value == undefined) {
+      return "Kolom ini tidak boleh kosong";
+    }
+  } else if (typeof value == "number") {
+    if (Number.isNaN(value)) {
+      return "Kolom ini tidak boleh kosong";
+    }
   }
 }
 
 export function validEmail(value?: string) {
   if (!value?.match(/^\w+([.-]?\w+)*@\w+([\\.-]?\w+)*(\.\w{2,3})+$/ || value == undefined)) {
-    showWarningToast("Email tidak valid");
     return "Email tidak valid";
   }
 }
 
 export function templateName(value?: string) {
   if (!value?.match(/^[a-z_]+$/) || value == undefined) {
-    showWarningToast("Template tidak valid");
     return "Template tidak valid";
   }
 }

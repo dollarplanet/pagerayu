@@ -9,7 +9,7 @@ export type PhotoInputProps = {
 export function PhotoInput(props: PhotoInputProps) {
   return (
     <form className="grow" onSubmit={props.formHook.handleSubmit(props.onSubmit)}>
-      <label className="label text-accent text-sm p-0 m-0">{props.label}</label>
+      <label className="label text-accent text-sm p-0 m-0 my-1">{props.label}</label>
 
       <input type="file" accept="image/*" {...props.formHook.register("picture")} />
 
