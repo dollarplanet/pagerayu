@@ -13,7 +13,7 @@ export function ToggleInput(props: Props): JSX.Element {
       <label className="label cursor-pointer">
         <span className="label-text">{props.label}</span>
         <input {...props.formHook.register(props.name, {valueAsNumber: true})}
-          type="checkbox" className="toggle" defaultChecked={props.default} />
+          type="checkbox" className="toggle toggle-accent" defaultChecked={props.default} />
       </label>
     </div>
   );

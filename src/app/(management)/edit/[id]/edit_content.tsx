@@ -2,7 +2,7 @@
 
 import {useUser} from "@/auths/auth_hook";
 import FullScreenMessage from "@/components/full_screen_message";
-import {firestoreUpdateData, getDirtyValues, mediaSizeValid} from "@/helpers/validators";
+import {firestoreUpdateData, getDirtyValues, mediaSizeValid, notEmpty} from "@/helpers/validators";
 import {updatePublicInvitationData, usePublicInvitationSnap} from "@/repositories/invitation_repo";
 import {useForm} from "react-hook-form";
 import {BiCloudUpload, BiExpandAlt} from "react-icons/bi";
@@ -85,6 +85,14 @@ export function EditContent(props: Props) {
     if (Object.keys(updateData).length === 0) {
       toast.success("Semua perubahan sudah disimpan", toastOptions);
       return;
+    } else {
+      const values = Object.values(updateData);
+      for (const value of values) {
+        if (notEmpty(value as any)) {
+          toast.error("Perubahan dibatalkan karena formulir tidak lengkap", toastOptions);
+          return;
+        }
+      }
     }
 
     const toastId = toast.loading(<ToastLoadingContent message="Menyimpan data" />, toastOptions);
@@ -242,6 +250,7 @@ export function EditContent(props: Props) {
   return (
     <div className="prose mb-20">
       <h1 className="text-primary">Edit Undangan</h1>
+      <p>Jangan lupa untuk menyimpan perubahan sebelum keluar. Perubahan tidak tersimpan otomatis jika formulir tidak lengkap.</p>
       <form id="mainForm"
         onSubmit={mainForm.handleSubmit(mainFormSubmit, onMainFormInvalid)}>
         <Link href={`/from/${props.url}`} className="fixed z-20 bottom-4 right-4 but-neutral">
