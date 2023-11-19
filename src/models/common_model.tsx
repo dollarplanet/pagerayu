@@ -1,27 +1,3 @@
-interface CommonValue<T> {
-  value: T;
-}
-
-export class SuccessData<T> implements CommonValue<T> {
-  constructor(
-    public value: T,
-  ) { }
-}
-
-export class ErrorData<T> implements CommonValue<T> {
-  constructor(
-    public value: T,
-  ) { }
-}
-
-export class CommonError extends Error {
-  constructor(
-    public message: string = "Terjadi kesalahan teknis",
-  ) {
-    super();
-  }
-}
-
 export type FormType =
   "GROUP" |
   "TEXT" |

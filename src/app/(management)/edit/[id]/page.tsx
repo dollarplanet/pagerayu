@@ -13,7 +13,7 @@ export default function EditPage(props: Props) {
   const claims = useClaims();
   const user = useUser();
 
-  if (claims == undefined || user == null) {
+  if (claims == undefined || user == undefined) {
     return <FullScreenMessage messageType="loading">Tunggu sebentar</FullScreenMessage>;
   }
 

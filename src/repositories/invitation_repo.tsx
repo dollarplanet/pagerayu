@@ -16,6 +16,7 @@ export function useSellerInvitationSnap(): QueryDocumentSnapshot<DocumentData, D
 
   useEffect(function() {
     if (!user) return;
+
     const unsub = onSnapshot(
       query(
         collection(firestore, "invitations"),
@@ -24,7 +25,9 @@ export function useSellerInvitationSnap(): QueryDocumentSnapshot<DocumentData, D
         orderBy("createdDate", "desc"),
       ), (res) => {
         setData(res.docs);
-        return;
+      },
+      (err) => {
+        throw err;
       },
     );
 
@@ -43,7 +46,7 @@ export function useGreetingSnap(id: string): Greeting[] {
   useEffect(function() {
     const unsub = onSnapshot(
       collection(firestore, "invitations", id, "greetings"),
-      function(snap) {
+      (snap) => {
         const temp: DocumentData[] = [];
         snap.forEach(function(snapData) {
           return temp.push(snapData.data());
@@ -51,6 +54,9 @@ export function useGreetingSnap(id: string): Greeting[] {
         setData(temp.sort(function(a, b) {
           return b.createDate?.toMillis() - a.createDate?.toMillis();
         }) as any);
+      },
+      (err) => {
+        throw err;
       },
     );
 
@@ -67,15 +73,11 @@ export function usePublicInvitationDocument(id: string): PublicData | undefined 
   const [data, setData] = useState(undefined as PublicData | undefined);
 
   async function getData() {
-    try {
-      const snap = await getDoc(doc(firestore, "invitations", id, "public", "data"));
-      if (!snap.exists()) {
-        notFound();
-      }
-      setData(snap.data() as PublicData);
-    } catch {
-      throw new Error();
+    const snap = await getDoc(doc(firestore, "invitations", id, "public", "data"));
+    if (!snap.exists()) {
+      notFound();
     }
+    setData(snap.data() as PublicData);
   }
 
   useEffect(function() {
@@ -85,20 +87,16 @@ export function usePublicInvitationDocument(id: string): PublicData | undefined 
   return data;
 }
 
-/**Mendapatkan data public invitation.*/
+/**Mendapatkan data private invitation.*/
 export function usePrivateInvitationDocument(id: string): PrivateData | undefined {
   const [data, setData] = useState(undefined as PrivateData | undefined);
 
   async function getData() {
-    try {
-      const snap = await getDoc(doc(firestore, "invitations", id));
-      if (!snap.exists()) {
-        notFound();
-      }
-      setData(snap.data() as PrivateData);
-    } catch {
-      throw new Error();
+    const snap = await getDoc(doc(firestore, "invitations", id));
+    if (!snap.exists()) {
+      notFound();
     }
+    setData(snap.data() as PrivateData);
   }
 
   useEffect(function() {
@@ -118,6 +116,9 @@ export function usePublicInvitationSnap(id: string): PublicData | undefined {
       (res) => {
         setData(res.data() as PublicData);
         return;
+      },
+      (err) => {
+        throw err;
       },
     );
 
@@ -152,30 +153,18 @@ export type AddGreetingProps = {
 };
 
 /**Menambah greeting untuk invitation berdasarkan id.*/
-export async function addGreeting({id, data}: AddGreetingProps): Promise<boolean> {
-  try {
-    await addDoc(
-      collection(firestore, "invitations", id, "greetings"),
-      {
-        ...data,
-        createDate: Timestamp.now(),
-      },
-    );
-
-    return true;
-  } catch {
-    return false;
-  }
+export async function addGreeting({id, data}: AddGreetingProps) {
+  await addDoc(
+    collection(firestore, "invitations", id, "greetings"),
+    {
+      ...data,
+      createDate: Timestamp.now(),
+    },
+  );
 }
 
 /**Update public data berdasarkan ID.*/
 export async function updatePublicInvitationData(id: string, data: any) {
-  try {
-    const dataRef = doc(firestore, "invitations", id, "public", "data");
-
-    await updateDoc(dataRef, data);
-    return true;
-  } catch {
-    return false;
-  }
+  const dataRef = doc(firestore, "invitations", id, "public", "data");
+  await updateDoc(dataRef, data);
 }

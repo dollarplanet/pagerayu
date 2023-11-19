@@ -96,12 +96,20 @@ export function EditContent(props: Props) {
     }
 
     const toastId = toast.loading(<ToastLoadingContent message="Menyimpan data" />, toastOptions);
-    const success = await updatePublicInvitationData(props.url, updateData);
-    toast.update(toastId, {
-      ...toastOptions,
-      render: success ? "Berhasil menyimpan data" : "Gagal menyimpan data",
-      type: success ? "success" : "error",
-    });
+    try {
+      await updatePublicInvitationData(props.url, updateData);
+      toast.update(toastId, {
+        ...toastOptions,
+        render: "Berhasil menyimpan data",
+        type: "success",
+      });
+    } catch {
+      toast.update(toastId, {
+        ...toastOptions,
+        render: "Gagal menyimpan data",
+        type: "error",
+      });
+    }
   }
 
   function storyFormSubmit(data: any) {

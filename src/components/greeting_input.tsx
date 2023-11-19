@@ -1,4 +1,4 @@
-import {AddGreetingProps, addGreeting as addGreetingDI} from "@/repositories/invitation_repo";
+import {addGreeting} from "@/repositories/invitation_repo";
 import {motion} from "framer-motion";
 import {useForm} from "react-hook-form";
 import {toast} from "react-toastify";
@@ -13,16 +13,18 @@ type Props = {
   id: string,
   decorator?: string,
   message?: string,
-  addGreeting?: (data: AddGreetingProps) => Promise<boolean>,
 };
 
-export function GreetingInput({id, Wrapper, message, decorator, addGreeting = addGreetingDI}: Props) {
+export function GreetingInput({id, Wrapper, message, decorator}: Props) {
   const {register, reset, handleSubmit, formState: {errors, isSubmitting}} = useForm();
 
   async function submitData(data: any) {
-    const res = await addGreeting({id: id, data: data});
-    if (!res) toast.error("Gagal membuat kartu ucapan.", toastOptions);
-    reset();
+    try {
+      await addGreeting({id: id, data: data});
+      reset();
+    } catch {
+      toast.error("Gagal membuat kartu ucapan.", toastOptions);
+    }
   }
 
   return (

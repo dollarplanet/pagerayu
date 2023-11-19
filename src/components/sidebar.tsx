@@ -1,15 +1,14 @@
-import {UseClaimsType, useClaims as useClaimsDI} from "@/auths/claims_hook";
+import {useClaims} from "@/auths/claims_hook";
 import SidebarItem from "@/components/sidebar_item";
 import {BiBookBookmark, BiBadgeCheck, BiGame} from "react-icons/bi";
 
 type Props = {
   itemOnClick?: () => void,
-  useClaims?: UseClaimsType,
   showed: boolean,
   isDesktop?: boolean,
 }
 
-export default function Sidebar({itemOnClick, useClaims = useClaimsDI, showed, isDesktop}: Props) {
+export default function Sidebar({itemOnClick, showed, isDesktop}: Props) {
   const claims = useClaims();
   const content = [];
 
