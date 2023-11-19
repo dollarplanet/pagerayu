@@ -1,7 +1,7 @@
 "use client";
 
-export default function RootError() {
+export default function RootError(props: {error: Error}) {
   return (
-    <div>Terjadi kesalahan teknis</div>
+    <div>{props.error.message}</div>
   );
 }

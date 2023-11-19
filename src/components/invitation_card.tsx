@@ -41,7 +41,7 @@ export default function InvitationCard(props: Props): JSX.Element {
             </div>}
         </div>
         <div className='flex gap-2'>
-          <Link href={`edit/${props.url}`} className='but-accent'>
+          <Link href={`comment/${props.url}`} className='but-accent'>
             <BiComment />
             <span>Komentar</span>
           </Link>

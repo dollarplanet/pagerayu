@@ -6,7 +6,7 @@ import {toastOptions} from "@/components/toast_options";
 import FullScreenMessage from "@/components/full_screen_message";
 import {useEffect, useState} from "react";
 import {getOptions} from "@/repositories/template_repo";
-import {SuccessData, Option} from "@/models/common_model";
+import {Option} from "@/models/common_model";
 import {isInvitationExist} from "@/repositories/invitation_repo";
 import {ToastLoadingContent} from "@/components/toast_loading_content";
 
@@ -75,7 +75,7 @@ export default function CreateInvitaionModal(props: Props): JSX.Element {
     } catch (err: any) {
       toast.update(toastId, {
         ...toastOptions,
-        render: err.message,
+        render: err?.message,
         type: "error",
       });
     }
@@ -83,13 +83,13 @@ export default function CreateInvitaionModal(props: Props): JSX.Element {
 
   useEffect(function() {
     async function fetchThemeOptions(): Promise<void> {
-      setLoading(true);
-      const res = await getOptions<string>("theme");
-      if (res instanceof SuccessData) {
-        setThemeOptions(res.value);
+      try {
+        setLoading(true);
+        const res = await getOptions<string>("theme");
+        setThemeOptions(res);
         setLoading(false);
-      } else {
-        toast.error(res.value, toastOptions);
+      } catch (err: any) {
+        toast.error(err?.message, toastOptions);
         props.onClose();
       }
     }

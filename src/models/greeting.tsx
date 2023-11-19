@@ -4,4 +4,5 @@ export type Greeting = {
   createDate?: Timestamp,
   writer: string,
   description: string,
+  attend?: boolean,
 };

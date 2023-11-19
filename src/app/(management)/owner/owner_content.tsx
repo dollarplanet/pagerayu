@@ -2,7 +2,6 @@ import {addAdminRole, deleteAdminRole} from "@/helpers/firebase_setting";
 import {toastOptions} from "@/components/toast_options";
 import SingleTextInputForm from "@/components/single_text_input_form";
 import {setTemplate} from "@/repositories/template_repo";
-import {CommonError} from "@/models/common_model";
 import {notEmpty, templateName, validEmail} from "@/helpers/validators";
 import {TemplatePublicData} from "@/models/public_data";
 import {ToastLoadingContent} from "@/components/toast_loading_content";
@@ -92,8 +91,7 @@ export default async function OwnerContent(): Promise<JSX.Element> {
     const createTemplate = async function(data: any) {
       const toastId = toast.loading(<ToastLoadingContent message="Membuat template" />, toastOptions);
       try {
-        const result = await setTemplate(data.name, new TemplatePublicData().object());
-        if (!result) throw new CommonError("Gagal membuat template");
+        await setTemplate(data.name, new TemplatePublicData().object());
         toast.update(toastId, {
           ...toastOptions,
           render: "Berhasil membuat template",
