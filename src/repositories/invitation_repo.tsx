@@ -49,11 +49,15 @@ export function useGreetingSnap(id: string): Greeting[] {
       (snap) => {
         const temp: DocumentData[] = [];
         snap.forEach(function(snapData) {
-          return temp.push(snapData.data());
+          return temp.push({
+            id: snapData.id,
+            ...snapData.data(),
+          });
         });
         setData(temp.sort(function(a, b) {
           return b.createDate?.toMillis() - a.createDate?.toMillis();
         }) as any);
+        console.log(temp);
       },
       (err) => {
         throw err;

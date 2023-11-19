@@ -32,7 +32,7 @@ type Props = {
   uid: string,
 }
 
-export function EditContent(props: Props) {
+export default function EditContent(props: Props) {
   const publicData = usePublicInvitationSnap(props.url);
   const publicDataRef = useRef(undefined as PublicData | undefined);
   const user = useUser();
@@ -257,7 +257,7 @@ export function EditContent(props: Props) {
 
   return (
     <div className="prose mb-20">
-      <h1 className="text-primary">Edit Undangan</h1>
+      <h1 className="text-primary">Edit Undangan {props.url}</h1>
       <p>Jangan lupa untuk menyimpan perubahan sebelum keluar. Perubahan tidak tersimpan otomatis jika formulir tidak lengkap.</p>
       <form id="mainForm"
         onSubmit={mainForm.handleSubmit(mainFormSubmit, onMainFormInvalid)}>
