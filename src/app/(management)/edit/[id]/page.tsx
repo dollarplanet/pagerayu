@@ -2,12 +2,16 @@
 
 import {useClaims} from "@/auths/claims_hook";
 import FullScreenMessage from "@/components/full_screen_message";
-import {EditContent} from "@/app/(management)/edit/[id]/edit_content";
 import {useUser} from "@/auths/auth_hook";
+import dynamic from "next/dynamic";
 
 type Props = {
   params: any;
 };
+
+const EditContentComponent = dynamic(function() {
+  return import("./edit_content");
+});
 
 export default function EditPage(props: Props) {
   const claims = useClaims();
@@ -21,5 +25,5 @@ export default function EditPage(props: Props) {
     return <FullScreenMessage messageType="warning">Anda bukan seller</FullScreenMessage>;
   }
 
-  return <EditContent url={props.params.id} uid={user.uid} />;
+  return <EditContentComponent url={props.params.id} uid={user.uid} />;
 }

@@ -10,7 +10,7 @@ type Props = {
 
 export default function InvitationCard(props: Props): JSX.Element {
   return (
-    <div className='hover:glass hover:bg-primary-content/70 py-2 px-2 md:px-4 shadow-lg'>
+    <div className='hover:bg-primary-content/70 py-2 px-2 md:px-4 shadow-lg'>
       <div className='flex flex-col justify-between md:flex-row mb-2 gap-2 items-start md:items-center'>
         <div className='prose-sm flex flex-col'>
           <a className="my-2" href={`/from/${props.url}`}>pagerayu.com/from/

@@ -14,14 +14,15 @@ export default function InvitationContent(): JSX.Element {
     <div className='h-full'>
       {createModalState.active && <CreateInvitaionModal onClose={createModalState.disable} />}
 
-      <div className='flex p-4 rounded-lg items-center'>
+      <div className='flex items-center p-4 justify-between'>
         <h1 className='grow text-xl font-bold'>Undangan</h1>
-        <button onClick={createModalState.enable} type='button' className='but-primary'>
+        <button onClick={createModalState.enable} className='but-primary'>
           <p>Buat</p>
           <BiSolidAddToQueue />
         </button>
       </div>
-      <hr className='mb-4' />
+      <div className="divider m-0 mb-4" />
+
       {data && data.map(function(value) {
         return <InvitationCard key={value.id} url={value.id} data={value.data() as any} />;
       })}

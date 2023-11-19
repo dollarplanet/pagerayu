@@ -5,4 +5,5 @@ export type Greeting = {
   writer: string,
   description: string,
   attend?: boolean,
+  id: string,
 };
