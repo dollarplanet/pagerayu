@@ -13,14 +13,15 @@ type Props = {
   id: string,
   decorator?: string,
   message?: string,
+  seller: string,
 };
 
-export function GreetingInput({id, Wrapper, message, decorator}: Props) {
+export function GreetingInput({id, Wrapper, message, decorator, seller}: Props) {
   const {register, reset, handleSubmit, formState: {errors, isSubmitting}} = useForm();
 
   async function submitData(data: any) {
     try {
-      await addGreeting({id: id, data: data});
+      await addGreeting({id: id, data: data, seller: seller});
       reset();
     } catch {
       toast.error("Gagal membuat kartu ucapan.", toastOptions);

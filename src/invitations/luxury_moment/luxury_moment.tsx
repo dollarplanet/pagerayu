@@ -150,7 +150,7 @@ export default function(props: Props) {
               {/* KOMENTAR PUBLIK */}
               <div id="section-5" className="relative w-full py-12 flex flex-col gap-8">
                 <SectionTitle onViewportEnter={handler5}>{props.data.kalimat.judulKartu}</SectionTitle>
-                <GreetingInput decorator={props.data.assetTemplate.decor_2} Wrapper={CardWrapper} id={props.id} message={props.data.kalimat.peringatanUcapan} />
+                <GreetingInput seller={props.data.seller} decorator={props.data.assetTemplate.decor_2} Wrapper={CardWrapper} id={props.id} message={props.data.kalimat.peringatanUcapan} />
                 <GreetingList decorator={props.data.assetTemplate.decor_2} Wrapper={CardWrapper} id={props.id} />
               </div>
               <Divider image={props.data.assetTemplate.divider} />

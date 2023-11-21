@@ -6,4 +6,5 @@ export type Greeting = {
   description: string,
   attend?: boolean,
   id: string,
+  seller: string,
 };
