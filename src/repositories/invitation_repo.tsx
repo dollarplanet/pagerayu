@@ -2,7 +2,7 @@
 
 import {useEffect, useState} from "react";
 import {useUser} from "@/auths/auth_hook";
-import {collection, onSnapshot, query, where, QueryDocumentSnapshot, DocumentData, getDoc, doc, addDoc, Timestamp, getCountFromServer, documentId, orderBy, updateDoc} from "firebase/firestore";
+import {collection, onSnapshot, query, where, QueryDocumentSnapshot, DocumentData, getDoc, doc, addDoc, Timestamp, getCountFromServer, documentId, orderBy, updateDoc, deleteDoc} from "firebase/firestore";
 import {firestore} from "@/helpers/firebase_setting";
 import {Greeting} from "@/models/greeting";
 import {PublicData} from "@/models/public_data";
@@ -57,7 +57,6 @@ export function useGreetingSnap(id: string): Greeting[] {
         setData(temp.sort(function(a, b) {
           return b.createDate?.toMillis() - a.createDate?.toMillis();
         }) as any);
-        console.log(temp);
       },
       (err) => {
         throw err;
@@ -154,17 +153,25 @@ export async function isInvitationExist(id: string): Promise<boolean> {
 export type AddGreetingProps = {
   id: string,
   data: Greeting,
+  seller: string,
 };
 
 /**Menambah greeting untuk invitation berdasarkan id.*/
-export async function addGreeting({id, data}: AddGreetingProps) {
+export async function addGreeting({id, data, seller}: AddGreetingProps) {
   await addDoc(
     collection(firestore, "invitations", id, "greetings"),
     {
       ...data,
+      seller: seller,
       createDate: Timestamp.now(),
     },
   );
+}
+
+/**Hapus greetings */
+export async function deleteGreeting(props: {url: string, id: string}) {
+  const docRef = doc(firestore, "invitations", props.url, "greetings", props.id);
+  await deleteDoc(docRef);
 }
 
 /**Update public data berdasarkan ID.*/

@@ -3,8 +3,7 @@
 import {ChatBubble} from "@/components/chat_bubble";
 import {ToastLoadingContent} from "@/components/toast_loading_content";
 import {toastOptions} from "@/components/toast_options";
-import {deleteAllGreeting, deleteGreeting} from "@/helpers/firebase_setting";
-import {useGreetingSnap} from "@/repositories/invitation_repo";
+import {deleteGreeting, useGreetingSnap} from "@/repositories/invitation_repo";
 import {BiTrash} from "react-icons/bi";
 import {toast} from "react-toastify";
 
@@ -20,7 +19,7 @@ export default function CommentContent(props: Props) {
     const toastid = toast.loading(<ToastLoadingContent message="Menghapus ucapan" />, toastOptions);
     try {
       await deleteGreeting({
-        greetingId: id,
+        id: id,
         url: props.url,
       });
       toast.update(
@@ -43,40 +42,11 @@ export default function CommentContent(props: Props) {
     }
   }
 
-  async function onDeleteAll() {
-    const toastid = toast.loading(<ToastLoadingContent message="Menghapus semua ucapan" />, toastOptions);
-    try {
-      await deleteAllGreeting({
-        url: props.url,
-      });
-      toast.update(
-        toastid,
-        {
-          ...toastOptions,
-          render: "Berhasil menghapus semua ucapan",
-          type: "success",
-        },
-      );
-    } catch (err: any) {
-      toast.update(
-        toastid,
-        {
-          ...toastOptions,
-          render: err?.message ?? "Gagal menghapus semua ucapan",
-          type: "error",
-        },
-      );
-    }
-  }
 
   return (
     <div className="mb-20 flex flex-col">
-      <div className='flex items-center p-4 justify-between'>
+      <div className='p-4'>
         <h1 className='grow text-xl font-bold'>Kelola Komentar {props.url}</h1>
-        <button onClick={() => onDeleteAll()} className='but-accent'>
-          <BiTrash />
-          <span>Hapus Semua</span>
-        </button>
       </div>
       <div className="divider m-0 mb-4" />
 
