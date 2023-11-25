@@ -68,7 +68,7 @@ export default function() {
 
           <PositiveCard title="Link Undangan Custom">
             Buat link subdomain sesuai keinginan customer.
-            Link akan diajamin unik.
+            Link akan dijamin unik.
           </PositiveCard>
 
           <PositiveCard title="Unlimited Edit Konten">
