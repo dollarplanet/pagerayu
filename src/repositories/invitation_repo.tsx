@@ -7,7 +7,6 @@ import {firestore} from "@/helpers/firebase_setting";
 import {Greeting} from "@/models/greeting";
 import {PublicData} from "@/models/public_data";
 import {notFound} from "next/navigation";
-import {PrivateData} from "@/models/private_data";
 
 /**Mendapatkan data invitation realtime berdasarkan seller.*/
 export function useSellerInvitationSnap(): QueryDocumentSnapshot<DocumentData, DocumentData>[] | undefined {
@@ -21,6 +20,8 @@ export function useSellerInvitationSnap(): QueryDocumentSnapshot<DocumentData, D
       query(
         collection(firestore, "invitations"),
         where("seller", "==", user.uid),
+        where("isExpired", "==", false),
+        where("onTrash", "==", false),
         orderBy("paid", "asc"),
         orderBy("createdDate", "desc"),
       ), (res) => {
@@ -81,25 +82,6 @@ export function usePublicInvitationDocument(id: string): PublicData | undefined 
       notFound();
     }
     setData(snap.data() as PublicData);
-  }
-
-  useEffect(function() {
-    getData();
-  }, []);
-
-  return data;
-}
-
-/**Mendapatkan data private invitation.*/
-export function usePrivateInvitationDocument(id: string): PrivateData | undefined {
-  const [data, setData] = useState(undefined as PrivateData | undefined);
-
-  async function getData() {
-    const snap = await getDoc(doc(firestore, "invitations", id));
-    if (!snap.exists()) {
-      notFound();
-    }
-    setData(snap.data() as PrivateData);
   }
 
   useEffect(function() {

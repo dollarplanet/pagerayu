@@ -2,6 +2,10 @@ import {indonesianFormat} from "@/helpers/date_formatter";
 import {PrivateData} from "@/models/private_data";
 import Link from "next/link";
 import {BiBeer, BiComment, BiEdit, BiSolidCoffee, BiSolidCoupon, BiSolidCrown, BiSolidHappyHeartEyes, BiSolidLeaf, BiTrash} from "react-icons/bi";
+import {ToastLoadingContent} from "@/components/toast_loading_content";
+import {toastOptions} from "@/components/toast_options";
+import {toast} from "react-toastify";
+import {moveToTrash} from "@/helpers/firebase_setting";
 
 type Props = {
   data: PrivateData;
@@ -9,6 +13,32 @@ type Props = {
 };
 
 export default function InvitationCard(props: Props): JSX.Element {
+  async function deleteOnClick() {
+    const toastid = toast.loading(<ToastLoadingContent message="Menghapus undangan" />, toastOptions);
+    try {
+      await moveToTrash({
+        url: props.url,
+      });
+      toast.update(
+        toastid,
+        {
+          ...toastOptions,
+          render: "Berhasil menghapus undangan",
+          type: "success",
+        },
+      );
+    } catch (err: any) {
+      toast.update(
+        toastid,
+        {
+          ...toastOptions,
+          render: err?.message ?? "Gagal menghapus undangan",
+          type: "error",
+        },
+      );
+    }
+  }
+
   return (
     <div className='hover:bg-primary-content/70 py-2 px-2 md:px-4 shadow-lg'>
       <div className='flex flex-col justify-between md:flex-row mb-2 gap-2 items-start md:items-center'>
@@ -49,7 +79,7 @@ export default function InvitationCard(props: Props): JSX.Element {
             <BiEdit />
             <span>Edit</span>
           </Link>
-          <button className='but-neutral'>
+          <button onClick={deleteOnClick} className='but-neutral'>
             <BiTrash />
             <span>Buang</span>
           </button>
