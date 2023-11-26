@@ -29,3 +29,4 @@ export const addSellerRole = httpsCallable<any, any>(functions, "addSeller");
 export const deleteSellerRole = httpsCallable<any, any>(functions, "deleteSeller");
 export const createInvitation = httpsCallable<any, any>(functions, "createInvitation");
 export const deletePhotoGallery = httpsCallable<any, any>(functions, "deletePhotoGallery");
+export const moveToTrash = httpsCallable<any, any>(functions, "moveToTrash");

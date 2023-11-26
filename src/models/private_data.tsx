@@ -10,4 +10,7 @@ export type PrivateData = {
   namaPria: string,
   namaWanita: string,
   themeName: string,
+  onTrash: boolean,
+  isExpired: boolean,
+  expiredChecked: boolean,
 };

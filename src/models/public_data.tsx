@@ -1,5 +1,4 @@
 import {AssetTemplate} from "@/models/asset_template";
-import {Timestamp} from "firebase/firestore";
 import {Media} from "@/models/media";
 import {Gifts} from "@/models/gifts";
 import {Informasi} from "@/models/informasi";
@@ -27,11 +26,12 @@ export class TemplatePublicData extends ObjectBase {
 
 type PublicAdditionalData = {
   level: number,
-  expiredDate: Timestamp,
   theme: string,
   seller: string,
   namaPria: string,
   namaWanita: string,
+  onTrash: boolean,
+  isExpired: boolean,
 };
 
 export type PublicData = PublicAdditionalData & TemplatePublicData;
