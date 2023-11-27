@@ -6,11 +6,10 @@ export type PrivateData = {
   expiredDate: Timestamp,
   level: number,
   theme: string,
-  paid: boolean,
   namaPria: string,
   namaWanita: string,
   themeName: string,
   onTrash: boolean,
-  isExpired: boolean,
+  status: number,
   expiredChecked: boolean,
 };
