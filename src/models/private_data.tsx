@@ -12,4 +12,5 @@ export type PrivateData = {
   onTrash: boolean,
   status: number,
   expiredChecked: boolean,
+  trashDate: Timestamp,
 };

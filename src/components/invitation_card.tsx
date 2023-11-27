@@ -1,18 +1,45 @@
 import {indonesianFormat} from "@/helpers/date_formatter";
 import {PrivateData} from "@/models/private_data";
 import Link from "next/link";
-import {BiBeer, BiComment, BiEdit, BiSolidCoffee, BiSolidCoupon, BiSolidCrown, BiSolidHappyHeartEyes, BiSolidLeaf, BiTrash} from "react-icons/bi";
+import {BiBeer, BiComment, BiEdit, BiSolidChevronsUp, BiSolidCoffee, BiSolidCoupon, BiSolidCrown, BiSolidHappyHeartEyes, BiSolidLeaf, BiTrash} from "react-icons/bi";
 import {ToastLoadingContent} from "@/components/toast_loading_content";
 import {toastOptions} from "@/components/toast_options";
 import {toast} from "react-toastify";
-import {moveToTrash} from "@/helpers/firebase_setting";
+import {moveToTrash, recoverFromTrash} from "@/helpers/firebase_setting";
 
 type Props = {
   data: PrivateData;
   url: string;
+  trash?: boolean;
 };
 
 export default function InvitationCard(props: Props): JSX.Element {
+  async function recoverOnClick() {
+    const toastid = toast.loading(<ToastLoadingContent message="Memulihkan undangan" />, toastOptions);
+    try {
+      await recoverFromTrash({
+        url: props.url,
+      });
+      toast.update(
+        toastid,
+        {
+          ...toastOptions,
+          render: "Berhasil memulihkan undangan",
+          type: "success",
+        },
+      );
+    } catch (err: any) {
+      toast.update(
+        toastid,
+        {
+          ...toastOptions,
+          render: err?.message ?? "Gagal memulihkan undangan",
+          type: "error",
+        },
+      );
+    }
+  }
+
   async function deleteOnClick() {
     const toastid = toast.loading(<ToastLoadingContent message="Menghapus undangan" />, toastOptions);
     try {
@@ -43,9 +70,9 @@ export default function InvitationCard(props: Props): JSX.Element {
     <div className='hover:bg-primary-content/70 py-2 px-2 md:px-4 shadow-lg'>
       <div className='flex flex-col justify-between md:flex-row mb-2 gap-2 items-start md:items-center'>
         <div className='prose-sm flex flex-col'>
-          <a className="my-2" href={`/from/${props.url}`}>pagerayu.com/from/
+          <Link className="my-2" href={props.trash ? "" : `/from/${props.url}`}>pagerayu.com/from/
             <span className='font-medium text-2xl text-primary'>{props.url}</span>
-          </a>
+          </Link>
           <div className='flex gap-1 items-center text-secondary'>
             <BiSolidHappyHeartEyes />
             <span className='font-bold'>{props.data.namaPria} & {props.data.namaWanita}</span>
@@ -70,7 +97,7 @@ export default function InvitationCard(props: Props): JSX.Element {
               <span className='font-bold text-base'>Belum bayar</span>
             </div>}
         </div>
-        <div className='flex gap-2'>
+        {!props.trash && <div className='flex gap-2'>
           <Link href={`comment/${props.url}`} className='but-accent'>
             <BiComment />
             <span>Komentar</span>
@@ -83,7 +110,11 @@ export default function InvitationCard(props: Props): JSX.Element {
             <BiTrash />
             <span>Buang</span>
           </button>
-        </div>
+        </div>}
+        {props.trash && <button onClick={recoverOnClick} className='but-accent'>
+          <BiSolidChevronsUp />
+          <span>Pulihkan</span>
+        </button>}
       </div>
     </div>
   );

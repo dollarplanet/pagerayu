@@ -4,7 +4,7 @@ import {useClaims} from "@/auths/claims_hook";
 import FullScreenMessage from "@/components/full_screen_message";
 import dynamic from "next/dynamic";
 
-const OwnerContentComponent = dynamic(function() {
+const InvitationContentComponent = dynamic(function() {
   return import("./invitation_content");
 });
 
@@ -12,7 +12,7 @@ export default function InvitationPage(): JSX.Element {
   const claims = useClaims();
 
   if (claims?.seller) {
-    return <OwnerContentComponent />;
+    return <InvitationContentComponent />;
   }
 
   if (claims == undefined) {

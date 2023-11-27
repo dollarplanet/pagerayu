@@ -1,6 +1,6 @@
 import {useClaims} from "@/auths/claims_hook";
 import SidebarItem from "@/components/sidebar_item";
-import {BiBookBookmark, BiBadgeCheck, BiGame} from "react-icons/bi";
+import {BiBookBookmark, BiBadgeCheck, BiGame, BiTrash} from "react-icons/bi";
 
 type Props = {
   itemOnClick?: () => void,
@@ -15,6 +15,9 @@ export default function Sidebar({itemOnClick, showed, isDesktop}: Props) {
   if (claims?.seller) {
     content.push(
       <SidebarItem key="undangan" onClick={itemOnClick} href="/invitation" icon={<BiBookBookmark size={22} />}>Undangan</SidebarItem>,
+    );
+    content.push(
+      <SidebarItem key="pulihkan" onClick={itemOnClick} href="/trash" icon={<BiTrash size={22} />}>Pulihkan</SidebarItem>,
     );
   }
 
