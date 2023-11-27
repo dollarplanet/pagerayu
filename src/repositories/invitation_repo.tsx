@@ -125,9 +125,12 @@ export async function isInvitationExist(id: string): Promise<boolean> {
       ),
     );
 
+    console.log(res.data().count);
+
     if (res.data().count > 0) throw new Error();
     return false;
-  } catch {
+  } catch (err: any) {
+    if (err?.code == "permission-denied") return false;
     return true;
   }
 }
@@ -160,4 +163,36 @@ export async function deleteGreeting(props: {url: string, id: string}) {
 export async function updatePublicInvitationData(id: string, data: any) {
   const dataRef = doc(firestore, "invitations", id, "public", "data");
   await updateDoc(dataRef, data);
+}
+
+/**Mendapatkan data invitation realtime berdasarkan seller.*/
+export function useTrashInvitationSnap(): QueryDocumentSnapshot<DocumentData, DocumentData>[] | undefined {
+  const [data, setData] = useState(undefined as QueryDocumentSnapshot<DocumentData, DocumentData>[] | undefined);
+  const user = useUser();
+
+  useEffect(function() {
+    if (!user) return;
+
+    const unsub = onSnapshot(
+      query(
+        collection(firestore, "invitations"),
+        where("seller", "==", user.uid),
+        where("status", "<=", 30),
+        where("onTrash", "==", true),
+        orderBy("status", "asc"),
+        orderBy("trashDate", "desc"),
+      ), (res) => {
+        setData(res.docs);
+      },
+      (err) => {
+        throw err;
+      },
+    );
+
+    return function() {
+      unsub();
+    };
+  }, [user]);
+
+  return data;
 }
