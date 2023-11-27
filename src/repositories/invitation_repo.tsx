@@ -20,9 +20,9 @@ export function useSellerInvitationSnap(): QueryDocumentSnapshot<DocumentData, D
       query(
         collection(firestore, "invitations"),
         where("seller", "==", user.uid),
-        where("isExpired", "==", false),
+        where("status", "<=", 30),
         where("onTrash", "==", false),
-        orderBy("paid", "asc"),
+        orderBy("status", "asc"),
         orderBy("createdDate", "desc"),
       ), (res) => {
         setData(res.docs);

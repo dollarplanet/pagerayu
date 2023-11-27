@@ -31,7 +31,7 @@ type PublicAdditionalData = {
   namaPria: string,
   namaWanita: string,
   onTrash: boolean,
-  isExpired: boolean,
+  status: number,
 };
 
 export type PublicData = PublicAdditionalData & TemplatePublicData;
