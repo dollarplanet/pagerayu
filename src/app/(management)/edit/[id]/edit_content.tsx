@@ -10,7 +10,6 @@ import {toast} from "react-toastify";
 import {toastOptions} from "@/components/toast_options";
 import Link from "next/link";
 import {useEffect, useRef, useState} from "react";
-import {Timestamp} from "firebase/firestore";
 import {Kisah} from "@/models/kisah";
 import {PublicData} from "@/models/public_data";
 import {TextInput} from "@/app/(management)/edit/[id]/text_input";
@@ -77,8 +76,8 @@ export default function EditContent(props: Props) {
       },
     });
 
-    data.informasi.tanggalAkad = Timestamp.fromMillis(Date.parse(data.informasi.tanggalAkad));
-    data.informasi.tanggalResepsi = Timestamp.fromMillis(Date.parse(data.informasi.tanggalResepsi));
+    data.informasi.tanggalAkad = Date.parse(data.informasi.tanggalAkad);
+    data.informasi.tanggalResepsi = Date.parse(data.informasi.tanggalResepsi);
 
     const updateData = firestoreUpdateData(getDirtyValues(data, publicDataRef.current));
 
@@ -477,7 +476,7 @@ export default function EditContent(props: Props) {
         <div className="grid gap-2 grid-cols-2 xs:grid-cols-3 sm:grid-cols-4">
           {publicData.foto.galeri.map((photo, index) => {
             return (
-              <GalleryPhotoCard index={index} photo={photo} url={props.url} />
+              <GalleryPhotoCard key={index} index={index} photo={photo} url={props.url} />
             );
           })}
         </div>

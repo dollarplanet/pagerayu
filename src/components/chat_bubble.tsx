@@ -24,7 +24,7 @@ export function ChatBubble(props: Props) {
       <div className="chat-bubble chat-bubble-neutral">{props.value.description}</div>
 
       <time className="chat-footer">
-        {props.value.createDate && indonesianFormatShorted(props.value.createDate.toMillis())}
+        {props.value.createDate && indonesianFormatShorted(props.value.createDate.getMilliseconds())}
       </time>
     </div>
   );

@@ -84,7 +84,7 @@ export default function InvitationCard(props: Props): JSX.Element {
           </div>
           <div className='flex gap-1 items-center text-neutral/50'>
             <BiSolidCoupon />
-            <span className='font-medium'>Exp. {indonesianFormat(props.data.expiredDate.toMillis())}</span>
+            <span className='font-medium'>Exp. {indonesianFormat(props.data.expiredDate.getMilliseconds())}</span>
           </div>
           <hr className="m-1" />
           {props.data.status > 20 ?
