@@ -1,10 +1,11 @@
-import {addAdminRole, deleteAdminRole} from "@/helpers/firebase_setting";
 import {toastOptions} from "@/components/toast_options";
 import SingleTextInputForm from "@/components/single_text_input_form";
 import {setTemplate} from "@/repositories/template_repo";
 import {notEmpty, templateName, validEmail} from "@/helpers/validators";
 import {TemplatePublicData} from "@/models/public_data";
 import {ToastLoadingContent} from "@/components/toast_loading_content";
+import {addAdminRole} from "@/functions/add_admin_role";
+import {deleteAdminRole} from "@/functions/delete_admin_role";
 
 type EmailData = {
   email: string;
