@@ -54,7 +54,7 @@ export default function CommentContent(props: Props) {
         return (
           <div key={index} className="flex flex-col gap-2 hover:bg-primary-content/70 py-2 px-2 md:px-4 shadow-lg md:flex-row justify-between items-start md:items-center">
             <ChatBubble value={value} />
-            <button onClick={() => onDelete(value.id)} className='but-neutral'>
+            <button onClick={() => onDelete(value.id ?? "")} className='but-neutral'>
               <BiTrash />
               <span>Hapus</span>
             </button>

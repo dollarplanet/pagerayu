@@ -24,7 +24,7 @@ export default function InvitationContent(): JSX.Element {
       <div className="divider m-0 mb-4" />
 
       {data && data.map(function(value) {
-        return <InvitationCard key={value.id} url={value.id} data={value.data() as any} />;
+        return <InvitationCard key={value.id} url={value.id} data={value as any} />;
       })}
     </div>
   );

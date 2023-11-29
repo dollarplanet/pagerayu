@@ -114,7 +114,7 @@ export default function(props: Props) {
               <div id="section-3" className="relative w-full bg-emerald-300 pt-16 pb-20">
                 <div className="relative w-full flex flex-col items-stretch">
                   <SectionTitle onViewportEnter={handler3} className="mb-8">Save The Date</SectionTitle>
-                  <CountDown className="text-3xl font-bold w-full text-center mb-1" dateStamp={props.data.informasi.tanggalResepsi?.toMillis()} />
+                  <CountDown className="text-3xl font-bold w-full text-center mb-1" dateStamp={props.data.informasi.tanggalResepsi?.getMilliseconds()} />
                   <Divider image={props.data.assetTemplate.divider} />
                   {/* RESEPSI */}
                   <AddressBox

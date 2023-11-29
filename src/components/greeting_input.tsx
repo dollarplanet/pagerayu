@@ -7,6 +7,7 @@ import {swipeUpProp} from "@/components/animation_props";
 import InputErrorMessage from "@/components/input_error_message";
 import {GreetingCardContract} from "@/models/greeting_card_contract";
 import {notEmpty} from "@/helpers/validators";
+import {Greeting} from "@/models/greeting";
 
 type Props = {
   Wrapper: GreetingCardContract,
@@ -21,7 +22,7 @@ export function GreetingInput({id, Wrapper, message, decorator, seller}: Props) 
 
   async function submitData(data: any) {
     try {
-      await addGreeting({id: id, data: data, seller: seller});
+      await addGreeting(id, new Greeting(data.writer, data.description, seller));
       reset();
     } catch {
       toast.error("Gagal membuat kartu ucapan.", toastOptions);

@@ -10,7 +10,7 @@ export default function() {
       <div className="divider m-0 mb-4" />
 
       {data && data.map(function(value) {
-        return <InvitationCard trash key={value.id} url={value.id} data={value.data() as any} />;
+        return <InvitationCard trash key={value.id} url={value.id} data={value} />;
       })}
     </div>
   );

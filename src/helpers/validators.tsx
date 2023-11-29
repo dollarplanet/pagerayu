@@ -1,5 +1,3 @@
-import {Timestamp} from "firebase/firestore";
-
 export function notEmpty(value?: string | number) {
   if (typeof value == "string") {
     if (value?.trim().length == 0 || value == undefined) {
@@ -25,7 +23,7 @@ export function templateName(value?: string) {
 }
 
 function dataValid(check: any) {
-  return typeof check === "object" && !(check instanceof Timestamp) && !(check instanceof Array);
+  return typeof check === "object" && !(check instanceof Date) && !(check instanceof Array);
 }
 
 export function getDirtyValues(values: any, initialObject: any) {
@@ -41,8 +39,8 @@ export function getDirtyValues(values: any, initialObject: any) {
             const thirdKeys = Object.keys(data[keyValue][childKey]);
             const thirdChecks = thirdKeys.filter(
               (thirdKey) => {
-                if (data[keyValue][childKey][thirdKey] instanceof Timestamp) {
-                  return data[keyValue][childKey][thirdKey].toMillis() != initialObject[keyValue][childKey][thirdKey].toMillis();
+                if (data[keyValue][childKey][thirdKey] instanceof Date) {
+                  return data[keyValue][childKey][thirdKey].getMilliseconds() != initialObject[keyValue][childKey][thirdKey].getMilliseconds();
                 } else {
                   return data[keyValue][childKey][thirdKey] != initialObject[keyValue][childKey][thirdKey];
                 }
@@ -55,8 +53,8 @@ export function getDirtyValues(values: any, initialObject: any) {
 
             return thirdChecks.length > 0;
           } else {
-            if (data[keyValue][childKey] instanceof Timestamp) {
-              return data[keyValue][childKey].toMillis() != initialObject[keyValue][childKey].toMillis();
+            if (data[keyValue][childKey] instanceof Date) {
+              return data[keyValue][childKey].getMilliseconds() != initialObject[keyValue][childKey].getMilliseconds();
             } else {
               return data[keyValue][childKey] != initialObject[keyValue][childKey];
             }

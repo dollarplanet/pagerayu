@@ -2,15 +2,16 @@
 
 import {useEffect, useState} from "react";
 import {useUser} from "@/auths/auth_hook";
-import {collection, onSnapshot, query, where, QueryDocumentSnapshot, DocumentData, getDoc, doc, addDoc, Timestamp, getCountFromServer, documentId, orderBy, updateDoc, deleteDoc} from "firebase/firestore";
+import {collection, onSnapshot, query, where, getDoc, doc, addDoc, getCountFromServer, documentId, orderBy, updateDoc, deleteDoc} from "firebase/firestore";
 import {firestore} from "@/helpers/firebase_setting";
 import {Greeting} from "@/models/greeting";
 import {PublicData} from "@/models/public_data";
 import {notFound} from "next/navigation";
+import {PrivateData} from "@/models/private_data";
 
 /**Mendapatkan data invitation realtime berdasarkan seller.*/
-export function useSellerInvitationSnap(): QueryDocumentSnapshot<DocumentData, DocumentData>[] | undefined {
-  const [data, setData] = useState(undefined as QueryDocumentSnapshot<DocumentData, DocumentData>[] | undefined);
+export function useSellerInvitationSnap(): PrivateData[] | undefined {
+  const [data, setData] = useState(undefined as PrivateData[] | undefined);
   const user = useUser();
 
   useEffect(function() {
@@ -25,7 +26,9 @@ export function useSellerInvitationSnap(): QueryDocumentSnapshot<DocumentData, D
         orderBy("status", "asc"),
         orderBy("createdDate", "desc"),
       ), (res) => {
-        setData(res.docs);
+        setData(res.docs.map((value) => {
+          return PrivateData.fromFirestore(value.data(), value.id);
+        }));
       },
       (err) => {
         throw err;
@@ -48,15 +51,15 @@ export function useGreetingSnap(id: string): Greeting[] {
     const unsub = onSnapshot(
       collection(firestore, "invitations", id, "greetings"),
       (snap) => {
-        const temp: DocumentData[] = [];
+        const temp: Greeting[] = [];
         snap.forEach(function(snapData) {
-          return temp.push({
+          return temp.push(Greeting.fromFirestore({
             id: snapData.id,
             ...snapData.data(),
-          });
+          }));
         });
         setData(temp.sort(function(a, b) {
-          return b.createDate?.toMillis() - a.createDate?.toMillis();
+          return (b.createDate?.getMilliseconds() ?? 0) - (a.createDate?.getMilliseconds() ?? 0);
         }) as any);
       },
       (err) => {
@@ -81,7 +84,7 @@ export function usePublicInvitationDocument(id: string): PublicData | undefined 
     if (!snap.exists()) {
       notFound();
     }
-    setData(snap.data() as PublicData);
+    setData(PublicData.fromFirestore(snap.data()));
   }
 
   useEffect(function() {
@@ -99,7 +102,11 @@ export function usePublicInvitationSnap(id: string): PublicData | undefined {
     const unsub = onSnapshot(
       doc(firestore, "invitations", id, "public", "data"),
       (res) => {
-        setData(res.data() as PublicData);
+        if (res.exists()) {
+          const data = res.data();
+          setData(PublicData.fromFirestore(data));
+        }
+
         return;
       },
       (err) => {
@@ -125,8 +132,6 @@ export async function isInvitationExist(id: string): Promise<boolean> {
       ),
     );
 
-    console.log(res.data().count);
-
     if (res.data().count > 0) throw new Error();
     return false;
   } catch (err: any) {
@@ -135,20 +140,12 @@ export async function isInvitationExist(id: string): Promise<boolean> {
   }
 }
 
-export type AddGreetingProps = {
-  id: string,
-  data: Greeting,
-  seller: string,
-};
-
 /**Menambah greeting untuk invitation berdasarkan id.*/
-export async function addGreeting({id, data, seller}: AddGreetingProps) {
+export async function addGreeting(id: string, data: Greeting) {
   await addDoc(
     collection(firestore, "invitations", id, "greetings"),
     {
-      ...data,
-      seller: seller,
-      createDate: Timestamp.now(),
+      ...data.toFirestoreObject(),
     },
   );
 }
@@ -166,8 +163,8 @@ export async function updatePublicInvitationData(id: string, data: any) {
 }
 
 /**Mendapatkan data invitation realtime berdasarkan seller.*/
-export function useTrashInvitationSnap(): QueryDocumentSnapshot<DocumentData, DocumentData>[] | undefined {
-  const [data, setData] = useState(undefined as QueryDocumentSnapshot<DocumentData, DocumentData>[] | undefined);
+export function useTrashInvitationSnap(): PrivateData[] | undefined {
+  const [data, setData] = useState(undefined as PrivateData[] | undefined);
   const user = useUser();
 
   useEffect(function() {
@@ -182,7 +179,7 @@ export function useTrashInvitationSnap(): QueryDocumentSnapshot<DocumentData, Do
         orderBy("status", "asc"),
         orderBy("trashDate", "desc"),
       ), (res) => {
-        setData(res.docs);
+        setData(res.docs.map((value) => PrivateData.fromFirestore(value.data(), value.id)));
       },
       (err) => {
         throw err;

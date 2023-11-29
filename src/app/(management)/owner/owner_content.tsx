@@ -91,7 +91,7 @@ export default async function OwnerContent(): Promise<JSX.Element> {
     const createTemplate = async function(data: any) {
       const toastId = toast.loading(<ToastLoadingContent message="Membuat template" />, toastOptions);
       try {
-        await setTemplate(data.name, new TemplatePublicData().object());
+        await setTemplate(data.name, new TemplatePublicData().toFirestoreObject());
         toast.update(toastId, {
           ...toastOptions,
           render: "Berhasil membuat template",
