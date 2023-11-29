@@ -1,6 +1,6 @@
 import {ToastLoadingContent} from "@/components/toast_loading_content";
 import {toastOptions} from "@/components/toast_options";
-import {deletePhotoGallery} from "@/helpers/firebase_setting";
+import {deletePhotoGallery} from "@/functions/delete_photo_gallery";
 import {GalleryPhoto} from "@/models/media";
 import Image from "next/image";
 import {BiSolidTrash} from "react-icons/bi";

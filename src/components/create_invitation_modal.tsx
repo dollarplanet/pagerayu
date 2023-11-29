@@ -1,6 +1,5 @@
 import {useForm} from "react-hook-form";
 import {BiCaretDown} from "react-icons/bi";
-import {createInvitation} from "@/helpers/firebase_setting";
 import {toast} from "react-toastify";
 import {toastOptions} from "@/components/toast_options";
 import FullScreenMessage from "@/components/full_screen_message";
@@ -9,6 +8,7 @@ import {getOptions} from "@/repositories/template_repo";
 import {Option} from "@/models/common_model";
 import {isInvitationExist} from "@/repositories/invitation_repo";
 import {ToastLoadingContent} from "@/components/toast_loading_content";
+import {createInvitation} from "@/functions/create_invitation";
 
 type Props = {
   onClose: () => void;

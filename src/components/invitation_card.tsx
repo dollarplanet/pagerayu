@@ -5,7 +5,8 @@ import {BiBeer, BiComment, BiEdit, BiSolidChevronsUp, BiSolidCoffee, BiSolidCoup
 import {ToastLoadingContent} from "@/components/toast_loading_content";
 import {toastOptions} from "@/components/toast_options";
 import {toast} from "react-toastify";
-import {moveToTrash, recoverFromTrash} from "@/helpers/firebase_setting";
+import {recoverFromTrash} from "@/functions/recover_from_trash";
+import {moveToTrash} from "@/functions/move_to_trash";
 
 type Props = {
   data: PrivateData;

@@ -1,8 +1,9 @@
-import {addSellerRole, deleteSellerRole} from "@/helpers/firebase_setting";
 import {toastOptions} from "@/components/toast_options";
 import SingleTextInputForm from "@/components/single_text_input_form";
 import {notEmpty, validEmail} from "@/helpers/validators";
 import {ToastLoadingContent} from "@/components/toast_loading_content";
+import {addSellerRole} from "@/functions/add_seller_role";
+import {deleteSellerRole} from "@/functions/delete_seller_role";
 
 export default async function AdminContent(): Promise<JSX.Element> {
   const {toast} = await import("react-toastify");
