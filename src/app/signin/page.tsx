@@ -2,9 +2,8 @@
 
 import InputErrorMessage from "@/components/input_error_message";
 import {toastOptions} from "@/components/toast_options";
-import {auth} from "@/helpers/firebase_setting";
+import {signin} from "@/helpers/auth_helper";
 import {notEmpty, validEmail} from "@/helpers/validators";
-import {signInWithEmailAndPassword, getIdTokenResult} from "firebase/auth";
 import {useRouter} from "next/navigation";
 import {ReactNode, useState} from "react";
 import {useForm} from "react-hook-form";
@@ -15,43 +14,25 @@ export default function SigninPage() {
   const {register, handleSubmit, formState: {errors}} = useForm();
   const [loading, setLoading] = useState(false);
 
-  function onSubmit(data: any) {
+  async function onSubmit(data: any) {
     setLoading(true);
 
-    signInWithEmailAndPassword(auth, data.email, data.password).then(function(result) {
-      return getIdTokenResult(result.user);
-    }).then(function(token) {
-      if (token.claims.owner) {
+    try {
+      const res = await signin(data);
+      if (res.session.user.app_metadata.privs?.includes("owner")) {
         router.push("/owner");
-        return;
-      }
-
-      if (token.claims.admin) {
+      } else if (res.session.user.app_metadata.privs?.includes("admin")) {
         router.push("/admin");
-        return;
-      }
-
-      if (token.claims.seller) {
+      } else if (res.session.user.app_metadata.privs?.includes("seller")) {
         router.push("/invitation");
-        return;
+      } else {
+        toast.error("Akun anda belum melakukan verifikasi keaslian. Hubungi admin untuk penanganan lebih lanjut.", toastOptions);
       }
-
-      toast.error("Akun anda belum melakukan verifikasi keaslian. Hubungi admin untuk penanganan lebih lanjut.", toastOptions);
-    }).catch(function(err) {
-      let error = err.message;
-
-      if (err.message == "Firebase: Error (auth/wrong-password).") {
-        error = "Password salah.";
-      }
-
-      if (err.message == "Firebase: Error (auth/user-not-found).") {
-        error = "Email tidak terdaftar.";
-      }
-
+    } catch (err: any) {
+      toast.error(err.toString(), toastOptions);
+    } finally {
       setLoading(false);
-
-      toast.error(error, toastOptions);
-    });
+    }
   }
 
   const emailValidation = {
