@@ -1,5 +1,6 @@
-import {useClaims} from "@/auths/claims_hook";
 import SidebarItem from "@/components/sidebar_item";
+import {useMetadata} from "@/helpers/auth_helper";
+import {AuthError} from "@supabase/supabase-js";
 import {BiBookBookmark, BiBadgeCheck, BiGame, BiTrash} from "react-icons/bi";
 
 type Props = {
@@ -9,10 +10,11 @@ type Props = {
 }
 
 export default function Sidebar({itemOnClick, showed, isDesktop}: Props) {
-  const claims = useClaims();
+  const metadata = useMetadata();
   const content = [];
+  const notError = metadata && !(metadata instanceof AuthError);
 
-  if (claims?.seller) {
+  if (notError && metadata.seller) {
     content.push(
       <SidebarItem key="undangan" onClick={itemOnClick} href="/invitation" icon={<BiBookBookmark size={22} />}>Undangan</SidebarItem>,
     );
@@ -21,13 +23,13 @@ export default function Sidebar({itemOnClick, showed, isDesktop}: Props) {
     );
   }
 
-  if (claims?.admin) {
+  if (notError && metadata.admin) {
     content.push(
       <SidebarItem key="admin" onClick={itemOnClick} href="/admin" icon={<BiBadgeCheck size={22} />} >Admin</SidebarItem>,
     );
   }
 
-  if (claims?.owner) {
+  if (notError && metadata.owner) {
     content.push(
       <SidebarItem key="owner" onClick={itemOnClick} href="/owner" icon={<BiGame size={22} />} >Owner</SidebarItem>,
     );

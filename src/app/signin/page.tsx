@@ -19,19 +19,19 @@ export default function SigninPage() {
 
     try {
       const res = await signin(data);
-      if (res.session.user.app_metadata.privs?.includes("owner")) {
+      if (res.session.user.app_metadata.owner) {
         router.push("/owner");
-      } else if (res.session.user.app_metadata.privs?.includes("admin")) {
+      } else if (res.session.user.app_metadata.admin) {
         router.push("/admin");
-      } else if (res.session.user.app_metadata.privs?.includes("seller")) {
+      } else if (res.session.user.app_metadata.seller) {
         router.push("/invitation");
       } else {
+        setLoading(false);
         toast.error("Akun anda belum melakukan verifikasi keaslian. Hubungi admin untuk penanganan lebih lanjut.", toastOptions);
       }
     } catch (err: any) {
-      toast.error(err.toString(), toastOptions);
-    } finally {
       setLoading(false);
+      toast.error(err.toString(), toastOptions);
     }
   }
 

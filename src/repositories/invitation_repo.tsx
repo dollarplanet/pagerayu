@@ -1,7 +1,7 @@
 "use client";
 
 import {useEffect, useState} from "react";
-import {useUser} from "@/auths/auth_hook";
+import {useUsex} from "@/auths/auth_hook";
 import {collection, onSnapshot, query, where, getDoc, doc, addDoc, getCountFromServer, documentId, orderBy, updateDoc, deleteDoc} from "firebase/firestore";
 import {firestore} from "@/helpers/firebase_setting";
 import {Greeting} from "@/models/greeting";
@@ -12,7 +12,7 @@ import {PrivateData} from "@/models/private_data";
 /**Mendapatkan data invitation realtime berdasarkan seller.*/
 export function useSellerInvitationSnap(): PrivateData[] | undefined {
   const [data, setData] = useState(undefined as PrivateData[] | undefined);
-  const user = useUser();
+  const user = useUsex();
 
   useEffect(function() {
     if (!user) return;
@@ -165,7 +165,7 @@ export async function updatePublicInvitationData(id: string, data: any) {
 /**Mendapatkan data invitation realtime berdasarkan seller.*/
 export function useTrashInvitationSnap(): PrivateData[] | undefined {
   const [data, setData] = useState(undefined as PrivateData[] | undefined);
-  const user = useUser();
+  const user = useUsex();
 
   useEffect(function() {
     if (!user) return;

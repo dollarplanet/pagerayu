@@ -2,7 +2,7 @@ import {useState, useEffect} from "react";
 import {auth} from "@/helpers/firebase_setting";
 import {UserInfo} from "firebase/auth";
 
-export function useUser(): UserInfo | undefined {
+export function useUsex(): UserInfo | undefined {
   const [user, setUser] = useState(undefined as UserInfo | undefined);
 
   useEffect(function() {

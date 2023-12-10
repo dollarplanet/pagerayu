@@ -1,6 +1,5 @@
 "use client";
 
-import {useUser} from "@/auths/auth_hook";
 import FullScreenMessage from "@/components/full_screen_message";
 import {firestoreUpdateData, getDirtyValues, mediaSizeValid, notEmpty} from "@/helpers/validators";
 import {updatePublicInvitationData, usePublicInvitationSnap} from "@/repositories/invitation_repo";
@@ -34,7 +33,6 @@ type Props = {
 export default function EditContent(props: Props) {
   const publicData = usePublicInvitationSnap(props.url);
   const publicDataRef = useRef(undefined as PublicData | undefined);
-  const user = useUser();
   const mainForm = useForm();
   const mainError = mainForm.formState.errors as any;
   const storyForm = useForm();
@@ -65,7 +63,7 @@ export default function EditContent(props: Props) {
     return <FullScreenMessage messageType="loading">Tunggu sebentar</FullScreenMessage>;
   }
 
-  if (user?.uid != publicData?.seller) {
+  if (props.uid != publicData?.seller) {
     return <FullScreenMessage messageType="warning">Anda bukan pembuat</FullScreenMessage>;
   }
 
