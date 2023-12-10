@@ -1,23 +1,25 @@
 "use client";
 
-import {useClaims} from "@/auths/claims_hook";
 import FullScreenMessage from "@/components/full_screen_message";
+import {useMetadata} from "@/helpers/auth_helper";
+import {AuthError} from "@supabase/supabase-js";
 import dynamic from "next/dynamic";
+import {redirect} from "next/navigation";
 
-const OwnerContentComponent = dynamic(function() {
+const ContentComponent = dynamic(function() {
   return import("./owner_content");
 });
 
 export default function OwnerPage(): JSX.Element {
-  const claims = useClaims();
+  const metadata = useMetadata();
 
-  if (claims?.owner) {
-    return <OwnerContentComponent />;
-  }
-
-  if (claims == undefined) {
+  if (metadata == undefined) {
     return <FullScreenMessage messageType="loading">Tunggu sebentar</FullScreenMessage>;
+  } else if (metadata instanceof AuthError) {
+    return redirect("/signin");
+  } else if (metadata.owner) {
+    return <ContentComponent />;
+  } else {
+    return <FullScreenMessage messageType="warning">Anda bukan owner</FullScreenMessage>;
   }
-
-  return <FullScreenMessage messageType="warning">Anda bukan owner</FullScreenMessage>;
 }
