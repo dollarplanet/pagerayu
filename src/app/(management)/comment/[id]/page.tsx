@@ -23,7 +23,7 @@ export default function CommentPage(props: Props) {
     return <FullScreenMessage messageType="loading">Tunggu sebentar</FullScreenMessage>;
   } else if (notAllow) {
     return redirect("/signin");
-  } else if (metadata.seller) {
+  } else if (metadata.role === "seller") {
     return <ContentComponent url={props.params.id} uid={user.id} />;
   } else {
     return <FullScreenMessage messageType="warning">Anda bukan seller</FullScreenMessage>;

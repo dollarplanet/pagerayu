@@ -17,7 +17,7 @@ export default function InvitationPage(): JSX.Element {
     return <FullScreenMessage messageType="loading">Tunggu sebentar</FullScreenMessage>;
   } else if (metadata instanceof AuthError) {
     return redirect("/signin");
-  } else if (metadata.seller) {
+  } else if (metadata.role === "seller") {
     return <ContentComponent />;
   } else {
     return <FullScreenMessage messageType="warning">Anda bukan seller</FullScreenMessage>;

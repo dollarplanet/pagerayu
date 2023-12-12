@@ -11,38 +11,41 @@ type Props = {
 
 export default function Sidebar({itemOnClick, showed, isDesktop}: Props) {
   const metadata = useMetadata();
-  const content = [];
-  const notError = metadata && !(metadata instanceof AuthError);
 
-  if (notError && metadata.seller) {
-    content.push(
+  if (metadata === undefined) {
+    return <></>;
+  }
+
+  if (metadata instanceof AuthError) {
+    return <></>;
+  }
+
+  const contents: any = {
+    seller: [
       <SidebarItem key="undangan" onClick={itemOnClick} href="/invitation" icon={<BiBookBookmark size={22} />}>Undangan</SidebarItem>,
-    );
-    content.push(
       <SidebarItem key="pulihkan" onClick={itemOnClick} href="/trash" icon={<BiTrash size={22} />}>Pulihkan</SidebarItem>,
-    );
-  }
-
-  if (notError && metadata.admin) {
-    content.push(
+    ],
+    admin: [
       <SidebarItem key="admin" onClick={itemOnClick} href="/admin" icon={<BiBadgeCheck size={22} />} >Admin</SidebarItem>,
-    );
-  }
-
-  if (notError && metadata.owner) {
-    content.push(
+    ],
+    owner: [
+      <SidebarItem key="admin" onClick={itemOnClick} href="/admin" icon={<BiBadgeCheck size={22} />} >Admin</SidebarItem>,
       <SidebarItem key="owner" onClick={itemOnClick} href="/owner" icon={<BiGame size={22} />} >Owner</SidebarItem>,
-    );
+    ],
+  };
+
+  if (!Object.keys(contents).includes(metadata.role)) {
+    return <></>;
   }
 
-  if (content.length < 1) {
+  if (contents[metadata.role].length < 1) {
     return <></>;
   }
 
   return (
     <div className={isDesktop ? "hidden md:block" : ""} style={{visibility: showed ? "visible" : "hidden"}}>
       <div className="bg-neutral z-50 glass h-[100dvh] p-4 w-80 text-neutral-content">
-        {content}
+        {contents[metadata.role]}
       </div>
     </div>
   );

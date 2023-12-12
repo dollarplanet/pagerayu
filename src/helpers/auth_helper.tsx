@@ -34,14 +34,8 @@ export function useUser() {
   return data;
 }
 
-interface AppMetadata extends UserAppMetadata {
-  admin?: any;
-  seller?: any;
-  owner?: any;
-}
-
 export function useMetadata() {
-  const [data, setData] = useState(undefined as AppMetadata | undefined | AuthError);
+  const [data, setData] = useState(undefined as UserAppMetadata | undefined | AuthError);
 
   async function getData() {
     const session = await supabase.auth.getUser();
