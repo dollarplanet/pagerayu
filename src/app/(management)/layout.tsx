@@ -1,8 +1,8 @@
 "use client";
 
 import Sidebar from "@/components/sidebar";
-import HeaderBar from "@/components/header_bar";
-import {useToggle} from "@/helpers/toggle_hook";
+import HeaderBar from "@/components/header-bar";
+import {useToggle} from "@/helpers/toggle-hook";
 
 type Props = {
   children: any;

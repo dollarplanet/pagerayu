@@ -1,13 +1,13 @@
 "use client";
 
-import FullScreenMessage from "@/components/full_screen_message";
-import {useMetadata} from "@/helpers/auth_helper";
+import FullScreenMessage from "@/components/full-screen-message";
+import {useMetadata} from "@/helpers/auth-helper";
 import {AuthError} from "@supabase/supabase-js";
 import dynamic from "next/dynamic";
 import {redirect} from "next/navigation";
 
 const ContentComponent = dynamic(function() {
-  return import("./owner_content");
+  return import("./owner-content");
 });
 
 export default function OwnerPage(): JSX.Element {

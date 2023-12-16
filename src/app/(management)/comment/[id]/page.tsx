@@ -1,8 +1,8 @@
 "use client";
 
-import FullScreenMessage from "@/components/full_screen_message";
+import FullScreenMessage from "@/components/full-screen-message";
 import dynamic from "next/dynamic";
-import {useMetadata, useUser} from "@/helpers/auth_helper";
+import {useMetadata, useUser} from "@/helpers/auth-helper";
 import {AuthError} from "@supabase/supabase-js";
 import {redirect} from "next/navigation";
 
@@ -11,7 +11,7 @@ type Props = {
 };
 
 const ContentComponent = dynamic(function() {
-  return import("./comment_content");
+  return import("./comment-content");
 });
 
 export default function CommentPage(props: Props) {

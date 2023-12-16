@@ -1,7 +1,7 @@
 "use client";
 
-import {usePublicInvitationDocument} from "@/repositories/invitation_repo";
-import FullScreenMessage from "@/components/full_screen_message";
+import {usePublicInvitationDocument} from "@/repositories/invitation-repo";
+import FullScreenMessage from "@/components/full-screen-message";
 import dynamic from "next/dynamic";
 
 type Props = {
@@ -9,7 +9,7 @@ type Props = {
 };
 
 const LuxuryMoment = dynamic(function() {
-  return import("@/invitations/luxury_moment/luxury_moment");
+  return import("@/invitations/luxury-moment/luxury-moment");
 }, {ssr: false});
 
 export default function FromIdPage(props: Props) {

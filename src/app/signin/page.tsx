@@ -1,8 +1,8 @@
 "use client";
 
-import InputErrorMessage from "@/components/input_error_message";
-import {toastOptions} from "@/components/toast_options";
-import {signin} from "@/helpers/auth_helper";
+import InputErrorMessage from "@/components/input-error-message";
+import {toastOptions} from "@/components/toast-options";
+import {signin} from "@/helpers/auth-helper";
 import {notEmpty, validEmail} from "@/helpers/validators";
 import {useRouter} from "next/navigation";
 import {ReactNode, useState} from "react";

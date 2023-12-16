@@ -4,7 +4,7 @@ import Link from "next/link";
 import {Libre_Baskerville} from "next/font/google";
 import {ReactNode} from "react";
 import {BiCategory} from "react-icons/bi";
-import {useToggle} from "@/helpers/toggle_hook";
+import {useToggle} from "@/helpers/toggle-hook";
 
 const libre = Libre_Baskerville({weight: "400", subsets: ["latin"]});
 

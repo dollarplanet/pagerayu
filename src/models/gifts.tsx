@@ -1,4 +1,4 @@
-import {ObjectBase} from "@/models/object_base";
+import {ObjectBase} from "@/models/object-base";
 
 class Payment extends ObjectBase {
   constructor(
