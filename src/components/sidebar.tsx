@@ -1,5 +1,5 @@
-import SidebarItem from "@/components/sidebar_item";
-import {useMetadata} from "@/helpers/auth_helper";
+import SidebarItem from "@/components/sidebar-item";
+import {useMetadata} from "@/helpers/auth-helper";
 import {AuthError} from "@supabase/supabase-js";
 import {BiBookBookmark, BiBadgeCheck, BiGame, BiTrash} from "react-icons/bi";
 

@@ -1,6 +1,6 @@
 import Image from "next/image";
 import {motion} from "framer-motion";
-import {swipeUpProp} from "@/components/animation_props";
+import {swipeUpProp} from "@/components/animation-props";
 import {GalleryPhoto} from "@/models/media";
 
 type Props = {

@@ -1,7 +1,7 @@
 "use client";
 
-import FullScreenMessage from "@/components/full_screen_message";
-import {useMetadata, useUser} from "@/helpers/auth_helper";
+import FullScreenMessage from "@/components/full-screen-message";
+import {useMetadata, useUser} from "@/helpers/auth-helper";
 import {AuthError} from "@supabase/supabase-js";
 import dynamic from "next/dynamic";
 import {redirect} from "next/navigation";
@@ -11,7 +11,7 @@ type Props = {
 };
 
 const ContentComponent = dynamic(function() {
-  return import("./edit_content");
+  return import("./edit-content");
 });
 
 export default function EditPage(props: Props) {

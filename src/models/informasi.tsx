@@ -1,4 +1,4 @@
-import {ObjectBase} from "@/models/object_base";
+import {ObjectBase} from "@/models/object-base";
 import {Timestamp} from "firebase/firestore";
 
 export class GPSLoc extends ObjectBase {

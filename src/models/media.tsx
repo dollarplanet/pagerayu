@@ -1,4 +1,4 @@
-import {ObjectBase} from "@/models/object_base";
+import {ObjectBase} from "@/models/object-base";
 
 export class GalleryPhoto extends ObjectBase {
   constructor(
