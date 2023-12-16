@@ -1,9 +1,9 @@
-import {supabase} from "@/helpers/supabase_setting";
+import {supclient} from "@/helpers/supabase_setting";
 import {AuthError, User, UserAppMetadata} from "@supabase/supabase-js";
 import {useEffect, useState} from "react";
 
 export async function signin(props: {email: string, password: string}) {
-  const {data, error} = await supabase.auth.signInWithPassword({
+  const {data, error} = await supclient.auth.signInWithPassword({
     email: props.email,
     password: props.password,
   });
@@ -19,7 +19,7 @@ export function useUser() {
   const [data, setData] = useState(undefined as User | undefined | AuthError);
 
   async function getData() {
-    const session = await supabase.auth.getUser();
+    const session = await supclient.auth.getUser();
     if (session.error) {
       setData(session.error);
     } else {
@@ -38,7 +38,7 @@ export function useMetadata() {
   const [data, setData] = useState(undefined as UserAppMetadata | undefined | AuthError);
 
   async function getData() {
-    const session = await supabase.auth.getUser();
+    const session = await supclient.auth.getUser();
     if (session.error) {
       setData(session.error);
     } else {
