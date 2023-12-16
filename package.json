@@ -12,12 +12,16 @@
     "build-storybook": "storybook build"
   },
   "dependencies": {
+    "@chakra-ui/next-js": "^2.2.0",
+    "@chakra-ui/react": "^2.8.2",
+    "@emotion/react": "^11.11.1",
+    "@emotion/styled": "^11.11.0",
     "@headlessui/react": "^1.7.15",
     "@supabase/supabase-js": "^2.39.0",
     "@types/react": "^18.2.20",
     "@types/react-dom": "^18.2.7",
     "firebase": "^10.0.0",
-    "framer-motion": "^10.16.4",
+    "framer-motion": "^10.16.16",
     "next": "^13.4.19",
     "react": "^18.2.0",
     "react-dom": "^18.2.0",

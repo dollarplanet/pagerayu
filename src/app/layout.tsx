@@ -1,8 +1,8 @@
 import {ToastContainer} from "react-toastify";
-import "@/app/globals.css";
 import {Inter} from "next/font/google";
 import "react-toastify/dist/ReactToastify.css";
 import {Metadata} from "next";
+import {Providers} from "@/app/provider";
 
 const inter = Inter({subsets: ["latin"]});
 
@@ -18,10 +18,12 @@ type Props = {
 
 export default function RootLayout(props: Props) {
   return (
-    <html data-theme="winter" lang="en" className="text-base-content">
+    <html lang="en">
       <body className={inter.className}>
-        {props.children}
-        <ToastContainer />
+        <Providers>
+          {props.children}
+          <ToastContainer />
+        </Providers>
       </body>
     </html>
   );
