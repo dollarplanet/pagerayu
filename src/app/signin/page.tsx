@@ -1,10 +1,12 @@
 "use client";
 
 import {signin} from "@/helpers/auth-helper";
+import {supclient} from "@/helpers/supabase-setting";
 import {notEmpty, validEmail} from "@/helpers/validators";
-import {Button, Card, CardBody, CardHeader, Center, FormControl, FormErrorMessage, FormLabel, Heading, Input, InputGroup, InputLeftElement, Stack, useToast} from "@chakra-ui/react";
+import {AbsoluteCenter, Box, Button, Card, CardBody, CardHeader, Center, Divider, FormControl, FormErrorMessage, FormLabel, Heading, Input, InputGroup, InputLeftElement, Stack, Text, useToast} from "@chakra-ui/react";
+import {User} from "@supabase/supabase-js";
 import {useRouter} from "next/navigation";
-import {useState} from "react";
+import {useEffect, useState} from "react";
 import {useForm} from "react-hook-form";
 import {BiLock, BiMailSend, BiSend} from "react-icons/bi";
 
@@ -13,17 +15,31 @@ export default function SigninPage() {
   const {register, handleSubmit, formState: {errors}} = useForm();
   const [loading, setLoading] = useState(false);
   const toast = useToast();
+  const [user, setUser] = useState(undefined as User | undefined);
+
+  useEffect(() => {
+    checkUser();
+  }, []);
+
+  async function checkUser() {
+    const {data} = await supclient.auth.getUser();
+    console.log(data);
+
+    if (data.user !== null) {
+      setUser(data.user);
+    }
+  }
 
   async function onSubmit(data: any) {
+    toast.closeAll();
+    setLoading(true);
+    const loader = toast({
+      description: "Memasuki sistem",
+      status: "loading",
+    });
+
     try {
-      setLoading(true);
-      toast({
-        description: "Memasuki sistem",
-        status: "loading",
-      });
       const res = await signin(data);
-      setLoading(false);
-      toast.closeAll();
       switch (res.session.user.app_metadata.role) {
         case "owner":
           router.push("/owner");
@@ -35,6 +51,7 @@ export default function SigninPage() {
           router.push("/invitation");
           break;
         default:
+          setLoading(false);
           toast({
             description: "Akun anda belum melakukan verifikasi keaslian. Hubungi admin untuk penanganan lebih lanjut",
             status: "error",
@@ -42,12 +59,27 @@ export default function SigninPage() {
           break;
       }
     } catch (err: any) {
-      toast.closeAll();
       setLoading(false);
       toast({
         description: err.toString(),
         status: "error",
       });
+    } finally {
+      toast.close(loader);
+    }
+  }
+
+  async function continueSession() {
+    switch (user?.app_metadata.role) {
+      case "owner":
+        router.push("/owner");
+        break;
+      case "admin":
+        router.push("/admin");
+        break;
+      case "seller":
+        router.push("/invitation");
+        break;
     }
   }
 
@@ -95,6 +127,21 @@ export default function SigninPage() {
                 colorScheme={loading ? "gray" : "blue"}
                 type={loading ? undefined : "submit"}
                 rightIcon={<BiSend />}>Masuk</Button>
+
+              {user && <Box position='relative' padding='5'>
+                <Divider />
+                <AbsoluteCenter bg='white' px='4'>
+                  Atau
+                </AbsoluteCenter>
+              </Box>}
+
+              {user && <Button
+                onClick={continueSession}
+                fontSize={12}>
+                <Text noOfLines={1}>
+                  Lanjutkan sebagai {user.email}
+                </Text>
+              </Button>}
             </Stack>
           </form>
         </CardBody>
