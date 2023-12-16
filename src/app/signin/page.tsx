@@ -1,24 +1,29 @@
 "use client";
 
-import InputErrorMessage from "@/components/input-error-message";
-import {toastOptions} from "@/components/toast-options";
 import {signin} from "@/helpers/auth-helper";
 import {notEmpty, validEmail} from "@/helpers/validators";
+import {Button, Card, CardBody, CardHeader, Center, FormControl, FormErrorMessage, FormLabel, Heading, Input, InputGroup, InputLeftElement, Stack, useToast} from "@chakra-ui/react";
 import {useRouter} from "next/navigation";
-import {ReactNode, useState} from "react";
+import {useState} from "react";
 import {useForm} from "react-hook-form";
-import {toast} from "react-toastify";
+import {BiLock, BiMailSend, BiSend} from "react-icons/bi";
 
 export default function SigninPage() {
   const router = useRouter();
   const {register, handleSubmit, formState: {errors}} = useForm();
   const [loading, setLoading] = useState(false);
+  const toast = useToast();
 
   async function onSubmit(data: any) {
-    setLoading(true);
-
     try {
+      setLoading(true);
+      toast({
+        description: "Memasuki sistem",
+        status: "loading",
+      });
       const res = await signin(data);
+      setLoading(false);
+      toast.closeAll();
       switch (res.session.user.app_metadata.role) {
         case "owner":
           router.push("/owner");
@@ -30,13 +35,19 @@ export default function SigninPage() {
           router.push("/invitation");
           break;
         default:
-          setLoading(false);
-          toast.error("Akun anda belum melakukan verifikasi keaslian. Hubungi admin untuk penanganan lebih lanjut.", toastOptions);
+          toast({
+            description: "Akun anda belum melakukan verifikasi keaslian. Hubungi admin untuk penanganan lebih lanjut",
+            status: "error",
+          });
           break;
       }
     } catch (err: any) {
+      toast.closeAll();
       setLoading(false);
-      toast.error(err.toString(), toastOptions);
+      toast({
+        description: err.toString(),
+        status: "error",
+      });
     }
   }
 
@@ -46,33 +57,48 @@ export default function SigninPage() {
   };
 
   return (
-    <main className="h-screen">
-      <div className="h-full w-full flex flex-col items-center justify-stretch">
-        <div className="md:shadow-lg w-full max-w-lg bg-white rounded-md m-auto flex flex-col gap-4 items-center p-12">
-          <h1 className="text-xl font-bold">Signin <span className="text-teal-500">pagerayu.com</span></h1>
-          <hr className="w-full" />
+    <Center h="100vh">
+      <Card w="md">
+        <CardHeader>
+          <Heading>Signin</Heading>
+        </CardHeader>
+        <CardBody>
+          <form onSubmit={handleSubmit(onSubmit)}>
+            <Stack spacing="24px">
+              <FormControl isInvalid={errors.email?.message !== undefined}>
+                <FormLabel>Email</FormLabel>
+                <InputGroup>
+                  <InputLeftElement>
+                    <BiMailSend />
+                  </InputLeftElement>
+                  <Input
+                    type="text"
+                    {...register("email", {validate: emailValidation})} />
+                </InputGroup>
+                <FormErrorMessage>{errors.email?.message as string | undefined}</FormErrorMessage>
+              </FormControl>
 
-          <form onSubmit={handleSubmit(onSubmit)} className="flex flex-col gap-4 items-center justify-stretch w-full">
-            <div className="w-full">
-              <input
-                type="text"
-                placeholder="email"
-                {...register("email", {validate: emailValidation})} />
-              <InputErrorMessage className="text-red-500">{errors?.email?.message as ReactNode}</InputErrorMessage>
-            </div>
-            <div className="w-full">
-              <input
-                placeholder="password"
-                type="password"
-                {...register("password", {validate: notEmpty})} />
-              <InputErrorMessage className="text-red-500">{errors?.password?.message as ReactNode}</InputErrorMessage>
-            </div>
-            <button disabled={loading} type="submit" className="but-primary">
-              {loading ? "Loading" : "Masuk"}
-            </button>
+              <FormControl isInvalid={errors.password?.message !== undefined}>
+                <FormLabel>Password</FormLabel>
+                <InputGroup>
+                  <InputLeftElement>
+                    <BiLock />
+                  </InputLeftElement>
+                  <Input
+                    type="password"
+                    {...register("password", {validate: notEmpty})} />
+                </InputGroup>
+                <FormErrorMessage>{errors.password?.message as string | undefined}</FormErrorMessage>
+              </FormControl>
+
+              <Button
+                colorScheme={loading ? "gray" : "blue"}
+                type={loading ? undefined : "submit"}
+                rightIcon={<BiSend />}>Masuk</Button>
+            </Stack>
           </form>
-        </div>
-      </div>
-    </main>
+        </CardBody>
+      </Card>
+    </Center>
   );
 }
