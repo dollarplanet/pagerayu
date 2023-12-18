@@ -1,28 +1,113 @@
 "use client";
 
-import Sidebar from "@/components/sidebar";
-import HeaderBar from "@/components/header-bar";
-import {useToggle} from "@/helpers/toggle-hook";
+import {Avatar, Box, Button, Flex, Text, Spacer, VStack, HStack} from "@chakra-ui/react";
+import {BiSolidBell} from "react-icons/bi";
 
 type Props = {
   children: any;
 }
 
 export default function ManagementLayout(props: Props): JSX.Element {
-  const sidebarState = useToggle();
-
   return (
-    <section>
-      <section className="fixed z-30 block md:hidden">
-        <HeaderBar menuOnClick={sidebarState.toggle} />
-        {sidebarState.active && <Sidebar itemOnClick={sidebarState.toggle} showed={sidebarState.active} />}
-      </section>
-      <section className="flex flex-row">
-        <Sidebar isDesktop={true} showed={true} />
-        <main className="grow w-full md:h-screen overflow-y-scroll p-4 pt-20 md:pt-4">
+    <VStack
+      height="100vh"
+      width="100%">
+
+      {/* Header */}
+      <Flex
+        align="center"
+        paddingLeft={["12px", "36px"]}
+        paddingRight={["12px", "36px"]}
+        boxShadow="sm"
+        width="100%"
+        height="55px">
+
+        <HStack
+          gap="0"
+          align="end">
+          <Text
+            fontSize="20px"
+            fontWeight="bold">Pagerayu</Text>
+          <Text
+            marginBottom="4px"
+            fontSize="10px">.com</Text>
+        </HStack>
+
+        <Spacer />
+
+        <Button
+          bgColor="white">
+          <BiSolidBell size="20px" />
+        </Button>
+
+        <Button
+          bgColor="white">
+          <Avatar
+            size="sm"
+            name='Dan Abrahmov'
+            src='https://bit.ly/dan-abramov' />
+        </Button>
+
+      </Flex>
+
+      <Flex
+        overflow="clip"
+        height="100vh"
+        width="100%"
+        flex="1">
+
+        {/* Sidebar */}
+        <Flex
+          direction="column"
+          overflowY="scroll"
+          overflowX="clip"
+          padding="12px"
+          height="100vh"
+          width="200px">
+
+          <VStack
+            align="start"
+            fontWeight="semibold"
+            fontSize="14px">
+            <Box
+              width="100%"
+              padding="8px"
+              _hover={{
+                bgColor: "gray.100",
+              }}>
+              Admin
+            </Box>
+            <Box
+              width="100%"
+              padding="8px"
+              _hover={{
+                bgColor: "gray.100",
+              }}>
+              Seller
+            </Box>
+          </VStack>
+
+        </Flex>
+
+        {/* Body */}
+        <Box
+          overflow="scroll"
+          height="100vh"
+          padding={["12px", "36px"]}
+          width="100%"
+          flex="1">
           {props.children}
-        </main>
-      </section>
-    </section>
+
+          <Box bgColor="red" margin="10px" height="100px" width="100%" />
+          <Box bgColor="red" margin="10px" height="100px" width="100%" />
+          <Box bgColor="red" margin="10px" height="100px" width="100%" />
+          <Box bgColor="red" margin="10px" height="100px" width="100%" />
+          <Box bgColor="red" margin="10px" height="100px" width="100%" />
+          <Box bgColor="red" margin="10px" height="100px" width="100%" />
+          <Box bgColor="red" margin="10px" height="100px" width="100%" />
+        </Box>
+      </Flex>
+
+    </VStack>
   );
 }
