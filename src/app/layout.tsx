@@ -19,7 +19,7 @@ type Props = {
 export default function RootLayout(props: Props) {
   return (
     <html lang="en">
-      <body className={inter.className}>
+      <body className={inter.className} style={{fontSize: "0.95rem"}}>
         <Providers>
           {props.children}
           <ToastContainer />
