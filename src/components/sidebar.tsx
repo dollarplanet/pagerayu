@@ -1,52 +1,110 @@
-import SidebarItem from "@/components/sidebar-item";
-import {useMetadata} from "@/helpers/auth-helper";
+"use client";
+
+import {Avatar, Box, Divider, Flex, Link, SkeletonCircle, SkeletonText, Text, VStack} from "@chakra-ui/react";
+import {SidebarMenu} from "@/components/sidebar-menu";
+import {BiBookHeart, BiBookOpen, BiCart, BiCheese, BiCog, BiFlag, BiShieldQuarter, BiSolidDashboard, BiTransfer, BiTrash} from "react-icons/bi";
 import {AuthError} from "@supabase/supabase-js";
-import {BiBookBookmark, BiBadgeCheck, BiGame, BiTrash} from "react-icons/bi";
+import {useUser} from "@/helpers/auth-helper";
+import {Pagerayu} from "@/components/pagerayu";
 
-type Props = {
-  itemOnClick?: () => void,
-  showed: boolean,
-  isDesktop?: boolean,
-}
-
-export default function Sidebar({itemOnClick, showed, isDesktop}: Props) {
-  const metadata = useMetadata();
-
-  if (metadata === undefined) {
-    return <></>;
-  }
-
-  if (metadata instanceof AuthError) {
-    return <></>;
-  }
-
-  const contents: any = {
-    seller: [
-      <SidebarItem key="undangan" onClick={itemOnClick} href="/invitation" icon={<BiBookBookmark size={22} />}>Undangan</SidebarItem>,
-      <SidebarItem key="pulihkan" onClick={itemOnClick} href="/trash" icon={<BiTrash size={22} />}>Pulihkan</SidebarItem>,
-    ],
-    admin: [
-      <SidebarItem key="admin" onClick={itemOnClick} href="/admin" icon={<BiBadgeCheck size={22} />} >Admin</SidebarItem>,
-    ],
-    owner: [
-      <SidebarItem key="admin" onClick={itemOnClick} href="/admin" icon={<BiBadgeCheck size={22} />} >Admin</SidebarItem>,
-      <SidebarItem key="owner" onClick={itemOnClick} href="/owner" icon={<BiGame size={22} />} >Owner</SidebarItem>,
-    ],
-  };
-
-  if (!Object.keys(contents).includes(metadata.role)) {
-    return <></>;
-  }
-
-  if (contents[metadata.role].length < 1) {
-    return <></>;
-  }
+export function Sidebar(props: {isMobile?: boolean}) {
+  const user = useUser();
 
   return (
-    <div className={isDesktop ? "hidden md:block" : ""} style={{visibility: showed ? "visible" : "hidden"}}>
-      <div className="bg-neutral z-50 glass h-[100dvh] p-4 w-80 text-neutral-content">
-        {contents[metadata.role]}
-      </div>
-    </div>
+    <Flex
+      direction="column"
+      overflowX="clip"
+      height="100vh"
+      width={props.isMobile ? "100%" : "250px"}>
+
+      {!props.isMobile && <Box
+        paddingLeft="12px"
+        paddingBottom="24px"
+        paddingTop="24px">
+        <Pagerayu />
+      </Box>}
+
+      {!props.isMobile && <Divider />}
+
+      {props.isMobile && <Box height="24px" />}
+
+      <VStack
+        paddingLeft="12px"
+        align="start"
+        overflowY="scroll"
+        flex="1"
+        gap="0">
+
+        <SidebarMenu icon={BiSolidDashboard}>
+          Dashboard
+        </SidebarMenu>
+
+        <SidebarMenu icon={BiBookHeart} selected>
+          Undangan
+        </SidebarMenu>
+
+        <SidebarMenu icon={BiBookOpen}>
+          Katalog
+        </SidebarMenu>
+
+        <SidebarMenu icon={BiCart}>
+          Checkout
+        </SidebarMenu>
+
+        <SidebarMenu icon={BiTransfer}>
+          Transaksi
+        </SidebarMenu>
+
+        <SidebarMenu icon={BiFlag}>
+          Pengaduan
+        </SidebarMenu>
+
+        <SidebarMenu icon={BiTrash}>
+          Tempat Sampah
+        </SidebarMenu>
+
+        <SidebarMenu icon={BiShieldQuarter}>
+          Admin
+        </SidebarMenu>
+
+        <SidebarMenu icon={BiCheese}>
+          Owner
+        </SidebarMenu>
+
+        <SidebarMenu icon={BiCog}>
+          Pengaturan
+        </SidebarMenu>
+
+      </VStack>
+
+      <Divider />
+
+      {(user && !(user instanceof AuthError)) && <Link
+        href="/profil"
+        _hover={{
+          textDecoration: "none",
+        }}>
+        <VStack
+          textAlign="center"
+          gap="0px"
+          margin="24px">
+          <Avatar />
+          <Text
+            fontSize="12px"
+            fontWeight="bold">Intra Warna Maju Persada</Text>
+          <Text
+            fontSize="10px"
+            fontWeight="semibold">{user.email}</Text>
+          <Text
+            fontSize="10px">Kompleks percetakan Kanggrasan</Text>
+        </VStack>
+      </Link>}
+
+      {!(user && !(user instanceof AuthError)) && <VStack margin="24px">
+        <SkeletonCircle size="48px" />
+        <SkeletonText width="100%" noOfLines={3} skeletonHeight={2} />
+      </VStack>}
+
+    </Flex>
   );
 }
