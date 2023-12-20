@@ -2,7 +2,7 @@
 
 import FullScreenMessage from "@/components/full-screen-message";
 import {firestoreUpdateData, getDirtyValues, mediaSizeValid, notEmpty} from "@/helpers/validators";
-import {updatePublicInvitationData, usePublicInvitationSnap} from "@/repositories/invitation-repo";
+import {updatePublicInvitationData, usePublicInvitationSnap} from "@/repositories/client/invitation-repo";
 import {useForm} from "react-hook-form";
 import {BiCloudUpload, BiExpandAlt} from "react-icons/bi";
 import {toast} from "react-toastify";
@@ -17,7 +17,7 @@ import {TextAreaInput} from "@/app/(management)/edit/[id]/text-area-input";
 import {DateTimeInput} from "@/app/(management)/edit/[id]/datetime-input";
 import {GPSInput} from "@/app/(management)/edit/[id]/gps-input";
 import {StoryCard} from "@/app/(management)/edit/[id]/story-card";
-import {uploadGalleryPhoto, uploadMainPhoto, uploadManPhoto, uploadWomanPhoto} from "@/repositories/invitation-storage";
+import {uploadGalleryPhoto, uploadMainPhoto, uploadManPhoto, uploadWomanPhoto} from "@/repositories/client/invitation-storage";
 import {PhotoInput} from "@/app/(management)/edit/[id]/photo-input";
 import {UploadTask} from "firebase/storage";
 import {PhotoInputThumbed} from "@/app/(management)/edit/[id]/photo-input-thumbed";

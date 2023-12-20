@@ -1,4 +1,4 @@
-import {addGreeting} from "@/repositories/invitation-repo";
+import {addGreeting} from "@/repositories/client/invitation-repo";
 import {motion} from "framer-motion";
 import {useForm} from "react-hook-form";
 import {toast} from "react-toastify";

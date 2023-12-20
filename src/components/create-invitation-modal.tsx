@@ -4,9 +4,9 @@ import {toast} from "react-toastify";
 import {toastOptions} from "@/components/toast-options";
 import FullScreenMessage from "@/components/full-screen-message";
 import {useEffect, useState} from "react";
-import {getOptions} from "@/repositories/template-repo";
+import {getOptions} from "@/repositories/client/template-repo";
 import {Option} from "@/models/common-model";
-import {isInvitationExist} from "@/repositories/invitation-repo";
+import {isInvitationExist} from "@/repositories/client/invitation-repo";
 import {ToastLoadingContent} from "@/components/toast-loading-content";
 import {createInvitation} from "@/functions/create-invitation";
 

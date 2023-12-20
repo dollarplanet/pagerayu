@@ -1,6 +1,6 @@
 "use client";
 
-import {usePublicInvitationDocument} from "@/repositories/invitation-repo";
+import {usePublicInvitationDocument} from "@/repositories/client/invitation-repo";
 import FullScreenMessage from "@/components/full-screen-message";
 import dynamic from "next/dynamic";
 

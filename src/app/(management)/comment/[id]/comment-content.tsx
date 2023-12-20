@@ -3,7 +3,7 @@
 import {ChatBubble} from "@/components/chat-bubble";
 import {ToastLoadingContent} from "@/components/toast-loading-content";
 import {toastOptions} from "@/components/toast-options";
-import {deleteGreeting, useGreetingSnap} from "@/repositories/invitation-repo";
+import {deleteGreeting, useGreetingSnap} from "@/repositories/client/invitation-repo";
 import {BiTrash} from "react-icons/bi";
 import {toast} from "react-toastify";
 
