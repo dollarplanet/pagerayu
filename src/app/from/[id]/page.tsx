@@ -16,7 +16,7 @@ export default function FromIdPage(props: Props) {
   const data = usePublicInvitationDocument(props.params.id);
 
   function Content() {
-    switch (data?.theme) {
+    switch(data?.theme) {
       case "luxury_moment": return <LuxuryMoment data={data} id={props.params.id} />;
       default: return (
         <div className="flex justify-center items-center">
@@ -26,7 +26,7 @@ export default function FromIdPage(props: Props) {
     }
   }
 
-  if (data) {
+  if(data) {
     return (
       <div className="w-full h-[100dvh] ">
         <Content />

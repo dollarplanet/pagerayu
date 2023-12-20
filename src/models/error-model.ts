@@ -1,0 +1,65 @@
+// deno-lint-ignore no-explicit-any
+export function errorDecode(err: any) {
+  if (err instanceof ErrorBase) {
+    return new Response(
+      err.message,
+      {
+        headers: {"Content-Type": "application/json"},
+        status: err.code,
+      },
+    );
+  } else {
+    if (process.env.DEVELOPMENT) {
+      return new Response(
+        err.message,
+        {
+          headers: {"Content-Type": "application/json"},
+          status: 500,
+          statusText: err.toString(),
+        },
+      );
+    } else {
+      throw new Error();
+    }
+  }
+}
+
+abstract class ErrorBase extends Error {
+  abstract code: number;
+}
+
+export class PermissionDeniedError extends ErrorBase {
+  code: number;
+  constructor() {
+    super();
+    this.message = "Akses ditolak";
+    this.code = 403;
+  }
+}
+
+export class BadRequestError extends ErrorBase {
+  code: number;
+  constructor(field: string) {
+    super();
+    this.message = process.env.DEVELOPMENT ? field : "Kesalahan paket.";
+    this.code = 400;
+  }
+}
+
+export class CredentialError extends ErrorBase {
+  code: number;
+  constructor() {
+    super();
+    this.message = "Akses ditolak";
+    this.code = 401;
+  }
+}
+
+export class MethodNotAllowedError extends ErrorBase {
+  code: number;
+  constructor(field: string) {
+    super();
+    this.message = process.env.DEVELOPMENT ? field : "Akses ditolak";
+    this.code = 405;
+  }
+}

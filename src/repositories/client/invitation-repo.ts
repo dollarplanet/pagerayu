@@ -1,20 +1,33 @@
 "use client";
 
-import {useEffect, useState} from "react";
-import {useUsex} from "@/auths/auth-hook";
-import {collection, onSnapshot, query, where, getDoc, doc, addDoc, getCountFromServer, documentId, orderBy, updateDoc, deleteDoc} from "firebase/firestore";
-import {firestore} from "@/helpers/firebase-setting";
-import {Greeting} from "@/models/greeting";
-import {PublicData} from "@/models/public-data";
-import {notFound} from "next/navigation";
-import {PrivateData} from "@/models/private-data";
+import { useEffect, useState } from "react";
+import { useUsex } from "@/auths/auth-hook";
+import {
+  addDoc,
+  collection,
+  deleteDoc,
+  doc,
+  documentId,
+  getCountFromServer,
+  getDoc,
+  onSnapshot,
+  orderBy,
+  query,
+  updateDoc,
+  where,
+} from "firebase/firestore";
+import { firestore } from "@/helpers/firebase-setting";
+import { Greeting } from "@/models/greeting";
+import { PublicData } from "@/models/public-data";
+import { notFound } from "next/navigation";
+import { PrivateData } from "@/models/private-data";
 
 /**Mendapatkan data invitation realtime berdasarkan seller.*/
 export function useSellerInvitationSnap(): PrivateData[] | undefined {
   const [data, setData] = useState(undefined as PrivateData[] | undefined);
   const user = useUsex();
 
-  useEffect(function() {
+  useEffect(function () {
     if (!user) return;
 
     const unsub = onSnapshot(
@@ -25,7 +38,8 @@ export function useSellerInvitationSnap(): PrivateData[] | undefined {
         where("onTrash", "==", false),
         orderBy("status", "asc"),
         orderBy("createdDate", "desc"),
-      ), (res) => {
+      ),
+      (res) => {
         setData(res.docs.map((value) => {
           return PrivateData.fromFirestore(value.data(), value.id);
         }));
@@ -35,7 +49,7 @@ export function useSellerInvitationSnap(): PrivateData[] | undefined {
       },
     );
 
-    return function() {
+    return function () {
       unsub();
     };
   }, [user]);
@@ -47,19 +61,20 @@ export function useSellerInvitationSnap(): PrivateData[] | undefined {
 export function useGreetingSnap(id: string): Greeting[] {
   const [data, setData] = useState([] as Greeting[]);
 
-  useEffect(function() {
+  useEffect(function () {
     const unsub = onSnapshot(
       collection(firestore, "invitations", id, "greetings"),
       (snap) => {
         const temp: Greeting[] = [];
-        snap.forEach(function(snapData) {
+        snap.forEach(function (snapData) {
           return temp.push(Greeting.fromFirestore({
             id: snapData.id,
             ...snapData.data(),
           }));
         });
-        setData(temp.sort(function(a, b) {
-          return (b.createDate?.getMilliseconds() ?? 0) - (a.createDate?.getMilliseconds() ?? 0);
+        setData(temp.sort(function (a, b) {
+          return (b.createDate?.getMilliseconds() ?? 0) -
+            (a.createDate?.getMilliseconds() ?? 0);
         }) as any);
       },
       (err) => {
@@ -67,7 +82,7 @@ export function useGreetingSnap(id: string): Greeting[] {
       },
     );
 
-    return function() {
+    return function () {
       unsub();
     };
   }, []);
@@ -76,18 +91,22 @@ export function useGreetingSnap(id: string): Greeting[] {
 }
 
 /**Mendapatkan data public invitation.*/
-export function usePublicInvitationDocument(id: string): PublicData | undefined {
+export function usePublicInvitationDocument(
+  id: string,
+): PublicData | undefined {
   const [data, setData] = useState(undefined as PublicData | undefined);
 
   async function getData() {
-    const snap = await getDoc(doc(firestore, "invitations", id, "public", "data"));
+    const snap = await getDoc(
+      doc(firestore, "invitations", id, "public", "data"),
+    );
     if (!snap.exists()) {
       notFound();
     }
     setData(PublicData.fromFirestore(snap.data()));
   }
 
-  useEffect(function() {
+  useEffect(function () {
     getData();
   }, []);
 
@@ -98,7 +117,7 @@ export function usePublicInvitationDocument(id: string): PublicData | undefined 
 export function usePublicInvitationSnap(id: string): PublicData | undefined {
   const [data, setData] = useState(undefined as PublicData | undefined);
 
-  useEffect(function() {
+  useEffect(function () {
     const unsub = onSnapshot(
       doc(firestore, "invitations", id, "public", "data"),
       (res) => {
@@ -114,7 +133,7 @@ export function usePublicInvitationSnap(id: string): PublicData | undefined {
       },
     );
 
-    return function() {
+    return function () {
       unsub();
     };
   }, []);
@@ -151,8 +170,14 @@ export async function addGreeting(id: string, data: Greeting) {
 }
 
 /**Hapus greetings */
-export async function deleteGreeting(props: {url: string, id: string}) {
-  const docRef = doc(firestore, "invitations", props.url, "greetings", props.id);
+export async function deleteGreeting(props: { url: string; id: string }) {
+  const docRef = doc(
+    firestore,
+    "invitations",
+    props.url,
+    "greetings",
+    props.id,
+  );
   await deleteDoc(docRef);
 }
 
@@ -167,7 +192,7 @@ export function useTrashInvitationSnap(): PrivateData[] | undefined {
   const [data, setData] = useState(undefined as PrivateData[] | undefined);
   const user = useUsex();
 
-  useEffect(function() {
+  useEffect(function () {
     if (!user) return;
 
     const unsub = onSnapshot(
@@ -178,15 +203,20 @@ export function useTrashInvitationSnap(): PrivateData[] | undefined {
         where("onTrash", "==", true),
         orderBy("status", "asc"),
         orderBy("trashDate", "desc"),
-      ), (res) => {
-        setData(res.docs.map((value) => PrivateData.fromFirestore(value.data(), value.id)));
+      ),
+      (res) => {
+        setData(
+          res.docs.map((value) =>
+            PrivateData.fromFirestore(value.data(), value.id)
+          ),
+        );
       },
       (err) => {
         throw err;
       },
     );
 
-    return function() {
+    return function () {
       unsub();
     };
   }, [user]);
