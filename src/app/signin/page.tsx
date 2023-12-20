@@ -23,9 +23,8 @@ export default function SigninPage() {
 
   async function checkUser() {
     const {data} = await supclient.auth.getUser();
-    console.log(data);
 
-    if (data.user !== null) {
+    if(data.user !== null) {
       setUser(data.user);
     }
   }
@@ -40,7 +39,8 @@ export default function SigninPage() {
 
     try {
       const res = await signin(data);
-      switch (res.session.user.app_metadata.role) {
+      console.log(res);
+      switch(res.session.user.app_metadata.role) {
         case "owner":
           router.push("/owner");
           break;
@@ -58,7 +58,7 @@ export default function SigninPage() {
           });
           break;
       }
-    } catch (err: any) {
+    } catch(err: any) {
       setLoading(false);
       toast({
         description: err.toString(),
@@ -70,7 +70,7 @@ export default function SigninPage() {
   }
 
   async function continueSession() {
-    switch (user?.app_metadata.role) {
+    switch(user?.app_metadata.role) {
       case "owner":
         router.push("/owner");
         break;

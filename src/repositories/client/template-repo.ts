@@ -1,6 +1,6 @@
-import {doc, getDoc, setDoc} from "firebase/firestore";
-import {firestore} from "@/helpers/firebase-setting";
-import {Option} from "@/models/common-model";
+import { doc, getDoc, setDoc } from "firebase/firestore";
+import { firestore } from "@/helpers/firebase-setting";
+import { Option } from "@/models/common-model";
 
 /**Membuat template.*/
 export async function setTemplate(name: string, template: any) {
