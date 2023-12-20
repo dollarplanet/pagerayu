@@ -1,5 +1,5 @@
 import InvitationCard from "@/components/invitation-card";
-import {useTrashInvitationSnap} from "@/repositories/invitation-repo";
+import {useTrashInvitationSnap} from "@/repositories/client/invitation-repo";
 
 export default function() {
   const data = useTrashInvitationSnap();

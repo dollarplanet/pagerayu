@@ -1,6 +1,6 @@
 import {toastOptions} from "@/components/toast-options";
 import SingleTextInputForm from "@/components/single-text-input-form";
-import {setTemplate} from "@/repositories/template-repo";
+import {setTemplate} from "@/repositories/client/template-repo";
 import {notEmpty, templateName, validEmail} from "@/helpers/validators";
 import {TemplatePublicData} from "@/models/public-data";
 import {ToastLoadingContent} from "@/components/toast-loading-content";

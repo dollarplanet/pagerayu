@@ -1,5 +1,5 @@
 import {GreetingCardContract} from "@/models/greeting-card-contract";
-import {useGreetingSnap as useGreetingSnapDI} from "@/repositories/invitation-repo";
+import {useGreetingSnap as useGreetingSnapDI} from "@/repositories/client/invitation-repo";
 import {motion} from "framer-motion";
 import {swipeLeftProp, swipeRightProp} from "@/components/animation-props";
 import {indonesianFormatShorted} from "@/helpers/date-formatter";
