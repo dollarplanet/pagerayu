@@ -12,9 +12,6 @@ export function notEmpty(value?: string | number) {
 
 export function sameValue(candidate?: string, message?: string) {
   return function(value?: string) {
-    console.log(value == candidate);
-    console.log(value);
-    console.log(candidate);
     if (value != candidate) {
       return message ?? "Nilai tidak sama";
     }

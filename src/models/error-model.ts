@@ -1,4 +1,3 @@
-// deno-lint-ignore no-explicit-any
 export function errorDecode(err: any) {
   if (err instanceof ErrorBase) {
     return new Response(
@@ -15,7 +14,7 @@ export function errorDecode(err: any) {
         {
           headers: {"Content-Type": "application/json"},
           status: 500,
-          statusText: err.toString(),
+          statusText: err.message,
         },
       );
     } else {

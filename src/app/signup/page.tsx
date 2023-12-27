@@ -1,6 +1,7 @@
 "use client";
 
 import { signup } from "@/helpers/auth-helper";
+import { errorTranslate } from "@/helpers/utils";
 import { notEmpty, sameValue, validEmail } from "@/helpers/validators";
 import { Button, Card, CardBody, CardHeader, Center, FormControl, FormErrorMessage, FormLabel, Heading, Input, InputGroup, InputLeftElement, Stack, useDisclosure, useToast } from "@chakra-ui/react";
 import { useRouter } from "next/navigation";
@@ -25,12 +26,15 @@ export default function SignupPage () {
     } );
 
     try {
-      await signup( data );
-      router.push( "/signin" );
+      const res = await signup( data );
+      if (res.user != null && (res.user.identities?.length ?? 0) == 0) {
+        throw new Error("Email already used");
+      }
+      router.push("/signin");
     } catch ( err: any ) {
       setLoading( false );
       toast( {
-        description: err.toString(),
+        description: errorTranslate(err),
         status: "error",
       } );
     } finally {
@@ -47,7 +51,7 @@ export default function SignupPage () {
     <Center h="100vh">
       <Card w="md">
         <CardHeader>
-          <Heading>Signup</Heading>
+          <Heading>Mendaftar</Heading>
         </CardHeader>
         <CardBody>
           <form onSubmit={ handleSubmit( onSubmit ) }>
@@ -94,7 +98,7 @@ export default function SignupPage () {
                 <FormErrorMessage>{ errors.password?.message as string | undefined }</FormErrorMessage>
               </FormControl>
 
-              <FormControl isInvalid={ errors.confirm?.message !== undefined }>
+              <FormControl isInvalid={ getValues().password != getValues().confirm }>
                 <FormLabel>Konfirmasi Password</FormLabel>
                 <InputGroup>
                   <InputLeftElement
