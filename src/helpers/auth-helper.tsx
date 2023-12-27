@@ -15,6 +15,24 @@ export async function signin(props: {email: string, password: string}) {
   return data;
 }
 
+export async function signup(props: {email: string, password: string, name: string}) {
+  const {data, error} = await supclient.auth.signUp({
+    email: props.email,
+    password: props.password,
+    options: {
+      data: {
+        name: props.name,
+      }
+    }
+  });
+
+  if (error) {
+    throw new Error(error.message);
+  }
+
+  return data;
+}
+
 export function useUser() {
   const [data, setData] = useState(undefined as User | undefined | AuthError);
 

@@ -1,84 +1,85 @@
 "use client";
 
-import {signin} from "@/helpers/auth-helper";
-import {supclient} from "@/helpers/supabase-setting";
-import {notEmpty, validEmail} from "@/helpers/validators";
-import {AbsoluteCenter, Box, Button, Card, CardBody, CardHeader, Center, Divider, FormControl, FormErrorMessage, FormLabel, Heading, Input, InputGroup, InputLeftElement, Stack, Text, useToast} from "@chakra-ui/react";
-import {User} from "@supabase/supabase-js";
-import {useRouter} from "next/navigation";
-import {useEffect, useState} from "react";
-import {useForm} from "react-hook-form";
-import {BiLock, BiMailSend, BiSend} from "react-icons/bi";
+import { signin } from "@/helpers/auth-helper";
+import { supclient } from "@/helpers/supabase-setting";
+import { notEmpty, validEmail } from "@/helpers/validators";
+import { AbsoluteCenter, Box, Button, Card, CardBody, CardHeader, Center, Divider, FormControl, FormErrorMessage, FormLabel, Heading, Input, InputGroup, InputLeftElement, Link, Stack, Text, useDisclosure, useToast } from "@chakra-ui/react";
+import { User } from "@supabase/supabase-js";
+import { useRouter } from "next/navigation";
+import { useEffect, useState } from "react";
+import { useForm } from "react-hook-form";
+import { BiLock, BiMailSend, BiSend, BiSolidLockOpen } from "react-icons/bi";
 
-export default function SigninPage() {
+export default function SigninPage () {
   const router = useRouter();
-  const {register, handleSubmit, formState: {errors}} = useForm();
-  const [loading, setLoading] = useState(false);
+  const { register, handleSubmit, formState: { errors } } = useForm();
+  const [ loading, setLoading ] = useState( false );
   const toast = useToast();
-  const [user, setUser] = useState(undefined as User | undefined);
+  const [ user, setUser ] = useState( undefined as User | undefined );
+  const passwordHide = useDisclosure();
 
-  useEffect(() => {
+  useEffect( () => {
     checkUser();
-  }, []);
+  }, [] );
 
-  async function checkUser() {
-    const {data} = await supclient.auth.getUser();
+  async function checkUser () {
+    const { data } = await supclient.auth.getUser();
 
-    if(data.user !== null) {
-      setUser(data.user);
+    if ( data.user !== null ) {
+      setUser( data.user );
     }
   }
 
-  async function onSubmit(data: any) {
+  async function onSubmit ( data: any ) {
     toast.closeAll();
-    setLoading(true);
-    const loader = toast({
+    setLoading( true );
+    const loader = toast( {
       description: "Memasuki sistem",
       status: "loading",
-    });
+    } );
 
     try {
-      const res = await signin(data);
-      console.log(res);
-      switch(res.session.user.app_metadata.role) {
+      const res = await signin( data );
+      console.log( res );
+      switch ( res.session.user.app_metadata.role ) {
         case "owner":
-          router.push("/owner");
+          router.push( "/owner" );
           break;
         case "admin":
-          router.push("/admin");
+          router.push( "/admin" );
           break;
         case "seller":
-          router.push("/invitation");
+          router.push( "/invitation" );
           break;
         default:
-          setLoading(false);
-          toast({
+          setLoading( false );
+          toast( {
             description: "Akun anda belum melakukan verifikasi keaslian. Hubungi admin untuk penanganan lebih lanjut",
             status: "error",
-          });
+          } );
           break;
       }
-    } catch(err: any) {
-      setLoading(false);
-      toast({
+    } catch ( err: any ) {
+      setLoading( false );
+      toast( {
         description: err.toString(),
         status: "error",
-      });
+      } );
     } finally {
-      toast.close(loader);
+      toast.close( loader );
     }
   }
 
-  async function continueSession() {
-    switch(user?.app_metadata.role) {
+  async function continueSession () {
+    switch ( user?.app_metadata.role ) {
       case "owner":
-        router.push("/owner");
+        router.push( "/owner" );
         break;
       case "admin":
-        router.push("/admin");
+        router.push( "/admin" );
         break;
       case "seller":
-        router.push("/invitation");
+        router.push( "/invitation" );
         break;
     }
   }
@@ -95,9 +96,9 @@ export default function SigninPage() {
           <Heading>Signin</Heading>
         </CardHeader>
         <CardBody>
-          <form onSubmit={handleSubmit(onSubmit)}>
+          <form onSubmit={ handleSubmit( onSubmit ) }>
             <Stack spacing="24px">
-              <FormControl isInvalid={errors.email?.message !== undefined}>
+              <FormControl isInvalid={ errors.email?.message !== undefined }>
                 <FormLabel>Email</FormLabel>
                 <InputGroup>
                   <InputLeftElement>
@@ -105,43 +106,54 @@ export default function SigninPage() {
                   </InputLeftElement>
                   <Input
                     type="text"
-                    {...register("email", {validate: emailValidation})} />
+                    { ...register( "email", { validate: emailValidation } ) } />
                 </InputGroup>
-                <FormErrorMessage>{errors.email?.message as string | undefined}</FormErrorMessage>
+                <FormErrorMessage>{ errors.email?.message as string | undefined }</FormErrorMessage>
               </FormControl>
 
-              <FormControl isInvalid={errors.password?.message !== undefined}>
+              <FormControl isInvalid={ errors.password?.message !== undefined }>
                 <FormLabel>Password</FormLabel>
                 <InputGroup>
-                  <InputLeftElement>
-                    <BiLock />
+                  <InputLeftElement
+                    cursor="pointer"
+                    onClick={ passwordHide.onToggle }>
+                    { passwordHide.isOpen && <BiSolidLockOpen /> }
+                    { !passwordHide.isOpen && <BiLock /> }
                   </InputLeftElement>
                   <Input
-                    type="password"
-                    {...register("password", {validate: notEmpty})} />
+                    type={ passwordHide.isOpen ? undefined : "password" }
+                    { ...register( "password", { validate: notEmpty } ) } />
                 </InputGroup>
-                <FormErrorMessage>{errors.password?.message as string | undefined}</FormErrorMessage>
+                <FormErrorMessage>{ errors.password?.message as string | undefined }</FormErrorMessage>
               </FormControl>
 
               <Button
-                colorScheme={loading ? "gray" : "blue"}
-                type={loading ? undefined : "submit"}
-                rightIcon={<BiSend />}>Masuk</Button>
+                colorScheme={ loading ? "gray" : "blue" }
+                type={ loading ? undefined : "submit" }
+                rightIcon={ <BiSend /> }>Masuk</Button>
 
-              {user && <Box position='relative' padding='5'>
+              <Link
+                href="/signup"
+                width="100%">
+                <Button
+                  width="100%"
+                  colorScheme="gray">Daftar</Button>
+              </Link>
+
+              { user && <Box position='relative' padding='5'>
                 <Divider />
                 <AbsoluteCenter bg='white' px='4'>
                   Atau
                 </AbsoluteCenter>
-              </Box>}
+              </Box> }
 
-              {user && <Button
-                onClick={continueSession}
-                fontSize={12}>
-                <Text noOfLines={1}>
-                  Lanjutkan sebagai {user.email}
+              { user && <Button
+                onClick={ continueSession }
+                fontSize={ 12 }>
+                <Text noOfLines={ 1 }>
+                  Lanjutkan sebagai { user.email }
                 </Text>
-              </Button>}
+              </Button> }
             </Stack>
           </form>
         </CardBody>

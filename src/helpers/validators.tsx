@@ -10,6 +10,17 @@ export function notEmpty(value?: string | number) {
   }
 }
 
+export function sameValue(candidate?: string, message?: string) {
+  return function(value?: string) {
+    console.log(value == candidate);
+    console.log(value);
+    console.log(candidate);
+    if (value != candidate) {
+      return message ?? "Nilai tidak sama";
+    }
+  };
+}
+
 export function validEmail(value?: string) {
   if (!value?.match(/^\w+([.-]?\w+)*@\w+([\\.-]?\w+)*(\.\w{2,3})+$/ || value == undefined)) {
     return "Email tidak valid";
