@@ -2,6 +2,7 @@
 
 import { signin } from "@/helpers/auth-helper";
 import { supclient } from "@/helpers/supabase-setting";
+import { errorTranslate } from "@/helpers/utils";
 import { notEmpty, validEmail } from "@/helpers/validators";
 import { AbsoluteCenter, Box, Button, Card, CardBody, CardHeader, Center, Divider, FormControl, FormErrorMessage, FormLabel, Heading, Input, InputGroup, InputLeftElement, Link, Stack, Text, useDisclosure, useToast } from "@chakra-ui/react";
 import { User } from "@supabase/supabase-js";
@@ -40,7 +41,6 @@ export default function SigninPage () {
 
     try {
       const res = await signin( data );
-      console.log( res );
       switch ( res.session.user.app_metadata.role ) {
         case "owner":
           router.push( "/owner" );
@@ -62,7 +62,7 @@ export default function SigninPage () {
     } catch ( err: any ) {
       setLoading( false );
       toast( {
-        description: err.toString(),
+        description: errorTranslate(err),
         status: "error",
       } );
     } finally {
@@ -93,7 +93,7 @@ export default function SigninPage () {
     <Center h="100vh">
       <Card w="md">
         <CardHeader>
-          <Heading>Signin</Heading>
+          <Heading>Masuk</Heading>
         </CardHeader>
         <CardBody>
           <form onSubmit={ handleSubmit( onSubmit ) }>
@@ -130,7 +130,7 @@ export default function SigninPage () {
               <Button
                 colorScheme={ loading ? "gray" : "blue" }
                 type={ loading ? undefined : "submit" }
-                rightIcon={ <BiSend /> }>Masuk</Button>
+                rightIcon={ <BiSend /> }>Lanjut</Button>
 
               <Link
                 href="/signup"
