@@ -12,6 +12,12 @@ export function errorTranslate ( err: any ) {
       return "Email belum dikonfirmasi";
     case "Email rate limit exceeded":
       return "Perminataan terlalu banyak";
+    case "For security purposes, you can only request this once every 60 seconds":
+      return "Untuk alasan keamanan, anda hanya dapat melakukan permintaan setiap 60 detik";
+    case "Auth session missing!":
+      return "Permintaan ditolak karena autentikasi salah";
+    case "Invalid login credentials":
+      return "Email atau password salah";
     default:
       return str;
   }
