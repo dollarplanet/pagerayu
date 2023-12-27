@@ -62,7 +62,7 @@ export default function SigninPage () {
     } catch ( err: any ) {
       setLoading( false );
       toast( {
-        description: errorTranslate(err),
+        description: errorTranslate( err ),
         status: "error",
       } );
     } finally {
@@ -127,6 +127,10 @@ export default function SigninPage () {
                 <FormErrorMessage>{ errors.password?.message as string | undefined }</FormErrorMessage>
               </FormControl>
 
+              <Link
+                href="/forget-password"
+                fontSize="0.8rem">Lupa Password</Link>
+
               <Button
                 colorScheme={ loading ? "gray" : "blue" }
                 type={ loading ? undefined : "submit" }
@@ -149,7 +153,7 @@ export default function SigninPage () {
 
               { user && <Button
                 onClick={ continueSession }
-                fontSize={ 12 }>
+                fontSize="0.8rem">
                 <Text noOfLines={ 1 }>
                   Lanjutkan sebagai { user.email }
                 </Text>

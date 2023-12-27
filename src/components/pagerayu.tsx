@@ -12,11 +12,11 @@ export function Pagerayu() {
           gap="0"
           align="end">
           <Text
-            fontSize="20px"
+            fontSize="2rem"
             fontWeight="bold">Pagerayu</Text>
           <Text
             marginBottom="4px"
-            fontSize="10px">.com</Text>
+            fontSize="0.8rem">.com</Text>
         </HStack>
       </Link>
     </Box>

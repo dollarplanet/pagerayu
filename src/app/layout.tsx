@@ -1,10 +1,10 @@
-import {ToastContainer} from "react-toastify";
-import {Inter} from "next/font/google";
+import { ToastContainer } from "react-toastify";
+import { Inter } from "next/font/google";
 import "react-toastify/dist/ReactToastify.css";
-import {Metadata} from "next";
-import {Providers} from "@/app/provider";
+import { Metadata } from "next";
+import { Providers } from "@/app/provider";
 
-const inter = Inter({subsets: ["latin"]});
+const inter = Inter( { subsets: [ "latin" ] } );
 
 export const metadata: Metadata = {
   title: "Pagerayu Undangan Digital",
@@ -16,12 +16,12 @@ type Props = {
   children: any,
 }
 
-export default function RootLayout(props: Props) {
+export default function RootLayout ( props: Props ) {
   return (
     <html lang="en">
-      <body className={inter.className} style={{fontSize: "0.95rem"}}>
+      <body className={ inter.className }>
         <Providers>
-          {props.children}
+          { props.children }
           <ToastContainer />
         </Providers>
       </body>

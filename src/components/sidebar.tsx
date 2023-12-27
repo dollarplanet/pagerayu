@@ -90,13 +90,13 @@ export function Sidebar(props: {isMobile?: boolean}) {
           margin="24px">
           <Avatar />
           <Text
-            fontSize="12px"
+            fontSize="0.8rem"
             fontWeight="bold">Intra Warna Maju Persada</Text>
           <Text
-            fontSize="10px"
+            fontSize="0.6rem"
             fontWeight="semibold">{user.email}</Text>
           <Text
-            fontSize="10px">Kompleks percetakan Kanggrasan</Text>
+            fontSize="0.6rem">Kompleks percetakan Kanggrasan</Text>
         </VStack>
       </Link>}
 
