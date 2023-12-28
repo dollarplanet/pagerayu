@@ -5,17 +5,29 @@ import { Sidebar } from "@/components/sidebar";
 import { Pagerayu } from "@/components/pagerayu";
 import { BiMenu } from "react-icons/bi";
 import { VerticalLine } from "@/components/line";
+import { useUser } from "@/helpers/auth-helper";
+import { AuthError } from "@supabase/supabase-js";
+import { redirect } from "next/navigation";
 
 type Props = {
   children: any;
 }
 
-export default function ManagementLayout ( props: Props ): JSX.Element {
+export default function ManagementLayout ( props: Props ) {
   const { isOpen, onOpen, onClose } = useDisclosure();
+  const user = useUser();
   const mobile = useBreakpointValue( {
     base: true,
     md: false,
   } );
+
+  if (user instanceof AuthError) {
+    return redirect("/signin");
+  }
+
+  if (!user) {
+    return null;
+  }
 
   return (
     <Flex

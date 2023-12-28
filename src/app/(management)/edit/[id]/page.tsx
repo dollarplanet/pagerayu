@@ -22,7 +22,7 @@ export default function EditPage(props: Props) {
   if (metadata == undefined || user == undefined) {
     return <FullScreenMessage messageType="loading">Tunggu sebentar</FullScreenMessage>;
   } else if (notAllow) {
-    return redirect("/signin");
+    return null;
   } else if (metadata.role === "seller") {
     return <ContentComponent url={props.params.id} uid={user.id} />;
   } else {

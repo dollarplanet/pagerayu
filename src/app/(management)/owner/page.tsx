@@ -4,19 +4,18 @@ import FullScreenMessage from "@/components/full-screen-message";
 import {useMetadata} from "@/helpers/auth-helper";
 import {AuthError} from "@supabase/supabase-js";
 import dynamic from "next/dynamic";
-import {redirect} from "next/navigation";
 
 const ContentComponent = dynamic(function() {
   return import("./owner-content");
 });
 
-export default function OwnerPage(): JSX.Element {
+export default function OwnerPage() {
   const metadata = useMetadata();
 
   if (metadata == undefined) {
     return <FullScreenMessage messageType="loading">Tunggu sebentar</FullScreenMessage>;
   } else if (metadata instanceof AuthError) {
-    return redirect("/signin");
+    return null;
   } else if (metadata.role === "owner") {
     return <ContentComponent />;
   } else {
