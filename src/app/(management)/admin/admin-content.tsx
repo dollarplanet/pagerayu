@@ -2,8 +2,6 @@ import {toastOptions} from "@/components/toast-options";
 import SingleTextInputForm from "@/components/single-text-input-form";
 import {notEmpty, validEmail} from "@/helpers/validators";
 import {ToastLoadingContent} from "@/components/toast-loading-content";
-import {addSellerRole} from "@/functions/add-seller-role";
-import {deleteSellerRole} from "@/functions/delete-seller-role";
 
 export default async function AdminContent(): Promise<JSX.Element> {
   const {toast} = await import("react-toastify");
@@ -21,10 +19,10 @@ export default async function AdminContent(): Promise<JSX.Element> {
     async function addSeller(data: EmailData): Promise<void> {
       const toastId = toast.loading(<ToastLoadingContent message="Menambah seller" />, toastOptions);
       try {
-        const res = await addSellerRole(data);
+        data;
         toast.update(toastId, {
           ...toastOptions,
-          render: res.data?.message,
+          render: "",
           type: "success",
         });
       } catch (err: any) {
@@ -53,10 +51,10 @@ export default async function AdminContent(): Promise<JSX.Element> {
     async function deleteSeller(data: EmailData): Promise<void> {
       const toastId = toast.loading(<ToastLoadingContent message="Menghapus seller" />, toastOptions);
       try {
-        const res = await deleteSellerRole(data);
+        data;
         toast.update(toastId, {
           ...toastOptions,
-          render: res.data?.message,
+          render: "",
           type: "success",
         });
       } catch (err: any) {

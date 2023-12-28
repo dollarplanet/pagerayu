@@ -1,18 +1,16 @@
-import {toastOptions} from "@/components/toast-options";
+import { toastOptions } from "@/components/toast-options";
 import SingleTextInputForm from "@/components/single-text-input-form";
-import {setTemplate} from "@/repositories/client/template-repo";
-import {notEmpty, templateName, validEmail} from "@/helpers/validators";
-import {TemplatePublicData} from "@/models/public-data";
-import {ToastLoadingContent} from "@/components/toast-loading-content";
-import {addAdminRole} from "@/functions/add-admin-role";
-import {deleteAdminRole} from "@/functions/delete-admin-role";
+import { setTemplate } from "@/repositories/client/template-repo";
+import { notEmpty, templateName, validEmail } from "@/helpers/validators";
+import { TemplatePublicData } from "@/models/public-data";
+import { ToastLoadingContent } from "@/components/toast-loading-content";
 
 type EmailData = {
   email: string;
 };
 
-export default async function OwnerContent(): Promise<JSX.Element> {
-  const {toast} = await import("react-toastify");
+export default async function OwnerContent (): Promise<JSX.Element> {
+  const { toast } = await import( "react-toastify" );
 
   const emailValidator = {
     empty: notEmpty,
@@ -24,22 +22,22 @@ export default async function OwnerContent(): Promise<JSX.Element> {
     notValid: templateName,
   };
 
-  function AddAdminForm(): JSX.Element {
-    const addAdmin = async function(data: EmailData) {
-      const toastId = toast.loading(<ToastLoadingContent message="Menambah admin" />, toastOptions);
+  function AddAdminForm (): JSX.Element {
+    const addAdmin = async function ( data: EmailData ) {
+      const toastId = toast.loading( <ToastLoadingContent message="Menambah admin" />, toastOptions );
       try {
-        const res = await addAdminRole(data);
-        toast.update(toastId, {
+        data;
+        toast.update( toastId, {
           ...toastOptions,
-          render: res.data?.message,
+          render: "",
           type: "success",
-        });
-      } catch (err: any) {
-        toast.update(toastId, {
+        } );
+      } catch ( err: any ) {
+        toast.update( toastId, {
           ...toastOptions,
           render: err?.message,
           type: "error",
-        });
+        } );
       }
     };
 
@@ -48,30 +46,30 @@ export default async function OwnerContent(): Promise<JSX.Element> {
         label="Tambah Admin"
         placeholder="Email"
         hint="Perubahan ini akan berdampak saat admin login kembali."
-        onSubmit={addAdmin}
+        onSubmit={ addAdmin }
         buttonLabel="Tambah"
         dataLabel="email"
-        validator={emailValidator}
+        validator={ emailValidator }
       />
     );
   }
 
-  function DeleteAdminForm(): JSX.Element {
-    async function deleteAdmin(data: EmailData) {
-      const toastId = toast.loading(<ToastLoadingContent message="Menghapus admin" />, toastOptions);
+  function DeleteAdminForm (): JSX.Element {
+    async function deleteAdmin ( data: EmailData ) {
+      const toastId = toast.loading( <ToastLoadingContent message="Menghapus admin" />, toastOptions );
       try {
-        const res = await deleteAdminRole(data);
-        toast.update(toastId, {
+        data;
+        toast.update( toastId, {
           ...toastOptions,
-          render: res.data?.message,
+          render: "",
           type: "success",
-        });
-      } catch (err: any) {
-        toast.update(toastId, {
+        } );
+      } catch ( err: any ) {
+        toast.update( toastId, {
           ...toastOptions,
           render: err?.message,
           type: "error",
-        });
+        } );
       }
     }
 
@@ -80,30 +78,30 @@ export default async function OwnerContent(): Promise<JSX.Element> {
         label="Hapus Admin"
         placeholder="Email"
         hint="Perubahan ini akan berdampak saat admin login kembali."
-        onSubmit={deleteAdmin}
+        onSubmit={ deleteAdmin }
         buttonLabel="Hapus"
         dataLabel="email"
-        validator={emailValidator}
+        validator={ emailValidator }
       />
     );
   }
 
-  function GenerateTemplateForm(): JSX.Element {
-    const createTemplate = async function(data: any) {
-      const toastId = toast.loading(<ToastLoadingContent message="Membuat template" />, toastOptions);
+  function GenerateTemplateForm (): JSX.Element {
+    const createTemplate = async function ( data: any ) {
+      const toastId = toast.loading( <ToastLoadingContent message="Membuat template" />, toastOptions );
       try {
-        await setTemplate(data.name, new TemplatePublicData().toFirestoreObject());
-        toast.update(toastId, {
+        await setTemplate( data.name, new TemplatePublicData().toFirestoreObject() );
+        toast.update( toastId, {
           ...toastOptions,
           render: "Berhasil membuat template",
           type: "success",
-        });
-      } catch (err: any) {
-        toast.update(toastId, {
+        } );
+      } catch ( err: any ) {
+        toast.update( toastId, {
           ...toastOptions,
           render: err?.message,
           type: "error",
-        });
+        } );
       }
     };
 
@@ -112,10 +110,10 @@ export default async function OwnerContent(): Promise<JSX.Element> {
         label="Buat Template"
         placeholder="Nama template"
         hint="Jangan gunakan spasi. Gunakan lower case dengan underscore."
-        onSubmit={createTemplate}
+        onSubmit={ createTemplate }
         buttonLabel="Buat"
         dataLabel="name"
-        validator={templateValidator}
+        validator={ templateValidator }
       />
     );
   }

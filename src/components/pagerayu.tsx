@@ -1,18 +1,15 @@
-import {Box, HStack, Link, Text} from "@chakra-ui/react";
+import {Box, HStack, Text} from "@chakra-ui/react";
+import Link from "next/link";
 
 export function Pagerayu() {
   return (
     <Box>
-      <Link
-        href="/"
-        _hover={{
-          textDecoration: "none",
-        }}>
+      <Link href="/">
         <HStack
           gap="0"
           align="end">
           <Text
-            fontSize="2rem"
+            fontSize="1.5rem"
             fontWeight="bold">Pagerayu</Text>
           <Text
             marginBottom="4px"

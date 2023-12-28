@@ -1,6 +1,7 @@
-import { invitationBucket } from "@/helpers/firebase-setting";
 import { uniqueNameMaker } from "@/helpers/utils";
 import { ref, uploadBytesResumable } from "firebase/storage";
+
+const invitationBucket = "" as any;
 
 type UploadPhotoProps = {
   file: File;

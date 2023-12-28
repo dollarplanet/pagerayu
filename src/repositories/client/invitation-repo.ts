@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { useUsex } from "@/auths/auth-hook";
 import {
   addDoc,
   collection,
@@ -16,11 +15,13 @@ import {
   updateDoc,
   where,
 } from "firebase/firestore";
-import { firestore } from "@/helpers/firebase-setting";
 import { Greeting } from "@/models/greeting";
 import { PublicData } from "@/models/public-data";
 import { notFound } from "next/navigation";
 import { PrivateData } from "@/models/private-data";
+
+const useUsex = "" as any;
+const firestore = "" as any;
 
 /**Mendapatkan data invitation realtime berdasarkan seller.*/
 export function useSellerInvitationSnap(): PrivateData[] | undefined {

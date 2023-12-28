@@ -1,32 +1,38 @@
 "use client";
 
-import {Avatar, Box, Divider, Flex, Link, SkeletonCircle, SkeletonText, Text, VStack} from "@chakra-ui/react";
-import {SidebarMenu} from "@/components/sidebar-menu";
-import {BiBookHeart, BiBookOpen, BiCart, BiCheese, BiCog, BiFlag, BiShieldQuarter, BiSolidDashboard, BiTransfer, BiTrash} from "react-icons/bi";
-import {AuthError} from "@supabase/supabase-js";
-import {useUser} from "@/helpers/auth-helper";
-import {Pagerayu} from "@/components/pagerayu";
+import { Avatar, Box, Flex, SkeletonCircle, SkeletonText, Text, VStack } from "@chakra-ui/react";
+import { SidebarMenu } from "@/components/sidebar-menu";
+import { BiBookHeart, BiBookOpen, BiCart, BiCheese, BiCog, BiFlag, BiShieldQuarter, BiSolidDashboard, BiTransfer, BiTrash } from "react-icons/bi";
+import { AuthError } from "@supabase/supabase-js";
+import { useUser } from "@/helpers/auth-helper";
+import { Pagerayu } from "@/components/pagerayu";
+import Link from "next/link";
+import { HorizontalLine } from "@/components/line";
 
-export function Sidebar(props: {isMobile?: boolean}) {
+export function Sidebar ( props: { isMobile?: boolean } ) {
   const user = useUser();
+
+  if (user instanceof AuthError) {
+    return <Box />;
+  }
 
   return (
     <Flex
       direction="column"
       overflowX="clip"
       height="100vh"
-      width={props.isMobile ? "100%" : "250px"}>
+      width={ props.isMobile ? "100%" : "250px" }>
 
-      {!props.isMobile && <Box
+      { !props.isMobile && <Box
         paddingLeft="12px"
         paddingBottom="24px"
         paddingTop="24px">
         <Pagerayu />
-      </Box>}
+      </Box> }
 
-      {!props.isMobile && <Divider />}
+      { !props.isMobile && <HorizontalLine /> }
 
-      {props.isMobile && <Box height="24px" />}
+      { props.isMobile && <Box height="24px" /> }
 
       <VStack
         paddingLeft="12px"
@@ -35,55 +41,52 @@ export function Sidebar(props: {isMobile?: boolean}) {
         flex="1"
         gap="0">
 
-        <SidebarMenu icon={BiSolidDashboard}>
+        <SidebarMenu icon={ BiSolidDashboard } path="/dashboard">
           Dashboard
         </SidebarMenu>
 
-        <SidebarMenu icon={BiBookHeart} selected>
+        <SidebarMenu icon={ BiBookHeart } path="/invitation">
           Undangan
         </SidebarMenu>
 
-        <SidebarMenu icon={BiBookOpen}>
+        <SidebarMenu icon={ BiBookOpen } path="/catalog">
           Katalog
         </SidebarMenu>
 
-        <SidebarMenu icon={BiCart}>
+        <SidebarMenu icon={ BiCart } path="/checkout">
           Checkout
         </SidebarMenu>
 
-        <SidebarMenu icon={BiTransfer}>
+        <SidebarMenu icon={ BiTransfer } path="/transaction">
           Transaksi
         </SidebarMenu>
 
-        <SidebarMenu icon={BiFlag}>
+        <SidebarMenu icon={ BiFlag } path="/report">
           Pengaduan
         </SidebarMenu>
 
-        <SidebarMenu icon={BiTrash}>
+        {user?.app_metadata.role == "seller" && <SidebarMenu icon={ BiTrash } path="/trash">
           Tempat Sampah
-        </SidebarMenu>
+        </SidebarMenu>}
 
-        <SidebarMenu icon={BiShieldQuarter}>
+        {user?.app_metadata.role == "admin" && <SidebarMenu icon={ BiShieldQuarter } path="/admin">
           Admin
-        </SidebarMenu>
+        </SidebarMenu>}
 
-        <SidebarMenu icon={BiCheese}>
+        {user?.app_metadata.role == "owner" && <SidebarMenu icon={ BiCheese } path="/owner">
           Owner
-        </SidebarMenu>
+        </SidebarMenu>}
 
-        <SidebarMenu icon={BiCog}>
+        {user?.app_metadata.role && <SidebarMenu icon={ BiCog } path="/setting">
           Pengaturan
-        </SidebarMenu>
+        </SidebarMenu>}
 
       </VStack>
 
-      <Divider />
+      <HorizontalLine />
 
-      {(user && !(user instanceof AuthError)) && <Link
-        href="/profil"
-        _hover={{
-          textDecoration: "none",
-        }}>
+      { ( user && !( user instanceof AuthError ) ) && <Link
+        href="/profil">
         <VStack
           textAlign="center"
           gap="0px"
@@ -94,16 +97,16 @@ export function Sidebar(props: {isMobile?: boolean}) {
             fontWeight="bold">Intra Warna Maju Persada</Text>
           <Text
             fontSize="0.6rem"
-            fontWeight="semibold">{user.email}</Text>
+            fontWeight="semibold">{ user.email }</Text>
           <Text
             fontSize="0.6rem">Kompleks percetakan Kanggrasan</Text>
         </VStack>
-      </Link>}
+      </Link> }
 
-      {!(user && !(user instanceof AuthError)) && <VStack margin="24px">
+      { !( user && !( user instanceof AuthError ) ) && <VStack margin="24px">
         <SkeletonCircle size="48px" />
-        <SkeletonText width="100%" noOfLines={3} skeletonHeight={2} />
-      </VStack>}
+        <SkeletonText width="100%" noOfLines={ 3 } skeletonHeight={ 2 } />
+      </VStack> }
 
     </Flex>
   );

@@ -1,6 +1,5 @@
 import {ToastLoadingContent} from "@/components/toast-loading-content";
 import {toastOptions} from "@/components/toast-options";
-import {deletePhotoGallery} from "@/functions/delete-photo-gallery";
 import {GalleryPhoto} from "@/models/media";
 import Image from "next/image";
 import {BiSolidTrash} from "react-icons/bi";
@@ -16,13 +15,9 @@ export function GalleryPhotoCard(props: Props) {
   async function deleteImage() {
     const toastId = toast.loading(<ToastLoadingContent message="Menghapus seller" />, toastOptions);
     try {
-      const res = await deletePhotoGallery({
-        path: props.photo.path,
-        url: props.url,
-      });
       toast.update(toastId, {
         ...toastOptions,
-        render: res.data?.message,
+        render: "",
         type: "success",
       });
     } catch (err: any) {
