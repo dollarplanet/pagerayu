@@ -8,7 +8,6 @@ import {getOptions} from "@/repositories/client/template-repo";
 import {Option} from "@/models/common-model";
 import {isInvitationExist} from "@/repositories/client/invitation-repo";
 import {ToastLoadingContent} from "@/components/toast-loading-content";
-import {createInvitation} from "@/functions/create-invitation";
 
 type Props = {
   onClose: () => void;
@@ -60,15 +59,9 @@ export default function CreateInvitaionModal(props: Props): JSX.Element {
       const exist = await isInvitationExist(data.url);
       if (exist) throw new Error("URL sudah digunakan, ganti yang lain.");
 
-      const create = await createInvitation({
-        ...data,
-        theme: theme.value,
-        themeName: theme.name,
-      });
-
       toast.update(toastId, {
         ...toastOptions,
-        render: create.data.message,
+        render: "",
         type: "success",
       });
       props.onClose();

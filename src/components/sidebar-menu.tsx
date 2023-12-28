@@ -1,31 +1,40 @@
-import {HStack, Link, Text} from "@chakra-ui/react";
-import {IconType} from "react-icons";
+"use client";
+
+import { HStack, Text } from "@chakra-ui/react";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { useEffect, useState } from "react";
+import { IconType } from "react-icons";
 
 type Props = {
   icon: IconType,
   children: string,
   onClick?: () => void,
-  selected?: boolean,
+  path: string,
 };
 
-export function SidebarMenu(props: Props) {
+export function SidebarMenu ( props: Props ) {
+  const pathname = usePathname();
+  const [ selected, setSelected ] = useState( false );
+
+  useEffect( () => {
+    setSelected( pathname == props.path );
+  }, [ pathname ] );
+
   return (
-    <Link
-      _hover={{
-        textDecoration: "none",
-      }}
-      width="100%">
+    <Link href={ props.path } style={{width: "100%"}}>
       <HStack
-        onClick={props.onClick}
-        fontWeight={props.selected ? "bold" : "semibold"}
-        textColor={props.selected ? "teal.400" : "gray.600"}
+        onClick={ props.onClick }
+        fontWeight={ selected ? "bold" : "semibold" }
+        textColor={ selected ? "teal.400" : "gray.600" }
         padding="8px"
-        _hover={{
+        width="100%"
+        _hover={ {
           bgColor: "gray.100",
-        }}>
+        } }>
         <props.icon size="18px" />
         <Text>
-          {props.children}
+          { props.children }
         </Text>
       </HStack>
     </Link>

@@ -1,11 +1,13 @@
 "use client";
 
+import { HorizontalLine } from "@/components/line";
 import { signin } from "@/helpers/auth-helper";
 import { supclient } from "@/helpers/supabase-setting";
 import { errorTranslate } from "@/helpers/utils";
 import { notEmpty, validEmail } from "@/helpers/validators";
-import { AbsoluteCenter, Box, Button, Card, CardBody, CardHeader, Center, Divider, FormControl, FormErrorMessage, FormLabel, Heading, Input, InputGroup, InputLeftElement, Link, Stack, Text, useDisclosure, useToast } from "@chakra-ui/react";
+import { AbsoluteCenter, Box, Button, Card, CardBody, CardHeader, Center, FormControl, FormErrorMessage, FormLabel, Heading, Input, InputGroup, InputLeftElement, Stack, Text, useDisclosure, useToast } from "@chakra-ui/react";
 import { User } from "@supabase/supabase-js";
+import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import { useForm } from "react-hook-form";
@@ -40,25 +42,8 @@ export default function SigninPage () {
     } );
 
     try {
-      const res = await signin( data );
-      switch ( res.session.user.app_metadata.role ) {
-        case "owner":
-          router.push( "/owner" );
-          break;
-        case "admin":
-          router.push( "/admin" );
-          break;
-        case "seller":
-          router.push( "/invitation" );
-          break;
-        default:
-          setLoading( false );
-          toast( {
-            description: "Akun anda belum melakukan verifikasi keaslian. Hubungi admin untuk penanganan lebih lanjut",
-            status: "error",
-          } );
-          break;
-      }
+      await signin( data );
+      router.replace( "/dashboard" );
     } catch ( err: any ) {
       setLoading( false );
       toast( {
@@ -71,17 +56,7 @@ export default function SigninPage () {
   }
 
   async function continueSession () {
-    switch ( user?.app_metadata.role ) {
-      case "owner":
-        router.push( "/owner" );
-        break;
-      case "admin":
-        router.push( "/admin" );
-        break;
-      case "seller":
-        router.push( "/invitation" );
-        break;
-    }
+    router.replace( "/dashboard" );
   }
 
   const emailValidation = {
@@ -127,25 +102,27 @@ export default function SigninPage () {
                 <FormErrorMessage>{ errors.password?.message as string | undefined }</FormErrorMessage>
               </FormControl>
 
-              <Link
-                href="/forget-password"
-                fontSize="0.8rem">Lupa Password</Link>
+              <Link href="/forget-password">
+                <Text fontSize="0.8rem">
+                  Lupa Password
+                </Text>
+              </Link>
 
               <Button
                 colorScheme={ loading ? "gray" : "blue" }
                 type={ loading ? undefined : "submit" }
                 rightIcon={ <BiSend /> }>Lanjut</Button>
 
-              <Link
-                href="/signup"
-                width="100%">
-                <Button
-                  width="100%"
-                  colorScheme="gray">Daftar</Button>
+              <Link href="/signup">
+                <Box width="100%">
+                  <Button
+                    width="100%"
+                    colorScheme="gray">Daftar</Button>
+                </Box>
               </Link>
 
               { user && <Box position='relative' padding='5'>
-                <Divider />
+                <HorizontalLine />
                 <AbsoluteCenter bg='white' px='4'>
                   Atau
                 </AbsoluteCenter>
