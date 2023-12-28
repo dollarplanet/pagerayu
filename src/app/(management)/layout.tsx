@@ -1,31 +1,50 @@
 "use client";
 
-import { Box, Flex, Button, Drawer, useDisclosure, DrawerOverlay, DrawerContent, DrawerCloseButton, useBreakpointValue } from "@chakra-ui/react";
-import { Sidebar } from "@/components/sidebar";
-import { Pagerayu } from "@/components/pagerayu";
-import { BiMenu } from "react-icons/bi";
-import { VerticalLine } from "@/components/line";
-import { useUser } from "@/helpers/auth-helper";
-import { AuthError } from "@supabase/supabase-js";
-import { redirect } from "next/navigation";
+import {Box, Flex, Button, Drawer, useDisclosure, DrawerOverlay, DrawerContent, DrawerCloseButton, useBreakpointValue} from "@chakra-ui/react";
+import {Sidebar} from "@/components/sidebar";
+import {Pagerayu} from "@/components/pagerayu";
+import {BiMenu} from "react-icons/bi";
+import {VerticalLine} from "@/components/line";
+import {useUser} from "@/helpers/auth-helper";
+import {AuthError} from "@supabase/supabase-js";
+import {redirect, usePathname, useRouter} from "next/navigation";
+import {useEffect} from "react";
+import {accessLibrary} from "@/helpers/utils";
 
 type Props = {
   children: any;
 }
 
-export default function ManagementLayout ( props: Props ) {
-  const { isOpen, onOpen, onClose } = useDisclosure();
+export default function ManagementLayout(props: Props) {
+  const {isOpen, onOpen, onClose} = useDisclosure();
   const user = useUser();
-  const mobile = useBreakpointValue( {
+  const router = useRouter();
+  const pathname = usePathname();
+  const mobile = useBreakpointValue({
     base: true,
     md: false,
-  } );
+  });
 
-  if (user instanceof AuthError) {
+  useEffect(() => {
+    onClose();
+
+    if(!user || (user instanceof AuthError)) {
+      return;
+    }
+
+    const access = accessLibrary.get(pathname);
+
+    if(!access?.includes(user.app_metadata.role ?? null)) {
+      router.replace("/denied");
+    }
+
+  }, [pathname, user]);
+
+  if(user instanceof AuthError) {
     return redirect("/signin");
   }
 
-  if (!user) {
+  if(!user) {
     return null;
   }
 
@@ -36,19 +55,19 @@ export default function ManagementLayout ( props: Props ) {
       width="100%"
       flex="1">
 
-      {/* Sidebar */ }
-      <Box display={ [ "none", "none", "block" ] }>
-        <Sidebar />
+      {/* Sidebar */}
+      <Box display={["none", "none", "block"]}>
+        <Sidebar user={user} />
       </Box>
 
       <VerticalLine />
 
-      {/* Body */ }
+      {/* Body */}
       <Flex
         width="100%"
         direction="column">
         <Flex
-          display={ [ "fixed", "fixed", "none" ] }
+          display={["fixed", "fixed", "none"]}
           align="center"
           justify="space-between"
           paddingLeft="12px"
@@ -58,28 +77,28 @@ export default function ManagementLayout ( props: Props ) {
           width="100%"
           height="50px">
           <Pagerayu />
-          <Button onClick={ onOpen }>
+          <Button onClick={onOpen}>
             <BiMenu />
           </Button>
         </Flex>
 
         <Drawer
-          onClose={ onClose }
-          isOpen={ ( mobile && isOpen ) ?? false }>
+          onClose={onClose}
+          isOpen={(mobile && isOpen) ?? false}>
           <DrawerOverlay />
           <DrawerContent>
             <DrawerCloseButton />
-            <Sidebar isMobile />
+            <Sidebar user={user} isMobile />
           </DrawerContent>
         </Drawer>
 
         <Box
           overflow="scroll"
           height="100%"
-          padding={ [ "12px", "36px" ] }
+          padding={["12px", "36px"]}
           width="100%"
           flex="1">
-          { props.children }
+          {accessLibrary.get(pathname)?.includes(user.app_metadata.role ?? null) && props.children}
         </Box>
       </Flex>
     </Flex>

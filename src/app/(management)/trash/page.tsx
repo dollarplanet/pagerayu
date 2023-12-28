@@ -1,24 +1,19 @@
 "use client";
 
-import FullScreenMessage from "@/components/full-screen-message";
-import {useMetadata} from "@/helpers/auth-helper";
-import {AuthError} from "@supabase/supabase-js";
-import dynamic from "next/dynamic";
+import InvitationCard from "@/components/invitation-card";
+import { useTrashInvitationSnap } from "@/repositories/client/invitation-repo";
 
-const ContentComponent = dynamic(function() {
-  return import("./trash-content");
-});
+export default function TrashPage () {
+  const data = useTrashInvitationSnap();
 
-export default function TrashPage() {
-  const metadata = useMetadata();
+  return (
+    <div className='h-full'>
+      <h1 className='grow text-xl font-bold px-4 py-7'>Pulihkan</h1>
+      <div className="divider m-0 mb-4" />
 
-  if (metadata == undefined) {
-    return <FullScreenMessage messageType="loading">Tunggu sebentar</FullScreenMessage>;
-  } else if (metadata instanceof AuthError) {
-    return null;
-  } else if (metadata.role === "seller") {
-    return <ContentComponent />;
-  } else {
-    return <FullScreenMessage messageType="warning">Anda bukan seller</FullScreenMessage>;
-  }
+      { data && data.map( function ( value ) {
+        return <InvitationCard trash key={ value.id } url={ value.id } data={ value } />;
+      } ) }
+    </div>
+  );
 }

@@ -1,40 +1,35 @@
 "use client";
 
-import { Avatar, Box, Flex, SkeletonCircle, SkeletonText, Text, VStack } from "@chakra-ui/react";
-import { SidebarMenu } from "@/components/sidebar-menu";
-import { BiBookHeart, BiBookOpen, BiCart, BiCheese, BiCog, BiFlag, BiShieldQuarter, BiSolidDashboard, BiTransfer, BiTrash } from "react-icons/bi";
-import { AuthError } from "@supabase/supabase-js";
-import { useUser } from "@/helpers/auth-helper";
-import { Pagerayu } from "@/components/pagerayu";
+import {Avatar, Box, Flex, SkeletonCircle, SkeletonText, Text, VStack} from "@chakra-ui/react";
+import {SidebarMenu} from "@/components/sidebar-menu";
+import {BiBookHeart, BiBookOpen, BiCart, BiCheese, BiCog, BiFlag, BiShieldQuarter, BiSolidDashboard, BiTransfer, BiTrash} from "react-icons/bi";
+import {AuthError} from "@supabase/supabase-js";
+import {Pagerayu} from "@/components/pagerayu";
 import Link from "next/link";
-import { HorizontalLine } from "@/components/line";
+import {HorizontalLine} from "@/components/line";
 
-export function Sidebar ( props: { isMobile?: boolean } ) {
-  const user = useUser();
-
-  if (user instanceof AuthError) {
+export function Sidebar(props: {isMobile?: boolean, user: any}) {
+  if(props.user instanceof AuthError) {
     return <Box />;
   }
-
-  const normalUser = !(user?.app_metadata.role == "admin") && !(user?.app_metadata.role == "owner");
 
   return (
     <Flex
       direction="column"
       overflowX="clip"
       height="100vh"
-      width={ props.isMobile ? "100%" : "250px" }>
+      width={props.isMobile ? "100%" : "250px"}>
 
-      { !props.isMobile && <Box
+      {!props.isMobile && <Box
         paddingLeft="12px"
         paddingBottom="24px"
         paddingTop="24px">
         <Pagerayu />
-      </Box> }
+      </Box>}
 
-      { !props.isMobile && <HorizontalLine /> }
+      {!props.isMobile && <HorizontalLine />}
 
-      { props.isMobile && <Box height="24px" /> }
+      {props.isMobile && <Box height="24px" />}
 
       <VStack
         paddingLeft="12px"
@@ -43,51 +38,51 @@ export function Sidebar ( props: { isMobile?: boolean } ) {
         flex="1"
         gap="0">
 
-        <SidebarMenu icon={ BiSolidDashboard } path="/dashboard">
+        <SidebarMenu icon={BiSolidDashboard} path="/dashboard" role={props.user.app_metadata.role} >
           Dashboard
         </SidebarMenu>
 
-        {normalUser && <SidebarMenu icon={ BiBookHeart } path="/invitation">
+        <SidebarMenu icon={BiBookHeart} path="/invitation" role={props.user.app_metadata.role} >
           Undangan
-        </SidebarMenu>}
+        </SidebarMenu>
 
-        <SidebarMenu icon={ BiBookOpen } path="/catalog">
+        <SidebarMenu icon={BiBookOpen} path="/catalog" role={props.user.app_metadata.role} >
           Katalog
         </SidebarMenu>
 
-        {normalUser && <SidebarMenu icon={ BiCart } path="/checkout">
+        <SidebarMenu icon={BiCart} path="/checkout" role={props.user.app_metadata.role} >
           Checkout
-        </SidebarMenu>}
+        </SidebarMenu>
 
-        {normalUser && <SidebarMenu icon={ BiTransfer } path="/transaction">
+        <SidebarMenu icon={BiTransfer} path="/transaction" role={props.user.app_metadata.role} >
           Transaksi
-        </SidebarMenu>}
+        </SidebarMenu>
 
-        {normalUser && <SidebarMenu icon={ BiFlag } path="/report">
+        <SidebarMenu icon={BiFlag} path="/report" role={props.user.app_metadata.role} >
           Pengaduan
-        </SidebarMenu>}
+        </SidebarMenu>
 
-        {user?.app_metadata.role == "seller" && <SidebarMenu icon={ BiTrash } path="/trash">
+        <SidebarMenu icon={BiTrash} path="/trash" role={props.user.app_metadata.role} >
           Tempat Sampah
-        </SidebarMenu>}
+        </SidebarMenu>
 
-        {user?.app_metadata.role == "admin" && <SidebarMenu icon={ BiShieldQuarter } path="/admin">
+        <SidebarMenu icon={BiShieldQuarter} path="/admin" role={props.user.app_metadata.role} >
           Admin
-        </SidebarMenu>}
+        </SidebarMenu>
 
-        {user?.app_metadata.role == "owner" && <SidebarMenu icon={ BiCheese } path="/owner">
+        <SidebarMenu icon={BiCheese} path="/owner" role={props.user.app_metadata.role} >
           Owner
-        </SidebarMenu>}
+        </SidebarMenu>
 
-        {user?.app_metadata.role && <SidebarMenu icon={ BiCog } path="/setting">
+        <SidebarMenu icon={BiCog} path="/setting" role={props.user.app_metadata.role} >
           Pengaturan
-        </SidebarMenu>}
+        </SidebarMenu>
 
       </VStack>
 
       <HorizontalLine />
 
-      { ( user && !( user instanceof AuthError ) ) && <Link
+      {(props.user && !(props.user instanceof AuthError)) && <Link
         href="/profil">
         <VStack
           textAlign="center"
@@ -99,16 +94,16 @@ export function Sidebar ( props: { isMobile?: boolean } ) {
             fontWeight="bold">Intra Warna Maju Persada</Text>
           <Text
             fontSize="0.6rem"
-            fontWeight="semibold">{ user.email }</Text>
+            fontWeight="semibold">{props.user.email}</Text>
           <Text
             fontSize="0.6rem">Kompleks percetakan Kanggrasan</Text>
         </VStack>
-      </Link> }
+      </Link>}
 
-      { !( user && !( user instanceof AuthError ) ) && <VStack margin="24px">
+      {!(props.user && !(props.user instanceof AuthError)) && <VStack margin="24px">
         <SkeletonCircle size="48px" />
-        <SkeletonText width="100%" noOfLines={ 3 } skeletonHeight={ 2 } />
-      </VStack> }
+        <SkeletonText width="100%" noOfLines={3} skeletonHeight={2} />
+      </VStack>}
 
     </Flex>
   );
