@@ -16,6 +16,8 @@ export function Sidebar ( props: { isMobile?: boolean } ) {
     return <Box />;
   }
 
+  const normalUser = !(user?.app_metadata.role == "admin") && !(user?.app_metadata.role == "owner");
+
   return (
     <Flex
       direction="column"
@@ -45,25 +47,25 @@ export function Sidebar ( props: { isMobile?: boolean } ) {
           Dashboard
         </SidebarMenu>
 
-        <SidebarMenu icon={ BiBookHeart } path="/invitation">
+        {normalUser && <SidebarMenu icon={ BiBookHeart } path="/invitation">
           Undangan
-        </SidebarMenu>
+        </SidebarMenu>}
 
         <SidebarMenu icon={ BiBookOpen } path="/catalog">
           Katalog
         </SidebarMenu>
 
-        <SidebarMenu icon={ BiCart } path="/checkout">
+        {normalUser && <SidebarMenu icon={ BiCart } path="/checkout">
           Checkout
-        </SidebarMenu>
+        </SidebarMenu>}
 
-        <SidebarMenu icon={ BiTransfer } path="/transaction">
+        {normalUser && <SidebarMenu icon={ BiTransfer } path="/transaction">
           Transaksi
-        </SidebarMenu>
+        </SidebarMenu>}
 
-        <SidebarMenu icon={ BiFlag } path="/report">
+        {normalUser && <SidebarMenu icon={ BiFlag } path="/report">
           Pengaduan
-        </SidebarMenu>
+        </SidebarMenu>}
 
         {user?.app_metadata.role == "seller" && <SidebarMenu icon={ BiTrash } path="/trash">
           Tempat Sampah
