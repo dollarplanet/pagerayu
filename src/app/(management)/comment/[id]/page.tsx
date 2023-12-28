@@ -4,7 +4,6 @@ import FullScreenMessage from "@/components/full-screen-message";
 import dynamic from "next/dynamic";
 import {useMetadata, useUser} from "@/helpers/auth-helper";
 import {AuthError} from "@supabase/supabase-js";
-import {redirect} from "next/navigation";
 
 type Props = {
   params: any;
@@ -22,7 +21,7 @@ export default function CommentPage(props: Props) {
   if (metadata == undefined || user == undefined) {
     return <FullScreenMessage messageType="loading">Tunggu sebentar</FullScreenMessage>;
   } else if (notAllow) {
-    return redirect("/signin");
+    return null;
   } else if (metadata.role === "seller") {
     return <ContentComponent url={props.params.id} uid={user.id} />;
   } else {
