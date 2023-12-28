@@ -20,7 +20,7 @@ import { PublicData } from "@/models/public-data";
 import { notFound } from "next/navigation";
 import { PrivateData } from "@/models/private-data";
 
-const useUsex = "" as any;
+const useUsex = (() => {}) as any;
 const firestore = "" as any;
 
 /**Mendapatkan data invitation realtime berdasarkan seller.*/

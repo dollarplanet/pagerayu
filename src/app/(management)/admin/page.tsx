@@ -1,24 +1,89 @@
 "use client";
 
-import FullScreenMessage from "@/components/full-screen-message";
-import {useMetadata} from "@/helpers/auth-helper";
-import {AuthError} from "@supabase/supabase-js";
-import dynamic from "next/dynamic";
+import {toastOptions} from "@/components/toast-options";
+import SingleTextInputForm from "@/components/single-text-input-form";
+import {notEmpty, validEmail} from "@/helpers/validators";
+import {ToastLoadingContent} from "@/components/toast-loading-content";
+import { toast } from "react-toastify";
 
-const ContentComponent = dynamic(function() {
-  return import("./admin-content");
-});
+export default function AdminPage () {
+  const emailValidator = {
+    empty: notEmpty,
+    notValid: validEmail,
+  };
 
-export default function AdminPage() {
-  const metadata = useMetadata();
+  type EmailData = {
+    email: string;
+  };
 
-  if (metadata == undefined) {
-    return <FullScreenMessage messageType="loading">Tunggu sebentar</FullScreenMessage>;
-  } else if (metadata instanceof AuthError) {
-    return null;
-  } else if (metadata.role === "admin" || metadata.role === "owner") {
-    return <ContentComponent />;
-  } else {
-    return <FullScreenMessage messageType="warning">Anda bukan admin</FullScreenMessage>;
+  function AddSellerForm (): JSX.Element {
+    async function addSeller ( data: EmailData ): Promise<void> {
+      const toastId = toast.loading( <ToastLoadingContent message="Menambah seller" />, toastOptions );
+      try {
+        data;
+        toast.update( toastId, {
+          ...toastOptions,
+          render: "",
+          type: "success",
+        } );
+      } catch ( err: any ) {
+        toast.update( toastId, {
+          ...toastOptions,
+          render: err?.message,
+          type: "error",
+        } );
+      }
+    }
+
+    return (
+      <SingleTextInputForm
+        label="Tambah Seller"
+        placeholder="Email"
+        hint="Perubahan ini akan berdampak saat seller login kembali."
+        onSubmit={ addSeller }
+        buttonLabel="Tambah"
+        dataLabel="email"
+        validator={ emailValidator }
+      />
+    );
   }
+
+  function DeleteSellerForm (): JSX.Element {
+    async function deleteSeller ( data: EmailData ): Promise<void> {
+      const toastId = toast.loading( <ToastLoadingContent message="Menghapus seller" />, toastOptions );
+      try {
+        data;
+        toast.update( toastId, {
+          ...toastOptions,
+          render: "",
+          type: "success",
+        } );
+      } catch ( err: any ) {
+        toast.update( toastId, {
+          ...toastOptions,
+          render: err?.message,
+          type: "error",
+        } );
+      }
+    }
+
+    return (
+      <SingleTextInputForm
+        label="Hapus Seller"
+        placeholder="Email"
+        hint="Perubahan ini akan berdampak saat seller login kembali."
+        onSubmit={ deleteSeller }
+        buttonLabel="Hapus"
+        dataLabel="email"
+        validator={ emailValidator }
+      />
+    );
+  }
+
+  return (
+    <div className="h-full flex flex-col gap-4">
+      <AddSellerForm />
+      <DeleteSellerForm />
+    </div>
+  );
 }

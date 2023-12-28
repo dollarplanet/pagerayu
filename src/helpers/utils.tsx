@@ -1,11 +1,11 @@
-export function uniqueNameMaker () {
-  return Date.now().toString() + Math.floor( Math.random() * 100 ).toString();
+export function uniqueNameMaker() {
+  return Date.now().toString() + Math.floor(Math.random() * 100).toString();
 }
 
-export function errorTranslate ( err: any ) {
+export function errorTranslate(err: any) {
   const str = err.message;
 
-  switch ( str ) {
+  switch(str) {
     case "Email already used":
       return "Email sudah digunakan";
     case "Email not confirmed":
@@ -22,3 +22,18 @@ export function errorTranslate ( err: any ) {
       return str;
   }
 }
+
+export const accessLibrary = new Map([
+  ["/trash", ["seller"]],
+  ["/dashboard", ["owner", "seller", "admin", null]],
+  ["/catalog", ["owner", "seller", "admin", null]],
+  ["/checkout", ["seller", null]],
+  ["/transaction", ["seller", null]],
+  ["/report", ["seller", null]],
+  ["/invitation", ["seller", null]],
+  ["/admin", ["admin"]],
+  ["/owner", ["owner"]],
+  ["/setting", ["owner", "seller", "admin"]],
+  ["/denied", ["owner", "seller", "admin", null]],
+]
+);

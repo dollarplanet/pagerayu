@@ -1,24 +1,129 @@
 "use client";
 
-import FullScreenMessage from "@/components/full-screen-message";
-import {useMetadata} from "@/helpers/auth-helper";
-import {AuthError} from "@supabase/supabase-js";
-import dynamic from "next/dynamic";
+import { toastOptions } from "@/components/toast-options";
+import SingleTextInputForm from "@/components/single-text-input-form";
+import { setTemplate } from "@/repositories/client/template-repo";
+import { notEmpty, templateName, validEmail } from "@/helpers/validators";
+import { TemplatePublicData } from "@/models/public-data";
+import { ToastLoadingContent } from "@/components/toast-loading-content";
+import { toast } from "react-toastify";
 
-const ContentComponent = dynamic(function() {
-  return import("./owner-content");
-});
+type EmailData = {
+  email: string;
+};
 
-export default function OwnerPage() {
-  const metadata = useMetadata();
+export default function OwnerPage () {
+  const emailValidator = {
+    empty: notEmpty,
+    notValid: validEmail,
+  };
 
-  if (metadata == undefined) {
-    return <FullScreenMessage messageType="loading">Tunggu sebentar</FullScreenMessage>;
-  } else if (metadata instanceof AuthError) {
-    return null;
-  } else if (metadata.role === "owner") {
-    return <ContentComponent />;
-  } else {
-    return <FullScreenMessage messageType="warning">Anda bukan owner</FullScreenMessage>;
+  const templateValidator = {
+    empty: notEmpty,
+    notValid: templateName,
+  };
+
+  function AddAdminForm (): JSX.Element {
+    const addAdmin = async function ( data: EmailData ) {
+      const toastId = toast.loading( <ToastLoadingContent message="Menambah admin" />, toastOptions );
+      try {
+        data;
+        toast.update( toastId, {
+          ...toastOptions,
+          render: "",
+          type: "success",
+        } );
+      } catch ( err: any ) {
+        toast.update( toastId, {
+          ...toastOptions,
+          render: err?.message,
+          type: "error",
+        } );
+      }
+    };
+
+    return (
+      <SingleTextInputForm
+        label="Tambah Admin"
+        placeholder="Email"
+        hint="Perubahan ini akan berdampak saat admin login kembali."
+        onSubmit={ addAdmin }
+        buttonLabel="Tambah"
+        dataLabel="email"
+        validator={ emailValidator }
+      />
+    );
   }
+
+  function DeleteAdminForm (): JSX.Element {
+    async function deleteAdmin ( data: EmailData ) {
+      const toastId = toast.loading( <ToastLoadingContent message="Menghapus admin" />, toastOptions );
+      try {
+        data;
+        toast.update( toastId, {
+          ...toastOptions,
+          render: "",
+          type: "success",
+        } );
+      } catch ( err: any ) {
+        toast.update( toastId, {
+          ...toastOptions,
+          render: err?.message,
+          type: "error",
+        } );
+      }
+    }
+
+    return (
+      <SingleTextInputForm
+        label="Hapus Admin"
+        placeholder="Email"
+        hint="Perubahan ini akan berdampak saat admin login kembali."
+        onSubmit={ deleteAdmin }
+        buttonLabel="Hapus"
+        dataLabel="email"
+        validator={ emailValidator }
+      />
+    );
+  }
+
+  function GenerateTemplateForm (): JSX.Element {
+    const createTemplate = async function ( data: any ) {
+      const toastId = toast.loading( <ToastLoadingContent message="Membuat template" />, toastOptions );
+      try {
+        await setTemplate( data.name, new TemplatePublicData().toFirestoreObject() );
+        toast.update( toastId, {
+          ...toastOptions,
+          render: "Berhasil membuat template",
+          type: "success",
+        } );
+      } catch ( err: any ) {
+        toast.update( toastId, {
+          ...toastOptions,
+          render: err?.message,
+          type: "error",
+        } );
+      }
+    };
+
+    return (
+      <SingleTextInputForm
+        label="Buat Template"
+        placeholder="Nama template"
+        hint="Jangan gunakan spasi. Gunakan lower case dengan underscore."
+        onSubmit={ createTemplate }
+        buttonLabel="Buat"
+        dataLabel="name"
+        validator={ templateValidator }
+      />
+    );
+  }
+
+  return (
+    <div className="h-full flex flex-col gap-4">
+      <AddAdminForm />
+      <DeleteAdminForm />
+      <GenerateTemplateForm />
+    </div>
+  );
 }
