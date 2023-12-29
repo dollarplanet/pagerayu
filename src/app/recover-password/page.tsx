@@ -2,7 +2,7 @@
 
 import { recoverPassword } from "@/helpers/auth-helper";
 import { errorTranslate } from "@/helpers/utils";
-import { notEmpty, sameValue } from "@/helpers/validators";
+import { passwordValidator, sameValue } from "@/helpers/validators";
 import { Button, Card, CardBody, CardHeader, Center, FormControl, FormErrorMessage, FormLabel, Heading, Input, InputGroup, InputLeftElement, Stack, useDisclosure, useToast } from "@chakra-ui/react";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
@@ -63,7 +63,7 @@ export default function RecoverPasswordPage () {
                   </InputLeftElement>
                   <Input
                     type={ passwordHide.isOpen ? undefined : "password" }
-                    { ...register( "password", { validate: notEmpty } ) } />
+                    { ...register( "password", { validate: passwordValidator } ) } />
                 </InputGroup>
                 <FormErrorMessage>{ errors.password?.message as string | undefined }</FormErrorMessage>
               </FormControl>

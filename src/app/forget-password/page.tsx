@@ -25,7 +25,7 @@ export default function ForgetPasswordPage () {
 
     try {
       await recoverRequest( data ); 
-      router.replace("/recover-notice");
+      router.replace("/check-email/pemulihan-password");
     } catch ( err: any ) {
       setLoading( false );
       toast( {
