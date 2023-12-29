@@ -25,15 +25,15 @@ export function errorTranslate(err: any) {
 
 export const accessLibrary = new Map([
   ["/trash", ["seller"]],
-  ["/dashboard", ["owner", "seller", "admin", null]],
-  ["/catalog", ["owner", "seller", "admin", null]],
-  ["/checkout", ["seller", null]],
-  ["/transaction", ["seller", null]],
-  ["/report", ["seller", null]],
-  ["/invitation", ["seller", null]],
+  ["/dashboard", ["owner", "seller", "admin", "authenticated"]],
+  ["/catalog", ["owner", "seller", "admin", "authenticated"]],
+  ["/checkout", ["seller", "authenticated"]],
+  ["/transaction", ["seller", "authenticated"]],
+  ["/report", ["seller", "authenticated"]],
+  ["/invitation", ["seller", "authenticated"]],
   ["/admin", ["admin"]],
   ["/owner", ["owner"]],
   ["/setting", ["owner", "seller", "admin"]],
-  ["/denied", ["owner", "seller", "admin", null]],
+  ["/denied", ["owner", "seller", "admin", "authenticated"]],
 ]
 );
