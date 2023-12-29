@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import {useEffect, useState} from "react";
 import {
   addDoc,
   collection,
@@ -15,10 +15,10 @@ import {
   updateDoc,
   where,
 } from "firebase/firestore";
-import { Greeting } from "@/models/greeting";
-import { PublicData } from "@/models/public-data";
-import { notFound } from "next/navigation";
-import { PrivateData } from "@/models/private-data";
+import {Greeting} from "@/models/greeting";
+import {PublicData} from "@/models/public-data";
+import {notFound} from "next/navigation";
+import {PrivateData} from "@/models/private-data";
 
 const useUsex = (() => {}) as any;
 const firestore = "" as any;
@@ -28,8 +28,8 @@ export function useSellerInvitationSnap(): PrivateData[] | undefined {
   const [data, setData] = useState(undefined as PrivateData[] | undefined);
   const user = useUsex();
 
-  useEffect(function () {
-    if (!user) return;
+  useEffect(function() {
+    if(!user) return;
 
     const unsub = onSnapshot(
       query(
@@ -50,7 +50,7 @@ export function useSellerInvitationSnap(): PrivateData[] | undefined {
       },
     );
 
-    return function () {
+    return function() {
       unsub();
     };
   }, [user]);
@@ -62,18 +62,18 @@ export function useSellerInvitationSnap(): PrivateData[] | undefined {
 export function useGreetingSnap(id: string): Greeting[] {
   const [data, setData] = useState([] as Greeting[]);
 
-  useEffect(function () {
+  useEffect(function() {
     const unsub = onSnapshot(
       collection(firestore, "invitations", id, "greetings"),
       (snap) => {
         const temp: Greeting[] = [];
-        snap.forEach(function (snapData) {
+        snap.forEach(function(snapData) {
           return temp.push(Greeting.fromFirestore({
             id: snapData.id,
             ...snapData.data(),
           }));
         });
-        setData(temp.sort(function (a, b) {
+        setData(temp.sort(function(a, b) {
           return (b.createDate?.getMilliseconds() ?? 0) -
             (a.createDate?.getMilliseconds() ?? 0);
         }) as any);
@@ -83,7 +83,7 @@ export function useGreetingSnap(id: string): Greeting[] {
       },
     );
 
-    return function () {
+    return function() {
       unsub();
     };
   }, []);
@@ -101,13 +101,13 @@ export function usePublicInvitationDocument(
     const snap = await getDoc(
       doc(firestore, "invitations", id, "public", "data"),
     );
-    if (!snap.exists()) {
+    if(!snap.exists()) {
       notFound();
     }
     setData(PublicData.fromFirestore(snap.data()));
   }
 
-  useEffect(function () {
+  useEffect(function() {
     getData();
   }, []);
 
@@ -118,11 +118,11 @@ export function usePublicInvitationDocument(
 export function usePublicInvitationSnap(id: string): PublicData | undefined {
   const [data, setData] = useState(undefined as PublicData | undefined);
 
-  useEffect(function () {
+  useEffect(function() {
     const unsub = onSnapshot(
       doc(firestore, "invitations", id, "public", "data"),
       (res) => {
-        if (res.exists()) {
+        if(res.exists()) {
           const data = res.data();
           setData(PublicData.fromFirestore(data));
         }
@@ -134,7 +134,7 @@ export function usePublicInvitationSnap(id: string): PublicData | undefined {
       },
     );
 
-    return function () {
+    return function() {
       unsub();
     };
   }, []);
@@ -152,10 +152,10 @@ export async function isInvitationExist(id: string): Promise<boolean> {
       ),
     );
 
-    if (res.data().count > 0) throw new Error();
+    if(res.data().count > 0) throw new Error();
     return false;
-  } catch (err: any) {
-    if (err?.code == "permission-denied") return false;
+  } catch(err: any) {
+    if(err?.code == "permission-denied") return false;
     return true;
   }
 }
@@ -171,7 +171,7 @@ export async function addGreeting(id: string, data: Greeting) {
 }
 
 /**Hapus greetings */
-export async function deleteGreeting(props: { url: string; id: string }) {
+export async function deleteGreeting(props: {url: string; id: string}) {
   const docRef = doc(
     firestore,
     "invitations",
@@ -193,8 +193,8 @@ export function useTrashInvitationSnap(): PrivateData[] | undefined {
   const [data, setData] = useState(undefined as PrivateData[] | undefined);
   const user = useUsex();
 
-  useEffect(function () {
-    if (!user) return;
+  useEffect(function() {
+    if(!user) return;
 
     const unsub = onSnapshot(
       query(
@@ -217,7 +217,7 @@ export function useTrashInvitationSnap(): PrivateData[] | undefined {
       },
     );
 
-    return function () {
+    return function() {
       unsub();
     };
   }, [user]);

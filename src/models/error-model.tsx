@@ -1,5 +1,5 @@
 export function errorDecode(err: any) {
-  if (err instanceof ErrorBase) {
+  if(err instanceof ErrorBase) {
     return new Response(
       err.message,
       {
@@ -8,7 +8,7 @@ export function errorDecode(err: any) {
       },
     );
   } else {
-    if (process.env.DEVELOPMENT) {
+    if(process.env.DEVELOPMENT) {
       return new Response(
         err.message,
         {
@@ -60,5 +60,14 @@ export class MethodNotAllowedError extends ErrorBase {
     super();
     this.message = process.env.DEVELOPMENT ? field : "Akses ditolak";
     this.code = 405;
+  }
+}
+
+export class NotAcceptableError extends ErrorBase {
+  code: number;
+  constructor(reason: string) {
+    super();
+    this.message = reason;
+    this.code = 406;
   }
 }

@@ -28,13 +28,13 @@ export default function ManagementLayout(props: Props) {
   useEffect(() => {
     onClose();
 
-    if(!user || (user instanceof AuthError)) {
+    if(!user || (user instanceof AuthError) || !user.role) {
       return;
     }
 
     const access = accessLibrary.get(pathname);
 
-    if(!access?.includes(user.app_metadata.role ?? null)) {
+    if(!access?.includes(user.role)) {
       router.replace("/denied");
     }
 
@@ -44,7 +44,7 @@ export default function ManagementLayout(props: Props) {
     return redirect("/signin");
   }
 
-  if(!user) {
+  if(!user || !user?.role) {
     return null;
   }
 
@@ -98,7 +98,7 @@ export default function ManagementLayout(props: Props) {
           padding={["12px", "36px"]}
           width="100%"
           flex="1">
-          {accessLibrary.get(pathname)?.includes(user.app_metadata.role ?? null) && props.children}
+          {accessLibrary.get(pathname)?.includes(user.role) && props.children}
         </Box>
       </Flex>
     </Flex>

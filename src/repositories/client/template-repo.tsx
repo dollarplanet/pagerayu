@@ -1,5 +1,5 @@
-import { doc, getDoc, setDoc } from "firebase/firestore";
-import { Option } from "@/models/common-model";
+import {doc, getDoc, setDoc} from "firebase/firestore";
+import {Option} from "@/models/common-model";
 
 const firestore = "" as any;
 
@@ -11,7 +11,7 @@ export async function setTemplate(name: string, template: any) {
 /**Mendapatkan online option berdasarkan id.*/
 export async function getOptions<T>(id: string) {
   const result = await getDoc(doc(firestore, "optionWarehouse", id));
-  if (!result.exists()) throw new Error();
+  if(!result.exists()) throw new Error();
   const raw = result.data();
   const data = Object.keys(raw).map((key) => raw[key] as Option<T>);
   return data;

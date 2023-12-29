@@ -23,7 +23,8 @@ export function SidebarMenu(props: Props) {
     setSelected(pathname == props.path);
   }, [pathname]);
 
-  const notPermitted = !accessLibrary.get(props.path)?.includes(props.role ?? null);
+  const access = accessLibrary.get(props.path);
+  const notPermitted = props.role && !access?.includes(props.role);
 
   if(notPermitted) return null;
 

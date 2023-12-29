@@ -1,4 +1,4 @@
-import { supserver } from "@/helpers/supabase-server";
+import {supserver} from "@/helpers/supabase-server";
 import {
   BadRequestError,
   errorDecode,
@@ -10,8 +10,8 @@ import {
   extractUser,
   getAccessGroup,
 } from "@/repositories/server/auth-repository";
-import { NextRequest } from "next/server";
-import { verify } from "jsonwebtoken";
+import {NextRequest} from "next/server";
+import {verify} from "jsonwebtoken";
 
 async function verifyRequest(req: NextRequest) {
   const data = await req.json();
@@ -21,33 +21,27 @@ async function verifyRequest(req: NextRequest) {
   );
 
   // Check request body
-  if (!data.candidate) throw new BadRequestError("candidate");
-  if (!data.group) throw new BadRequestError("group");
+  if(!data.candidate) throw new BadRequestError("candidate");
+  if(!data.group) throw new BadRequestError("group");
 
   // Check candidate not the caller
-  if (data.candidate == jwt.sub) throw new BadRequestError("caller");
+  if(data.candidate == jwt.sub) throw new BadRequestError("caller");
 
   // Check candidate user valid
-  const { data: { user: candidateUser }, error } = await supserver.auth.admin
+  const {data: {user: candidateUser}, error} = await supserver.auth.admin
     .getUserById(data.candidate);
-  if (error || !candidateUser) throw new BadRequestError("candidate invalid");
-  if (
-    candidateUser.app_metadata.role &&
-    candidateUser.app_metadata.role != data.group
-  ) throw new PermissionDeniedError();
-  if (
+  if(error || !candidateUser) throw new BadRequestError("candidate invalid");
+  if(
     candidateUser.app_metadata.sponsor &&
     candidateUser.app_metadata.sponsor != jwt.sub
   ) throw new PermissionDeniedError();
-  
+
   // Check privileges
   const callerUser = await extractUser(req);
+  const access = await getAccessGroup(data.group + "__update");
 
-  if (
-    !((await getAccessGroup(data.group + "__update")).includes(
-      callerUser.app_metadata.role,
-    ))
-  ) throw new PermissionDeniedError();
+  if(!callerUser.role) throw new PermissionDeniedError();
+  if(!access.includes(callerUser.role)) throw new PermissionDeniedError();
 
   return {
     candidate: candidateUser.id,
@@ -67,9 +61,9 @@ export async function PUT(req: NextRequest) {
       JSON.stringify({
         msg: "Berhasil",
       }),
-      { headers: { "Content-Type": "application/json" } },
+      {headers: {"Content-Type": "application/json"}},
     );
-  } catch (err) {
+  } catch(err) {
     return errorDecode(err);
   }
 }
@@ -79,15 +73,15 @@ export async function DELETE(req: NextRequest) {
     const {candidate} = await verifyRequest(req);
 
     // Perform
-    await changeRole(candidate, null, null);
+    await changeRole(candidate, null, "authenticated");
 
     return new Response(
       JSON.stringify({
         msg: "Berhasil",
       }),
-      { headers: { "Content-Type": "application/json" } },
+      {headers: {"Content-Type": "application/json"}},
     );
-  } catch (err) {
+  } catch(err) {
     return errorDecode(err);
   }
 }
