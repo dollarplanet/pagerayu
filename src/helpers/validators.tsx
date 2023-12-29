@@ -1,10 +1,10 @@
 export function notEmpty(value?: string | number) {
-  if (typeof value == "string") {
-    if (value?.trim().length == 0 || value == undefined) {
+  if(typeof value == "string") {
+    if(value?.trim().length == 0 || value == undefined) {
       return "Kolom ini tidak boleh kosong";
     }
-  } else if (typeof value == "number") {
-    if (Number.isNaN(value)) {
+  } else if(typeof value == "number") {
+    if(Number.isNaN(value)) {
       return "Kolom ini tidak boleh kosong";
     }
   }
@@ -12,20 +12,34 @@ export function notEmpty(value?: string | number) {
 
 export function sameValue(candidate?: string, message?: string) {
   return function(value?: string) {
-    if (value != candidate) {
+    if(value != candidate) {
       return message ?? "Nilai tidak sama";
     }
   };
 }
 
 export function validEmail(value?: string) {
-  if (!value?.match(/^\w+([.-]?\w+)*@\w+([\\.-]?\w+)*(\.\w{2,3})+$/ || value == undefined)) {
+  if(!value?.match(/^\w+([.-]?\w+)*@\w+([\\.-]?\w+)*(\.\w{2,3})+$/ || value == undefined)) {
     return "Email tidak valid";
   }
 }
 
+export function passwordValidator(value?: string) {
+  if(typeof value == "string") {
+    if(value?.trim().length == 0 || value == undefined) {
+      return "Kolom ini tidak boleh kosong";
+    } else if(value.trim().length < 8) {
+      return "Minimal 8 karakter";
+    }
+  } else if(typeof value == "number") {
+    if(Number.isNaN(value)) {
+      return "Kolom ini tidak boleh kosong";
+    }
+  }
+}
+
 export function templateName(value?: string) {
-  if (!value?.match(/^[a-z_]+$/) || value == undefined) {
+  if(!value?.match(/^[a-z_]+$/) || value == undefined) {
     return "Template tidak valid";
   }
 }
@@ -43,11 +57,11 @@ export function getDirtyValues(values: any, initialObject: any) {
       const childKeys = Object.keys(data[keyValue]);
       const childChecks = childKeys.filter(
         (childKey) => {
-          if (dataValid(data[keyValue][childKey])) {
+          if(dataValid(data[keyValue][childKey])) {
             const thirdKeys = Object.keys(data[keyValue][childKey]);
             const thirdChecks = thirdKeys.filter(
               (thirdKey) => {
-                if (data[keyValue][childKey][thirdKey] instanceof Date) {
+                if(data[keyValue][childKey][thirdKey] instanceof Date) {
                   return data[keyValue][childKey][thirdKey].getMilliseconds() != initialObject[keyValue][childKey][thirdKey].getMilliseconds();
                 } else {
                   return data[keyValue][childKey][thirdKey] != initialObject[keyValue][childKey][thirdKey];
@@ -56,12 +70,12 @@ export function getDirtyValues(values: any, initialObject: any) {
             );
 
             thirdKeys.forEach((key) => {
-              if (!thirdChecks.includes(key)) delete data[keyValue][childKey][key];
+              if(!thirdChecks.includes(key)) delete data[keyValue][childKey][key];
             });
 
             return thirdChecks.length > 0;
           } else {
-            if (data[keyValue][childKey] instanceof Date) {
+            if(data[keyValue][childKey] instanceof Date) {
               return data[keyValue][childKey].getMilliseconds() != initialObject[keyValue][childKey].getMilliseconds();
             } else {
               return data[keyValue][childKey] != initialObject[keyValue][childKey];
@@ -71,7 +85,7 @@ export function getDirtyValues(values: any, initialObject: any) {
       );
 
       childKeys.forEach((key) => {
-        if (!childChecks.includes(key)) delete data[keyValue][key];
+        if(!childChecks.includes(key)) delete data[keyValue][key];
       });
 
       return childChecks.length > 0;
@@ -79,7 +93,7 @@ export function getDirtyValues(values: any, initialObject: any) {
   );
 
   keyValues.forEach((key) => {
-    if (!dirtyValues.includes(key)) delete data[key];
+    if(!dirtyValues.includes(key)) delete data[key];
   });
 
   return data;
@@ -91,11 +105,11 @@ export function firestoreUpdateData(data: any) {
   Object.keys(data).forEach((first) => {
     const secondKeys = Object.keys(data[first]);
 
-    if (secondKeys.length > 0 && dataValid(data[first])) {
+    if(secondKeys.length > 0 && dataValid(data[first])) {
       secondKeys.forEach((second) => {
         const thirdKeys = Object.keys(data[first][second]);
 
-        if (thirdKeys.length > 0 && dataValid(data[first][second])) {
+        if(thirdKeys.length > 0 && dataValid(data[first][second])) {
           thirdKeys.forEach((third) => {
             result.set(`${first}.${second}.${third}`, data[first][second][third]);
           });
@@ -112,6 +126,6 @@ export function firestoreUpdateData(data: any) {
 }
 
 export function mediaSizeValid(file: File) {
-  if (file.size > 3 * 1024 * 1024) return false;
+  if(file.size > 3 * 1024 * 1024) return false;
   return true;
 }

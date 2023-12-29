@@ -1,6 +1,10 @@
 import {Card, CardBody, CardHeader, Center, Heading, Text } from "@chakra-ui/react";
 
-export default function RecoverNoticePage () {
+type Props = {
+  params: any;
+};
+
+export default function RecoverNoticePage (props: Props) {
   return (
     <Center h="100vh">
       <Card w="md">
@@ -9,7 +13,7 @@ export default function RecoverNoticePage () {
         </CardHeader>
         <CardBody>
           <Text>
-            Silahkan cek kotak masuk email anda untuk mereset password
+            Silahkan cek kotak masuk email anda untuk melanjutkan proses {props.params.message.replace("-", " ")}
           </Text>
         </CardBody>
       </Card>
