@@ -1,3 +1,5 @@
+"use client";
+
 import {Card, CardBody, CardHeader, Center, Heading, Text } from "@chakra-ui/react";
 
 type Props = {
