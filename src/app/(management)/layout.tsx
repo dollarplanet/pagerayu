@@ -68,6 +68,7 @@ export default function ManagementLayout(props: Props) {
         direction="column">
         <Flex
           display={["fixed", "fixed", "none"]}
+          position="fixed"
           align="center"
           justify="space-between"
           paddingLeft="12px"
