@@ -14,11 +14,16 @@ export function errorDecode(err: any) {
         {
           headers: {"Content-Type": "application/json"},
           status: 500,
-          statusText: err.message,
         },
       );
     } else {
-      throw new Error();
+      return new Response(
+        "Error tidak diketahui. Hubungi admin atau lakukan pengaduan.",
+        {
+          headers: {"Content-Type": "application/json"},
+          status: 500,
+        },
+      );
     }
   }
 }

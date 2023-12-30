@@ -1,6 +1,6 @@
 import {BadRequestError, NotAcceptableError, PermissionDeniedError, errorDecode} from "@/models/error-model";
 import {extractUser, getAccessGroup} from "@/repositories/server/auth-repository";
-import {invitationExist, isFirstInvitation} from "@/repositories/server/invitation-repository";
+import {createInvitation, invitationExist, isFirstInvitation} from "@/repositories/server/invitation-repository";
 import {NextRequest} from "next/server";
 
 async function callerHaveAccess(req: NextRequest) {
@@ -32,11 +32,21 @@ async function validatePut(req: NextRequest) {
     const firstTime = await isFirstInvitation(data.url, caller.id);
     if(!firstTime) throw new NotAcceptableError("Anda hanya dapat membuat 1 undangan");
   }
+
+  return {data, caller};
 }
 
 export async function PUT(req: NextRequest) {
   try {
-    await validatePut(req);
+    const {data, caller} = await validatePut(req);
+
+    await createInvitation({
+      creator: caller.id,
+      man: data.man,
+      theme: data.theme,
+      url: data.url,
+      woman: data.woman,
+    });
 
     return new Response(
       JSON.stringify({

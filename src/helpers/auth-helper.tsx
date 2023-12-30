@@ -1,4 +1,4 @@
-import {supclient} from "@/helpers/supabase-setting";
+import {supclient} from "@/helpers/supabase-client";
 import {AuthError, User, UserAppMetadata} from "@supabase/supabase-js";
 import {useEffect, useState} from "react";
 import {useRouter} from "next/navigation";
