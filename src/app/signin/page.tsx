@@ -2,7 +2,7 @@
 
 import { HorizontalLine } from "@/components/line";
 import { signin } from "@/helpers/auth-helper";
-import { supclient } from "@/helpers/supabase-setting";
+import { supclient } from "@/helpers/supabase-client";
 import { errorTranslate } from "@/helpers/utils";
 import { notEmpty, validEmail } from "@/helpers/validators";
 import { AbsoluteCenter, Box, Button, Card, CardBody, CardHeader, Center, FormControl, FormErrorMessage, FormLabel, Heading, Input, InputGroup, InputLeftElement, Stack, Text, useDisclosure, useToast } from "@chakra-ui/react";
