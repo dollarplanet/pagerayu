@@ -23,6 +23,45 @@ export async function isFirstInvitation(url: string, creator: string) {
   return (count ?? 0) == 0;
 }
 
+export async function wasCreatedBy(id: number, creator: string) {
+  const {data, error} = await supserver
+    .from("inv")
+    .select("creator")
+    .eq("id", id)
+    .limit(1)
+    .single();
+
+  if(error) throw new Error(error.message);
+
+  return data.creator == creator;
+}
+
+export async function notYetExpired(id: number) {
+  const {data, error} = await supserver
+    .from("inv")
+    .select("expired_at")
+    .eq("id", id)
+    .limit(1)
+    .single();
+
+  if(error) throw new Error(error.message);
+
+  return Date.parse(data.expired_at) > Date.now();
+}
+
+export async function throwInvitation(id: number) {
+  const {error} = await supserver
+    .from("inv")
+    .update({
+      on_trash: true,
+      trashed_at: new Date(),
+      updated_at: new Date(),
+    })
+    .eq("id", id);
+
+  if(error) throw new Error(error.message);
+}
+
 type CreateInvitationProps = {
   url: string,
   man: string,
