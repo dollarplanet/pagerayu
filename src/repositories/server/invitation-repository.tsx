@@ -1,5 +1,6 @@
-import sql from "@/helpers/db";
+import {connectionString} from "@/helpers/db";
 import {supserver} from "@/helpers/supabase-server";
+import postgres from "postgres";
 
 export async function invitationExist(url: string) {
   const {count, error} = await supserver
@@ -46,12 +47,9 @@ export async function getInvitationById(id: number, creator: string) {
       woman
     `)
     .eq("id", id)
-    .eq("creator", creator)
-    .limit(1)
-    .single();
+    .eq("creator", creator);
 
   if(error) throw new Error(error.message);
-  if(!data.status) throw new Error("Invalid status");
 
   return data;
 }
@@ -73,7 +71,7 @@ export async function throwInvitation(id: number) {
   const {error} = await supserver
     .from("invitation")
     .update({
-      on_trash: true,
+      status: 30,
       trashed_at: new Date(),
       updated_at: new Date(),
     })
@@ -91,6 +89,8 @@ type CreateInvitationProps = {
 };
 
 export async function createInvitation(props: CreateInvitationProps) {
+  const sql = postgres(connectionString);
+
   try {
     const expiredDate = new Date();
     expiredDate.setDate(expiredDate.getDate() + 2);
@@ -175,6 +175,8 @@ export async function createInvitation(props: CreateInvitationProps) {
     });
   } catch(e: any) {
     throw new Error(e.toString());
+  } finally {
+    await sql.end();
   }
 }
 
