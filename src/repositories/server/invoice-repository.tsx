@@ -1,5 +1,6 @@
-import sql from "@/helpers/db";
+import {connectionString} from "@/helpers/db";
 import {supserver} from "@/helpers/supabase-server";
+import postgres from "postgres";
 
 type TransactionData = {
   creator: string,
@@ -19,6 +20,8 @@ export async function saveInvoice(data: TransactionData) {
 }
 
 export async function deleteInvoice(creator: string, reason?: string) {
+  const sql = postgres(connectionString);
+
   try {
     await sql.begin(async () => {
       const [data] = await sql`
@@ -47,10 +50,14 @@ export async function deleteInvoice(creator: string, reason?: string) {
     });
   } catch(e: any) {
     throw new Error(e.toString());
+  } finally {
+    await sql.end();
   }
 }
 
 export async function deleteInvoiceById(invoiceId: string, reason?: string) {
+  const sql = postgres(connectionString);
+
   try {
     await sql.begin(async () => {
       const [data] = await sql`
@@ -79,6 +86,8 @@ export async function deleteInvoiceById(invoiceId: string, reason?: string) {
     });
   } catch(e: any) {
     throw new Error(e.toString());
+  } finally {
+    await sql.end();
   }
 }
 
@@ -115,6 +124,8 @@ type PaidProps = {
 };
 
 export async function paidInvitationAtOnce(props: PaidProps) {
+  const sql = postgres(connectionString);
+
   try {
     await sql.begin(async () => {
       for(const item of props.items) {
@@ -154,5 +165,7 @@ export async function paidInvitationAtOnce(props: PaidProps) {
     });
   } catch(e: any) {
     throw new Error(e.toString());
+  } finally {
+    await sql.end();
   }
 }

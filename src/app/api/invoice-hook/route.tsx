@@ -10,7 +10,6 @@ export async function POST(req: NextRequest) {
 
     const invoice = await req.json();
 
-    console.log(invoice);
     if(invoice.status === "EXPIRED") {
       deleteInvoiceById(invoice.id);
     } else if(invoice.status === "PAID") {
