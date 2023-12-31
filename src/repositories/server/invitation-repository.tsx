@@ -3,7 +3,7 @@ import {supserver} from "@/helpers/supabase-server";
 
 export async function invitationExist(url: string) {
   const {count, error} = await supserver
-    .from("inv")
+    .from("invitation")
     .select("*", {count: "exact", head: true})
     .eq("url", url);
 
@@ -14,7 +14,7 @@ export async function invitationExist(url: string) {
 
 export async function isFirstInvitation(url: string, creator: string) {
   const {count, error} = await supserver
-    .from("inv")
+    .from("invitation")
     .select("*", {count: "exact", head: true})
     .eq("creator", creator);
 
@@ -25,7 +25,7 @@ export async function isFirstInvitation(url: string, creator: string) {
 
 export async function wasCreatedBy(id: number, creator: string) {
   const {data, error} = await supserver
-    .from("inv")
+    .from("invitation")
     .select("creator")
     .eq("id", id)
     .limit(1)
@@ -36,9 +36,29 @@ export async function wasCreatedBy(id: number, creator: string) {
   return data.creator == creator;
 }
 
+export async function getInvitationById(id: number, creator: string) {
+  const {data, error} = await supserver
+    .from("invitation")
+    .select(`
+      status,
+      url,
+      man,
+      woman
+    `)
+    .eq("id", id)
+    .eq("creator", creator)
+    .limit(1)
+    .single();
+
+  if(error) throw new Error(error.message);
+  if(!data.status) throw new Error("Invalid status");
+
+  return data;
+}
+
 export async function notYetExpired(id: number) {
   const {data, error} = await supserver
-    .from("inv")
+    .from("invitation")
     .select("expired_at")
     .eq("id", id)
     .limit(1)
@@ -51,7 +71,7 @@ export async function notYetExpired(id: number) {
 
 export async function throwInvitation(id: number) {
   const {error} = await supserver
-    .from("inv")
+    .from("invitation")
     .update({
       on_trash: true,
       trashed_at: new Date(),
@@ -77,7 +97,7 @@ export async function createInvitation(props: CreateInvitationProps) {
 
     await sql.begin(async sql => {
       const [inv] = await sql`
-        insert into inv
+        insert into invitation
         ${sql([
         {
           url: props.url,
@@ -91,7 +111,7 @@ export async function createInvitation(props: CreateInvitationProps) {
       `;
 
       await sql`
-        insert into inv_detail
+        insert into invitation_detail
         ${sql([
         {
           inv_id: inv.id,
@@ -123,7 +143,7 @@ export async function createInvitation(props: CreateInvitationProps) {
       `;
 
       await sql`
-        insert into inv_gift
+        insert into invitation_gift
         ${sql([
         {
           inv_id: inv.id,
@@ -134,7 +154,7 @@ export async function createInvitation(props: CreateInvitationProps) {
       `;
 
       await sql`
-        insert into inv_story
+        insert into invitation_story
         ${sql([
         {
           inv_id: inv.id,
@@ -153,7 +173,9 @@ export async function createInvitation(props: CreateInvitationProps) {
         }])}
       `;
     });
-  } catch {
-    throw new Error();
-  } 
+  } catch(e: any) {
+    throw new Error(e.toString());
+  }
 }
+
+
