@@ -1,6 +1,6 @@
 import {connectionString} from "@/helpers/db";
 import {supserver} from "@/helpers/supabase-server";
-import postgres from "postgres";
+import {Pool} from "pg";
 
 type TransactionData = {
   creator: string,
@@ -20,74 +20,106 @@ export async function saveInvoice(data: TransactionData) {
 }
 
 export async function deleteInvoice(creator: string, reason?: string) {
-  const sql = postgres(connectionString);
+  const pool = new Pool({connectionString: connectionString});
+  const client = await pool.connect();
+
 
   try {
-    await sql.begin(async () => {
-      const [data] = await sql`
-        delete from invoice_pending
-        where creator = ${creator}
-        returning *
-      `;
+    await client.query("begin");
 
-      if(!data) return;
+    const res = await client.query(`
+      delete from invoice_pending 
+      where creator = $1
+      returning *
+    `, [creator]);
 
-      await sql`
-        insert into invoice_fail
-        ${sql([
-        {
-          items: data.items,
-          price: data.price,
-          expired_at: data.expired_at,
-          reason: reason ?? "Pembuatan invoice baru",
-          creator: data.creator,
-          external_id: data.external_id,
-          url: data.url,
-          invoice_id: data.invoice_id,
-          customer: data.customer,
-        }])}
-      `;
-    });
-  } catch(e: any) {
-    throw new Error(e.toString());
+    if(res.rows.length === 0) {
+      client.release();
+      return;
+    }
+
+    await client.query(`
+      insert into invoice_fail (
+        items, 
+        price,
+        expired_at,
+        reason,
+        creator,
+        external_id,
+        url,
+        invoice_id,
+        customer
+      ) values ($1, $2, $3, $4, $5, $6, $7, $8, $9)
+    `, [
+      res.rows[0].items,
+      res.rows[0].price,
+      res.rows[0].expired_at,
+      reason ?? "Pembuatan invoice baru",
+      res.rows[0].creator,
+      res.rows[0].external_id,
+      res.rows[0].url,
+      res.rows[0].invoice_id,
+      res.rows[0].customer,
+    ]);
+
+    await client.query("commit");
+  } catch(e) {
+    await client.query("rollback");
+    throw e;
   } finally {
-    await sql.end();
+    client.release();
   }
 }
 
 export async function deleteInvoiceById(invoiceId: string, reason?: string) {
-  const sql = postgres(connectionString);
+  const pool = new Pool({connectionString: connectionString});
+  const client = await pool.connect();
+
 
   try {
-    await sql.begin(async () => {
-      const [data] = await sql`
-        delete from invoice_pending
-        where invoice_id = ${invoiceId}
-        returning *
-      `;
+    await client.query("begin");
 
-      if(!data) return;
+    const res = await client.query(`
+      delete from invoice_pending 
+      where invoice_id = $1
+      returning *
+    `, [invoiceId]);
 
-      await sql`
-        insert into invoice_fail
-        ${sql([
-        {
-          items: data.items,
-          price: data.price,
-          expired_at: data.expired_at,
-          reason: reason ?? "Kadaluarsa",
-          creator: data.creator,
-          external_id: data.external_id,
-          url: data.url,
-          invoice_id: data.invoice_id,
-          customer: data.customer,
-        }])}
-      `;
-    });
-  } catch(e: any) {
-    throw new Error(e.toString());
+    if(res.rows.length === 0) {
+      client.release();
+      return;
+    }
+
+    await client.query(`
+      insert into invoice_fail (
+        items, 
+        price,
+        expired_at,
+        reason,
+        creator,
+        external_id,
+        url,
+        invoice_id,
+        customer
+      ) values ($1, $2, $3, $4, $5, $6, $7, $8, $9)
+    `, [
+      res.rows[0].items,
+      res.rows[0].price,
+      res.rows[0].expired_at,
+      reason ?? "Kadaluarsa",
+      res.rows[0].creator,
+      res.rows[0].external_id,
+      res.rows[0].url,
+      res.rows[0].invoice_id,
+      res.rows[0].customer,
+    ]);
+
+    await client.query("commit");
+  } catch(e) {
+    await client.query("rollback");
+    throw e;
   } finally {
-    await sql.end();
+    client.release();
   }
 }
 
@@ -123,48 +155,67 @@ type PaidProps = {
 };
 
 export async function paidInvitationAtOnce(props: PaidProps) {
-  const sql = postgres(connectionString);
+  const pool = new Pool({connectionString: connectionString});
+  const client = await pool.connect();
+
 
   try {
-    await sql.begin(async () => {
-      for(const item of props.items) {
-        await sql`
-          update invitation
-          set status = 20
-          where url = ${item.referenceId}
-        `;
-      }
+    await client.query("begin");
 
-      const [data] = await sql`
-        delete from invoice_pending
-        where invoice_id = ${props.invoiceId}
-        returning *
-      `;
+    for(const item of props.items) {
+      await client.query(`
+        update invitation
+        set status = 20
+        where url = $1
+      `, [item.referenceId]);
+    }
 
-      if(!data) return;
+    const res = await client.query(`
+      delete from invoice_pending 
+      where invoice_id = $1
+      returning *
+    `, [props.invoiceId]);
 
-      await sql`
-        insert into invoice_success
-        ${sql([
-        {
-          items: data.items,
-          price: data.price,
-          expired_at: data.expired_at,
-          paid_at: props.paidAt,
-          method: props.method,
-          creator: data.creator,
-          external_id: data.external_id,
-          url: data.url,
-          invoice_id: data.invoice_id,
-          customer: data.customer,
-          paid_amount: props.amount,
-          channel: props.channel,
-        }])}
-      `;
-    });
-  } catch(e: any) {
-    throw new Error(e.toString());
+    if(res.rows.length === 0) {
+      client.release();
+      return;
+    }
+
+    await client.query(`
+      insert into invoice_success (
+        items, 
+        price,
+        expired_at,
+        paid_at,
+        method,
+        creator,
+        external_id,
+        url,
+        invoice_id,
+        customer,
+        paid_amount,
+        channel
+      ) values ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12)
+    `, [
+      res.rows[0].items,
+      res.rows[0].price,
+      res.rows[0].expired_at,
+      props.paidAt,
+      props.method,
+      res.rows[0].creator,
+      res.rows[0].external_id,
+      res.rows[0].url,
+      res.rows[0].invoice_id,
+      res.rows[0].customer,
+      props.amount,
+      props.channel,
+    ]);
+
+    await client.query("commit");
+  } catch(e) {
+    await client.query("rollback");
+    throw e;
   } finally {
-    await sql.end();
+    client.release();
   }
 }

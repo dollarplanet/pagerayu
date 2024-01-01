@@ -37,3 +37,7 @@ export const accessLibrary = new Map([
   ["/denied", ["owner", "seller", "admin", "authenticated"]],
 ]
 );
+
+export function randomInteger(min: number, max: number) {
+  return Math.floor(Math.random() * (max - min + 1)) + min;
+}
