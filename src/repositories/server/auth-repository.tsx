@@ -17,9 +17,13 @@ export async function changeRole(
 }
 
 export async function getAccessGroup(accessName: string): Promise<Array<string | null>> {
-  const {data, error} = await supserver.from("access_group").select("groups")
-    .eq("access", accessName).single();
-  return error ? [] : data.groups;
+  const {data, error} = await supserver
+    .from("access_group")
+    .select("groups")
+    .eq("access", accessName);
+
+  if(error) throw new Error();
+  return (data.length === 0) ? [] : data[0].groups;
 }
 
 export async function extractUser(req: NextRequest) {
