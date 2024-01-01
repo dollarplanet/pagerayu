@@ -49,7 +49,7 @@ export async function PUT(req: NextRequest) {
       {headers: {"Content-Type": "application/json"}},
     );
   } catch(err) {
-    return errorDecode(err);
+    return await errorDecode(err);
   }
 }
 
@@ -77,6 +77,6 @@ export async function DELETE(req: NextRequest) {
       {headers: {"Content-Type": "application/json"}},
     );
   } catch(err) {
-    return errorDecode(err);
+    return await errorDecode(err);
   }
 }

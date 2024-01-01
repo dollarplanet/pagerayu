@@ -1,4 +1,6 @@
-export function errorDecode(err: any) {
+import {supserver} from "@/helpers/supabase-server";
+
+export async function errorDecode(err: any) {
   if(err instanceof ErrorBase) {
     return new Response(
       err.message,
@@ -17,6 +19,12 @@ export function errorDecode(err: any) {
         },
       );
     } else {
+      await supserver
+        .from("log")
+        .insert({
+          message: err.message
+        });
+
       return new Response(
         "Error tidak diketahui. Hubungi admin atau lakukan pengaduan.",
         {
