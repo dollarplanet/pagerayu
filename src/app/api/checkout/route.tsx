@@ -43,12 +43,11 @@ export async function POST(req: NextRequest) {
     let totalPrice = 0;
     for(const invitation of data.invitations) {
       const invData = await getInvitationById(invitation, caller.id);
-      if(invData.length == 0) throw new NotAcceptableError("Beberapa undangan tidak ditemukan");
-      if(invData[0].status >= 40) throw new NotAcceptableError("Beberapa undangan sudah kadaluarsa");
-      if(invData[0].status >= 30) throw new NotAcceptableError("Beberapa undangan ada di tempat sampah");
-      if(invData[0].status >= 20) throw new NotAcceptableError("Beberapa undangan sudah dibayar");
+      if(invData.status >= 40) throw new NotAcceptableError("Beberapa undangan sudah kadaluarsa");
+      if(invData.status >= 30) throw new NotAcceptableError("Beberapa undangan ada di tempat sampah");
+      if(invData.status >= 20) throw new NotAcceptableError("Beberapa undangan sudah dibayar");
       totalPrice += price;
-      invDatas.push(invData[0]);
+      invDatas.push(invData);
     }
 
     // expire other invoice

@@ -14,14 +14,16 @@ export async function POST(req: NextRequest) {
       deleteInvoiceById(invoice.id);
     } else if(invoice.status === "PAID") {
       const invDB = await getInvoiceById(invoice.id);
-      await paidInvitationAtOnce({
-        items: invDB.items,
-        invoiceId: invoice.id,
-        method: invoice.payment_method,
-        channel: invoice.payment_channel,
-        paidAt: new Date(Date.parse(invoice.paid_at)),
-        amount: invoice.amount,
-      });
+      if(invDB.length > 0) {
+        await paidInvitationAtOnce({
+          items: invDB[0].items,
+          invoiceId: invoice.id,
+          method: invoice.payment_method,
+          channel: invoice.payment_channel,
+          paidAt: new Date(Date.parse(invoice.paid_at)),
+          amount: invoice.amount,
+        });
+      }
     }
 
     return new Response(

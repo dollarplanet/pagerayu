@@ -106,8 +106,7 @@ export async function getInvoiceById(invoiceId: string) {
   const {data, error} = await supserver
     .from("invoice_pending")
     .select("items")
-    .eq("invoice_id", invoiceId)
-    .single();
+    .eq("invoice_id", invoiceId);
 
   if(error) throw new Error(error.message);
 

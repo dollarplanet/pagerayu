@@ -1,5 +1,6 @@
 import {connectionString} from "@/helpers/db";
 import {supserver} from "@/helpers/supabase-server";
+import {NotAcceptableError} from "@/models/error-model";
 import postgres from "postgres";
 
 export async function invitationExist(url: string) {
@@ -21,20 +22,18 @@ export async function isFirstInvitation(url: string, creator: string) {
 
   if(error) throw new Error(error.message);
 
-  return (count ?? 0) == 0;
+  return (count ?? 0) === 0;
 }
 
 export async function wasCreatedBy(id: number, creator: string) {
   const {data, error} = await supserver
     .from("invitation")
     .select("creator")
-    .eq("id", id)
-    .limit(1)
-    .single();
+    .eq("id", id);
 
   if(error) throw new Error(error.message);
-
-  return data.creator == creator;
+  if(data.length === 0) return false;
+  return data[0].creator === creator;
 }
 
 export async function getInvitationById(id: number, creator: string) {
@@ -50,21 +49,20 @@ export async function getInvitationById(id: number, creator: string) {
     .eq("creator", creator);
 
   if(error) throw new Error(error.message);
+  if(data.length === 0) throw new NotAcceptableError("Beberapa undangan tidak ditemukan");
 
-  return data;
+  return data[0];
 }
 
 export async function notYetExpired(id: number) {
   const {data, error} = await supserver
     .from("invitation")
     .select("expired_at")
-    .eq("id", id)
-    .limit(1)
-    .single();
+    .eq("id", id);
 
   if(error) throw new Error(error.message);
-
-  return Date.parse(data.expired_at) > Date.now();
+  if(data.length === 0) return false;
+  return Date.parse(data[0].expired_at) > Date.now();
 }
 
 export async function throwInvitation(id: number) {
