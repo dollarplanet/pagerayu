@@ -264,7 +264,6 @@ export async function paidInvitationAtOnce(props: PaidProps) {
     await client.query("commit");
   } catch(e: any) {
     await client.query("rollback");
-    console.log(e.toString());
     throw e;
   } finally {
     client.release();

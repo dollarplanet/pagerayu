@@ -167,8 +167,8 @@ export async function createInvitation(props: CreateInvitationProps) {
       "Resepsi Pernikahan",
       "Kisah Cinta",
       "Atas kehadiran dan doa restunya, kami ucapkan terimakasih.",
-      Date.now(),
-      Date.now(),
+      new Date(Date.now()),
+      new Date(Date.now()),
     ]);
 
     await client.query(`
