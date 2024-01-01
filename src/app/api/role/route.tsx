@@ -12,6 +12,7 @@ import {
 } from "@/repositories/server/auth-repository";
 import {NextRequest} from "next/server";
 import {verify} from "jsonwebtoken";
+import {createVoucher} from "@/repositories/server/voucher_repository";
 
 async function verifyRequest(req: NextRequest) {
   const data = await req.json();
@@ -56,6 +57,7 @@ export async function PUT(req: NextRequest) {
 
     // Perform
     await changeRole(candidate, caller, group);
+    await createVoucher(candidate);
 
     return new Response(
       JSON.stringify({
