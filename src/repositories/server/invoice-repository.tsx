@@ -34,7 +34,6 @@ export async function deleteInvoice(creator: string, reason?: string) {
     `, [creator]);
 
     if(res.rows.length === 0) {
-      client.release();
       return;
     }
 
@@ -86,7 +85,6 @@ export async function deleteInvoiceById(invoiceId: string, reason?: string) {
     `, [invoiceId]);
 
     if(res.rows.length === 0) {
-      client.release();
       return;
     }
 
@@ -179,7 +177,6 @@ export async function paidInvitationAtOnce(props: PaidProps) {
     `, [props.invoiceId]);
 
     if(res.rows.length === 0) {
-      client.release();
       return;
     }
 
