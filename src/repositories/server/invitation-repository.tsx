@@ -1,7 +1,7 @@
 import {connectionString} from "@/helpers/db";
 import {supserver} from "@/helpers/supabase-server";
 import {NotAcceptableError} from "@/models/error-model";
-import postgres from "postgres";
+import {Pool} from "pg";
 
 export async function invitationExist(url: string) {
   const {count, error} = await supserver
@@ -87,94 +87,126 @@ type CreateInvitationProps = {
 };
 
 export async function createInvitation(props: CreateInvitationProps) {
-  const sql = postgres(connectionString);
+  const pool = new Pool({connectionString: connectionString});
+  const client = await pool.connect();
+  const expiredDate = new Date();
+  expiredDate.setDate(expiredDate.getDate() + 2);
 
   try {
-    const expiredDate = new Date();
-    expiredDate.setDate(expiredDate.getDate() + 2);
+    await client.query("begin");
 
-    await sql.begin(async sql => {
-      const [inv] = await sql`
-        insert into invitation
-        ${sql([
-        {
-          url: props.url,
-          man: props.man,
-          woman: props.woman,
-          creator: props.creator,
-          theme_id: props.theme,
-          expired_at: expiredDate,
-        }])}
-        returning id
-      `;
+    const res = await client.query(`
+      insert into invitation(
+        url,
+        man,
+        woman,
+        creator,
+        theme_id,
+        expired_at
+      ) values ($1, $2, $3, $4, $5, $6)
+      returning id
+    `, [
+      props.url,
+      props.man,
+      props.woman,
+      props.creator,
+      props.theme,
+      expiredDate,
+    ]);
 
-      await sql`
-        insert into invitation_detail
-        ${sql([
-        {
-          inv_id: inv.id,
-          contract_address: "Jalan pelaminan raya",
-          reception_address: "Hotel permata indah",
-          music: "https://www.youtube.com/watch?v=3JXCj6RK2B4",
-          man_nickname: "Pria",
-          man_mother: "Ibu Pria",
-          man_father: "Ayah Pria",
-          woman_nickname: "Wanita",
-          woman_mother: "Ibu Wanita",
-          woman_father: "Ayah Wanita",
-          ladies_first: true,
-          gift_sentence: "Doa restu anda merupakan karunia yang sangat berarti bagi kami dan jika memberi adalah ungkapan tanda terimakasih anda, anda dapat memberi kado secara cashless.",
-          opening_sentence: "Assalamualaikum Wr.Wb Dengan Memohon Rahmat Dan Ridho Allah SWT Yang Telah Menciptakan Makhluk-Nya Secara Berpasang-Pasangan, Kami Bermaksud Menyelenggarakan Pernikahan Kami.",
-          greeting_warning: "Kartu ucapan ini dapat dilihat oleh semua orang. Harap menjaga privasi dan tidak menulis informasi sensitif.",
-          quote: "Dan di antara tanda-tanda (kebesaran)-Nya ialah Dia menciptakan pasangan-pasangan untukmu dari jenismu sendiri, agar kamu cenderung dan merasa tenteram kepadanya, dan Dia menjadikan di antaramu rasa kasih dan sayang.  - QS. Ar Rum : 21 -",
-          contract_title: "Akad Nikah",
-          envelope_title: "Undangan Pernikahan",
-          upper_title: "We invite you to celebrate our wedding",
-          gift_title: "Wedding Gift",
-          greeting_title: "Kartu Ucapan",
-          reception_title: "Resepsi Pernikahan",
-          story_title: "Kisah Cinta",
-          closing_sentence: "Atas kehadiran dan doa restunya, kami ucapkan terimakasih.",
-          contract_at: Date.now(),
-          reception_at: Date.now(),
-        }])}
-      `;
+    await client.query(`
+      insert into invitation_detail (
+        inv_id,
+        contract_address,
+        reception_address,
+        music,
+        man_nickname,
+        man_mother,
+        man_father,
+        woman_nickname,
+        woman_mother,
+        woman_father,
+        ladies_first,
+        gift_sentence,
+        opening_sentence,
+        greeting_warning,
+        quote,
+        contract_title,
+        envelope_title,
+        upper_title,
+        gift_title,
+        greeting_title,
+        reception_title,
+        story_title,
+        closing_sentence,
+        contract_at,
+        reception_at
+      ) values ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13, $14, $15, 
+        $16, $17, $18, $19, $20, $21, $22, $23, $24, $25)
+    `, [
+      res.rows[0].id,
+      "Jalan pelaminan raya",
+      "Hotel permata indah",
+      "https://www.youtube.com/watch?v=3JXCj6RK2B4",
+      "Pria",
+      "Ibu Pria",
+      "Ayah Pria",
+      "Wanita",
+      "Ibu Wanita",
+      "Ayah Wanita",
+      true,
+      "Doa restu anda merupakan karunia yang sangat berarti bagi kami dan jika memberi adalah ungkapan tanda terimakasih anda, anda dapat memberi kado secara cashless.",
+      "Assalamualaikum Wr.Wb Dengan Memohon Rahmat Dan Ridho Allah SWT Yang Telah Menciptakan Makhluk-Nya Secara Berpasang-Pasangan, Kami Bermaksud Menyelenggarakan Pernikahan Kami.",
+      "Kartu ucapan ini dapat dilihat oleh semua orang. Harap menjaga privasi dan tidak menulis informasi sensitif.",
+      "Dan di antara tanda-tanda (kebesaran)-Nya ialah Dia menciptakan pasangan-pasangan untukmu dari jenismu sendiri, agar kamu cenderung dan merasa tenteram kepadanya, dan Dia menjadikan di antaramu rasa kasih dan sayang.  - QS. Ar Rum :21 -",
+      "Akad Nikah",
+      "Undangan Pernikahan",
+      "We invite you to celebrate our wedding",
+      "Wedding Gift",
+      "Kartu Ucapan",
+      "Resepsi Pernikahan",
+      "Kisah Cinta",
+      "Atas kehadiran dan doa restunya, kami ucapkan terimakasih.",
+      Date.now(),
+      Date.now(),
+    ]);
 
-      await sql`
-        insert into invitation_gift
-        ${sql([
-        {
-          inv_id: inv.id,
-          payment_id: 1,
-          account_name: "Pemilik Rekening",
-          account_number: "Nomor Rekening"
-        }])}
-      `;
+    await client.query(`
+      insert into invitation_gift (
+        inv_id,
+        payment_id,
+        account_name,
+        account_number
+      ) values ($1, $2, $3, $4)
+    `, [
+      res.rows[0].id,
+      1,
+      "Pemilik Rekening",
+      "Nomor Rekening",
+    ]);
 
-      await sql`
-        insert into invitation_story
-        ${sql([
-        {
-          inv_id: inv.id,
-          title: "Sekolah",
-          description: "Bertemu dikala pagi, melepas rindu sebelum pergi. Bertemu di kantin selepas sekolah.",
-        },
-        {
-          inv_id: inv.id,
-          title: "Kuliah",
-          description: "Diri menjadi dewasa, sibuk semakin berkuasa. Kegiatan kampus yang padat memaksa untuk jarang bertemu.",
-        },
-        {
-          inv_id: inv.id,
-          title: "Pelaminan",
-          description: "Seiring waktu keyakinan semakin padat. Bertahun menjalani, ditetapkan sudah penjaga hati. Kami bersumpah untuk saling mendampingi.",
-        }])}
-      `;
-    });
-  } catch(e: any) {
-    throw new Error(e.toString());
+    await client.query(`
+      insert into invitation_story (
+        inv_id,
+        title,
+        description
+      ) values ($1, $2, $3), ($1, $4, $5), ($1, $6, $7)
+    `, [
+      res.rows[0].id,
+      "Sekolah",
+      "Bertemu dikala pagi, melepas rindu sebelum pergi. Bertemu di kantin selepas sekolah.",
+      "Kuliah",
+      "Diri menjadi dewasa, sibuk semakin berkuasa. Kegiatan kampus yang padat memaksa untuk jarang bertemu.",
+      "Pelaminan",
+      "Seiring waktu keyakinan semakin padat. Bertahun menjalani, ditetapkan sudah penjaga hati. Kami bersumpah untuk saling mendampingi.",
+    ]);
+
+    await client.query("commit");
+  } catch(e) {
+    await client.query("rollback");
+    throw e;
   } finally {
-    await sql.end();
+    client.release();
   }
 }
 
@@ -186,7 +218,7 @@ export async function invitationCanUseVoucher(id: number, creator: string) {
 
   if(error) throw new Error(error.message);
   if(data.length === 0) return false;
-  
+
   return (data[0].creator === creator) && (data[0].status < 20);
 }
 
