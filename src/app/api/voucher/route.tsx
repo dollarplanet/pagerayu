@@ -1,7 +1,7 @@
 import {BadRequestError, NotAcceptableError, PermissionDeniedError, errorDecode} from "@/models/error-model";
 import {extractUser, getAccessGroup} from "@/repositories/server/auth-repository";
 import {invitationCanUseVoucher} from "@/repositories/server/invitation-repository";
-import {claimVoucher, voucherOwnedBy} from "@/repositories/server/voucher_repository";
+import {claimVoucher, voucherOwnedBy} from "@/repositories/server/voucher-repository";
 import {NextRequest} from "next/server";
 
 export async function POST(req: NextRequest) {

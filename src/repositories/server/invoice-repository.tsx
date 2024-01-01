@@ -16,7 +16,7 @@ type TransactionData = {
 export async function saveInvoice(data: TransactionData) {
   return await supserver
     .from("invoice_pending")
-    .insert(data);
+    .insert(data as any);
 }
 
 export async function deleteInvoice(creator: string, reason?: string) {

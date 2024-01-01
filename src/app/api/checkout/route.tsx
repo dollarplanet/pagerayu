@@ -55,7 +55,7 @@ export async function POST(req: NextRequest) {
     for(const pending of pendings) {
       try {
         await invoiceClient.expireInvoice({
-          invoiceId: pending.invoice_id,
+          invoiceId: pending.invoice_id ?? "",
         });
       } catch {
         continue;

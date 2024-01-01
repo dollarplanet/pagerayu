@@ -62,7 +62,7 @@ export async function notYetExpired(id: number) {
 
   if(error) throw new Error(error.message);
   if(data.length === 0) return false;
-  return Date.parse(data[0].expired_at) > Date.now();
+  return Date.parse(data[0].expired_at ?? "") > Date.now();
 }
 
 export async function throwInvitation(id: number) {
@@ -70,8 +70,8 @@ export async function throwInvitation(id: number) {
     .from("invitation")
     .update({
       status: 30,
-      trashed_at: new Date(),
-      updated_at: new Date(),
+      trashed_at: (new Date()).toISOString(),
+      updated_at: (new Date()).toISOString(),
     })
     .eq("id", id);
 
