@@ -12,7 +12,7 @@ import {
 } from "@/repositories/server/auth-repository";
 import {NextRequest} from "next/server";
 import {verify} from "jsonwebtoken";
-import {createVoucher} from "@/repositories/server/voucher_repository";
+import {createVoucher} from "@/repositories/server/voucher-repository";
 
 async function verifyRequest(req: NextRequest) {
   const data = await req.json();
