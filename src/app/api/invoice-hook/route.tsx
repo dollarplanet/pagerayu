@@ -33,7 +33,7 @@ export async function POST(req: NextRequest) {
       {headers: {"Content-Type": "application/json"}},
     );
   } catch(err) {
-    return errorDecode(err);
+    return await errorDecode(err);
   }
 }
 

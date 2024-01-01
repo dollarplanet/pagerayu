@@ -50,7 +50,7 @@ export async function deleteInvoice(creator: string, reason?: string) {
         customer
       ) values ($1, $2, $3, $4, $5, $6, $7, $8, $9)
     `, [
-      res.rows[0].items,
+      JSON.stringify(res.rows[0].items),
       res.rows[0].price,
       res.rows[0].expired_at,
       reason ?? "Pembuatan invoice baru",
@@ -101,7 +101,7 @@ export async function deleteInvoiceById(invoiceId: string, reason?: string) {
         customer
       ) values ($1, $2, $3, $4, $5, $6, $7, $8, $9)
     `, [
-      res.rows[0].items,
+      JSON.stringify(res.rows[0].items),
       res.rows[0].price,
       res.rows[0].expired_at,
       reason ?? "Kadaluarsa",
