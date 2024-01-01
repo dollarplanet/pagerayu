@@ -178,4 +178,16 @@ export async function createInvitation(props: CreateInvitationProps) {
   }
 }
 
+export async function invitationCanUseVoucher(id: number, creator: string) {
+  const {data, error} = await supserver
+    .from("invitation")
+    .select("creator, status")
+    .eq("id", id);
+
+  if(error) throw new Error(error.message);
+  if(data.length === 0) return false;
+  
+  return (data[0].creator === creator) && (data[0].status < 20);
+}
+
 
