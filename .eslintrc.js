@@ -43,10 +43,6 @@ module.exports = {
   rules: {
     "indent": ["off"],
     "linebreak-style": ["off"],
-    "quotes": [
-      "error",
-      "double",
-    ],
     "semi": [
       "error",
       "always",

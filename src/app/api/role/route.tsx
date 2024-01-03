@@ -49,12 +49,11 @@ async function verifyRequest(req: NextRequest) {
     caller: callerUser.id,
     group: data.group,
   };
-}
+} 
 
 export async function PUT(req: NextRequest) {
   try {
     const {candidate, caller, group} = await verifyRequest(req);
-
     // Perform
     await changeRole(candidate, caller, group);
     await createVoucher(candidate);

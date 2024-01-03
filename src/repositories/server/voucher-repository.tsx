@@ -1,31 +1,30 @@
-import {connectionString} from "@/helpers/db";
-import {supserver} from "@/helpers/supabase-server";
+import {connectionString, prisma} from "@/helpers/db";
 import {randomInteger} from "@/helpers/utils";
-import {NotAcceptableError} from "@/models/error-model";
 import {Pool} from "pg";
 
-export async function createVoucher(seller: string, event?: number) {
+export async function createVoucher(seller: string) {
   try {
-    await supserver
-      .from("voucher_active")
-      .insert({
+    await prisma.voucher_active.create({
+      data: {
         seller: seller,
-        event_id: event,
-      });
-  } catch {
+      }
+    });
+  } catch(err) {
     return;
   }
 }
 
 export async function voucherOwnedBy(seller: string, id: number) {
-  const {data, error} = await supserver
-    .from("voucher_active")
-    .select("seller")
-    .eq("id", id);
+  const res = await prisma.voucher_active.findFirstOrThrow({
+    select: {
+      seller: true,
+    },
+    where: {
+      id: id,
+    },
+  });
 
-  if(error) throw new Error(error.message);
-  if(data.length === 0) throw new NotAcceptableError("Voucher tidak ditemukan");
-  return data[0].seller === seller;
+  return res.seller === seller;
 }
 
 export async function claimVoucher(id: number, invitation: number) {
