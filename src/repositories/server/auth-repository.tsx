@@ -2,7 +2,7 @@ import {supserver} from "@/helpers/supabase-server";
 import {CredentialError} from "@/models/error-model";
 import {verify} from "jsonwebtoken";
 import {NextRequest} from "next/server";
-import {prisma} from "@/helpers/db";
+import {prismaServer} from "@/helpers/db";
 
 export async function changeRole(
   candidate: string,
@@ -18,7 +18,7 @@ export async function changeRole(
 }
 
 export async function getAccessGroup(accessName: string) {
-  const res = await prisma.access_group.findFirstOrThrow({
+  const res = await prismaServer.access_group.findFirstOrThrow({
     where: {
       access: accessName,
     },

@@ -59,5 +59,6 @@ module.exports = {
     }],
     "valid-jsdoc": ["off"],
     "guard-for-in": ["off"],
+    "@typescript-eslint/ban-types": ["off"]
   },
 };
