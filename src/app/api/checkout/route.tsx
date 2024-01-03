@@ -61,7 +61,12 @@ export async function POST(req: NextRequest) {
         continue;
       }
     }
-    await deleteInvoice(caller.id);
+
+    try {
+      await deleteInvoice(caller.id);
+    } catch(err: any) {
+      if (err.code != "P2025") throw err;
+    }
 
     // create invoice
     const items: InvoiceItem[] = invDatas.map((inv) => ({
@@ -90,18 +95,18 @@ export async function POST(req: NextRequest) {
       }
     });
 
-    const {error: saveError} = await saveInvoice({
-      creator: caller.id,
-      customer: caller.user_metadata.name,
-      items: items,
-      price: totalPrice,
-      expired_at: transaction.expiryDate,
-      external_id: transaction.externalId,
-      url: transaction.invoiceUrl,
-      invoice_id: transaction.id,
-    });
-
-    if(saveError) {
+    try {
+      await saveInvoice({
+        creator: caller.id,
+        customer: caller.user_metadata.name,
+        items: items,
+        price: BigInt(totalPrice),
+        expired_at: transaction.expiryDate,
+        external_id: transaction.externalId,
+        url: transaction.invoiceUrl,
+        invoice_id: transaction.id ?? null,
+      });
+    } catch {
       invoiceClient.expireInvoice({
         invoiceId: transaction.id ?? "",
       });

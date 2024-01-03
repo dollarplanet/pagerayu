@@ -1,4 +1,4 @@
-import {supserver} from "@/helpers/supabase-server";
+import {prismaServer} from "@/helpers/db";
 
 export async function errorDecode(err: any) {
   if(err instanceof ErrorBase) {
@@ -19,11 +19,11 @@ export async function errorDecode(err: any) {
         },
       );
     } else {
-      await supserver
-        .from("log")
-        .insert({
-          message: err.message
-        });
+      await prismaServer.log.create({
+        data: {
+          message: err.message,
+        },
+      });
 
       return new Response(
         "Error tidak diketahui. Hubungi admin atau lakukan pengaduan.",

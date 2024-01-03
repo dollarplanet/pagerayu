@@ -1,146 +1,96 @@
-import {connectionString} from "@/helpers/db";
-import {supserver} from "@/helpers/supabase-server";
-import {Pool} from "pg";
+import {prismaServer} from "@/helpers/db";
+import {Prisma} from "@prisma/client";
 
-type TransactionData = {
-  creator: string,
-  external_id: string,
-  url: string,
-  invoice_id?: string,
-  customer?: string,
-  items: any,
-  price: number,
-  expired_at: Date,
-};
+type InvoiceData =  {items: any} & Prisma.invoice_pendingGetPayload<{
+  select: {
+    creator: true,
+    customer: true,
+    external_id: true,
+    invoice_id: true,
+    price: true,
+    url: true,
+    expired_at: true,
+  }
+}>;
 
-export async function saveInvoice(data: TransactionData) {
-  return await supserver
-    .from("invoice_pending")
-    .insert(data as any);
+export async function saveInvoice(data: InvoiceData) {
+  return await prismaServer.invoice_pending.create({
+    data: data,
+  });
 }
 
 export async function deleteInvoice(creator: string, reason?: string) {
-  const pool = new Pool({connectionString: connectionString});
-  const client = await pool.connect();
+  await prismaServer.$transaction(async (tr) => {
+    const res = await tr.invoice_pending.delete({
+      where: {
+        creator: creator,
+      },
+    });
 
-
-  try {
-    await client.query("begin");
-
-    const res = await client.query(`
-      delete from invoice_pending 
-      where creator = $1
-      returning *
-    `, [creator]);
-
-    if(res.rows.length === 0) {
-      return;
-    }
-
-    await client.query(`
-      insert into invoice_fail (
-        items, 
-        price,
-        expired_at,
-        reason,
-        creator,
-        external_id,
-        url,
-        invoice_id,
-        customer
-      ) values ($1, $2, $3, $4, $5, $6, $7, $8, $9)
-    `, [
-      JSON.stringify(res.rows[0].items),
-      res.rows[0].price,
-      res.rows[0].expired_at,
-      reason ?? "Pembuatan invoice baru",
-      res.rows[0].creator,
-      res.rows[0].external_id,
-      res.rows[0].url,
-      res.rows[0].invoice_id,
-      res.rows[0].customer,
-    ]);
-
-    await client.query("commit");
-  } catch(e) {
-    await client.query("rollback");
-    throw e;
-  } finally {
-    client.release();
-  }
+    await tr.invoice_fail.create({
+      data: {
+        customer: res.customer,
+        creator: res.creator,
+        expired_at: res.expired_at,
+        external_id: res.external_id,
+        invoice_id: res.invoice_id,
+        items: res.items as any,
+        price: res.price,
+        url: res.url,
+        reason: reason ?? "Pembuatan invoice baru",
+      }
+    });
+  });
 }
 
 export async function deleteInvoiceById(invoiceId: string, reason?: string) {
-  const pool = new Pool({connectionString: connectionString});
-  const client = await pool.connect();
+  await prismaServer.$transaction(async (tr) => {
+    const res = await tr.invoice_pending.delete({
+      where: {
+        invoice_id: invoiceId,
+      }
+    });
 
-
-  try {
-    await client.query("begin");
-
-    const res = await client.query(`
-      delete from invoice_pending 
-      where invoice_id = $1
-      returning *
-    `, [invoiceId]);
-
-    if(res.rows.length === 0) {
-      return;
-    }
-
-    await client.query(`
-      insert into invoice_fail (
-        items, 
-        price,
-        expired_at,
-        reason,
-        creator,
-        external_id,
-        url,
-        invoice_id,
-        customer
-      ) values ($1, $2, $3, $4, $5, $6, $7, $8, $9)
-    `, [
-      JSON.stringify(res.rows[0].items),
-      res.rows[0].price,
-      res.rows[0].expired_at,
-      reason ?? "Kadaluarsa",
-      res.rows[0].creator,
-      res.rows[0].external_id,
-      res.rows[0].url,
-      res.rows[0].invoice_id,
-      res.rows[0].customer,
-    ]);
-
-    await client.query("commit");
-  } catch(e) {
-    await client.query("rollback");
-    throw e;
-  } finally {
-    client.release();
-  }
+    await tr.invoice_fail.create({
+      data: {
+        customer: res.customer,
+        creator: res.creator,
+        expired_at: res.expired_at,
+        external_id: res.external_id,
+        invoice_id: res.invoice_id,
+        items: res.items as any,
+        price: res.price,
+        url: res.url,
+        reason: reason ?? "Kadaluarsa",
+      }
+    });
+  });
 }
 
 export async function getInvoiceId(creator: string) {
-  const {data, error} = await supserver
-    .from("invoice_pending")
-    .select("invoice_id")
-    .eq("creator", creator);
+  const res = await prismaServer.invoice_pending.findMany({
+    select: {
+      invoice_id: true
+    },
+    where: {
+      creator: creator,
+    }
+  });
 
-  if(error) throw new Error(error.message);
-
-  return data;
+  return res;
 }
 
 export async function getInvoiceById(invoiceId: string) {
-  const {data, error} = await supserver
-    .from("invoice_pending")
-    .select("items")
-    .eq("invoice_id", invoiceId);
+  const res = await prismaServer.invoice_pending.findFirst({
+    select: {
+      items: true
+    },
+    where: {
+      invoice_id: invoiceId,
+    }
+  });
 
-  if(error) throw new Error(error.message);
-
-  return data;
+  return res;
 }
 
 type PaidProps = {
@@ -149,123 +99,111 @@ type PaidProps = {
   method: string,
   paidAt: Date,
   amount: number,
-  channel: number,
+  channel: string,
 };
 
 export async function paidInvitationAtOnce(props: PaidProps) {
-  const pool = new Pool({connectionString: connectionString});
-  const client = await pool.connect();
-
-
-  try {
-    await client.query("begin");
-
+  await prismaServer.$transaction(async (tr) => {
     // update invitation status
     for(const item of props.items) {
-      await client.query(`
-        update invitation
-        set status = 20
-        where url = $1
-      `, [item.referenceId]);
+      await tr.invitation.update({
+        data: {
+          status: 20,
+        },
+        where: {
+          url: item.referenceId,
+        }
+      });
     }
 
     // delete invoice from pending table
-    const res = await client.query(`
-      delete from invoice_pending 
-      where invoice_id = $1
-      returning *
-    `, [props.invoiceId]);
+    const deleted = await tr.invoice_pending.delete({
+      where: {
+        invoice_id: props.invoiceId,
+      }
+    });
 
-    if(res.rows.length === 0) {
-      return;
-    }
-
-    // save success invoice
-    await client.query(`
-      insert into invoice_success (
-        items, 
-        price,
-        expired_at,
-        paid_at,
-        method,
-        creator,
-        external_id,
-        url,
-        invoice_id,
-        customer,
-        paid_amount,
-        channel
-      ) values ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12)
-    `, [
-      JSON.stringify(res.rows[0].items),
-      res.rows[0].price,
-      res.rows[0].expired_at,
-      props.paidAt,
-      props.method,
-      res.rows[0].creator,
-      res.rows[0].external_id,
-      res.rows[0].url,
-      res.rows[0].invoice_id,
-      res.rows[0].customer,
-      props.amount,
-      props.channel,
-    ]);
+    await tr.invoice_success.create({
+      data: {
+        items: deleted.items as any,
+        price: deleted.price,
+        expired_at: deleted.expired_at,
+        paid_at: props.paidAt,
+        method: props.method,
+        creator: deleted.creator,
+        external_id: deleted.external_id,
+        url: deleted.url,
+        invoice_id: deleted.invoice_id,
+        customer: deleted.customer,
+        paid_amount: props.amount,
+        channel: props.channel,
+      }
+    });
 
     // select user role
-    const role = await client.query(`
+    const role = await tr.$queryRaw<{role: string}[]>`
       select role from auth.users
-      where id = $1
-    `, [res.rows[0].creator]);
+      where concat(id, '') = ${deleted.creator}
+    `;
 
     // if seller
-    if ((role.rows.length > 0) && (role.rows[0].role === "seller")) {
+    if((role.length > 0) && (role[0].role === "seller")) {
       // select current active event 
-      const event = await client.query(`
-        select id, challenge_remain, challenge from event_active
-        where seller = $1
-      `, [res.rows[0].creator]);
+      const events = await tr.event_active.findMany({
+        select: {
+          id: true,
+          challenge: true,
+          challenge_remain: true,
+        },
+        where: {
+          seller: deleted.creator,
+        }
+      });
 
-      if (event.rows.length > 0) {
+      if(events.length > 0) {
         // check challenge remain
-        const remain = event.rows[0].challenge_remain - props.items.length;
+        const remain = events[0].challenge_remain - props.items.length;
 
-        if (remain <= 0) {
+        if(remain <= 0) {
           // save event into disable
-          const disabled_event = await client.query(`
-            insert into event_disable (seller, challenge, is_success)
-            values ($1, $2, $3)
-            returning id
-          `, [res.rows[0].creator, event.rows[0].challenge, true]);
+          const disabledEvent = await tr.event_disable.create({
+            data: {
+              seller: deleted.creator,
+              challenge: events[0].challenge,
+              is_success: true,
+            }
+          });
 
           // create new voucher
-          await client.query(`
-            insert into voucher_active (seller, event_id)
-            values ($1, $2)
-            on conflict (seller) do nothing
-          `, [res.rows[0].creator, disabled_event.rows[0].id]);
-
+          await tr.voucher_active.upsert({
+            where: {
+              seller: deleted.creator,
+            },
+            create: {
+              seller: deleted.creator,
+              event_id: disabledEvent.id,
+            },
+            update: {}
+          });
+          
           // delete active event
-          await client.query(`
-            delete from event_active
-            where id = $1
-          `, [event.rows[0].id]);
-
+          await tr.event_active.delete({
+            where: {
+              id: events[0].id,
+            },
+          });
         } else {
           // update challenge remain
-          await client.query(`
-            update event_active
-            set challenge_remain = $1
-            where seller = $2
-          `, [remain, res.rows[0].creator]);
+          await tr.event_active.update({
+            data: {
+              challenge_remain: remain,
+            },
+            where: {
+              seller: deleted.creator,
+            }
+          });
         }
       }
     }
-
-    await client.query("commit");
-  } catch(e: any) {
-    await client.query("rollback");
-    throw e;
-  } finally {
-    client.release();
-  }
+  });
 }
