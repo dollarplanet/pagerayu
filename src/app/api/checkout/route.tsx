@@ -104,7 +104,7 @@ export async function POST(req: NextRequest) {
         expired_at: transaction.expiryDate,
         external_id: transaction.externalId,
         url: transaction.invoiceUrl,
-        invoice_id: transaction.id ?? null,
+        invoice_id: transaction.id,
       });
     } catch {
       invoiceClient.expireInvoice({

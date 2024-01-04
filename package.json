@@ -2,10 +2,14 @@
   "name": "pagerayu",
   "version": "0.1.0",
   "private": true,
+  "prisma": {
+    "schema": "src/prisma/schema.prisma"
+  },
   "scripts": {
     "test": "jest",
     "dev": "cross-env NODE_OPTIONS='--inspect' next dev",
     "build": "next build",
+    "postinstall": "prisma generate",
     "start": "next start",
     "lint": "next lint",
     "storybook": "storybook dev -p 6006",
