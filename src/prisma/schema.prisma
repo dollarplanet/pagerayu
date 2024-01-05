@@ -7,28 +7,26 @@ datasource db {
   url      = env("DB_URL")
 }
 
-/// This model contains row level security and requires additional setup for migrations. Visit https://pris.ly/d/row-level-security for more info.
 model access_group {
-  id         BigInt   @id(map: "access_group_pkey") @default(autoincrement())
+  id         BigInt   @id @default(autoincrement())
   created_at DateTime @default(now()) @db.Timestamptz(6)
   access     String
   groups     String[]
 }
 
-/// This model contains row level security and requires additional setup for migrations. Visit https://pris.ly/d/row-level-security for more info.
 model event_active {
-  id               BigInt    @id(map: "event_active_pkey") @default(autoincrement())
+  id               BigInt    @id @default(autoincrement())
   created_at       DateTime  @default(now()) @db.Timestamptz(6)
   updated_at       DateTime  @default(now()) @db.Timestamptz(6)
   expired_at       DateTime? @db.Timestamptz(6)
   seller           String    @unique @db.Uuid
   challenge        Int       @db.SmallInt
   challenge_remain Int       @db.SmallInt
+  users            users?    @relation(fields: [seller], references: [id], onDelete: Cascade)
 }
 
-/// This model contains row level security and requires additional setup for migrations. Visit https://pris.ly/d/row-level-security for more info.
 model event_disable {
-  id              BigInt            @id(map: "inactive_event_pkey") @default(autoincrement())
+  id              BigInt            @id @default(autoincrement())
   created_at      DateTime          @default(now()) @db.Timestamptz(6)
   updated_at      DateTime          @default(now()) @db.Timestamptz(6)
   expired_at      DateTime?         @db.Timestamptz(6)
@@ -38,9 +36,9 @@ model event_disable {
   is_success      Boolean?
   voucher_active  voucher_active[]
   voucher_disable voucher_disable[]
+  users           users?            @relation(fields: [seller], references: [id], onDelete: SetNull)
 }
 
-/// This model contains row level security and requires additional setup for migrations. Visit https://pris.ly/d/row-level-security for more info.
 model invitation {
   id                  BigInt                @id(map: "inv_detail_pkey") @default(autoincrement())
   created_at          DateTime              @default(now()) @db.Timestamptz(6)
@@ -49,21 +47,21 @@ model invitation {
   woman               String?
   status              Int                   @default(1) @db.SmallInt
   theme_id            BigInt
-  url                 String                @unique(map: "inv_detail_url_key")
-  creator             String                @db.Uuid
-  expired_at          DateTime             @default(now()) @db.Timestamptz(6)
+  url                 String                @unique
+  expired_at          DateTime              @default(now()) @db.Timestamptz(6)
   trashed_at          DateTime?             @db.Timestamptz(6)
   updated_at          DateTime              @default(now()) @db.Timestamptz(6)
-  theme               theme                 @relation(fields: [theme_id], references: [id], onDelete: NoAction, onUpdate: NoAction, map: "invitation_theme_id_theme_id_fk")
+  theme               theme                 @relation(fields: [theme_id], references: [id], onDelete: NoAction, onUpdate: NoAction)
   invitation_detail   invitation_detail[]
   invitation_gift     invitation_gift[]
   invitation_greeting invitation_greeting[]
   invitation_story    invitation_story[]
+  users               users?                @relation(fields: [creator], references: [id], onDelete: SetDefault)
+  creator             String?               @db.Uuid @default("4a7d4d42-cf38-4b28-804b-0198ce2146f6")
 }
 
-/// This model contains row level security and requires additional setup for migrations. Visit https://pris.ly/d/row-level-security for more info.
 model invitation_detail {
-  id                  BigInt     @id(map: "inv_info_pkey") @default(autoincrement())
+  id                  BigInt     @id @default(autoincrement())
   created_at          DateTime   @default(now()) @db.Timestamptz(6)
   contract_address    String?
   reception_address   String?
@@ -96,48 +94,44 @@ model invitation_detail {
   contract_at         DateTime?  @db.Timestamptz(6)
   reception_at        DateTime?  @db.Timestamptz(6)
   updated_at          DateTime   @default(now()) @db.Timestamptz(6)
-  invitation          invitation @relation(fields: [inv_id], references: [id], onDelete: Cascade, onUpdate: NoAction, map: "invitation_detail_inv_id_invitation_id_fk")
+  invitation          invitation @relation(fields: [inv_id], references: [id], onDelete: Cascade, onUpdate: NoAction)
 }
 
-/// This model contains row level security and requires additional setup for migrations. Visit https://pris.ly/d/row-level-security for more info.
 model invitation_gift {
-  id             BigInt     @id(map: "inv_gift_pkey") @default(autoincrement())
+  id             BigInt     @id @default(autoincrement())
   created_at     DateTime   @default(now()) @db.Timestamptz(6)
   inv_id         BigInt
   account_name   String?
   account_number String?
   payment_id     BigInt
   updated_at     DateTime   @default(now()) @db.Timestamptz(6)
-  invitation     invitation @relation(fields: [inv_id], references: [id], onDelete: Cascade, onUpdate: NoAction, map: "invitation_gift_inv_id_invitation_id_fk")
-  payment        payment    @relation(fields: [payment_id], references: [id], onDelete: NoAction, onUpdate: NoAction, map: "invitation_gift_payment_id_payment_id_fk")
+  invitation     invitation @relation(fields: [inv_id], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  payment        payment    @relation(fields: [payment_id], references: [id], onDelete: NoAction, onUpdate: NoAction)
 }
 
-/// This model contains row level security and requires additional setup for migrations. Visit https://pris.ly/d/row-level-security for more info.
 model invitation_greeting {
-  id          BigInt     @id(map: "greeting_pkey") @default(autoincrement())
+  id          BigInt     @id @default(autoincrement())
   created_at  DateTime   @default(now()) @db.Timestamptz(6)
   writer      String?
   description String?
   present     Boolean?   @default(true)
   inv_id      BigInt
   updated_at  DateTime   @default(now()) @db.Timestamptz(6)
-  invitation  invitation @relation(fields: [inv_id], references: [id], onDelete: Cascade, onUpdate: NoAction, map: "invitation_greeting_inv_id_invitation_id_fk")
+  invitation  invitation @relation(fields: [inv_id], references: [id], onDelete: Cascade, onUpdate: NoAction)
 }
 
-/// This model contains row level security and requires additional setup for migrations. Visit https://pris.ly/d/row-level-security for more info.
 model invitation_story {
-  id          BigInt     @id(map: "story_pkey") @default(autoincrement())
+  id          BigInt     @id @default(autoincrement())
   created_at  DateTime   @default(now()) @db.Timestamptz(6)
   inv_id      BigInt
   description String?
   title       String?
   updated_at  DateTime   @default(now()) @db.Timestamptz(6)
-  invitation  invitation @relation(fields: [inv_id], references: [id], onDelete: Cascade, onUpdate: NoAction, map: "invitation_story_inv_id_invitation_id_fk")
+  invitation  invitation @relation(fields: [inv_id], references: [id], onDelete: Cascade, onUpdate: NoAction)
 }
 
-/// This model contains row level security and requires additional setup for migrations. Visit https://pris.ly/d/row-level-security for more info.
 model invoice_fail {
-  id          BigInt    @id(map: "fail_transaction_pkey") @default(autoincrement())
+  id          BigInt    @id @default(autoincrement())
   created_at  DateTime  @default(now()) @db.Timestamptz(6)
   updated_at  DateTime  @default(now()) @db.Timestamptz(6)
   items       Json?     @db.Json
@@ -150,26 +144,26 @@ model invoice_fail {
   url         String?
   invoice_id  String?
   customer    String
+  users       users?    @relation(fields: [creator], references: [id], onDelete: SetNull)
 }
 
-/// This model contains row level security and requires additional setup for migrations. Visit https://pris.ly/d/row-level-security for more info.
 model invoice_pending {
-  id          BigInt    @id(map: "pending_transaction_pkey") @default(autoincrement())
+  id          BigInt    @id @default(autoincrement())
   created_at  DateTime  @default(now()) @db.Timestamptz(6)
   updated_at  DateTime  @default(now()) @db.Timestamptz(6)
   items       Json?     @db.Json
   price       BigInt?
   expired_at  DateTime? @db.Timestamptz(6)
-  creator     String    @unique(map: "pending_transaction_creator_key") @db.Uuid
-  external_id String    @unique(map: "pending_transaction_external_id_key")
+  creator     String    @unique @db.Uuid
+  external_id String    @unique
   url         String?
-  invoice_id  String?   @unique(map: "pending_transaction_invoice_id_key")
+  invoice_id  String?   @unique
   customer    String
+  users       users?    @relation(fields: [creator], references: [id], onDelete: Cascade)
 }
 
-/// This model contains row level security and requires additional setup for migrations. Visit https://pris.ly/d/row-level-security for more info.
 model invoice_success {
-  id              BigInt           @id(map: "success_transaction_pkey") @default(autoincrement())
+  id              BigInt           @id @default(autoincrement())
   created_at      DateTime         @default(now()) @db.Timestamptz(6)
   updated_at      DateTime         @default(now()) @db.Timestamptz(6)
   items           Json?            @db.Json
@@ -185,19 +179,18 @@ model invoice_success {
   customer        String
   paid_amount     BigInt?
   channel         String?
-  voucher_disable voucher_disable? @relation(fields: [voucher_id], references: [id], onDelete: NoAction, onUpdate: NoAction, map: "invoice_success_voucher_id_voucher_disable_id_fk")
+  voucher_disable voucher_disable? @relation(fields: [voucher_id], references: [id], onDelete: NoAction, onUpdate: NoAction)
+  users           users?           @relation(fields: [creator], references: [id], onDelete: SetNull)
 }
 
-/// This model contains row level security and requires additional setup for migrations. Visit https://pris.ly/d/row-level-security for more info.
 model log {
-  id         BigInt   @id(map: "log_pkey") @default(autoincrement())
+  id         BigInt   @id @default(autoincrement())
   created_at DateTime @default(now()) @db.Timestamptz(6)
   message    String?
 }
 
-/// This model contains row level security and requires additional setup for migrations. Visit https://pris.ly/d/row-level-security for more info.
 model message {
-  id          BigInt    @id(map: "message_pkey") @default(autoincrement())
+  id          BigInt    @id @default(autoincrement())
   created_at  DateTime  @default(now()) @db.Timestamptz(6)
   updated_at  DateTime  @default(now()) @db.Timestamptz(6)
   title       String?
@@ -205,11 +198,11 @@ model message {
   expired_at  DateTime? @db.Timestamptz(6)
   target      String    @db.Uuid
   read        Boolean   @default(false)
+  users       users?    @relation(fields: [target], references: [id], onDelete: Cascade)
 }
 
-/// This model contains row level security and requires additional setup for migrations. Visit https://pris.ly/d/row-level-security for more info.
 model payment {
-  id              BigInt            @id(map: "payment_pkey") @default(autoincrement())
+  id              BigInt            @id @default(autoincrement())
   created_at      DateTime          @default(now()) @db.Timestamptz(6)
   payment_name    String?
   payment_logo    String?
@@ -217,36 +210,34 @@ model payment {
   invitation_gift invitation_gift[]
 }
 
-/// This model contains row level security and requires additional setup for migrations. Visit https://pris.ly/d/row-level-security for more info.
 model theme {
-  id             BigInt           @id(map: "template_pkey") @default(autoincrement())
-  created_at     DateTime         @default(now()) @db.Timestamptz(6)
-  name           String?
-  bg             String?
-  decor_1        String?
-  decor_2        String?
-  decor_3        String?
-  decor_4        String?
-  decor_5        String?
-  divider        String?
-  frame          String?
-  updated_at     DateTime         @default(now()) @db.Timestamptz(6)
-  invitation     invitation[]
+  id         BigInt       @id @default(autoincrement())
+  created_at DateTime     @default(now()) @db.Timestamptz(6)
+  name       String?
+  bg         String?
+  decor_1    String?
+  decor_2    String?
+  decor_3    String?
+  decor_4    String?
+  decor_5    String?
+  divider    String?
+  frame      String?
+  updated_at DateTime     @default(now()) @db.Timestamptz(6)
+  invitation invitation[]
 }
 
-/// This model contains row level security and requires additional setup for migrations. Visit https://pris.ly/d/row-level-security for more info.
 model voucher_active {
-  id            BigInt         @id(map: "active_voucher_pkey") @default(autoincrement())
+  id            BigInt         @id @default(autoincrement())
   created_at    DateTime       @default(now()) @db.Timestamptz(6)
   updated_at    DateTime       @default(now()) @db.Timestamptz(6)
   seller        String         @unique @db.Uuid
   event_id      BigInt?
-  event_disable event_disable? @relation(fields: [event_id], references: [id], onDelete: NoAction, onUpdate: NoAction, map: "voucher_active_event_id_event_disable_id_fk")
+  event_disable event_disable? @relation(fields: [event_id], references: [id], onDelete: NoAction, onUpdate: NoAction)
+  users         users?         @relation(fields: [seller], references: [id], onDelete: Cascade)
 }
 
-/// This model contains row level security and requires additional setup for migrations. Visit https://pris.ly/d/row-level-security for more info.
 model voucher_disable {
-  id              BigInt            @id(map: "inactive_voucher_pkey") @default(autoincrement())
+  id              BigInt            @id @default(autoincrement())
   created_at      DateTime          @default(now()) @db.Timestamptz(6)
   updated_at      DateTime          @default(now()) @db.Timestamptz(6)
   seller          String?           @db.Uuid
@@ -254,5 +245,19 @@ model voucher_disable {
   event_id        BigInt?
   claimed         Boolean?
   invoice_success invoice_success[]
-  event_disable   event_disable?    @relation(fields: [event_id], references: [id], onDelete: NoAction, onUpdate: NoAction, map: "voucher_disable_event_id_event_disable_id_fk")
+  event_disable   event_disable?    @relation(fields: [event_id], references: [id], onDelete: NoAction, onUpdate: NoAction)
+  users           users?            @relation(fields: [seller], references: [id], onDelete: SetNull)
+}
+
+model users {
+  id              String            @id @unique @db.Uuid
+  event_active    event_active?
+  event_disable   event_disable[]
+  invitation      invitation[]
+  invoice_fail    invoice_fail[]
+  invoice_pending invoice_pending?
+  invoice_success invoice_success[]
+  message         message[]
+  voucher_active  voucher_active?
+  voucher_disable voucher_disable[]
 }
