@@ -148,13 +148,13 @@ export async function paidInvitationAtOnce(props: PaidProps) {
     });
 
     // select user role
-    const role = await tr.$queryRaw<{role: string}[]>`
-      select role from auth.users
+    const role = await tr.$queryRaw<{raw_app_metadata: any}[]>`
+      select raw_app_metadata from auth.users
       where concat(id, '') = ${deleted.creator}
     `;
 
     // if seller
-    if((role.length > 0) && (role[0].role === "seller")) {
+    if((role.length > 0) && (role[0].raw_app_metadata.role === "seller")) {
       // select current active event 
       const events = await tr.event_active.findMany({
         select: {

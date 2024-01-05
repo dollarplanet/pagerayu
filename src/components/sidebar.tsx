@@ -38,43 +38,43 @@ export function Sidebar(props: {isMobile?: boolean, user: any}) {
         flex="1"
         gap="0">
 
-        <SidebarMenu icon={BiSolidDashboard} path="/dashboard" role={props.user.role} >
+        <SidebarMenu icon={BiSolidDashboard} path="/dashboard" role={props.user.app_metadata.role} >
           Dashboard
         </SidebarMenu>
 
-        <SidebarMenu icon={BiBookHeart} path="/invitation" role={props.user.role} >
+        <SidebarMenu icon={BiBookHeart} path="/invitation" role={props.user.app_metadata.role} >
           Undangan
         </SidebarMenu>
 
-        <SidebarMenu icon={BiBookOpen} path="/catalog" role={props.user.role} >
+        <SidebarMenu icon={BiBookOpen} path="/catalog" role={props.user.app_metadata.role} >
           Katalog
         </SidebarMenu>
 
-        <SidebarMenu icon={BiCart} path="/checkout" role={props.user.role} >
+        <SidebarMenu icon={BiCart} path="/checkout" role={props.user.app_metadata.role} >
           Checkout
         </SidebarMenu>
 
-        <SidebarMenu icon={BiTransfer} path="/transaction" role={props.user.role} >
+        <SidebarMenu icon={BiTransfer} path="/transaction" role={props.user.app_metadata.role} >
           Transaksi
         </SidebarMenu>
 
-        <SidebarMenu icon={BiFlag} path="/report" role={props.user.role} >
+        <SidebarMenu icon={BiFlag} path="/report" role={props.user.app_metadata.role} >
           Pengaduan
         </SidebarMenu>
 
-        <SidebarMenu icon={BiTrash} path="/trash" role={props.user.role} >
+        <SidebarMenu icon={BiTrash} path="/trash" role={props.user.app_metadata.role} >
           Tempat Sampah
         </SidebarMenu>
 
-        <SidebarMenu icon={BiShieldQuarter} path="/admin" role={props.user.role} >
+        <SidebarMenu icon={BiShieldQuarter} path="/admin" role={props.user.app_metadata.role} >
           Admin
         </SidebarMenu>
 
-        <SidebarMenu icon={BiCheese} path="/owner" role={props.user.role} >
+        <SidebarMenu icon={BiCheese} path="/owner" role={props.user.app_metadata.role} >
           Owner
         </SidebarMenu>
 
-        <SidebarMenu icon={BiCog} path="/setting" role={props.user.role} >
+        <SidebarMenu icon={BiCog} path="/setting" role={props.user.app_metadata.role} >
           Pengaturan
         </SidebarMenu>
 

@@ -9,8 +9,8 @@ import {InvoiceItem} from "xendit-node/invoice/models";
 async function callerHaveAccess(req: NextRequest) {
   const caller = await extractUser(req);
   const access = await getAccessGroup("invitation__transaction");
-  if(!caller.role) throw new PermissionDeniedError();
-  if(!access.includes(caller.role)) throw new PermissionDeniedError();
+  if(!caller.app_metadata.role) throw new PermissionDeniedError();
+  if(!access.includes(caller.app_metadata.role)) throw new PermissionDeniedError();
 
   return caller;
 }
@@ -32,7 +32,7 @@ export async function POST(req: NextRequest) {
 
     // consumer only have 1 quota
     let price = 35000;
-    if(caller.role === "authenticated") {
+    if(caller.app_metadata.role === null) {
       price = 65000;
       const pass = data.invitations.length === 1;
       if(!pass) throw new NotAcceptableError("Anda hanya dapat membeli 1 undangan");

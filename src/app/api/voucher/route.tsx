@@ -14,8 +14,8 @@ export async function POST(req: NextRequest) {
     // check access
     const caller = await extractUser(req);
     const access = await getAccessGroup("voucher__claim");
-    if(!caller.role) throw new PermissionDeniedError();
-    if(!access.includes(caller.role)) throw new PermissionDeniedError();
+    if(!caller.app_metadata.role) throw new PermissionDeniedError();
+    if(!access.includes(caller.app_metadata.role)) throw new PermissionDeniedError();
 
     // check invitation valid
     const invValid = await invitationCanUseVoucher(data.invitation, caller.id);

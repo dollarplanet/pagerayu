@@ -7,11 +7,11 @@ import {prismaServer} from "@/helpers/db";
 export async function changeRole(
   candidate: string,
   sponsor: string | null,
-  role: string,
+  role: string | null,
 ) {
   await supserver.auth.admin.updateUserById(candidate, {
-    role: role,
     app_metadata: {
+      role: role,
       sponsor: sponsor,
     },
   });
