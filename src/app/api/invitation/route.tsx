@@ -6,8 +6,8 @@ import {NextRequest} from "next/server";
 async function callerHaveAccess(req: NextRequest) {
   const caller = await extractUser(req);
   const access = await getAccessGroup("invitation__update");
-  if(!caller.role) throw new PermissionDeniedError();
-  if(!access.includes(caller.role)) throw new PermissionDeniedError();
+  if(!caller.app_metadata.role) throw new PermissionDeniedError();
+  if(!access.includes(caller.app_metadata.role)) throw new PermissionDeniedError();
 
   return caller;
 }
@@ -29,7 +29,7 @@ export async function PUT(req: NextRequest) {
     const caller = await callerHaveAccess(req);
 
     // consumer only have 1 quota
-    if(caller.role === "authenticated") {
+    if(caller.app_metadata.role === null) {
       const firstTime = await isFirstInvitation(data.url, caller.id);
       if(!firstTime) throw new NotAcceptableError("Anda hanya dapat membuat 1 undangan");
     }

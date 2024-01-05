@@ -41,8 +41,8 @@ async function verifyRequest(req: NextRequest) {
   const callerUser = await extractUser(req);
   const access = await getAccessGroup(data.group + "__update");
 
-  if(!callerUser.role) throw new PermissionDeniedError();
-  if(!access.includes(callerUser.role)) throw new PermissionDeniedError();
+  if(!callerUser.app_metadata.role) throw new PermissionDeniedError();
+  if(!access.includes(callerUser.app_metadata.role)) throw new PermissionDeniedError();
 
   return {
     candidate: candidateUser.id,
@@ -74,7 +74,7 @@ export async function DELETE(req: NextRequest) {
     const {candidate} = await verifyRequest(req);
 
     // Perform
-    await changeRole(candidate, null, "authenticated");
+    await changeRole(candidate, null, null);
 
     return new Response(
       JSON.stringify({
