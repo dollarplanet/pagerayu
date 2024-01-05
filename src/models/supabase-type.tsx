@@ -9,23 +9,56 @@ export type Json =
 export interface Database {
   public: {
     Tables: {
+      _prisma_migrations: {
+        Row: {
+          applied_steps_count: number
+          checksum: string
+          finished_at: string | null
+          id: string
+          logs: string | null
+          migration_name: string
+          rolled_back_at: string | null
+          started_at: string
+        }
+        Insert: {
+          applied_steps_count?: number
+          checksum: string
+          finished_at?: string | null
+          id: string
+          logs?: string | null
+          migration_name: string
+          rolled_back_at?: string | null
+          started_at?: string
+        }
+        Update: {
+          applied_steps_count?: number
+          checksum?: string
+          finished_at?: string | null
+          id?: string
+          logs?: string | null
+          migration_name?: string
+          rolled_back_at?: string | null
+          started_at?: string
+        }
+        Relationships: []
+      }
       access_group: {
         Row: {
           access: string
           created_at: string
-          groups: string[]
+          groups: string[] | null
           id: number
         }
         Insert: {
           access: string
           created_at?: string
-          groups?: string[]
+          groups?: string[] | null
           id?: number
         }
         Update: {
           access?: string
           created_at?: string
-          groups?: string[]
+          groups?: string[] | null
           id?: number
         }
         Relationships: []
@@ -58,15 +91,7 @@ export interface Database {
           seller?: string
           updated_at?: string
         }
-        Relationships: [
-          {
-            foreignKeyName: "event_active_seller_fkey"
-            columns: ["seller"]
-            isOneToOne: true
-            referencedRelation: "users"
-            referencedColumns: ["id"]
-          }
-        ]
+        Relationships: []
       }
       event_disable: {
         Row: {
@@ -99,21 +124,13 @@ export interface Database {
           seller?: string | null
           updated_at?: string
         }
-        Relationships: [
-          {
-            foreignKeyName: "event_disable_seller_fkey"
-            columns: ["seller"]
-            isOneToOne: false
-            referencedRelation: "users"
-            referencedColumns: ["id"]
-          }
-        ]
+        Relationships: []
       }
       invitation: {
         Row: {
           created_at: string
           creator: string
-          expired_at: string | null
+          expired_at: string
           expired_checked: boolean | null
           id: number
           man: string | null
@@ -127,7 +144,7 @@ export interface Database {
         Insert: {
           created_at?: string
           creator?: string
-          expired_at?: string | null
+          expired_at?: string
           expired_checked?: boolean | null
           id?: number
           man?: string | null
@@ -141,7 +158,7 @@ export interface Database {
         Update: {
           created_at?: string
           creator?: string
-          expired_at?: string | null
+          expired_at?: string
           expired_checked?: boolean | null
           id?: number
           man?: string | null
@@ -154,14 +171,7 @@ export interface Database {
         }
         Relationships: [
           {
-            foreignKeyName: "invitation_creator_fkey"
-            columns: ["creator"]
-            isOneToOne: false
-            referencedRelation: "users"
-            referencedColumns: ["id"]
-          },
-          {
-            foreignKeyName: "invitation_theme_id_fkey"
+            foreignKeyName: "invitation_theme_id_theme_id_fk"
             columns: ["theme_id"]
             isOneToOne: false
             referencedRelation: "theme"
@@ -277,7 +287,7 @@ export interface Database {
         }
         Relationships: [
           {
-            foreignKeyName: "invitation_detail_inv_id_fkey"
+            foreignKeyName: "invitation_detail_inv_id_invitation_id_fk"
             columns: ["inv_id"]
             isOneToOne: false
             referencedRelation: "invitation"
@@ -315,14 +325,14 @@ export interface Database {
         }
         Relationships: [
           {
-            foreignKeyName: "invitation_gift_inv_id_fkey"
+            foreignKeyName: "invitation_gift_inv_id_invitation_id_fk"
             columns: ["inv_id"]
             isOneToOne: false
             referencedRelation: "invitation"
             referencedColumns: ["id"]
           },
           {
-            foreignKeyName: "invitation_gift_payment_id_fkey"
+            foreignKeyName: "invitation_gift_payment_id_payment_id_fk"
             columns: ["payment_id"]
             isOneToOne: false
             referencedRelation: "payment"
@@ -360,7 +370,7 @@ export interface Database {
         }
         Relationships: [
           {
-            foreignKeyName: "invitation_greeting_inv_id_fkey"
+            foreignKeyName: "invitation_greeting_inv_id_invitation_id_fk"
             columns: ["inv_id"]
             isOneToOne: false
             referencedRelation: "invitation"
@@ -395,7 +405,7 @@ export interface Database {
         }
         Relationships: [
           {
-            foreignKeyName: "invitation_story_inv_id_fkey"
+            foreignKeyName: "invitation_story_inv_id_invitation_id_fk"
             columns: ["inv_id"]
             isOneToOne: false
             referencedRelation: "invitation"
@@ -449,15 +459,7 @@ export interface Database {
           updated_at?: string
           url?: string | null
         }
-        Relationships: [
-          {
-            foreignKeyName: "invoice_fail_creator_fkey"
-            columns: ["creator"]
-            isOneToOne: false
-            referencedRelation: "users"
-            referencedColumns: ["id"]
-          }
-        ]
+        Relationships: []
       }
       invoice_pending: {
         Row: {
@@ -499,15 +501,7 @@ export interface Database {
           updated_at?: string
           url?: string | null
         }
-        Relationships: [
-          {
-            foreignKeyName: "invoice_pending_creator_fkey"
-            columns: ["creator"]
-            isOneToOne: true
-            referencedRelation: "users"
-            referencedColumns: ["id"]
-          }
-        ]
+        Relationships: []
       }
       invoice_success: {
         Row: {
@@ -566,14 +560,7 @@ export interface Database {
         }
         Relationships: [
           {
-            foreignKeyName: "invoice_success_creator_fkey"
-            columns: ["creator"]
-            isOneToOne: false
-            referencedRelation: "users"
-            referencedColumns: ["id"]
-          },
-          {
-            foreignKeyName: "invoice_success_voucher_id_fkey"
+            foreignKeyName: "invoice_success_voucher_id_voucher_disable_id_fk"
             columns: ["voucher_id"]
             isOneToOne: false
             referencedRelation: "voucher_disable"
@@ -630,15 +617,7 @@ export interface Database {
           title?: string | null
           updated_at?: string
         }
-        Relationships: [
-          {
-            foreignKeyName: "message_target_fkey"
-            columns: ["target"]
-            isOneToOne: false
-            referencedRelation: "users"
-            referencedColumns: ["id"]
-          }
-        ]
+        Relationships: []
       }
       payment: {
         Row: {
@@ -730,7 +709,7 @@ export interface Database {
         }
         Relationships: [
           {
-            foreignKeyName: "theme_asset_theme_id_fkey"
+            foreignKeyName: "theme_asset_theme_id_theme_id_fk"
             columns: ["theme_id"]
             isOneToOne: false
             referencedRelation: "theme"
@@ -795,7 +774,7 @@ export interface Database {
         }
         Relationships: [
           {
-            foreignKeyName: "theme_template_theme_id_fkey"
+            foreignKeyName: "theme_template_theme_id_theme_id_fk"
             columns: ["theme_id"]
             isOneToOne: false
             referencedRelation: "theme"
@@ -827,17 +806,10 @@ export interface Database {
         }
         Relationships: [
           {
-            foreignKeyName: "voucher_active_event_id_fkey"
+            foreignKeyName: "voucher_active_event_id_event_disable_id_fk"
             columns: ["event_id"]
             isOneToOne: false
             referencedRelation: "event_disable"
-            referencedColumns: ["id"]
-          },
-          {
-            foreignKeyName: "voucher_active_seller_fkey"
-            columns: ["seller"]
-            isOneToOne: true
-            referencedRelation: "users"
             referencedColumns: ["id"]
           }
         ]
@@ -872,17 +844,10 @@ export interface Database {
         }
         Relationships: [
           {
-            foreignKeyName: "voucher_disable_event_id_fkey"
+            foreignKeyName: "voucher_disable_event_id_event_disable_id_fk"
             columns: ["event_id"]
             isOneToOne: false
             referencedRelation: "event_disable"
-            referencedColumns: ["id"]
-          },
-          {
-            foreignKeyName: "voucher_disable_seller_fkey"
-            columns: ["seller"]
-            isOneToOne: false
-            referencedRelation: "users"
             referencedColumns: ["id"]
           }
         ]
@@ -892,10 +857,7 @@ export interface Database {
       [_ in never]: never
     }
     Functions: {
-      expired_status_update: {
-        Args: Record<PropertyKey, never>
-        Returns: undefined
-      }
+      [_ in never]: never
     }
     Enums: {
       [_ in never]: never
