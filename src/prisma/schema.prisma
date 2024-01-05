@@ -50,7 +50,7 @@ model invitation {
   status              Int                   @default(1) @db.SmallInt
   theme_id            BigInt
   url                 String                @unique(map: "inv_detail_url_key")
-  creator             String                @default(dbgenerated("'20abf701-eb58-4d25-9e7c-277228ce6159'::uuid")) @db.Uuid
+  creator             String                @db.Uuid
   expired_at          DateTime             @default(now()) @db.Timestamptz(6)
   trashed_at          DateTime?             @db.Timestamptz(6)
   updated_at          DateTime              @default(now()) @db.Timestamptz(6)
@@ -222,48 +222,16 @@ model theme {
   id             BigInt           @id(map: "template_pkey") @default(autoincrement())
   created_at     DateTime         @default(now()) @db.Timestamptz(6)
   name           String?
+  bg             String?
+  decor_1        String?
+  decor_2        String?
+  decor_3        String?
+  decor_4        String?
+  decor_5        String?
+  divider        String?
+  frame          String?
   updated_at     DateTime         @default(now()) @db.Timestamptz(6)
   invitation     invitation[]
-  theme_asset    theme_asset[]
-  theme_template theme_template[]
-}
-
-/// This model contains row level security and requires additional setup for migrations. Visit https://pris.ly/d/row-level-security for more info.
-model theme_asset {
-  id         BigInt   @id(map: "template_asset_pkey") @default(autoincrement())
-  created_at DateTime @default(now()) @db.Timestamptz(6)
-  bg         String?
-  decor_1    String?
-  decor_2    String?
-  decor_3    String?
-  decor_4    String?
-  decor_5    String?
-  divider    String?
-  frame      String?
-  theme_id   BigInt
-  updated_at DateTime @default(now()) @db.Timestamptz(6)
-  theme      theme    @relation(fields: [theme_id], references: [id], onDelete: Cascade, onUpdate: NoAction, map: "theme_asset_theme_id_theme_id_fk")
-}
-
-/// This model contains row level security and requires additional setup for migrations. Visit https://pris.ly/d/row-level-security for more info.
-model theme_template {
-  id               BigInt   @id(map: "theme_template_pkey") @default(autoincrement())
-  created_at       DateTime @default(now()) @db.Timestamptz(6)
-  gift_sentence    String?
-  opening_sentence String?
-  greeting_warning String?
-  quote            String?
-  contract_title   String?
-  envelope_title   String?
-  upper_title      String?
-  gift_title       String?
-  greeting_title   String?
-  reception_title  String?
-  story_title      String?
-  closing_sentence String?
-  theme_id         BigInt
-  updated_at       DateTime @default(now()) @db.Timestamptz(6)
-  theme            theme    @relation(fields: [theme_id], references: [id], onDelete: Cascade, onUpdate: NoAction, map: "theme_template_theme_id_theme_id_fk")
 }
 
 /// This model contains row level security and requires additional setup for migrations. Visit https://pris.ly/d/row-level-security for more info.
