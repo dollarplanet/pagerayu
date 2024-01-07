@@ -9,7 +9,6 @@ import {InvoiceItem} from "xendit-node/invoice/models";
 async function callerHaveAccess(req: NextRequest) {
   const caller = await extractUser(req);
   const access = await getAccessGroup("invitation__transaction");
-  if(!caller.app_metadata.role) throw new PermissionDeniedError();
   if(!access.includes(caller.app_metadata.role)) throw new PermissionDeniedError();
 
   return caller;

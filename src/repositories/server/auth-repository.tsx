@@ -17,13 +17,20 @@ export async function changeRole(
   });
 }
 
-export async function getAccessGroup(accessName: string) {
+export async function getAccessGroup(accessName: string): Promise<Array<string | undefined>> {
   const res = await prismaServer.access_group.findFirstOrThrow({
     where: {
       access: accessName,
     },
   });
-  return res.groups;
+
+  return res.groups.map((value) => {
+    if (value === "consumer") {
+      return undefined;
+    } else {
+      return value;
+    }
+  });
 }
 
 export async function extractUser(req: NextRequest) {
