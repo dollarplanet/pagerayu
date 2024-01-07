@@ -1,6 +1,6 @@
 "use client";
 
-import {BiSolidAddToQueue} from "react-icons/bi";
+import {BiSearch, BiSolidAddToQueue} from "react-icons/bi";
 import {useToggle} from "@/helpers/toggle-hook";
 import CreateInvitaionModal from "@/components/create-invitation-modal";
 import InvitationCard from "@/components/invitation-card";
@@ -9,12 +9,16 @@ import {GetInvitationData, getInvitationByCreator} from "@/repositories/client/i
 import {useUser} from "@/helpers/auth-helper";
 import {AuthError} from "@supabase/supabase-js";
 import FullScreenMessage from "@/components/full-screen-message";
+import {Box, Button, Divider, Flex, FormErrorMessage, Input, InputGroup, InputRightElement} from "@chakra-ui/react";
+import {useForm} from "react-hook-form";
+import {notEmpty} from "@/helpers/validators";
 
 export default function InvitationPage() {
   const createModalState = useToggle();
   const [invitations, setInvitations] = useState<GetInvitationData[] | null | undefined>(undefined);
   const start = useRef(0);
   const user = useUser();
+  const {register, formState: {errors}} = useForm();
 
   // get invitations on user state change
   useEffect(() => {
@@ -48,21 +52,39 @@ export default function InvitationPage() {
 
   // render actual screen
   return (
-    <div className='h-full'>
+    <Box marginTop={["52px", "52px", "0px"]}>
       {createModalState.active && <CreateInvitaionModal onClose={createModalState.disable} />}
 
-      <div className='flex items-center px-4 justify-between'>
-        <h1 className='grow text-xl font-bold py-7'>Undangan</h1>
-        <button onClick={createModalState.enable} className='but-primary'>
-          <p>Buat</p>
-          <BiSolidAddToQueue />
-        </button>
-      </div>
-      <div className="divider m-0 mb-4" />
+      <Flex gap="16px">
+        <Box flex="1">
+          <form>
+            <InputGroup maxWidth="md">
+              <InputRightElement>
+                <BiSearch />
+              </InputRightElement>
+              <Input
+                type="text"
+                placeholder="Cari undangan"
+                {...register("query", {validate: notEmpty})} />
+              <FormErrorMessage>{errors.query?.message as string | undefined}</FormErrorMessage>
+            </InputGroup>
+          </form>
+        </Box>
+        <Button
+          colorScheme="blue"
+          leftIcon={<BiSolidAddToQueue />}
+          onClick={createModalState.enable}>
+          Buat
+        </Button>
+      </Flex>
 
-      {invitations && invitations.map(function(value) {
-        return <InvitationCard key={value.id} {...value} />;
-      })}
-    </div>
+      <Divider marginTop="16px" marginBottom="16px" width="100%" />
+
+      <Flex gap="5px" direction="column">
+        {invitations && invitations.map(function(value) {
+          return <InvitationCard key={value.url} {...value} />;
+        })}
+      </Flex>
+    </Box>
   );
 }
