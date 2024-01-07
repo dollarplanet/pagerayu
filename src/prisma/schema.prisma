@@ -57,7 +57,7 @@ model invitation {
   invitation_greeting invitation_greeting[]
   invitation_story    invitation_story[]
   users               users?                @relation(fields: [creator], references: [id], onDelete: SetDefault)
-  creator             String?               @db.Uuid @default("4a7d4d42-cf38-4b28-804b-0198ce2146f6")
+  creator             String?               @db.Uuid @default("6d0d373d-1c60-40a4-b72c-a4e027913620")
 }
 
 model invitation_detail {

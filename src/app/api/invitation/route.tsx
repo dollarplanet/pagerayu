@@ -6,7 +6,6 @@ import {NextRequest} from "next/server";
 async function callerHaveAccess(req: NextRequest) {
   const caller = await extractUser(req);
   const access = await getAccessGroup("invitation__update");
-  if(!caller.app_metadata.role) throw new PermissionDeniedError();
   if(!access.includes(caller.app_metadata.role)) throw new PermissionDeniedError();
 
   return caller;
