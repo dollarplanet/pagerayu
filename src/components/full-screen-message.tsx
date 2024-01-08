@@ -1,5 +1,8 @@
+"use client";
+
+import {Card, CardBody, Center, HStack, Spinner, Text} from "@chakra-ui/react";
 import {ReactNode} from "react";
-import {BiDislike} from "react-icons/bi";
+import {BiError} from "react-icons/bi";
 
 type Props = {
   children?: ReactNode,
@@ -8,26 +11,22 @@ type Props = {
 };
 
 export default function FullScreenMessage(props: Props) {
-  let icon = <></>;
+  let icon = <Spinner />;
 
-  switch (props.messageType) {
-    case "loading":
-      icon = <span className="loading loading-bars loading-md"></span>;
-      break;
-    case "warning":
-      icon = <BiDislike size={30} className="animate-bounce" />;
-      break;
-    case "invitation":
-      icon = <span className="loading loading-bars loading-md"></span>;
-      break;
+  if(props.messageType == "warning") {
+    icon = <BiError size={30}/>;
   }
 
   return (
-    <div className={"flex items-center justify-center h-[100dvh] " + props.className}>
-      <div className={`${props.children && "shadow-lg shadow-black/10 border m-4 border-gray-400 bg-white rounded-md p-8 font-bold flex justify-center items-center gap-2"}`}>
-        {icon}
-        {props.children && <p className="text-xl text-left pl-1">{props.children}</p>}
-      </div>
-    </div>
+    <Center height="100%">
+      <Card>
+        <CardBody>
+          <HStack>
+            {icon}
+            <Text>{props.children}</Text>
+          </HStack>
+        </CardBody>
+      </Card>
+    </Center>
   );
 }
