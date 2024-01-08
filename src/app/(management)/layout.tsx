@@ -67,6 +67,8 @@ export default function ManagementLayout(props: Props) {
         width="100%"
         direction="column">
         <Flex
+          zIndex="50"
+          background="white"
           display={["fixed", "fixed", "none"]}
           position="fixed"
           align="center"
