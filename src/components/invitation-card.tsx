@@ -1,33 +1,37 @@
-import {ToastLoadingContent} from "@/components/toast-loading-content";
-import {toastOptions} from "@/components/toast-options";
-import {toast} from "react-toastify";
 import {GetInvitationData} from "@/repositories/client/invitation-repository";
-import {Card, CardBody, Text, Flex, Heading, Stack, Button} from "@chakra-ui/react";
+import {Card, CardBody, Text, Flex, Heading, Stack, Button, useToast} from "@chakra-ui/react";
 
 export default function InvitationCard(props: GetInvitationData): JSX.Element {
   const onTrash = props.status >= 30 && props.status < 40;
+  const toast = useToast();
 
   async function recoverOnClick() {
-    const toastid = toast.loading(<ToastLoadingContent message="Memulihkan undangan" />, toastOptions);
+    const loader = toast({
+      description: "Memulihkan undangan",
+      status: "loading",
+    });
+
     try {
-      toast.update(
-        toastid,
-        {
-          ...toastOptions,
-          render: "Berhasil memulihkan undangan",
-          type: "success",
-        },
-      );
+      toast({
+        description: "Berhasil memulihkan undangan",
+        status: "success"
+      });
     } catch(err: any) {
-      toast.update(
-        toastid,
-        {
-          ...toastOptions,
-          render: err?.message ?? "Gagal memulihkan undangan",
-          type: "error",
-        },
-      );
+      toast({
+        description: err?.message ?? "Gagal memulihkan undangan",
+        status: "success"
+      });
+    } finally {
+      toast.close(loader);
     }
+  }
+
+  function notPaidToast() {
+    if (props.status >= 20) return;
+    toast({
+      description: "Bayar di menu Checkout",
+      status: "info",
+    });
   }
 
   return (
@@ -44,7 +48,7 @@ export default function InvitationCard(props: GetInvitationData): JSX.Element {
           </Stack>
 
           <Flex marginTop={["10px", "10px", "0px"]} gap="5px" direction={["column", "column", "row"]}>
-            <Button>
+            <Button onClick={notPaidToast}>
               {props.status < 20 ? "Belum Bayar" : "Lunas"}
             </Button>
             {onTrash && <Button colorScheme="red" onClick={recoverOnClick}>

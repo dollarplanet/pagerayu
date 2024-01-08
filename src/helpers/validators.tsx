@@ -19,7 +19,8 @@ export function sameValue(candidate?: string, message?: string) {
 }
 
 export function validEmail(value?: string) {
-  if(!value?.match(/^\w+([.-]?\w+)*@\w+([\\.-]?\w+)*(\.\w{2,3})+$/ || value == undefined)) {
+  const regex = new RegExp(/^\w+([.-]?\w+)*@\w+([\\.-]?\w+)*(\.\w{2,3})+$/);
+  if(!(value && regex.test(value)) || value == undefined) {
     return "Email tidak valid";
   }
 }
@@ -39,7 +40,8 @@ export function passwordValidator(value?: string) {
 }
 
 export function templateName(value?: string) {
-  if(!value?.match(/^[a-z_]+$/) || value == undefined) {
+  const regex = new RegExp(/^[a-z_]+$/);
+  if(!(value && regex.test(value)) || value == undefined) {
     return "Template tidak valid";
   }
 }
@@ -128,4 +130,11 @@ export function firestoreUpdateData(data: any) {
 export function mediaSizeValid(file: File) {
   if(file.size > 3 * 1024 * 1024) return false;
   return true;
+}
+
+export function validUrl(value?: string) {
+  const regex = new RegExp(/^[a-zA-Z0-9.-]*$/);
+  if(!(value && regex.test(value)) || value == undefined) {
+    return "URL tidak valid";
+  }
 }
