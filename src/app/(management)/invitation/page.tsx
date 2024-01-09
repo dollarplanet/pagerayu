@@ -154,7 +154,7 @@ export default function InvitationPage() {
                   <FormHelperText>Huruf besar dan kecil dianggap sama. Hanya boleh huruf, angka, dan dash (-), contoh putri, erwin123, budi-sinta, dll.</FormHelperText>
                 </FormControl>
                 <FormControl isInvalid={createForm.formState.errors?.theme?.message !== undefined}>
-                  <FormLabel>Tema</FormLabel>
+                  <FormLabel>Tema ({themes.length})</FormLabel>
                   <Select {...createForm.register("theme", {validate: notEmpty})}>
                     {themes.map((val) => {
                       return <option value={val.id}>{val.name}</option>;
