@@ -7,9 +7,10 @@ import {GetInvitationData, getInvitationByCreator, searchInvitationByCreator} fr
 import {useUser} from "@/helpers/auth-helper";
 import {AuthError} from "@supabase/supabase-js";
 import FullScreenMessage from "@/components/full-screen-message";
-import {Box, Button, Center, Divider, Flex, FormControl, FormErrorMessage, FormHelperText, FormLabel, HStack, Input, InputGroup, InputLeftAddon, InputRightElement, Modal, ModalBody, ModalCloseButton, ModalContent, ModalFooter, ModalHeader, ModalOverlay, Select, VStack, useDisclosure} from "@chakra-ui/react";
+import {Box, Button, Center, Divider, Flex, FormControl, FormErrorMessage, FormHelperText, FormLabel, HStack, Input, InputGroup, InputLeftAddon, InputRightElement, Modal, ModalBody, ModalCloseButton, ModalContent, ModalFooter, ModalHeader, ModalOverlay, Select, VStack, useDisclosure, useToast} from "@chakra-ui/react";
 import {useForm} from "react-hook-form";
 import {notEmpty, validUrl} from "@/helpers/validators";
+import {ThemeData, getTheme} from "@/repositories/client/theme-repository";
 
 export default function InvitationPage() {
   const {isOpen, onOpen, onClose} = useDisclosure();
@@ -18,6 +19,8 @@ export default function InvitationPage() {
   const user = useUser();
   const searchForm = useForm();
   const createForm = useForm();
+  const toast = useToast();
+  const [themes, setThemes] = useState<ThemeData[]>([]);
 
   // get invitations on user state change
   useEffect(() => {
@@ -72,9 +75,26 @@ export default function InvitationPage() {
     }
   }
 
-  function onCreatePrompt() {
+  async function onCreatePrompt() {
     createForm.reset();
-    onOpen();
+    setThemes([]);
+    const loader = toast({
+      description: "Mendapatkan tema",
+      status: "loading",
+    });
+
+    try {
+      const res = await getTheme();
+      setThemes(res);
+      onOpen();
+    } catch {
+      toast({
+        description: "Gagal mendapatkan tema",
+        status: "error",
+      });
+    } finally {
+      toast.close(loader);
+    }
   }
 
   async function onCreate(data: any) {
@@ -123,10 +143,12 @@ export default function InvitationPage() {
                     </InputLeftAddon>
                     <Input
                       type="text"
-                      {...createForm.register("url", {validate: {
-                        empty: notEmpty,
-                        valid: validUrl,
-                      }})} />
+                      {...createForm.register("url", {
+                        validate: {
+                          empty: notEmpty,
+                          valid: validUrl,
+                        }
+                      })} />
                   </InputGroup>
                   <FormErrorMessage>{createForm.formState.errors?.url?.message as any}</FormErrorMessage>
                   <FormHelperText>Huruf besar dan kecil dianggap sama. Hanya boleh huruf, angka, dan dash (-), contoh putri, erwin123, budi-sinta, dll.</FormHelperText>
@@ -134,57 +156,9 @@ export default function InvitationPage() {
                 <FormControl isInvalid={createForm.formState.errors?.theme?.message !== undefined}>
                   <FormLabel>Tema</FormLabel>
                   <Select {...createForm.register("theme", {validate: notEmpty})}>
-                    <option value="lux">Luxury</option>
-                    <option value="edel">Edelwise</option>
-                    <option value="rose">Rose</option>
-                    <option value="lux">Luxury</option>
-                    <option value="edel">Edelwise</option>
-                    <option value="rose">Rose</option>
-                    <option value="lux">Luxury</option>
-                    <option value="edel">Edelwise</option>
-                    <option value="rose">Rose</option>
-                    <option value="lux">Luxury</option>
-                    <option value="edel">Edelwise</option>
-                    <option value="rose">Rose</option>
-                    <option value="lux">Luxury</option>
-                    <option value="edel">Edelwise</option>
-                    <option value="rose">Rose</option>
-                    <option value="lux">Luxury</option>
-                    <option value="edel">Edelwise</option>
-                    <option value="rose">Rose</option>
-                    <option value="lux">Luxury</option>
-                    <option value="edel">Edelwise</option>
-                    <option value="rose">Rose</option>
-                    <option value="lux">Luxury</option>
-                    <option value="edel">Edelwise</option>
-                    <option value="rose">Rose</option>
-                    <option value="lux">Luxury</option>
-                    <option value="edel">Edelwise</option>
-                    <option value="rose">Rose</option>
-                    <option value="lux">Luxury</option>
-                    <option value="edel">Edelwise</option>
-                    <option value="rose">Rose</option>
-                    <option value="lux">Luxury</option>
-                    <option value="edel">Edelwise</option>
-                    <option value="rose">Rose</option>
-                    <option value="lux">Luxury</option>
-                    <option value="edel">Edelwise</option>
-                    <option value="rose">Rose</option>
-                    <option value="lux">Luxury</option>
-                    <option value="edel">Edelwise</option>
-                    <option value="rose">Rose</option>
-                    <option value="lux">Luxury</option>
-                    <option value="edel">Edelwise</option>
-                    <option value="rose">Rose</option>
-                    <option value="lux">Luxury</option>
-                    <option value="edel">Edelwise</option>
-                    <option value="rose">Rose</option>
-                    <option value="lux">Luxury</option>
-                    <option value="edel">Edelwise</option>
-                    <option value="rose">Rose</option>
-                    <option value="lux">Luxury</option>
-                    <option value="edel">Edelwise</option>
-                    <option value="rose">Rose</option>
+                    {themes.map((val) => {
+                      return <option value={val.id}>{val.name}</option>;
+                    })}
                   </Select>
                   <FormErrorMessage>{createForm.formState.errors?.theme?.message as any}</FormErrorMessage>
                 </FormControl>
