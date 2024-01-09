@@ -21,7 +21,7 @@ export async function getInvitationByCreator(props: GetInitation) {
     .eq("creator", props.creator)
     .lte("status", 20)
     .range(props.start, props.start + props.limit)
-    .order("status", {ascending: true})
+    .order("status")
     .order("created_at", {ascending: false});
 
   return res;
@@ -35,7 +35,7 @@ export async function searchInvitationByCreator(props: GetInitation & {search: s
     .lte("status", 20)
     .textSearch("url_man_woman", props.search)
     .range(props.start, props.start + props.limit)
-    .order("status", {ascending: true})
+    .order("status")
     .order("created_at", {ascending: false});
 
   return res;
