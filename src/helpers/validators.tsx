@@ -138,3 +138,10 @@ export function validUrl(value?: string) {
     return "URL tidak valid";
   }
 }
+
+export function validName(value?: string) {
+  const regex = new RegExp(/\b([A-ZÀ-ÿ][-,a-z. ']+[ ]*)+/);
+  if(!(value && regex.test(value)) || value == undefined) {
+    return "Nama tidak valid";
+  }
+}

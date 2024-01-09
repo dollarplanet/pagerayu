@@ -19,6 +19,14 @@ export async function PUT(req: NextRequest) {
     if(!data.man) throw new BadRequestError("man");
     if(!data.woman) throw new BadRequestError("woman");
     if(!data.theme) throw new BadRequestError("theme");
+    
+    const urlRegex = new RegExp(/^[a-zA-Z0-9.-]*$/);
+    if (!urlRegex.test(data.url)) throw new NotAcceptableError("URL tidak valid");
+    data.url = (data.url as string).toLowerCase();
+
+    const nameRegex = new RegExp(/\b([A-ZÀ-ÿ][-,a-z. ']+[ ]*)+/);
+    if (!nameRegex.test(data.man)) throw new NotAcceptableError("Nama pria tidak valid");
+    if (!nameRegex.test(data.woman)) throw new NotAcceptableError("Nama wanita tidak valid");
 
     // check url available
     const exist = await invitationExist(data.url);
