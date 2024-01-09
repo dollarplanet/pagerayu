@@ -7,10 +7,11 @@ import {GetInvitationData, getInvitationByCreator, searchInvitationByCreator} fr
 import {useUser} from "@/helpers/auth-helper";
 import {AuthError} from "@supabase/supabase-js";
 import FullScreenMessage from "@/components/full-screen-message";
-import {Box, Button, Center, Divider, Flex, FormControl, FormErrorMessage, FormHelperText, FormLabel, HStack, Input, InputGroup, InputLeftAddon, InputRightElement, Modal, ModalBody, ModalCloseButton, ModalContent, ModalFooter, ModalHeader, ModalOverlay, Select, VStack, useDisclosure, useToast} from "@chakra-ui/react";
+import {Box, Button, Center, Divider, Flex, Text, FormControl, FormErrorMessage, FormHelperText, FormLabel, HStack, Input, InputGroup, InputLeftAddon, InputRightElement, Modal, ModalBody, ModalCloseButton, ModalContent, ModalFooter, ModalHeader, ModalOverlay, Select, VStack, useDisclosure, useToast} from "@chakra-ui/react";
 import {useForm} from "react-hook-form";
-import {notEmpty, validUrl} from "@/helpers/validators";
+import {notEmpty, validName, validUrl} from "@/helpers/validators";
 import {ThemeData, getTheme} from "@/repositories/client/theme-repository";
+import {supclient} from "@/helpers/supabase-client";
 
 export default function InvitationPage() {
   const {isOpen, onOpen, onClose} = useDisclosure();
@@ -68,7 +69,7 @@ export default function InvitationPage() {
       });
 
       if(res.error) {
-        setInvitations(null);
+        setInvitations([]);
       } else {
         setInvitations(res.data);
       }
@@ -78,6 +79,7 @@ export default function InvitationPage() {
   async function onCreatePrompt() {
     createForm.reset();
     setThemes([]);
+    toast.closeAll();
     const loader = toast({
       description: "Mendapatkan tema",
       status: "loading",
@@ -98,7 +100,44 @@ export default function InvitationPage() {
   }
 
   async function onCreate(data: any) {
-    console.log(data);
+    toast.closeAll();
+    const loader = toast({
+      description: "Membuat undangan",
+      status: "loading",
+    });
+
+    try {
+      const session = await supclient.auth.getSession();
+      const res = await fetch(
+        "/api/invitation",
+        {
+          method: "PUT",
+          body: JSON.stringify(data),
+          cache: "no-store",
+          headers: {
+            "Authorization": "Bearer " + session.data.session?.access_token ?? "",
+          },
+        },
+      );
+
+      if(res.status !== 200) {
+        throw new Error(await res.text());
+      }
+
+      onClose();
+      getData();
+      toast({
+        description: "Berhasil membuat undangan",
+        status: "success",
+      });
+    } catch(err: any) {
+      toast({
+        description: err.message ?? "Gagal membuat undangan",
+        status: "error",
+      });
+    } finally {
+      toast.close(loader);
+    }
   }
 
   // render status screen
@@ -113,26 +152,38 @@ export default function InvitationPage() {
     <Box marginTop={["52px", "52px", "0px"]} height="100%">
       <Modal
         onClose={onClose}
+        closeOnOverlayClick={false}
         isOpen={isOpen}>
         <ModalOverlay />
         <ModalContent>
           <ModalHeader>Buat Undangan</ModalHeader>
           <ModalCloseButton />
           <ModalBody>
+            <Text marginBottom="16px" fontSize="0.8rem">Data di bawah ini tidak bisa diubah setelah dibuat. Harap awali nama dengan huruf besar.</Text>
             <form id="createForm" onSubmit={createForm.handleSubmit(onCreate)}>
               <VStack gap="12px">
                 <FormControl isInvalid={createForm.formState.errors?.man?.message !== undefined}>
                   <FormLabel>Mempelai Pria</FormLabel>
                   <Input
                     type="text"
-                    {...createForm.register("man", {validate: notEmpty})} />
+                    {...createForm.register("man", {
+                      validate: {
+                        empty: notEmpty,
+                        valid: validName,
+                      }
+                    })} />
                   <FormErrorMessage>{createForm.formState.errors?.man?.message as any}</FormErrorMessage>
                 </FormControl>
                 <FormControl isInvalid={createForm.formState.errors?.woman?.message !== undefined}>
                   <FormLabel>Mempelai Wanita</FormLabel>
                   <Input
                     type="text"
-                    {...createForm.register("woman", {validate: notEmpty})} />
+                    {...createForm.register("woman", {
+                      validate: {
+                        empty: notEmpty,
+                        valid: validName,
+                      }
+                    })} />
                   <FormErrorMessage>{createForm.formState.errors?.woman?.message as any}</FormErrorMessage>
                 </FormControl>
                 <FormControl isInvalid={createForm.formState.errors?.url?.message !== undefined}>
