@@ -1,6 +1,6 @@
 "use client";
 
-import {BiSearch, BiSend, BiSolidAddToQueue} from "react-icons/bi";
+import {BiCheck, BiSearch, BiSolidAddToQueue} from "react-icons/bi";
 import InvitationCard from "@/components/invitation-card";
 import {useEffect, useRef, useState} from "react";
 import {GetInvitationData, getInvitationByCreator, searchInvitationByCreator} from "@/repositories/client/invitation-repository";
@@ -111,7 +111,7 @@ export default function InvitationPage() {
       const res = await fetch(
         "/api/invitation",
         {
-          method: "PUT",
+          method: "POST",
           body: JSON.stringify(data),
           cache: "no-store",
           headers: {
@@ -218,13 +218,18 @@ export default function InvitationPage() {
             </form>
           </ModalBody>
           <ModalFooter>
-            <Button
-              rightIcon={<BiSend />}
-              type="submit"
-              colorScheme="blue"
-              form="createForm">
-              Lanjutkan
-            </Button>
+            <HStack>
+              <Button onClick={onClose}>
+                Batal
+              </Button>
+              <Button
+                rightIcon={<BiCheck />}
+                type="submit"
+                colorScheme="blue"
+                form="createForm">
+                Selesai
+              </Button>
+            </HStack>
           </ModalFooter>
         </ModalContent>
       </Modal>

@@ -1,5 +1,6 @@
 import {GetInvitationData} from "@/repositories/client/invitation-repository";
-import {Card, CardBody, Text, Flex, Heading, Stack, Button, useToast} from "@chakra-ui/react";
+import {Card, CardBody, Text, Flex, Heading, Stack, Button, useToast, Menu, MenuButton, MenuList, MenuItem} from "@chakra-ui/react";
+import {BiComment, BiDotsVerticalRounded, BiEdit, BiTrash} from "react-icons/bi";
 
 export default function InvitationCard(props: GetInvitationData): JSX.Element {
   const onTrash = props.status >= 30 && props.status < 40;
@@ -27,7 +28,7 @@ export default function InvitationCard(props: GetInvitationData): JSX.Element {
   }
 
   function notPaidToast() {
-    if (props.status >= 20) return;
+    if(props.status >= 20) return;
     toast({
       description: "Bayar di menu Checkout",
       status: "info",
@@ -48,12 +49,32 @@ export default function InvitationCard(props: GetInvitationData): JSX.Element {
           </Stack>
 
           <Flex marginTop={["10px", "10px", "0px"]} gap="5px" direction={["column", "column", "row"]}>
-            <Button onClick={notPaidToast}>
-              {props.status < 20 ? "Belum Bayar" : "Lunas"}
-            </Button>
             {onTrash && <Button colorScheme="red" onClick={recoverOnClick}>
               Pulihkan
             </Button>}
+
+            <Flex gap="5px">
+              <Button flex="1" onClick={notPaidToast}>
+                {props.status < 20 ? "Belum Bayar" : "Lunas"}
+              </Button>
+
+              {!onTrash && <Menu autoSelect={false}>
+                <MenuButton as={Button}>
+                  <BiDotsVerticalRounded />
+                </MenuButton>
+                <MenuList>
+                  <MenuItem icon={<BiEdit />}>
+                    Edit
+                  </MenuItem>
+                  <MenuItem icon={<BiComment />}>
+                    Komentar
+                  </MenuItem>
+                  <MenuItem textColor="red" icon={<BiTrash color="red" />}>
+                    Buang
+                  </MenuItem>
+                </MenuList>
+              </Menu>}
+            </Flex>
           </Flex>
         </Flex>
       </CardBody>
