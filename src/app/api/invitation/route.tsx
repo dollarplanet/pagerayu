@@ -11,7 +11,7 @@ async function callerHaveAccess(req: NextRequest) {
   return caller;
 }
 
-export async function PUT(req: NextRequest) {
+export async function POST(req: NextRequest) {
   try {
     // check body
     const data = await req.json();
