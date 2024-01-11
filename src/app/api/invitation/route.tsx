@@ -37,7 +37,7 @@ export async function POST(req: NextRequest) {
 
     // consumer only have 1 quota
     if(caller.app_metadata.role === null) {
-      const firstTime = await isFirstInvitation(data.url, caller.id);
+      const firstTime = await isFirstInvitation(caller.id);
       if(!firstTime) throw new NotAcceptableError("Anda hanya dapat membuat 1 undangan");
     }
 

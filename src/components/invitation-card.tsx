@@ -1,31 +1,19 @@
 import {GetInvitationData} from "@/repositories/client/invitation-repository";
 import {Card, CardBody, Text, Flex, Heading, Stack, Button, useToast, Menu, MenuButton, MenuList, MenuItem} from "@chakra-ui/react";
+import {useRouter} from "next/navigation";
 import {BiComment, BiDotsVerticalRounded, BiEdit, BiTrash} from "react-icons/bi";
 
-export default function InvitationCard(props: GetInvitationData): JSX.Element {
+type Props = {
+  onDelete?: (id: number) => void,
+  onRecover?: (id: number) => void,
+};
+
+export default function InvitationCard(props: GetInvitationData & Props): JSX.Element {
   const onTrash = props.status >= 30 && props.status < 40;
+  const onTrashNotPaid = props.status >= 30 && props.status < 35;
+  const notPaid = props.status < 20;
   const toast = useToast();
-
-  async function recoverOnClick() {
-    const loader = toast({
-      description: "Memulihkan undangan",
-      status: "loading",
-    });
-
-    try {
-      toast({
-        description: "Berhasil memulihkan undangan",
-        status: "success"
-      });
-    } catch(err: any) {
-      toast({
-        description: err?.message ?? "Gagal memulihkan undangan",
-        status: "success"
-      });
-    } finally {
-      toast.close(loader);
-    }
-  }
+  const router = useRouter();
 
   function notPaidToast() {
     if(props.status >= 20) return;
@@ -49,13 +37,13 @@ export default function InvitationCard(props: GetInvitationData): JSX.Element {
           </Stack>
 
           <Flex marginTop={["10px", "10px", "0px"]} gap="5px" direction={["column", "column", "row"]}>
-            {onTrash && <Button colorScheme="red" onClick={recoverOnClick}>
+            {onTrash && <Button colorScheme="red" onClick={() => props.onRecover?.(props.id)}>
               Pulihkan
             </Button>}
 
             <Flex gap="5px">
               <Button flex="1" onClick={notPaidToast}>
-                {props.status < 20 ? "Belum Bayar" : "Lunas"}
+                {(notPaid || onTrashNotPaid) ? "Belum Bayar" : "Lunas"}
               </Button>
 
               {!onTrash && <Menu autoSelect={false}>
@@ -63,13 +51,13 @@ export default function InvitationCard(props: GetInvitationData): JSX.Element {
                   <BiDotsVerticalRounded />
                 </MenuButton>
                 <MenuList>
-                  <MenuItem icon={<BiEdit />}>
+                  <MenuItem onClick={() => router.push(`/edit/${props.id}`)} icon={<BiEdit />}>
                     Edit
                   </MenuItem>
-                  <MenuItem icon={<BiComment />}>
+                  <MenuItem onClick={() => router.push(`/comment/${props.id}`)} icon={<BiComment />}>
                     Komentar
                   </MenuItem>
-                  <MenuItem textColor="red" icon={<BiTrash color="red" />}>
+                  <MenuItem onClick={() => props.onDelete?.(props.id)} textColor="red" icon={<BiTrash color="red" />}>
                     Buang
                   </MenuItem>
                 </MenuList>
