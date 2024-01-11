@@ -32,7 +32,7 @@ export default function ManagementLayout(props: Props) {
       return;
     }
 
-    const access = accessLibrary.get(pathname);
+    const access = accessLibrary.get("/" + pathname.split("/")[1]);
 
     if(!access?.includes(user.app_metadata.role)) {
       router.replace("/denied");

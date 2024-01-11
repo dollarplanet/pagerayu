@@ -7,14 +7,15 @@ import {GetInvitationData, getInvitationByCreator, searchInvitationByCreator} fr
 import {useUser} from "@/helpers/auth-helper";
 import {AuthError} from "@supabase/supabase-js";
 import FullScreenMessage from "@/components/full-screen-message";
-import {Box, Button, Center, Divider, Flex, Text, FormControl, FormErrorMessage, FormHelperText, FormLabel, HStack, Input, InputGroup, InputLeftAddon, InputRightElement, Modal, ModalBody, ModalCloseButton, ModalContent, ModalFooter, ModalHeader, ModalOverlay, Select, VStack, useDisclosure, useToast} from "@chakra-ui/react";
+import {Box, Button, Center, Divider, Flex, Text, FormControl, FormErrorMessage, FormHelperText, FormLabel, HStack, Input, InputGroup, InputLeftAddon, InputRightElement, Modal, ModalBody, ModalCloseButton, ModalContent, ModalFooter, ModalHeader, ModalOverlay, Select, VStack, useDisclosure, useToast, AlertDialog, AlertDialogOverlay, AlertDialogContent, AlertDialogHeader, AlertDialogBody, AlertDialogFooter} from "@chakra-ui/react";
 import {useForm} from "react-hook-form";
 import {notEmpty, validName, validUrl} from "@/helpers/validators";
 import {ThemeData, getTheme} from "@/repositories/client/theme-repository";
 import {supclient} from "@/helpers/supabase-client";
 
 export default function InvitationPage() {
-  const {isOpen, onOpen, onClose} = useDisclosure();
+  const createDisclosure = useDisclosure();
+  const deleteDisclosure = useDisclosure();
   const [invitations, setInvitations] = useState<GetInvitationData[] | null | undefined>(undefined);
   const start = useRef(0);
   const user = useUser();
@@ -22,6 +23,8 @@ export default function InvitationPage() {
   const createForm = useForm();
   const toast = useToast();
   const [themes, setThemes] = useState<ThemeData[]>([]);
+  const cancelRef: any = useRef();
+  const deleteCandidate = useRef(0);
 
   // get invitations on user state change
   useEffect(() => {
@@ -88,7 +91,7 @@ export default function InvitationPage() {
     try {
       const res = await getTheme();
       setThemes(res);
-      onOpen();
+      createDisclosure.onOpen();
     } catch {
       toast({
         description: "Gagal mendapatkan tema",
@@ -124,7 +127,7 @@ export default function InvitationPage() {
         throw new Error(await res.text());
       }
 
-      onClose();
+      createDisclosure.onClose();
       getData();
       toast({
         description: "Berhasil membuat undangan",
@@ -133,6 +136,55 @@ export default function InvitationPage() {
     } catch(err: any) {
       toast({
         description: err.message ?? "Gagal membuat undangan",
+        status: "error",
+      });
+    } finally {
+      toast.close(loader);
+    }
+  }
+
+  function deleteConfirmation(id: number) {
+    deleteCandidate.current = id;
+    deleteDisclosure.onOpen();
+  }
+
+  async function onDelete() {
+    deleteDisclosure.onClose();
+    toast.closeAll();
+    const loader = toast({
+      description: "Membuang undangan",
+      status: "loading",
+    });
+
+    try {
+      const session = await supclient.auth.getSession();
+      const res = await fetch(
+        "/api/invitation",
+        {
+          method: "DELETE",
+          body: JSON.stringify({
+            id: deleteCandidate.current,
+          }),
+          cache: "no-store",
+          headers: {
+            "Authorization": "Bearer " + session.data.session?.access_token ?? "",
+          },
+        },
+      );
+
+      if(res.status !== 200) {
+        throw new Error(await res.text());
+      }
+
+      createDisclosure.onClose();
+      getData();
+      toast({
+        description: "Berhasil membuang undangan",
+        status: "success",
+      });
+    } catch(err: any) {
+      toast({
+        description: err.message ?? "Gagal membuang undangan",
         status: "error",
       });
     } finally {
@@ -150,10 +202,12 @@ export default function InvitationPage() {
   // render actual screen
   return (
     <Box marginTop={["52px", "52px", "0px"]} height="100%">
+
+      {/* Create invitation modal */}
       <Modal
-        onClose={onClose}
+        onClose={createDisclosure.onClose}
         closeOnOverlayClick={false}
-        isOpen={isOpen}>
+        isOpen={createDisclosure.isOpen}>
         <ModalOverlay />
         <ModalContent>
           <ModalHeader>Buat Undangan</ModalHeader>
@@ -219,7 +273,7 @@ export default function InvitationPage() {
           </ModalBody>
           <ModalFooter>
             <HStack>
-              <Button onClick={onClose}>
+              <Button onClick={createDisclosure.onClose}>
                 Batal
               </Button>
               <Button
@@ -234,6 +288,32 @@ export default function InvitationPage() {
         </ModalContent>
       </Modal>
 
+      {/* Delete Confirmation Dialog */}
+      <AlertDialog
+        onClose={deleteDisclosure.onClose}
+        leastDestructiveRef={cancelRef}
+        isOpen={deleteDisclosure.isOpen}>
+        <AlertDialogOverlay>
+          <AlertDialogContent>
+            <AlertDialogHeader>
+              Buang Undangan
+            </AlertDialogHeader>
+            <AlertDialogBody>
+              Undangan akan dibuang ke tempat sampah dan akan dihapus permanen setelah 7 hari berada di tempat sampah. Anda dapat memulihkan undangan sebelum dihapus permanen oleh sistem.
+            </AlertDialogBody>
+            <AlertDialogFooter gap="5px">
+              <Button onClick={deleteDisclosure.onClose}>
+                Batal
+              </Button>
+              <Button colorScheme="red" onClick={onDelete}>
+                Buang
+              </Button>
+            </AlertDialogFooter>
+          </AlertDialogContent>
+        </AlertDialogOverlay>
+      </AlertDialog>
+
+      {/* Content Body */}
       <Flex gap="16px">
         <form style={{flex: 1}} onSubmit={searchForm.handleSubmit(searchData)}>
           <HStack>
@@ -266,7 +346,7 @@ export default function InvitationPage() {
 
       <Flex gap="5px" direction="column">
         {invitations && invitations.map(function(value) {
-          return <InvitationCard key={value.url} {...value} />;
+          return <InvitationCard key={value.url} {...value} onDelete={deleteConfirmation} />;
         })}
       </Flex>
 
@@ -276,7 +356,8 @@ export default function InvitationPage() {
         bottom={["16px", "16px", "28px"]}
         right={["16px", "16px", "28px"]}
         colorScheme="blue"
-        leftIcon={<BiSolidAddToQueue />}
+        size="lg"
+        leftIcon={<BiSolidAddToQueue size="1.5rem" />}
         onClick={onCreatePrompt}>
         Buat
       </Button>

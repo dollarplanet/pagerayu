@@ -1,4 +1,5 @@
 import {prismaServer} from "@/helpers/db";
+import {PermissionDeniedError} from "@/models/error-model";
 
 export async function invitationExist(url: string) {
   const res = await prismaServer.invitation.count({
@@ -10,7 +11,7 @@ export async function invitationExist(url: string) {
   return res > 0;
 }
 
-export async function isFirstInvitation(url: string, creator: string) {
+export async function isFirstInvitation(creator: string) {
   const res = await prismaServer.invitation.count({
     where: {
       creator: creator,
@@ -66,9 +67,20 @@ export async function notYetExpired(id: number) {
 }
 
 export async function throwInvitation(id: number) {
+  const res = await prismaServer.invitation.findFirstOrThrow({
+    select: {
+      status: true
+    },
+    where: {
+      id: id,
+    }
+  });
+
+  if (res.status >= 30) throw new PermissionDeniedError();
+
   await prismaServer.invitation.update({
     data: {
-      status: 30,
+      status: res.status < 20 ? 30 : 35,
       trashed_at: new Date(),
       updated_at: new Date(),
     },

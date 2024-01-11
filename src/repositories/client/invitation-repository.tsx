@@ -1,11 +1,12 @@
 import {supclient} from "@/helpers/supabase-client";
 
 export type GetInvitationData = {
-  created_at: string;
-  man: string | null;
-  status: number;
-  url: string;
-  woman: string | null;
+  created_at: string,
+  man: string | null,
+  status: number,
+  url: string,
+  woman: string | null,
+  id: number,
 };
 
 type GetInitation = {
@@ -17,7 +18,7 @@ type GetInitation = {
 export async function getInvitationByCreator(props: GetInitation) {
   const res = await supclient
     .from("invitation")
-    .select("url, man, woman, status, created_at")
+    .select("url, man, woman, status, created_at, id")
     .eq("creator", props.creator)
     .lte("status", 20)
     .range(props.start, props.start + props.limit)
@@ -30,9 +31,38 @@ export async function getInvitationByCreator(props: GetInitation) {
 export async function searchInvitationByCreator(props: GetInitation & {search: string}) {
   const res = await supclient
     .from("invitation")
-    .select("url, man, woman, status, created_at")
+    .select("url, man, woman, status, created_at, id")
     .eq("creator", props.creator)
     .lte("status", 20)
+    .textSearch("url_man_woman", props.search)
+    .range(props.start, props.start + props.limit)
+    .order("status")
+    .order("created_at", {ascending: false});
+
+  return res;
+}
+
+export async function getTrashedInvitationByCreator(props: GetInitation) {
+  const res = await supclient
+    .from("invitation")
+    .select("url, man, woman, status, created_at, id")
+    .eq("creator", props.creator)
+    .gte("status", 30)
+    .lt("status", 40)
+    .range(props.start, props.start + props.limit)
+    .order("status")
+    .order("created_at", {ascending: false});
+
+  return res;
+}
+
+export async function searchTrashedInvitationByCreator(props: GetInitation & {search: string}) {
+  const res = await supclient
+    .from("invitation")
+    .select("url, man, woman, status, created_at, id")
+    .eq("creator", props.creator)
+    .gte("status", 30)
+    .lt("status", 40)
     .textSearch("url_man_woman", props.search)
     .range(props.start, props.start + props.limit)
     .order("status")
