@@ -10,7 +10,6 @@ type Props = {
 
 export default function InvitationCard(props: GetInvitationData & Props): JSX.Element {
   const onTrash = props.status >= 30 && props.status < 40;
-  const onTrashNotPaid = props.status >= 30 && props.status < 35;
   const notPaid = props.status < 20;
   const toast = useToast();
   const router = useRouter();
@@ -42,9 +41,9 @@ export default function InvitationCard(props: GetInvitationData & Props): JSX.El
             </Button>}
 
             <Flex gap="5px">
-              <Button flex="1" onClick={notPaidToast}>
-                {(notPaid || onTrashNotPaid) ? "Belum Bayar" : "Lunas"}
-              </Button>
+              {!onTrash && <Button flex="1" onClick={notPaidToast}>
+                {notPaid ? "Belum Bayar" : "Lunas"}
+              </Button>}
 
               {!onTrash && <Menu autoSelect={false}>
                 <MenuButton as={Button}>
@@ -57,9 +56,9 @@ export default function InvitationCard(props: GetInvitationData & Props): JSX.El
                   <MenuItem onClick={() => router.push(`/comment/${props.id}`)} icon={<BiComment />}>
                     Komentar
                   </MenuItem>
-                  <MenuItem onClick={() => props.onDelete?.(props.id)} textColor="red" icon={<BiTrash color="red" />}>
+                  {!notPaid && <MenuItem onClick={() => props.onDelete?.(props.id)} textColor="red" icon={<BiTrash color="red" />}>
                     Buang
-                  </MenuItem>
+                  </MenuItem>}
                 </MenuList>
               </Menu>}
             </Flex>

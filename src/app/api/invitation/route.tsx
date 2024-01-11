@@ -71,9 +71,9 @@ export async function DELETE(req: NextRequest) {
     const check = await wasCreatedBy(data.id, caller.id);
     if(!check) throw new PermissionDeniedError();
 
-    // not expired
-    const notExpired = await notYetExpired(data.id);
-    if(!notExpired) throw new NotAcceptableError("Undangan sudah kadaluarsa");
+    // not expired and status check
+    const inv = await notYetExpired(data.id);
+    if(inv.status < 20 || inv.status >= 30) throw new PermissionDeniedError();
 
     await throwInvitation(data.id);
 

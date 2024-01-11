@@ -1,5 +1,5 @@
 import {prismaServer} from "@/helpers/db";
-import {PermissionDeniedError} from "@/models/error-model";
+import {NotAcceptableError, PermissionDeniedError} from "@/models/error-model";
 
 export async function invitationExist(url: string) {
   const res = await prismaServer.invitation.count({
@@ -53,34 +53,25 @@ export async function getInvitationById(id: number, creator: string) {
 }
 
 export async function notYetExpired(id: number) {
-  const res = await prismaServer.invitation.findFirst({
+  const res = await prismaServer.invitation.findFirstOrThrow({
     select: {
-      expired_at: true
+      expired_at: true,
+      status: true,
     },
     where: {
       id: id,
     },
   });
 
-  if(!res) return false;
-  return res.expired_at.getTime() > Date.now();
+  if(!res || res.expired_at.getTime() > Date.now()) throw new NotAcceptableError("Undangan sudah kadaluarsa");
+
+  return res;
 }
 
 export async function throwInvitation(id: number) {
-  const res = await prismaServer.invitation.findFirstOrThrow({
-    select: {
-      status: true
-    },
-    where: {
-      id: id,
-    }
-  });
-
-  if (res.status >= 30) throw new PermissionDeniedError();
-
   await prismaServer.invitation.update({
     data: {
-      status: res.status < 20 ? 30 : 35,
+      status: 35,
       trashed_at: new Date(),
       updated_at: new Date(),
     },

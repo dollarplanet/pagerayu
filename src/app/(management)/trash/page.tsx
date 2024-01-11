@@ -104,7 +104,7 @@ export default function TrashPage() {
                 Batal
               </Button>
               <Button colorScheme="red" onClick={recoverDisclosure.onClose}>
-                Recover
+                Pulihkan
               </Button>
             </AlertDialogFooter>
           </AlertDialogContent>
