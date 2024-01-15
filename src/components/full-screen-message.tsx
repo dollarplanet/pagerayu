@@ -10,7 +10,7 @@ type Props = {
   className?: string,
 };
 
-export default function FullScreenMessage(props: Props) {
+export function FullScreenMessage(props: Props) {
   let icon = <Spinner />;
 
   if(props.messageType == "warning") {

@@ -101,7 +101,7 @@ export default function ManagementLayout(props: Props) {
           padding={["12px", "36px"]}
           width="100%"
           flex="1">
-          {accessLibrary.get(pathname)?.includes(user.app_metadata.role) && props.children}
+          {props.children}
         </Box>
       </Flex>
     </Flex>

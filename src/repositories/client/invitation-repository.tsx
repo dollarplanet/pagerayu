@@ -1,14 +1,5 @@
 import {supclient} from "@/helpers/supabase-client";
 
-export type GetInvitationData = {
-  created_at: string,
-  man: string | null,
-  status: number,
-  url: string,
-  woman: string | null,
-  id: number,
-};
-
 type GetInitation = {
   creator: string,
   start: number,
@@ -69,4 +60,15 @@ export async function searchTrashedInvitationByCreator(props: GetInitation & {se
     .order("created_at", {ascending: false});
 
   return res;
+}
+
+export async function getInvitationForUpdate(id: number) {
+  const res = await supclient
+    .from("invitation_detail")
+    .select("*, invitation(*)")
+    .eq("inv_id", id)
+    .limit(1)
+    .single();
+
+    return res;
 }

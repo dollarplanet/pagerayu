@@ -1,5 +1,5 @@
 import {prismaServer} from "@/helpers/db";
-import {NotAcceptableError, PermissionDeniedError} from "@/models/error-model";
+import {NotAcceptableError} from "@/models/error-model";
 
 export async function invitationExist(url: string) {
   const res = await prismaServer.invitation.count({

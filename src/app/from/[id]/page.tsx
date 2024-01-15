@@ -1,7 +1,7 @@
 "use client";
 
 import {usePublicInvitationDocument} from "@/repositories/client/invitation-repo";
-import FullScreenMessage from "@/components/full-screen-message";
+import {FullScreenMessage} from "@/components/full-screen-message";
 import dynamic from "next/dynamic";
 
 type Props = {

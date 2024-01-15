@@ -1,3 +1,4 @@
 functions/*
 *.config.js
 *.config.ts
+src/models/supabase-type.tsx

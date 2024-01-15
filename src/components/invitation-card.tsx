@@ -1,4 +1,5 @@
-import {GetInvitationData} from "@/repositories/client/invitation-repository";
+import {ArrayElement} from "@/helpers/utils";
+import {getInvitationByCreator} from "@/repositories/client/invitation-repository";
 import {Card, CardBody, Text, Flex, Heading, Stack, Button, useToast, Menu, MenuButton, MenuList, MenuItem} from "@chakra-ui/react";
 import {useRouter} from "next/navigation";
 import {BiComment, BiDotsVerticalRounded, BiEdit, BiTrash} from "react-icons/bi";
@@ -8,7 +9,7 @@ type Props = {
   onRecover?: (id: number) => void,
 };
 
-export default function InvitationCard(props: GetInvitationData & Props): JSX.Element {
+export function InvitationCard(props: ArrayElement<Awaited<ReturnType<typeof getInvitationByCreator>>["data"]> & Props): JSX.Element {
   const onTrash = props.status >= 30 && props.status < 40;
   const notPaid = props.status < 20;
   const toast = useToast();
@@ -50,7 +51,7 @@ export default function InvitationCard(props: GetInvitationData & Props): JSX.El
                   <BiDotsVerticalRounded />
                 </MenuButton>
                 <MenuList>
-                  <MenuItem onClick={() => router.push(`/edit/${props.id}`)} icon={<BiEdit />}>
+                  <MenuItem onClick={() => router.push(`/modify/${props.id}`)} icon={<BiEdit />}>
                     Edit
                   </MenuItem>
                   <MenuItem onClick={() => router.push(`/comment/${props.id}`)} icon={<BiComment />}>

@@ -1,3 +1,6 @@
+export type ArrayElement<ArrayType extends readonly unknown[] | null> = 
+  ArrayType extends readonly (infer ElementType)[] ? ElementType : never;
+
 export function uniqueNameMaker() {
   return Date.now().toString() + Math.floor(Math.random() * 100).toString();
 }
@@ -32,7 +35,7 @@ export const accessLibrary = new Map([
   ["/report", ["seller", null]],
   ["/invitation", ["seller", null]],
   ["/comment", ["seller", null]],
-  ["/edit", ["seller", null]],
+  ["/modify", ["seller", null]],
   ["/admin", ["admin"]],
   ["/owner", ["owner"]],
   ["/setting", ["owner", "seller", "admin"]],
