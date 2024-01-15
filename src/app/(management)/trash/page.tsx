@@ -1,18 +1,18 @@
 "use client";
 
 import {BiSearch} from "react-icons/bi";
-import InvitationCard from "@/components/invitation-card";
+import {InvitationCard} from "@/components/invitation-card";
 import {useEffect, useRef, useState} from "react";
-import {GetInvitationData, getTrashedInvitationByCreator, searchTrashedInvitationByCreator} from "@/repositories/client/invitation-repository";
+import {getTrashedInvitationByCreator, searchTrashedInvitationByCreator} from "@/repositories/client/invitation-repository";
 import {useUser} from "@/helpers/auth-helper";
 import {AuthError} from "@supabase/supabase-js";
-import FullScreenMessage from "@/components/full-screen-message";
+import {FullScreenMessage} from "@/components/full-screen-message";
 import {Box, Button, Center, Divider, Flex, FormControl, FormErrorMessage, HStack, Input, InputGroup, InputRightElement, useDisclosure, AlertDialog, AlertDialogOverlay, AlertDialogContent, AlertDialogHeader, AlertDialogBody, AlertDialogFooter} from "@chakra-ui/react";
 import {useForm} from "react-hook-form";
 
 export default function TrashPage() {
   const recoverDisclosure = useDisclosure();
-  const [invitations, setInvitations] = useState<GetInvitationData[] | null | undefined>(undefined);
+  const [invitations, setInvitations] = useState<Awaited<ReturnType<typeof getTrashedInvitationByCreator>>["data"] | null | undefined>(undefined);
   const start = useRef(0);
   const user = useUser();
   const searchForm = useForm();

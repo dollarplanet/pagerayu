@@ -3,8 +3,8 @@ generator client {
 }
 
 datasource db {
-  provider = "postgresql"
-  url      = env("DATABASE_URL")
+  provider  = "postgresql"
+  url       = env("DATABASE_URL")
   directUrl = env("DIRECT_URL")
 }
 
@@ -58,7 +58,7 @@ model invitation {
   invitation_greeting invitation_greeting[]
   invitation_story    invitation_story[]
   users               users?                @relation(fields: [creator], references: [id], onDelete: SetDefault)
-  creator             String?               @db.Uuid @default("6d0d373d-1c60-40a4-b72c-a4e027913620")
+  creator             String?               @default("6d0d373d-1c60-40a4-b72c-a4e027913620") @db.Uuid
 }
 
 model invitation_detail {
@@ -66,7 +66,7 @@ model invitation_detail {
   created_at          DateTime   @default(now()) @db.Timestamptz(6)
   contract_address    String?
   reception_address   String?
-  inv_id              BigInt
+  inv_id              BigInt     @unique
   contract_latitude   Float?
   contract_longitude  Float?
   reception_latitude  Float?

@@ -4,12 +4,12 @@ import Link from "next/link";
 import {Libre_Baskerville} from "next/font/google";
 import {ReactNode} from "react";
 import {BiCategory} from "react-icons/bi";
-import {useToggle} from "@/helpers/toggle-hook";
+import {useDisclosure} from "@chakra-ui/react";
 
 const libre = Libre_Baskerville({weight: "400", subsets: ["latin"]});
 
 export default function() {
-  const {active: sidebar, toggle: toggleSidebar} = useToggle(false);
+  const {isOpen: sidebar, onToggle: toggleSidebar} = useDisclosure({defaultIsOpen: true});
 
   return (
     <>

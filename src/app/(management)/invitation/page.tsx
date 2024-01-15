@@ -1,22 +1,23 @@
 "use client";
 
 import {BiCheck, BiSearch, BiSolidAddToQueue} from "react-icons/bi";
-import InvitationCard from "@/components/invitation-card";
+import {InvitationCard} from "@/components/invitation-card";
 import {useEffect, useRef, useState} from "react";
-import {GetInvitationData, getInvitationByCreator, searchInvitationByCreator} from "@/repositories/client/invitation-repository";
+import {getInvitationByCreator, searchInvitationByCreator} from "@/repositories/client/invitation-repository";
 import {useUser} from "@/helpers/auth-helper";
 import {AuthError} from "@supabase/supabase-js";
-import FullScreenMessage from "@/components/full-screen-message";
+import {FullScreenMessage} from "@/components/full-screen-message";
 import {Box, Button, Center, Divider, Flex, Text, FormControl, FormErrorMessage, FormHelperText, FormLabel, HStack, Input, InputGroup, InputLeftAddon, InputRightElement, Modal, ModalBody, ModalCloseButton, ModalContent, ModalFooter, ModalHeader, ModalOverlay, Select, VStack, useDisclosure, useToast, AlertDialog, AlertDialogOverlay, AlertDialogContent, AlertDialogHeader, AlertDialogBody, AlertDialogFooter} from "@chakra-ui/react";
 import {useForm} from "react-hook-form";
 import {notEmpty, validName, validUrl} from "@/helpers/validators";
 import {ThemeData, getTheme} from "@/repositories/client/theme-repository";
 import {supclient} from "@/helpers/supabase-client";
+import {FloatingActionButton} from "@/components/floating-action-button";
 
 export default function InvitationPage() {
   const createDisclosure = useDisclosure();
   const deleteDisclosure = useDisclosure();
-  const [invitations, setInvitations] = useState<GetInvitationData[] | null | undefined>(undefined);
+  const [invitations, setInvitations] = useState<Awaited<ReturnType<typeof getInvitationByCreator>>["data"] | null | undefined>(undefined);
   const start = useRef(0);
   const user = useUser();
   const searchForm = useForm();
@@ -202,6 +203,15 @@ export default function InvitationPage() {
   // render actual screen
   return (
     <Box marginTop={["52px", "52px", "0px"]} height="100%">
+      <FloatingActionButton>
+        <Button
+          colorScheme="blue"
+          size="lg"
+          leftIcon={<BiSolidAddToQueue size="1.5rem" />}
+          onClick={onCreatePrompt}>
+          Buat
+        </Button>
+      </FloatingActionButton>
 
       {/* Create invitation modal */}
       <Modal
@@ -349,18 +359,6 @@ export default function InvitationPage() {
           return <InvitationCard key={value.url} {...value} onDelete={deleteConfirmation} />;
         })}
       </Flex>
-
-
-      <Button
-        position="fixed"
-        bottom={["16px", "16px", "28px"]}
-        right={["16px", "16px", "28px"]}
-        colorScheme="blue"
-        size="lg"
-        leftIcon={<BiSolidAddToQueue size="1.5rem" />}
-        onClick={onCreatePrompt}>
-        Buat
-      </Button>
     </Box>
   );
 }
