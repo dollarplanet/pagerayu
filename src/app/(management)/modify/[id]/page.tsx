@@ -4,10 +4,11 @@ import {FloatingActionButton} from "@/components/floating-action-button";
 import {FullScreenMessage} from "@/components/full-screen-message";
 import {notEmpty} from "@/helpers/validators";
 import {getInvitationForUpdate} from "@/repositories/client/invitation-repository";
-import {Accordion, AccordionButton, AccordionIcon, AccordionItem, AccordionPanel, Text, FormControl, FormLabel, Input, FormErrorMessage, VStack, Box, Button} from "@chakra-ui/react";
+import {Accordion, AccordionIcon, AccordionItem, Text, FormControl, FormLabel, Input, FormErrorMessage, VStack, Box, Button} from "@chakra-ui/react";
 import {useEffect, useState} from "react";
 import {useForm} from "react-hook-form";
 import {BiSave} from "react-icons/bi";
+import {ModifyAccordionButton, ModifyAccordionPanel} from "@/app/(management)/modify/[id]/modify-accordions";
 
 type Props = {
   params: any,
@@ -63,13 +64,13 @@ export default function ModifyPage({params}: Props) {
         <form id="editForm" onSubmit={editForm.handleSubmit(editFormSubmit)}>
 
           <AccordionItem>
-            <AccordionButton>
+            <ModifyAccordionButton>
               <Text fontWeight="bold" fontSize="1.2rem" flex="1" textAlign="left">
                 Mempelai Pria
               </Text>
               <AccordionIcon />
-            </AccordionButton>
-            <AccordionPanel maxWidth="md">
+            </ModifyAccordionButton>
+            <ModifyAccordionPanel>
               <VStack gap="10px">
                 <FormControl isInvalid={editForm.formState.errors.man_nickname?.message !== undefined}>
                   <FormLabel>Panggilan Pria</FormLabel>
@@ -96,17 +97,17 @@ export default function ModifyPage({params}: Props) {
                   <FormErrorMessage>{editForm.formState.errors.man_mother?.message as any}</FormErrorMessage>
                 </FormControl>
               </VStack>
-            </AccordionPanel>
+            </ModifyAccordionPanel>
           </AccordionItem>
 
           <AccordionItem>
-            <AccordionButton>
+            <ModifyAccordionButton>
               <Text fontWeight="bold" fontSize="1.2rem" flex="1" textAlign="left">
                 Mempelai Wanita
               </Text>
               <AccordionIcon />
-            </AccordionButton>
-            <AccordionPanel maxWidth="md">
+            </ModifyAccordionButton>
+            <ModifyAccordionPanel>
               <VStack gap="10px">
                 <FormControl isInvalid={editForm.formState.errors.woman_nickname?.message !== undefined}>
                   <FormLabel>Panggilan Wanita</FormLabel>
@@ -133,7 +134,7 @@ export default function ModifyPage({params}: Props) {
                   <FormErrorMessage>{editForm.formState.errors.woman_mother?.message as any}</FormErrorMessage>
                 </FormControl>
               </VStack>
-            </AccordionPanel>
+            </ModifyAccordionPanel>
           </AccordionItem>
         </form>
       </Accordion>
