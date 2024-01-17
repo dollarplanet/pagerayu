@@ -69,7 +69,8 @@ export async function getInvitationForUpdate(id: number) {
       *, 
       invitation(
         *,
-        story:invitation_story(*)
+        story:invitation_story(*),
+        gift:invitation_gift(*)
       )
     `)
     .eq("inv_id", id)
