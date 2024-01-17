@@ -96,7 +96,7 @@ export default function ManagementLayout(props: Props) {
         </Drawer>
 
         <Box
-          overflow="scroll"
+          overflowY="scroll"
           height="100%"
           padding={["12px", "36px"]}
           width="100%"
