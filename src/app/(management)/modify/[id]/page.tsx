@@ -4,10 +4,10 @@ import {FloatingActionButton} from "@/components/floating-action-button";
 import {FullScreenMessage} from "@/components/full-screen-message";
 import {notEmpty} from "@/helpers/validators";
 import {getInvitationForUpdate} from "@/repositories/client/invitation-repository";
-import {Accordion, AccordionIcon, AccordionItem, Text, FormControl, FormLabel, Input, FormErrorMessage, VStack, Box, Button, InputGroup, InputLeftAddon} from "@chakra-ui/react";
+import {Accordion, AccordionIcon, AccordionItem, Text, FormControl, FormLabel, Input, FormErrorMessage, VStack, Box, Button, InputGroup, InputLeftAddon, InputLeftElement, Switch} from "@chakra-ui/react";
 import {useEffect, useState} from "react";
 import {useForm} from "react-hook-form";
-import {BiSave} from "react-icons/bi";
+import {BiMusic, BiSave, BiVideo} from "react-icons/bi";
 import {ModifyAccordionButton, ModifyAccordionPanel} from "@/app/(management)/modify/[id]/modify-accordions";
 import {toViewFormat} from "@/helpers/date-formatter";
 
@@ -235,6 +235,161 @@ export default function ModifyPage({params}: Props) {
               </VStack>
             </ModifyAccordionPanel>
           </AccordionItem>
+
+          <AccordionItem>
+            <ModifyAccordionButton>
+              <Text fontWeight="bold" fontSize="1.2rem" flex="1" textAlign="left">
+                Kalimat Undangan
+              </Text>
+              <AccordionIcon />
+            </ModifyAccordionButton>
+            <ModifyAccordionPanel>
+              <VStack gap="10px">
+                <FormControl isInvalid={editForm.formState.errors.contract_title?.message !== undefined}>
+                  <FormLabel>Judul Akad</FormLabel>
+                  <Input
+                    type="text"
+                    defaultValue={current.contract_title ?? ""}
+                    {...editForm.register("contract_title", {validate: notEmpty})} />
+                  <FormErrorMessage>{editForm.formState.errors.contract_title?.message as any}</FormErrorMessage>
+                </FormControl>
+                <FormControl isInvalid={editForm.formState.errors.reception_title?.message !== undefined}>
+                  <FormLabel>Judul Resepsi</FormLabel>
+                  <Input
+                    type="text"
+                    defaultValue={current.reception_title ?? ""}
+                    {...editForm.register("reception_title", {validate: notEmpty})} />
+                  <FormErrorMessage>{editForm.formState.errors.reception_title?.message as any}</FormErrorMessage>
+                </FormControl>
+                <FormControl isInvalid={editForm.formState.errors.envelope_title?.message !== undefined}>
+                  <FormLabel>Judul Amplop</FormLabel>
+                  <Input
+                    type="text"
+                    defaultValue={current.envelope_title ?? ""}
+                    {...editForm.register("envelope_title", {validate: notEmpty})} />
+                  <FormErrorMessage>{editForm.formState.errors.envelope_title?.message as any}</FormErrorMessage>
+                </FormControl>
+                <FormControl isInvalid={editForm.formState.errors.upper_title?.message !== undefined}>
+                  <FormLabel>Judul Atas</FormLabel>
+                  <Input
+                    type="text"
+                    defaultValue={current.upper_title ?? ""}
+                    {...editForm.register("upper_title", {validate: notEmpty})} />
+                  <FormErrorMessage>{editForm.formState.errors.upper_title?.message as any}</FormErrorMessage>
+                </FormControl>
+                <FormControl isInvalid={editForm.formState.errors.gift_title?.message !== undefined}>
+                  <FormLabel>Judul Hadiah</FormLabel>
+                  <Input
+                    type="text"
+                    defaultValue={current.gift_title ?? ""}
+                    {...editForm.register("gift_title", {validate: notEmpty})} />
+                  <FormErrorMessage>{editForm.formState.errors.gift_title?.message as any}</FormErrorMessage>
+                </FormControl>
+                <FormControl isInvalid={editForm.formState.errors.greeting_title?.message !== undefined}>
+                  <FormLabel>Judul Ucapan</FormLabel>
+                  <Input
+                    type="text"
+                    defaultValue={current.greeting_title ?? ""}
+                    {...editForm.register("greeting_title", {validate: notEmpty})} />
+                  <FormErrorMessage>{editForm.formState.errors.greeting_title?.message as any}</FormErrorMessage>
+                </FormControl>
+                <FormControl isInvalid={editForm.formState.errors.story_title?.message !== undefined}>
+                  <FormLabel>Judul Story</FormLabel>
+                  <Input
+                    type="text"
+                    defaultValue={current.story_title ?? ""}
+                    {...editForm.register("story_title", {validate: notEmpty})} />
+                  <FormErrorMessage>{editForm.formState.errors.story_title?.message as any}</FormErrorMessage>
+                </FormControl>
+                <FormControl isInvalid={editForm.formState.errors.opening_sentence?.message !== undefined}>
+                  <FormLabel>Kalimat Pembuka</FormLabel>
+                  <Input
+                    type="text"
+                    defaultValue={current.opening_sentence ?? ""}
+                    {...editForm.register("opening_sentence", {validate: notEmpty})} />
+                  <FormErrorMessage>{editForm.formState.errors.opening_sentence?.message as any}</FormErrorMessage>
+                </FormControl>
+                <FormControl isInvalid={editForm.formState.errors.quote?.message !== undefined}>
+                  <FormLabel>Quote</FormLabel>
+                  <Input
+                    type="text"
+                    defaultValue={current.quote ?? ""}
+                    {...editForm.register("quote", {validate: notEmpty})} />
+                  <FormErrorMessage>{editForm.formState.errors.quote?.message as any}</FormErrorMessage>
+                </FormControl>
+                <FormControl isInvalid={editForm.formState.errors.gift_sentence?.message !== undefined}>
+                  <FormLabel>Kalimat Hadiah</FormLabel>
+                  <Input
+                    type="text"
+                    defaultValue={current.gift_sentence ?? ""}
+                    {...editForm.register("gift_sentence", {validate: notEmpty})} />
+                  <FormErrorMessage>{editForm.formState.errors.gift_sentence?.message as any}</FormErrorMessage>
+                </FormControl>
+                <FormControl isInvalid={editForm.formState.errors.greeting_warning?.message !== undefined}>
+                  <FormLabel>Peringatan Kartu Ucapan</FormLabel>
+                  <Input
+                    type="text"
+                    defaultValue={current.greeting_warning ?? ""}
+                    {...editForm.register("greeting_warning", {validate: notEmpty})} />
+                  <FormErrorMessage>{editForm.formState.errors.greeting_warning?.message as any}</FormErrorMessage>
+                </FormControl>
+                <FormControl isInvalid={editForm.formState.errors.closing_sentence?.message !== undefined}>
+                  <FormLabel>Kalimat Penutup</FormLabel>
+                  <Input
+                    type="text"
+                    defaultValue={current.closing_sentence ?? ""}
+                    {...editForm.register("closing_sentence", {validate: notEmpty})} />
+                  <FormErrorMessage>{editForm.formState.errors.closing_sentence?.message as any}</FormErrorMessage>
+                </FormControl>
+              </VStack>
+            </ModifyAccordionPanel>
+          </AccordionItem>
+
+          <AccordionItem>
+            <ModifyAccordionButton>
+              <Text fontWeight="bold" fontSize="1.2rem" flex="1" textAlign="left">
+                Pengaturan
+              </Text>
+              <AccordionIcon />
+            </ModifyAccordionButton>
+            <ModifyAccordionPanel>
+              <VStack gap="10px">
+                <FormControl paddingTop="12px" display="flex" alignContent="center" gap="16px">
+                  <Switch
+                    defaultChecked={current.ladies_first ?? false}
+                    {...editForm.register("ladies_first")} />
+                  <FormLabel>Wanita Lebih Dulu</FormLabel>
+                </FormControl>
+                <FormControl isInvalid={editForm.formState.errors.video?.message !== undefined}>
+                  <FormLabel>Link Video Youtube</FormLabel>
+                  <InputGroup>
+                    <InputLeftElement>
+                      <BiVideo />
+                    </InputLeftElement>
+                    <Input
+                      type="text"
+                      defaultValue={current.video ?? ""}
+                      {...editForm.register("video")} />
+                  </InputGroup>
+                  <FormErrorMessage>{editForm.formState.errors.video?.message as any}</FormErrorMessage>
+                </FormControl>
+                <FormControl isInvalid={editForm.formState.errors.music?.message !== undefined}>
+                  <FormLabel>Link Musik Youtube</FormLabel>
+                  <InputGroup>
+                    <InputLeftElement>
+                      <BiMusic />
+                    </InputLeftElement>
+                    <Input
+                      type="text"
+                      defaultValue={current.music ?? ""}
+                      {...editForm.register("music")} />
+                  </InputGroup>
+                  <FormErrorMessage>{editForm.formState.errors.music?.message as any}</FormErrorMessage>
+                </FormControl>
+              </VStack>
+            </ModifyAccordionPanel>
+          </AccordionItem>
+
         </form>
       </Accordion>
     </Box>
