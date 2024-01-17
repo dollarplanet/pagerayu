@@ -10,7 +10,7 @@ export function FloatingActionButton(props: Props) {
     <Box
       zIndex="100"
       position="fixed"
-      bottom={["16px", "16px", "28px"]}
+      bottom="16px"
       right={["16px", "16px", "28px"]}>
       {props.children}
     </Box>
