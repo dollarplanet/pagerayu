@@ -65,10 +65,16 @@ export async function searchTrashedInvitationByCreator(props: GetInitation & {se
 export async function getInvitationForUpdate(id: number) {
   const res = await supclient
     .from("invitation_detail")
-    .select("*, invitation(*)")
+    .select(`
+      *, 
+      invitation(
+        *,
+        story:invitation_story(*)
+      )
+    `)
     .eq("inv_id", id)
     .limit(1)
     .single();
 
-    return res;
+  return res;
 }
