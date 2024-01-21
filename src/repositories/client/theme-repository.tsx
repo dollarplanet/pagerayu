@@ -1,11 +1,6 @@
 import {supclient} from "@/helpers/supabase-client";
 
-export type ThemeData = {
-  id: number;
-  name: string | null;
-}
-
-export async function getTheme(): Promise<ThemeData[]> {
+export async function getTheme() {
   const res = await supclient
     .from("theme")
     .select("id, name")

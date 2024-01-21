@@ -10,7 +10,7 @@ import {FullScreenMessage} from "@/components/full-screen-message";
 import {Box, Button, Center, Divider, Flex, Text, FormControl, FormErrorMessage, FormHelperText, FormLabel, HStack, Input, InputGroup, InputLeftAddon, InputRightElement, Modal, ModalBody, ModalCloseButton, ModalContent, ModalFooter, ModalHeader, ModalOverlay, Select, VStack, useDisclosure, useToast, AlertDialog, AlertDialogOverlay, AlertDialogContent, AlertDialogHeader, AlertDialogBody, AlertDialogFooter} from "@chakra-ui/react";
 import {useForm} from "react-hook-form";
 import {notEmpty, validName, validUrl} from "@/helpers/validators";
-import {ThemeData, getTheme} from "@/repositories/client/theme-repository";
+import {getTheme} from "@/repositories/client/theme-repository";
 import {supclient} from "@/helpers/supabase-client";
 import {FloatingActionButton} from "@/components/floating-action-button";
 
@@ -23,7 +23,7 @@ export default function InvitationPage() {
   const searchForm = useForm();
   const createForm = useForm();
   const toast = useToast();
-  const [themes, setThemes] = useState<ThemeData[]>([]);
+  const [themes, setThemes] = useState<Awaited<ReturnType<typeof getTheme>>>([]);
   const cancelRef: any = useRef();
   const deleteCandidate = useRef(0);
 
@@ -270,7 +270,7 @@ export default function InvitationPage() {
                 </FormControl>
                 <FormControl isInvalid={createForm.formState.errors?.theme?.message !== undefined}>
                   <FormLabel>Tema ({themes.length})</FormLabel>
-                  <Select {...createForm.register("theme", {validate: notEmpty})}>
+                  <Select {...createForm.register("theme", {validate: notEmpty, valueAsNumber: true})}>
                     {themes.map((val) => {
                       return <option value={val.id}>{val.name}</option>;
                     })}
