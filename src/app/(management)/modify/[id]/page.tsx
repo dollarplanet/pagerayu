@@ -3,37 +3,60 @@
 import {FloatingActionButton} from "@/components/floating-action-button";
 import {FullScreenMessage} from "@/components/full-screen-message";
 import {notEmpty} from "@/helpers/validators";
-import {getInvitationForUpdate} from "@/repositories/client/invitation-repository";
-import {Accordion, AccordionIcon, AccordionItem, Text, FormControl, FormLabel, Input, FormErrorMessage, VStack, Box, Button, InputGroup, InputLeftAddon, InputLeftElement, Switch} from "@chakra-ui/react";
+import {getFullInvitation} from "@/repositories/client/invitation-repository";
+import {Accordion, AccordionIcon, AccordionItem, Text, FormControl, FormLabel, Input, FormErrorMessage, VStack, Box, Button, InputGroup, InputLeftAddon, InputLeftElement, Switch, Divider, Card, Heading, CardHeader, CardBody, Flex, Select} from "@chakra-ui/react";
 import {useEffect, useState} from "react";
 import {useForm} from "react-hook-form";
 import {BiMusic, BiSave, BiVideo} from "react-icons/bi";
 import {ModifyAccordionButton, ModifyAccordionPanel} from "@/app/(management)/modify/[id]/modify-accordions";
 import {toViewFormat} from "@/helpers/date-formatter";
+import {AutoTextarea} from "@/components/auto-textarea";
+import Image from "next/image";
+import {getPayment} from "@/repositories/client/payment-repository";
 
 type Props = {
   params: any,
 };
 
 export default function ModifyPage({params}: Props) {
-  const [current, setCurrent] = useState<Awaited<ReturnType<typeof getInvitationForUpdate>>["data"] | undefined | null>(undefined);
+  const [current, setCurrent] = useState<Awaited<ReturnType<typeof getFullInvitation>>["data"] | undefined | null>(undefined);
+  const [stories, setStories] = useState<(Exclude<Awaited<ReturnType<typeof getFullInvitation>>["data"], null>)["invitation_story"] | undefined | null>(undefined);
+  const [gifts, setGifts] = useState<(Exclude<Awaited<ReturnType<typeof getFullInvitation>>["data"], null>)["invitation_gift"] | undefined | null>(undefined);
+  const [payments, setPayments] = useState<Awaited<ReturnType<typeof getPayment>>>([]);
   const editForm = useForm();
+  const storyForm = useForm();
+  const giftForm = useForm();
 
   useEffect(() => {
     getCurrent();
+    getPaymentList();
   }, []);
 
   async function getCurrent() {
-    const {data, error} = await getInvitationForUpdate(Number(params.id));
+    const {data, error} = await getFullInvitation(Number(params.id));
 
     if(error) {
       setCurrent(null);
     } else {
       setCurrent(data);
+      setStories(data.invitation_story);
+      setGifts(data.invitation_gift);
     }
   }
 
+  async function getPaymentList() {
+    setPayments(await getPayment());
+  }
+
   async function editFormSubmit(data: any) {
+    console.log(data);
+  }
+
+  async function storyFormSubmit(data: any) {
+    console.log(data);
+  }
+
+  async function giftFormSubmit(data: any) {
     console.log(data);
   }
 
@@ -57,7 +80,7 @@ export default function ModifyPage({params}: Props) {
         </Button>
       </FloatingActionButton>
 
-      <Text fontSize="1.5rem">Edit undangan</Text>
+      <Heading>Edit undangan</Heading>
       <Text>pagerayu.com/from/<span style={{fontWeight: "bold", color: "blue", fontSize: "1.2rem"}}>{current.invitation?.url}</span></Text>
       <Text fontSize="0.8rem" fontWeight="bold">{current.invitation?.man} & {current.invitation?.woman}</Text>
 
@@ -66,9 +89,9 @@ export default function ModifyPage({params}: Props) {
 
           <AccordionItem>
             <ModifyAccordionButton>
-              <Text fontWeight="bold" fontSize="1.2rem" flex="1" textAlign="left">
+              <Heading size="md" flex="1" textAlign="left">
                 Mempelai Pria
-              </Text>
+              </Heading>
               <AccordionIcon />
             </ModifyAccordionButton>
             <ModifyAccordionPanel>
@@ -103,9 +126,9 @@ export default function ModifyPage({params}: Props) {
 
           <AccordionItem>
             <ModifyAccordionButton>
-              <Text fontWeight="bold" fontSize="1.2rem" flex="1" textAlign="left">
+              <Heading size="md" flex="1" textAlign="left">
                 Mempelai Wanita
-              </Text>
+              </Heading>
               <AccordionIcon />
             </ModifyAccordionButton>
             <ModifyAccordionPanel>
@@ -140,9 +163,9 @@ export default function ModifyPage({params}: Props) {
 
           <AccordionItem>
             <ModifyAccordionButton>
-              <Text fontWeight="bold" fontSize="1.2rem" flex="1" textAlign="left">
+              <Heading size="md" flex="1" textAlign="left">
                 Informasi Pernikahan
-              </Text>
+              </Heading>
               <AccordionIcon />
             </ModifyAccordionButton>
             <ModifyAccordionPanel>
@@ -238,9 +261,9 @@ export default function ModifyPage({params}: Props) {
 
           <AccordionItem>
             <ModifyAccordionButton>
-              <Text fontWeight="bold" fontSize="1.2rem" flex="1" textAlign="left">
+              <Heading size="md" flex="1" textAlign="left">
                 Kalimat Undangan
-              </Text>
+              </Heading>
               <AccordionIcon />
             </ModifyAccordionButton>
             <ModifyAccordionPanel>
@@ -347,9 +370,9 @@ export default function ModifyPage({params}: Props) {
 
           <AccordionItem>
             <ModifyAccordionButton>
-              <Text fontWeight="bold" fontSize="1.2rem" flex="1" textAlign="left">
+              <Heading size="md" flex="1" textAlign="left">
                 Pengaturan
-              </Text>
+              </Heading>
               <AccordionIcon />
             </ModifyAccordionButton>
             <ModifyAccordionPanel>
@@ -389,8 +412,141 @@ export default function ModifyPage({params}: Props) {
               </VStack>
             </ModifyAccordionPanel>
           </AccordionItem>
-
         </form>
+
+        <AccordionItem>
+          <ModifyAccordionButton>
+            <Heading size="md" flex="1" textAlign="left">
+              Story
+            </Heading>
+            <AccordionIcon />
+          </ModifyAccordionButton>
+          <ModifyAccordionPanel>
+            <VStack gap="10px" marginBottom="20px">
+              {stories?.map((value) => {
+                return (
+                  <Card>
+                    <CardHeader>
+                      <Heading size="sm">{value.title}</Heading>
+                    </CardHeader>
+                    <CardBody>
+                      <VStack>
+                        <Text>{value.description}</Text>
+                        <Divider />
+                        <Button alignSelf="end" colorScheme='red'>
+                          Hapus
+                        </Button>
+                      </VStack>
+                    </CardBody>
+                  </Card>
+                );
+              })}
+            </VStack>
+            <form id="storyForm" onSubmit={storyForm.handleSubmit(storyFormSubmit)}>
+              <VStack gap="10px">
+                <Divider />
+                <Heading alignSelf="flex-start">Tambah Story</Heading>
+                <FormControl isInvalid={storyForm.formState.errors.title?.message !== undefined}>
+                  <FormLabel>Judul</FormLabel>
+                  <InputGroup>
+                    <Input
+                      type="text"
+                      {...storyForm.register("title", {validate: notEmpty})} />
+                  </InputGroup>
+                  <FormErrorMessage>{storyForm.formState.errors.title?.message as any}</FormErrorMessage>
+                </FormControl>
+                <FormControl isInvalid={storyForm.formState.errors.description?.message !== undefined}>
+                  <FormLabel>Keterangan</FormLabel>
+                  <InputGroup>
+                    <AutoTextarea
+                      {...storyForm.register("description", {validate: notEmpty})} />
+                  </InputGroup>
+                  <FormErrorMessage>{storyForm.formState.errors.description?.message as any}</FormErrorMessage>
+                </FormControl>
+                <Button alignSelf="flex-start" type="submit" form="storyForm" colorScheme="pink">
+                  Tambah
+                </Button>
+              </VStack>
+            </form>
+          </ModifyAccordionPanel>
+        </AccordionItem>
+
+
+        <AccordionItem>
+          <ModifyAccordionButton>
+            <Heading size="md" flex="1" textAlign="left">
+              Rekening Hadiah
+            </Heading>
+            <AccordionIcon />
+          </ModifyAccordionButton>
+          <ModifyAccordionPanel>
+            <VStack gap="10px" marginBottom="20px">
+              {gifts?.map((value) => {
+                return (
+                  <Card width="100%">
+                    <CardBody>
+                      <VStack>
+                        <Flex gap="5px" align="center" width="100%">
+                          <Box padding="5px" width="100px">
+                            <Image
+                              alt="Payment logo"
+                              objectFit="cover"
+                              height={200}
+                              width={200}
+                              src={value.payment?.logo ?? ""} />
+                          </Box>
+                          <Box flex="1">
+                            <Text fontSize="0.8rem">{value.payment?.name}</Text>
+                            <Heading size="md">{value.account_number}</Heading>
+                            <Text>{value.account_name}</Text>
+                          </Box>
+                        </Flex>
+                        <Divider />
+                        <Button alignSelf="end" colorScheme='red'>
+                          Hapus
+                        </Button>
+                      </VStack>
+                    </CardBody>
+                  </Card>
+                );
+              })}
+            </VStack>
+            <form id="giftForm" onSubmit={giftForm.handleSubmit(giftFormSubmit)}>
+              <VStack gap="10px">
+                <Divider />
+                <Heading alignSelf="flex-start">Tambah Rekening</Heading>
+                <FormControl isInvalid={giftForm.formState.errors?.payment_id?.message !== undefined}>
+                  <FormLabel>Provider</FormLabel>
+                  <Select {...giftForm.register("payment_id", {validate: notEmpty, valueAsNumber: true})}>
+                    {payments.map((val) => {
+                      return <option value={val.id}>{val.name}</option>;
+                    })}
+                  </Select>
+                  <FormErrorMessage>{giftForm.formState.errors?.payment_id?.message as any}</FormErrorMessage>
+                </FormControl>
+                <FormControl isInvalid={giftForm.formState.errors.account_number?.message !== undefined}>
+                  <FormLabel>Nomor Rekening/E-Wallet</FormLabel>
+                  <Input
+                    type="number"
+                    {...giftForm.register("account_number", {valueAsNumber: true})} />
+                  <FormErrorMessage>{giftForm.formState.errors.account_number?.message as any}</FormErrorMessage>
+                </FormControl>
+                <FormControl isInvalid={giftForm.formState.errors.account_name?.message !== undefined}>
+                  <FormLabel>Pemilik Rekening</FormLabel>
+                  <InputGroup>
+                    <Input
+                      type="text"
+                      {...giftForm.register("account_name", {validate: notEmpty})} />
+                  </InputGroup>
+                  <FormErrorMessage>{giftForm.formState.errors.account_name?.message as any}</FormErrorMessage>
+                </FormControl>
+                <Button alignSelf="flex-start" type="submit" form="giftForm" colorScheme="green">
+                  Tambah
+                </Button>
+              </VStack>
+            </form>
+          </ModifyAccordionPanel>
+        </AccordionItem>
       </Accordion>
     </Box>
   );

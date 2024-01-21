@@ -1,6 +1,4 @@
-import { ToastContainer } from "react-toastify";
 import { Inter } from "next/font/google";
-import "react-toastify/dist/ReactToastify.css";
 import { Metadata } from "next";
 import { Providers } from "@/app/provider";
 
@@ -22,7 +20,6 @@ export default function RootLayout ( props: Props ) {
       <body className={ inter.className }>
         <Providers>
           { props.children }
-          <ToastContainer />
         </Providers>
       </body>
     </html>
