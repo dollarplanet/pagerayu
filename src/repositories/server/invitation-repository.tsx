@@ -127,31 +127,31 @@ export async function createInvitation(props: CreateInvitationProps) {
           closing_sentence: "Atas kehadiran dan doa restunya, kami ucapkan terimakasih.",
           contract_at: new Date(),
           reception_at: new Date(),
-        },
-      },
-      invitation_gift: {
-        create: {
-          payment_id: 1,
-          account_name: "Pemilik Rekening",
-          account_number: "Nomor Rekening",
-        },
-      },
-      invitation_story: {
-        createMany: {
-          data: [
-            {
-              title: "Sekolah",
-              description: "Bertemu dikala pagi, melepas rindu sebelum pergi. Bertemu di kantin selepas sekolah.",
+          invitation_gift: {
+            create: {
+              payment_id: 1,
+              account_name: "Pemilik Rekening",
+              account_number: "Nomor Rekening",
             },
-            {
-              title: "Kuliah",
-              description: "Diri menjadi dewasa, sibuk semakin berkuasa. Kegiatan kampus yang padat memaksa untuk jarang bertemu.",
+          },
+          invitation_story: {
+            createMany: {
+              data: [
+                {
+                  title: "Sekolah",
+                  description: "Bertemu dikala pagi, melepas rindu sebelum pergi. Bertemu di kantin selepas sekolah.",
+                },
+                {
+                  title: "Kuliah",
+                  description: "Diri menjadi dewasa, sibuk semakin berkuasa. Kegiatan kampus yang padat memaksa untuk jarang bertemu.",
+                },
+                {
+                  title: "Pelaminan",
+                  description: "Seiring waktu keyakinan semakin padat. Bertahun menjalani, ditetapkan sudah penjaga hati. Kami bersumpah untuk saling mendampingi.",
+                },
+              ]
             },
-            {
-              title: "Pelaminan",
-              description: "Seiring waktu keyakinan semakin padat. Bertahun menjalani, ditetapkan sudah penjaga hati. Kami bersumpah untuk saling mendampingi.",
-            },
-          ]
+          },
         },
       },
     },

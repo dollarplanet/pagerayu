@@ -1,3 +1,5 @@
+import {toViewFormat, toViewFromDate} from "@/helpers/date-formatter";
+
 export type ArrayElement<ArrayType extends readonly unknown[] | null> = 
   ArrayType extends readonly (infer ElementType)[] ? ElementType : never;
 
@@ -45,4 +47,14 @@ export const accessLibrary = new Map([
 
 export function randomInteger(min: number, max: number) {
   return Math.floor(Math.random() * (max - min + 1)) + min;
+}
+
+export function isDirtyObject(candidate: any, initial: any) {
+  return Object.keys(candidate).every((key) => {
+    if (["reception_at", "contract_at"].includes(key)) {
+      return toViewFromDate(candidate[key]) != toViewFormat(initial[key]);
+    } else {
+      return candidate[key] != initial[key];
+    }
+  });
 }
