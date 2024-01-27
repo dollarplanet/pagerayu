@@ -62,36 +62,36 @@ model invitation {
 model invitation_detail {
   id                  BigInt             @id @default(autoincrement())
   created_at          DateTime           @default(now()) @db.Timestamptz(6)
-  contract_address    String?
-  reception_address   String?
+  contract_address    String             @default("")
+  reception_address   String             @default("")
   inv_id              BigInt             @unique
-  contract_latitude   Float?
-  contract_longitude  Float?
-  reception_latitude  Float?
-  reception_longitude Float?
-  music               String?
-  video               String?
-  man_nickname        String?
-  man_mother          String?
-  man_father          String?
-  woman_nickname      String?
-  woman_mother        String?
-  woman_father        String?
-  ladies_first        Boolean?           @default(false)
-  gift_sentence       String?
-  opening_sentence    String?
-  greeting_warning    String?
-  quote               String?
-  contract_title      String?
-  envelope_title      String?
-  upper_title         String?
-  gift_title          String?
-  greeting_title      String?
-  reception_title     String?
-  story_title         String?
-  closing_sentence    String?
-  contract_at         DateTime?          @db.Timestamptz(6)
-  reception_at        DateTime?          @db.Timestamptz(6)
+  contract_latitude   Float              @default(0)
+  contract_longitude  Float              @default(0)
+  reception_latitude  Float              @default(0)
+  reception_longitude Float              @default(0)
+  music               String             @default("")
+  video               String             @default("")
+  man_nickname        String             @default("")
+  man_mother          String             @default("")
+  man_father          String             @default("")
+  woman_nickname      String             @default("")
+  woman_mother        String             @default("")
+  woman_father        String             @default("")
+  ladies_first        Boolean            @default(false)
+  gift_sentence       String             @default("")
+  opening_sentence    String             @default("")
+  greeting_warning    String             @default("")
+  quote               String             @default("")
+  contract_title      String             @default("")
+  envelope_title      String             @default("")
+  upper_title         String             @default("")
+  gift_title          String             @default("")
+  greeting_title      String             @default("")
+  reception_title     String             @default("")
+  story_title         String             @default("")
+  closing_sentence    String             @default("")
+  contract_at         DateTime          @default(now()) @db.Timestamptz(6)
+  reception_at        DateTime          @default(now()) @db.Timestamptz(6)
   updated_at          DateTime           @default(now()) @db.Timestamptz(6)
   invitation          invitation         @relation(fields: [inv_id], references: [id], onDelete: Cascade, onUpdate: NoAction)
   invitation_gift     invitation_gift[]
@@ -205,8 +205,8 @@ model message {
 model payment {
   id              BigInt            @id @default(autoincrement())
   created_at      DateTime          @default(now()) @db.Timestamptz(6)
-  name    String?
-  logo    String?
+  name            String?
+  logo            String?
   updated_at      DateTime          @default(now()) @db.Timestamptz(6)
   invitation_gift invitation_gift[]
 }

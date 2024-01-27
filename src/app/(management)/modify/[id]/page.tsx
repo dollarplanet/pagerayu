@@ -9,10 +9,10 @@ import {useEffect, useState} from "react";
 import {useForm} from "react-hook-form";
 import {BiMusic, BiSave, BiVideo} from "react-icons/bi";
 import {ModifyAccordionButton, ModifyAccordionPanel} from "@/app/(management)/modify/[id]/modify-accordions";
-import {toViewFormat} from "@/helpers/date-formatter";
 import {AutoTextarea} from "@/components/auto-textarea";
 import Image from "next/image";
 import {getPayment} from "@/repositories/client/payment-repository";
+import {toViewFormat} from "@/helpers/date-formatter";
 
 type Props = {
   params: any,
@@ -38,7 +38,10 @@ export default function ModifyPage({params}: Props) {
     if(error) {
       setCurrent(null);
     } else {
+      data.reception_at = toViewFormat(data.reception_at);
+      data.contract_at = toViewFormat(data.contract_at);
       setCurrent(data);
+      editForm.reset(data);
       setStories(data.invitation_story);
       setGifts(data.invitation_gift);
     }
@@ -49,7 +52,7 @@ export default function ModifyPage({params}: Props) {
   }
 
   async function editFormSubmit(data: any) {
-    console.log(data);
+    console.log(Object.keys(data).filter((key) => editForm.getFieldState(key).isDirty));
   }
 
   async function storyFormSubmit(data: any) {
@@ -69,7 +72,7 @@ export default function ModifyPage({params}: Props) {
 
   return (
     <Box paddingBottom="64px" marginTop={["64px", "64px", "0px"]}>
-      <FloatingActionButton>
+      {(editForm.formState.isDirty && editForm.formState.isValid) && <FloatingActionButton>
         <Button
           colorScheme="blue"
           size="lg"
@@ -78,7 +81,7 @@ export default function ModifyPage({params}: Props) {
           leftIcon={<BiSave size="1.5rem" />}>
           Simpan
         </Button>
-      </FloatingActionButton>
+      </FloatingActionButton>}
 
       <Heading>Edit undangan</Heading>
       <Text>pagerayu.com/from/<span style={{fontWeight: "bold", color: "blue", fontSize: "1.2rem"}}>{current.invitation?.url}</span></Text>
@@ -100,7 +103,6 @@ export default function ModifyPage({params}: Props) {
                   <FormLabel>Panggilan Pria</FormLabel>
                   <Input
                     type="text"
-                    defaultValue={current.man_nickname ?? ""}
                     {...editForm.register("man_nickname", {validate: notEmpty})} />
                   <FormErrorMessage>{editForm.formState.errors.man_nickname?.message as any}</FormErrorMessage>
                 </FormControl>
@@ -108,7 +110,6 @@ export default function ModifyPage({params}: Props) {
                   <FormLabel>Ayah Pria</FormLabel>
                   <Input
                     type="text"
-                    defaultValue={current.man_father ?? ""}
                     {...editForm.register("man_father", {validate: notEmpty})} />
                   <FormErrorMessage>{editForm.formState.errors.man_father?.message as any}</FormErrorMessage>
                 </FormControl>
@@ -116,7 +117,6 @@ export default function ModifyPage({params}: Props) {
                   <FormLabel>Ibu Pria</FormLabel>
                   <Input
                     type="text"
-                    defaultValue={current.man_mother ?? ""}
                     {...editForm.register("man_mother", {validate: notEmpty})} />
                   <FormErrorMessage>{editForm.formState.errors.man_mother?.message as any}</FormErrorMessage>
                 </FormControl>
@@ -137,7 +137,6 @@ export default function ModifyPage({params}: Props) {
                   <FormLabel>Panggilan Wanita</FormLabel>
                   <Input
                     type="text"
-                    defaultValue={current.woman_nickname ?? ""}
                     {...editForm.register("woman_nickname", {validate: notEmpty})} />
                   <FormErrorMessage>{editForm.formState.errors.woman_nickname?.message as any}</FormErrorMessage>
                 </FormControl>
@@ -145,7 +144,6 @@ export default function ModifyPage({params}: Props) {
                   <FormLabel>Ayah Wanita</FormLabel>
                   <Input
                     type="text"
-                    defaultValue={current.woman_father ?? ""}
                     {...editForm.register("woman_father", {validate: notEmpty})} />
                   <FormErrorMessage>{editForm.formState.errors.woman_father?.message as any}</FormErrorMessage>
                 </FormControl>
@@ -153,7 +151,6 @@ export default function ModifyPage({params}: Props) {
                   <FormLabel>Ibu Wanita</FormLabel>
                   <Input
                     type="text"
-                    defaultValue={current.woman_mother ?? ""}
                     {...editForm.register("woman_mother", {validate: notEmpty})} />
                   <FormErrorMessage>{editForm.formState.errors.woman_mother?.message as any}</FormErrorMessage>
                 </FormControl>
@@ -174,7 +171,6 @@ export default function ModifyPage({params}: Props) {
                   <FormLabel>Alamat Resepsi</FormLabel>
                   <Input
                     type="text"
-                    defaultValue={current.reception_address ?? ""}
                     {...editForm.register("reception_address", {validate: notEmpty})} />
                   <FormErrorMessage>{editForm.formState.errors.reception_address?.message as any}</FormErrorMessage>
                 </FormControl>
@@ -182,7 +178,6 @@ export default function ModifyPage({params}: Props) {
                   <FormLabel>Alamat Akad</FormLabel>
                   <Input
                     type="text"
-                    defaultValue={current.contract_address ?? ""}
                     {...editForm.register("contract_address", {validate: notEmpty})} />
                   <FormErrorMessage>{editForm.formState.errors.contract_address?.message as any}</FormErrorMessage>
                 </FormControl>
@@ -195,8 +190,7 @@ export default function ModifyPage({params}: Props) {
                     </InputLeftAddon>
                     <Input
                       type="number"
-                      defaultValue={current.reception_latitude ?? ""}
-                      {...editForm.register("reception_latitude", {valueAsNumber: true})} />
+                      {...editForm.register("reception_latitude", {valueAsNumber: true, validate: notEmpty})} />
                   </InputGroup>
                   <FormErrorMessage>{editForm.formState.errors.reception_latitude?.message as any}</FormErrorMessage>
                 </FormControl>
@@ -207,8 +201,7 @@ export default function ModifyPage({params}: Props) {
                     </InputLeftAddon>
                     <Input
                       type="number"
-                      defaultValue={current.reception_longitude ?? ""}
-                      {...editForm.register("reception_longitude", {valueAsNumber: true})} />
+                      {...editForm.register("reception_longitude", {valueAsNumber: true, validate: notEmpty})} />
                   </InputGroup>
                   <FormErrorMessage>{editForm.formState.errors.reception_longitude?.message as any}</FormErrorMessage>
                 </FormControl>
@@ -221,8 +214,7 @@ export default function ModifyPage({params}: Props) {
                     </InputLeftAddon>
                     <Input
                       type="number"
-                      defaultValue={current.contract_latitude ?? ""}
-                      {...editForm.register("contract_latitude", {valueAsNumber: true})} />
+                      {...editForm.register("contract_latitude", {valueAsNumber: true, validate: notEmpty})} />
                   </InputGroup>
                   <FormErrorMessage>{editForm.formState.errors.contract_latitude?.message as any}</FormErrorMessage>
                 </FormControl>
@@ -233,8 +225,7 @@ export default function ModifyPage({params}: Props) {
                     </InputLeftAddon>
                     <Input
                       type="number"
-                      defaultValue={current.contract_longitude ?? ""}
-                      {...editForm.register("contract_longitude", {valueAsNumber: true})} />
+                      {...editForm.register("contract_longitude", {valueAsNumber: true, validate: notEmpty})} />
                   </InputGroup>
                   <FormErrorMessage>{editForm.formState.errors.contract_longitude?.message as any}</FormErrorMessage>
                 </FormControl>
@@ -243,16 +234,16 @@ export default function ModifyPage({params}: Props) {
                   <FormLabel>Tanggal Resepsi</FormLabel>
                   <Input
                     type="datetime-local"
-                    defaultValue={toViewFormat(current.reception_at)}
-                    {...editForm.register("reception_at", {validate: notEmpty, valueAsDate: true})} />
+                    step="any"
+                    {...editForm.register("reception_at", {validate: notEmpty})} />
                   <FormErrorMessage>{editForm.formState.errors.reception_at?.message as any}</FormErrorMessage>
                 </FormControl>
                 <FormControl isInvalid={editForm.formState.errors.contract_at?.message !== undefined}>
                   <FormLabel>Tanggal Akad</FormLabel>
                   <Input
                     type="datetime-local"
-                    defaultValue={toViewFormat(current.contract_at)}
-                    {...editForm.register("contract_at", {validate: notEmpty, valueAsDate: true})} />
+                    step="any"
+                    {...editForm.register("contract_at", {validate: notEmpty})} />
                   <FormErrorMessage>{editForm.formState.errors.contract_at?.message as any}</FormErrorMessage>
                 </FormControl>
               </VStack>
@@ -272,7 +263,6 @@ export default function ModifyPage({params}: Props) {
                   <FormLabel>Judul Akad</FormLabel>
                   <Input
                     type="text"
-                    defaultValue={current.contract_title ?? ""}
                     {...editForm.register("contract_title", {validate: notEmpty})} />
                   <FormErrorMessage>{editForm.formState.errors.contract_title?.message as any}</FormErrorMessage>
                 </FormControl>
@@ -280,7 +270,6 @@ export default function ModifyPage({params}: Props) {
                   <FormLabel>Judul Resepsi</FormLabel>
                   <Input
                     type="text"
-                    defaultValue={current.reception_title ?? ""}
                     {...editForm.register("reception_title", {validate: notEmpty})} />
                   <FormErrorMessage>{editForm.formState.errors.reception_title?.message as any}</FormErrorMessage>
                 </FormControl>
@@ -288,7 +277,6 @@ export default function ModifyPage({params}: Props) {
                   <FormLabel>Judul Amplop</FormLabel>
                   <Input
                     type="text"
-                    defaultValue={current.envelope_title ?? ""}
                     {...editForm.register("envelope_title", {validate: notEmpty})} />
                   <FormErrorMessage>{editForm.formState.errors.envelope_title?.message as any}</FormErrorMessage>
                 </FormControl>
@@ -296,7 +284,6 @@ export default function ModifyPage({params}: Props) {
                   <FormLabel>Judul Atas</FormLabel>
                   <Input
                     type="text"
-                    defaultValue={current.upper_title ?? ""}
                     {...editForm.register("upper_title", {validate: notEmpty})} />
                   <FormErrorMessage>{editForm.formState.errors.upper_title?.message as any}</FormErrorMessage>
                 </FormControl>
@@ -304,7 +291,6 @@ export default function ModifyPage({params}: Props) {
                   <FormLabel>Judul Hadiah</FormLabel>
                   <Input
                     type="text"
-                    defaultValue={current.gift_title ?? ""}
                     {...editForm.register("gift_title", {validate: notEmpty})} />
                   <FormErrorMessage>{editForm.formState.errors.gift_title?.message as any}</FormErrorMessage>
                 </FormControl>
@@ -312,7 +298,6 @@ export default function ModifyPage({params}: Props) {
                   <FormLabel>Judul Ucapan</FormLabel>
                   <Input
                     type="text"
-                    defaultValue={current.greeting_title ?? ""}
                     {...editForm.register("greeting_title", {validate: notEmpty})} />
                   <FormErrorMessage>{editForm.formState.errors.greeting_title?.message as any}</FormErrorMessage>
                 </FormControl>
@@ -320,7 +305,6 @@ export default function ModifyPage({params}: Props) {
                   <FormLabel>Judul Story</FormLabel>
                   <Input
                     type="text"
-                    defaultValue={current.story_title ?? ""}
                     {...editForm.register("story_title", {validate: notEmpty})} />
                   <FormErrorMessage>{editForm.formState.errors.story_title?.message as any}</FormErrorMessage>
                 </FormControl>
@@ -328,7 +312,6 @@ export default function ModifyPage({params}: Props) {
                   <FormLabel>Kalimat Pembuka</FormLabel>
                   <Input
                     type="text"
-                    defaultValue={current.opening_sentence ?? ""}
                     {...editForm.register("opening_sentence", {validate: notEmpty})} />
                   <FormErrorMessage>{editForm.formState.errors.opening_sentence?.message as any}</FormErrorMessage>
                 </FormControl>
@@ -336,7 +319,6 @@ export default function ModifyPage({params}: Props) {
                   <FormLabel>Quote</FormLabel>
                   <Input
                     type="text"
-                    defaultValue={current.quote ?? ""}
                     {...editForm.register("quote", {validate: notEmpty})} />
                   <FormErrorMessage>{editForm.formState.errors.quote?.message as any}</FormErrorMessage>
                 </FormControl>
@@ -344,7 +326,6 @@ export default function ModifyPage({params}: Props) {
                   <FormLabel>Kalimat Hadiah</FormLabel>
                   <Input
                     type="text"
-                    defaultValue={current.gift_sentence ?? ""}
                     {...editForm.register("gift_sentence", {validate: notEmpty})} />
                   <FormErrorMessage>{editForm.formState.errors.gift_sentence?.message as any}</FormErrorMessage>
                 </FormControl>
@@ -352,7 +333,6 @@ export default function ModifyPage({params}: Props) {
                   <FormLabel>Peringatan Kartu Ucapan</FormLabel>
                   <Input
                     type="text"
-                    defaultValue={current.greeting_warning ?? ""}
                     {...editForm.register("greeting_warning", {validate: notEmpty})} />
                   <FormErrorMessage>{editForm.formState.errors.greeting_warning?.message as any}</FormErrorMessage>
                 </FormControl>
@@ -360,7 +340,6 @@ export default function ModifyPage({params}: Props) {
                   <FormLabel>Kalimat Penutup</FormLabel>
                   <Input
                     type="text"
-                    defaultValue={current.closing_sentence ?? ""}
                     {...editForm.register("closing_sentence", {validate: notEmpty})} />
                   <FormErrorMessage>{editForm.formState.errors.closing_sentence?.message as any}</FormErrorMessage>
                 </FormControl>
@@ -391,7 +370,6 @@ export default function ModifyPage({params}: Props) {
                     </InputLeftElement>
                     <Input
                       type="text"
-                      defaultValue={current.video ?? ""}
                       {...editForm.register("video")} />
                   </InputGroup>
                   <FormErrorMessage>{editForm.formState.errors.video?.message as any}</FormErrorMessage>
@@ -404,7 +382,6 @@ export default function ModifyPage({params}: Props) {
                     </InputLeftElement>
                     <Input
                       type="text"
-                      defaultValue={current.music ?? ""}
                       {...editForm.register("music")} />
                   </InputGroup>
                   <FormErrorMessage>{editForm.formState.errors.music?.message as any}</FormErrorMessage>
@@ -425,7 +402,7 @@ export default function ModifyPage({params}: Props) {
             <VStack gap="10px" marginBottom="20px">
               {stories?.map((value) => {
                 return (
-                  <Card>
+                  <Card key={value.id}>
                     <CardHeader>
                       <Heading size="sm">{value.title}</Heading>
                     </CardHeader>
@@ -483,14 +460,13 @@ export default function ModifyPage({params}: Props) {
             <VStack gap="10px" marginBottom="20px">
               {gifts?.map((value) => {
                 return (
-                  <Card width="100%">
+                  <Card key={value.id} width="100%">
                     <CardBody>
                       <VStack>
                         <Flex gap="5px" align="center" width="100%">
                           <Box padding="5px" width="100px">
                             <Image
                               alt="Payment logo"
-                              objectFit="cover"
                               height={200}
                               width={200}
                               src={value.payment?.logo ?? ""} />
@@ -519,7 +495,7 @@ export default function ModifyPage({params}: Props) {
                   <FormLabel>Provider</FormLabel>
                   <Select {...giftForm.register("payment_id", {validate: notEmpty, valueAsNumber: true})}>
                     {payments.map((val) => {
-                      return <option value={val.id}>{val.name}</option>;
+                      return <option key={val.id} value={val.id}>{val.name}</option>;
                     })}
                   </Select>
                   <FormErrorMessage>{giftForm.formState.errors?.payment_id?.message as any}</FormErrorMessage>

@@ -108,6 +108,10 @@ export function toISOLocal(raw: number) {
   return `${year}-${month}-${day}T${hours}:${minutes}:${seconds}`;
 }
 
-export function toViewFormat(raw: string | null) {
+export function toViewFormat(raw: string | null | undefined) {
   return toISOLocal(Date.parse(raw ?? "")).substring(0, 19);
+}
+
+export function toViewFromDate(raw: Date | null | undefined) {
+  return toISOLocal(raw?.getTime() ?? Date.parse("")).substring(0, 19);
 }

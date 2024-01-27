@@ -16,7 +16,8 @@
     "build-storybook": "storybook build",
     "prisma-pull": "dotenv -e .env.local -- npx prisma db pull",
     "prisma-push": "dotenv -e .env.local -- npx prisma db push",
-    "prisma-generate": "dotenv -e .env.local -- npx prisma generate"
+    "prisma-generate": "dotenv -e .env.local -- npx prisma generate",
+    "supabase-type": "npx supabase gen types typescript --project-id dxrgvvyenkcehppukkcn --schema public > src/models/supabase-type.tsx"
   },
   "dependencies": {
     "@chakra-ui/next-js": "^2.2.0",
