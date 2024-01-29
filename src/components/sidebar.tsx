@@ -3,15 +3,14 @@
 import {Avatar, Box, Flex, SkeletonCircle, SkeletonText, Text, VStack} from "@chakra-ui/react";
 import {SidebarMenu} from "@/components/sidebar-menu";
 import {BiBookHeart, BiBookOpen, BiCart, BiCheese, BiCog, BiFlag, BiShieldQuarter, BiSolidDashboard, BiTransfer, BiTrash} from "react-icons/bi";
-import {AuthError} from "@supabase/supabase-js";
 import {Pagerayu} from "@/components/pagerayu";
 import Link from "next/link";
 import {HorizontalLine} from "@/components/line";
 
 export function Sidebar(props: {isMobile?: boolean, user: any}) {
-  if(props.user instanceof AuthError) {
-    return <Box />;
-  }
+  // if(props.user instanceof AuthError) {
+  //   return <Box />;
+  // }
 
   return (
     <Flex
@@ -82,7 +81,7 @@ export function Sidebar(props: {isMobile?: boolean, user: any}) {
 
       <HorizontalLine />
 
-      {(props.user && !(props.user instanceof AuthError)) && <Link
+      {/* {(props.user && !(props.user instanceof AuthError)) && <Link
         href="/profil">
         <VStack
           textAlign="center"
@@ -98,12 +97,12 @@ export function Sidebar(props: {isMobile?: boolean, user: any}) {
           <Text
             fontSize="0.6rem">Kompleks percetakan Kanggrasan</Text>
         </VStack>
-      </Link>}
+      </Link>} */}
 
-      {!(props.user && !(props.user instanceof AuthError)) && <VStack margin="24px">
+      {/* {!(props.user && !(props.user instanceof AuthError)) && <VStack margin="24px">
         <SkeletonCircle size="48px" />
         <SkeletonText width="100%" noOfLines={3} skeletonHeight={2} />
-      </VStack>}
+      </VStack>} */}
 
     </Flex>
   );

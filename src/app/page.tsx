@@ -1,104 +1,168 @@
 "use client";
 
-import Link from "next/link";
-import {Libre_Baskerville} from "next/font/google";
-import {ReactNode} from "react";
-import {BiCategory} from "react-icons/bi";
-import {useDisclosure} from "@chakra-ui/react";
-
-const libre = Libre_Baskerville({weight: "400", subsets: ["latin"]});
+import {GoogleLogo} from "@/components/google-logo";
+import {Avatar, AvatarGroup, Box, Button, Card, CardBody, CardHeader, Divider, Flex, HStack, Heading, SimpleGrid, Text, VStack} from "@chakra-ui/react";
+import {signIn} from "next-auth/react";
+import {BiChevronsLeft, BiChevronsRight} from "react-icons/bi";
+import {motion} from "framer-motion";
 
 export default function() {
-  const {isOpen: sidebar, onToggle: toggleSidebar} = useDisclosure({defaultIsOpen: true});
-
   return (
-    <>
-      <div className="navbar bg-base-200 px-4 md:px-16 py-4 fixed top-0 shadow-md z-50">
-        <div className="flex flex-1 gap-4">
-          <div className="flex items-end">
-            <span className="font-bold text-2xl">Pagerayu</span>
-            <span className="font-bold">.com</span>
-          </div>
-        </div>
+    <Box>
+      <Flex
+        padding={["36px", "36px", "100px"]}
+        direction={["column", "column", "row"]}>
+        <VStack gap="32px" align="start" flex="1">
+          <Text fontWeight="900">Pagerayu.com</Text>
+          <Heading fontWeight="900">Undangan Pernikahan Online</Heading>
+          <Flex gap="12px">
+            <Box display={["none", "none", "block"]}>
+              <AvatarGroup max={3}>
+                <Avatar bg="red.300" name="P" />
+                <Avatar bg="blue.300" name="G" />
+                <Avatar bg="orange.300" name="R" />
+              </AvatarGroup>
+            </Box>
+            <Text flex="1" color="gray">Sebarkan momen bahagia anda dengan undangan yang istimewa hanya <span style={{fontWeight: "bold"}}>Rp 70k</span> (1 harga untuk semua tema), masuk dan buat sekarang!</Text>
+          </Flex>
+          <HStack alignSelf="center">
+            <motion.div
+              animate={{
+                x: [0, 15, 0],
+                scale: [1, 0.7, 1]
+              }}
+              transition={{
+                duration: 1,
+                repeat: Infinity,
+                opacity: {
+                  duration: 0.5,
+                  repeat: Infinity
+                }
+              }}>
+              <BiChevronsRight size="2rem" />
+            </motion.div>
+            <Button
+              onClick={() => signIn("google", {callbackUrl: "/dashboard"})}
+              leftIcon={<GoogleLogo />}
+              variant="outline">
+              Masuk dengan Google
+            </Button>
+            <motion.div
+              animate={{
+                x: [0, -15, 0],
+                scale: [1, 0.7, 1]
+              }}
+              transition={{
+                duration: 1,
+                repeat: Infinity,
+                opacity: {
+                  duration: 0.5,
+                  repeat: Infinity
+                }
+              }}>
 
-        <div className="hidden md:block">
-          <NavbarContent />
-        </div>
+              <BiChevronsLeft size="2rem" />
+            </motion.div>
+          </HStack>
+        </VStack>
+        <VStack flex="1">
+          {/* Display image */}
+        </VStack>
+      </Flex>
 
-        <button onClick={() => toggleSidebar()}>
-          <BiCategory className="block md:hidden" size={30} />
-        </button>
-      </div>
+      <Divider />
 
-      <div className="shadow-lg block md:hidden fixed top-0 right-0 z-40" style={{visibility: sidebar ? "visible" : "hidden"}}>
-        <div className=" bg-base-200 h-[100dvh] p-4 w-80 text-base-content">
-          <NavbarContent />
-        </div>
-      </div>
+      <Box
+        marginTop="32px"
+        marginBottom="64px"
+        paddingX={["36px", "36px", "100px"]}
+        paddingY="36px"
+        bgGradient={[
+          "linear(to-b, white, cyan.200, purple.200)",
+          "linear(to-b, white, white, cyan.200, purple.200)",
+        ]}>
+        <VStack gap="48px">
+          <VStack align="center">
+            <Heading size="lg" fontWeight="900" textAlign="center">Fitur Melimpah</Heading>
+            <Text color="gray" maxWidth="xl" textAlign="center">
+              Fitur - fitur terbaik sudah disediakan untuk menunjang undangan online. Semua fitur tersedia tanpa biaya tambahan!
+            </Text>
+          </VStack>
 
-      <div className="z-50 bg-yellow-500 mt-24 md:mt-28 p-4 pl-16 -ml-12 w-48 text-white shadow-md rounded-full">
-        Segera hadir
-      </div>
+          <SimpleGrid columns={[1, 2, 3, 4]} gap="24px">
+            {[...Array(10)].map((_, i) => {
+              return (
+                <Card shadow="xl" _hover={{shadow: "2xl"}} key={i}>
+                  <CardHeader>
+                    <Heading size="md">Domain suka suka</Heading>
+                  </CardHeader>
+                  <CardBody color="gray">
+                    Buat subdomain anda sendiri sesuka hati, gratis!
+                  </CardBody>
+                </Card>
+              );
+            })}
+          </SimpleGrid>
+        </VStack>
+      </Box>
 
-      <div className="mt-12 flex px-4 md:px-16 items-start">
-        <div className="prose">
-          <h1 className={libre.className}>Digitalkan produk undangan anda</h1>
-          <p>Jangan biarkan customer anda menunggu,
-            <br />Layani pembuatan undangan dalam 1 menit! Mudah dan cepat.
-            <br />Bebas edit konten undangan sesuka hati, kalimat template bisa diedit!
-          </p>
-        </div>
-        <div className="flex flex-col justify-start items-start">
+      <Divider />
 
-        </div>
-      </div>
+      <Box
+        paddingY="36px"
+        paddingX={["36px", "36px", "100px"]}>
+        <Heading>Q&A</Heading>
 
-      <svg className="w-full" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 320">
-        <path fill="#c149ad" fillOpacity="1" d="M0,224L48,234.7C96,245,192,267,288,266.7C384,267,480,245,576,208C672,171,768,117,864,117.3C960,117,1056,171,1152,192C1248,213,1344,203,1392,197.3L1440,192L1440,320L1392,320C1344,320,1248,320,1152,320C1056,320,960,320,864,320C768,320,672,320,576,320C480,320,384,320,288,320C192,320,96,320,48,320L0,320Z"></path>
-      </svg>
+        <VStack align="stretch" marginTop="24px" gap="24px">
+          <Card shadow="xl" _hover={{shadow: "2xl"}}>
+            <CardHeader>
+              <Heading size="md">Berapa harga 1 undangan?</Heading>
+            </CardHeader>
+            <CardBody color="gray">
+              Hanya Rp. 70.000 sudah dapat semua fitur dan tema.
+            </CardBody>
+          </Card>
 
-      <div className="p-4 md:p-16 w-full bg-accent -mt-1 text-accent-content">
-        <p className="text-3xl font-bold">Kenapa pagerayu.com?</p>
+          <Card shadow="xl" _hover={{shadow: "2xl"}}>
+            <CardHeader>
+              <Heading size="md">Metode pembayaran?</Heading>
+            </CardHeader>
+            <CardBody color="gray">
+              Mendukung berbagai macam transfer bank melalui Virtual Account dan E-Wallet di Indonesia.
+            </CardBody>
+          </Card>
 
-        <div className="flex flex-col md:flex-row mt-12 gap-4">
-          <PositiveCard title="Mudah Dan Cepat">
-            Pembuatan undangan online cepat dan mudah.
-            Hanya perlu 1 menit untuk undangan siap diluncurkan.
-          </PositiveCard>
+          <Card shadow="xl" _hover={{shadow: "2xl"}}>
+            <CardHeader>
+              <Heading size="md">Berapa lama undangan jadi?</Heading>
+            </CardHeader>
+            <CardBody color="gray">
+              Undangan dapat diakses langsung setelah klik tombol buat undangan.
+            </CardBody>
+          </Card>
 
-          <PositiveCard title="Link Undangan Custom">
-            Buat link subdomain sesuai keinginan customer.
-            Link akan dijamin unik.
-          </PositiveCard>
+          <Card shadow="xl" _hover={{shadow: "2xl"}}>
+            <CardHeader>
+              <Heading size="md">Apakah bisa menambahkan foto, musik, dan video?</Heading>
+            </CardHeader>
+            <CardBody color="gray">
+              Sangat bisa, gratis tanpa biaya tambahan.
+            </CardBody>
+          </Card>
+        </VStack>
+      </Box>
 
-          <PositiveCard title="Unlimited Edit Konten">
-            Kamu bisa edit isi undangan kapanpun, bahkan setelah undangan diluncurkan! Gratis!
-          </PositiveCard>
-        </div>
-      </div>
-    </>
-  );
-}
+      <Box
+        color="white"
+        background="gray.800"
+        paddingY="36px"
+        paddingX={["36px", "36px", "100px"]}>
 
-function PositiveCard(props: {title: string, children: ReactNode}) {
-  return (
-    <div className="card bg-accent-content text-base-content w-full">
-      <div className="card-body">
-        <h2 className="card-title">{props.title}</h2>
-        <p>{props.children}</p>
-      </div>
-    </div>
-  );
-}
-
-function NavbarContent() {
-  return (
-    <div className="pt-20 md:pt-0 flex flex-col md:items-center md:flex-row gap-4">
-      <Link href="">Produk</Link>
-      <Link href="">Tentang</Link>
-      <div className="divider md:divider-horizontal py-2" />
-      <span className="but-base">Gabung</span>
-      <span className="but-accent">Masuk</span>
-    </div>
+        <VStack gap="12px">
+          <Heading>Pagerayu.com</Heading>
+          <Text fontSize="0.8rem">Est. 2023</Text>
+        </VStack>
+      </Box>
+    </Box>
   );
 }
