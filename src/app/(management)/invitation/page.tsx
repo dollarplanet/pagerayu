@@ -4,14 +4,11 @@ import {BiCheck, BiSearch, BiSolidAddToQueue} from "react-icons/bi";
 import {InvitationCard} from "@/components/invitation-card";
 import {useEffect, useRef, useState} from "react";
 import {getInvitationByCreator, searchInvitationByCreator} from "@/repositories/client/invitation-repository";
-import {useUser} from "@/helpers/auth-helper";
-import {AuthError} from "@supabase/supabase-js";
 import {FullScreenMessage} from "@/components/full-screen-message";
 import {Box, Button, Center, Divider, Flex, Text, FormControl, FormErrorMessage, FormHelperText, FormLabel, HStack, Input, InputGroup, InputLeftAddon, InputRightElement, Modal, ModalBody, ModalCloseButton, ModalContent, ModalFooter, ModalHeader, ModalOverlay, Select, VStack, useDisclosure, useToast, AlertDialog, AlertDialogOverlay, AlertDialogContent, AlertDialogHeader, AlertDialogBody, AlertDialogFooter} from "@chakra-ui/react";
 import {useForm} from "react-hook-form";
 import {notEmpty, validName, validUrl} from "@/helpers/validators";
 import {getTheme} from "@/repositories/client/theme-repository";
-import {supclient} from "@/helpers/supabase-client";
 import {FloatingActionButton} from "@/components/floating-action-button";
 
 export default function InvitationPage() {
@@ -19,7 +16,7 @@ export default function InvitationPage() {
   const deleteDisclosure = useDisclosure();
   const [invitations, setInvitations] = useState<Awaited<ReturnType<typeof getInvitationByCreator>>["data"] | null | undefined>(undefined);
   const start = useRef(0);
-  const user = useUser();
+  const user: any = undefined;
   const searchForm = useForm();
   const createForm = useForm();
   const toast = useToast();
@@ -36,7 +33,7 @@ export default function InvitationPage() {
     setInvitations(undefined);
 
     // return if user not exist yet
-    if(!user || (user instanceof AuthError)) return;
+    // if(!user || (user instanceof AuthError)) return;
 
     // get invitations
     const {data, error} = await getInvitationByCreator({
@@ -53,7 +50,7 @@ export default function InvitationPage() {
   }
 
   async function searchData(data: any) {
-    if(!user || (user instanceof AuthError)) return;
+    // if(!user || (user instanceof AuthError)) return;
 
     setInvitations(undefined);
 
@@ -111,16 +108,12 @@ export default function InvitationPage() {
     });
 
     try {
-      const session = await supclient.auth.getSession();
       const res = await fetch(
         "/api/invitation",
         {
           method: "POST",
           body: JSON.stringify(data),
           cache: "no-store",
-          headers: {
-            "Authorization": "Bearer " + session.data.session?.access_token ?? "",
-          },
         },
       );
 
@@ -158,7 +151,6 @@ export default function InvitationPage() {
     });
 
     try {
-      const session = await supclient.auth.getSession();
       const res = await fetch(
         "/api/invitation",
         {
@@ -167,9 +159,6 @@ export default function InvitationPage() {
             id: deleteCandidate.current,
           }),
           cache: "no-store",
-          headers: {
-            "Authorization": "Bearer " + session.data.session?.access_token ?? "",
-          },
         },
       );
 
@@ -271,7 +260,7 @@ export default function InvitationPage() {
                 <FormControl isInvalid={createForm.formState.errors?.theme?.message !== undefined}>
                   <FormLabel>Tema ({themes.length})</FormLabel>
                   <Select {...createForm.register("theme", {validate: notEmpty, valueAsNumber: true})}>
-                    {themes.map((val) => {
+                    {themes.map((val: any) => {
                       return <option value={val.id}>{val.name}</option>;
                     })}
                   </Select>
@@ -355,7 +344,7 @@ export default function InvitationPage() {
         </Center>}
 
       <Flex gap="5px" direction="column">
-        {invitations && invitations.map(function(value) {
+        {invitations && invitations.map(function(value: any) {
           return <InvitationCard key={value.url} {...value} onDelete={deleteConfirmation} />;
         })}
       </Flex>

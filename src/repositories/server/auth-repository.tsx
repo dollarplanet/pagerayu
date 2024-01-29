@@ -1,4 +1,3 @@
-import {supserver} from "@/helpers/supabase-server";
 import {CredentialError} from "@/models/error-model";
 import {verify} from "jsonwebtoken";
 import {NextRequest} from "next/server";

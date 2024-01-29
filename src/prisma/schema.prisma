@@ -4,8 +4,63 @@ generator client {
 
 datasource db {
   provider  = "postgresql"
-  url       = env("DATABASE_URL")
-  directUrl = env("DIRECT_URL")
+  url       = env("POSTGRES_PRISMA_URL")
+  directUrl = env("POSTGRES_URL_NON_POOLING")
+}
+
+model Account {
+  id                String  @id @default(cuid())
+  userId            String
+  type              String
+  provider          String
+  providerAccountId String
+  refresh_token     String? @db.Text
+  access_token      String? @db.Text
+  expires_at        Int?
+  token_type        String?
+  scope             String?
+  id_token          String? @db.Text
+  session_state     String?
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([provider, providerAccountId])
+}
+
+model Session {
+  id           String   @id @default(cuid())
+  sessionToken String   @unique
+  userId       String
+  expires      DateTime
+  user         User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+model User {
+  id              String            @id @default(cuid())
+  name            String?
+  email           String?           @unique
+  emailVerified   DateTime?
+  image           String?
+  role            String            @default("consumer")
+  accounts        Account[]
+  sessions        Session[]
+  event_active    event_active?
+  event_disable   event_disable[]
+  invitation      invitation[]
+  invoice_fail    invoice_fail[]
+  invoice_pending invoice_pending?
+  invoice_success invoice_success[]
+  message         message[]
+  voucher_active  voucher_active?
+  voucher_disable voucher_disable[]
+}
+
+model VerificationToken {
+  identifier String
+  token      String   @unique
+  expires    DateTime
+
+  @@unique([identifier, token])
 }
 
 model access_group {
@@ -20,10 +75,10 @@ model event_active {
   created_at       DateTime  @default(now()) @db.Timestamptz(6)
   updated_at       DateTime  @default(now()) @db.Timestamptz(6)
   expired_at       DateTime? @db.Timestamptz(6)
-  seller           String    @unique @db.Uuid
+  seller           String    @unique
   challenge        Int       @db.SmallInt
   challenge_remain Int       @db.SmallInt
-  users            users?    @relation(fields: [seller], references: [id], onDelete: Cascade)
+  user             User?     @relation(fields: [seller], references: [id], onDelete: Cascade)
 }
 
 model event_disable {
@@ -31,13 +86,13 @@ model event_disable {
   created_at      DateTime          @default(now()) @db.Timestamptz(6)
   updated_at      DateTime          @default(now()) @db.Timestamptz(6)
   expired_at      DateTime?         @db.Timestamptz(6)
-  seller          String?           @db.Uuid
+  seller          String?
   challenge       Int               @db.SmallInt
   finished_at     DateTime          @default(now()) @db.Timestamptz(6)
   is_success      Boolean?
   voucher_active  voucher_active[]
   voucher_disable voucher_disable[]
-  users           users?            @relation(fields: [seller], references: [id], onDelete: SetNull)
+  user            User?             @relation(fields: [seller], references: [id], onDelete: SetNull)
 }
 
 model invitation {
@@ -55,8 +110,8 @@ model invitation {
   theme               theme                 @relation(fields: [theme_id], references: [id], onDelete: NoAction, onUpdate: NoAction)
   invitation_detail   invitation_detail[]
   invitation_greeting invitation_greeting[]
-  users               users?                @relation(fields: [creator], references: [id], onDelete: SetDefault)
-  creator             String?               @default("6d0d373d-1c60-40a4-b72c-a4e027913620") @db.Uuid
+  user                User?                 @relation(fields: [creator], references: [id], onDelete: SetDefault)
+  creator             String?               @default("6d0d373d-1c60-40a4-b72c-a4e027913620")
 }
 
 model invitation_detail {
@@ -90,8 +145,8 @@ model invitation_detail {
   reception_title     String             @default("")
   story_title         String             @default("")
   closing_sentence    String             @default("")
-  contract_at         DateTime          @default(now()) @db.Timestamptz(6)
-  reception_at        DateTime          @default(now()) @db.Timestamptz(6)
+  contract_at         DateTime           @default(now()) @db.Timestamptz(6)
+  reception_at        DateTime           @default(now()) @db.Timestamptz(6)
   updated_at          DateTime           @default(now()) @db.Timestamptz(6)
   invitation          invitation         @relation(fields: [inv_id], references: [id], onDelete: Cascade, onUpdate: NoAction)
   invitation_gift     invitation_gift[]
@@ -140,12 +195,12 @@ model invoice_fail {
   method      String?
   expired_at  DateTime? @db.Timestamptz(6)
   reason      String?
-  creator     String?   @db.Uuid
+  creator     String?
   external_id String?
   url         String?
   invoice_id  String?
   customer    String
-  users       users?    @relation(fields: [creator], references: [id], onDelete: SetNull)
+  user        User?     @relation(fields: [creator], references: [id], onDelete: SetNull)
 }
 
 model invoice_pending {
@@ -155,12 +210,12 @@ model invoice_pending {
   items       Json?     @db.Json
   price       BigInt?
   expired_at  DateTime? @db.Timestamptz(6)
-  creator     String    @unique @db.Uuid
+  creator     String    @unique
   external_id String    @unique
   url         String?
   invoice_id  String?   @unique
   customer    String
-  users       users?    @relation(fields: [creator], references: [id], onDelete: Cascade)
+  user        User?     @relation(fields: [creator], references: [id], onDelete: Cascade)
 }
 
 model invoice_success {
@@ -172,7 +227,7 @@ model invoice_success {
   method          String?
   expired_at      DateTime?        @db.Timestamptz(6)
   paid_at         DateTime         @default(now()) @db.Timestamptz(6)
-  creator         String?          @db.Uuid
+  creator         String?
   voucher_id      BigInt?
   external_id     String?
   url             String?
@@ -181,7 +236,7 @@ model invoice_success {
   paid_amount     BigInt?
   channel         String?
   voucher_disable voucher_disable? @relation(fields: [voucher_id], references: [id], onDelete: NoAction, onUpdate: NoAction)
-  users           users?           @relation(fields: [creator], references: [id], onDelete: SetNull)
+  user            User?            @relation(fields: [creator], references: [id], onDelete: SetNull)
 }
 
 model log {
@@ -197,9 +252,9 @@ model message {
   title       String?
   description String?
   expired_at  DateTime? @db.Timestamptz(6)
-  target      String    @db.Uuid
+  target      String
   read        Boolean   @default(false)
-  users       users?    @relation(fields: [target], references: [id], onDelete: Cascade)
+  user        User?     @relation(fields: [target], references: [id], onDelete: Cascade)
 }
 
 model payment {
@@ -231,34 +286,21 @@ model voucher_active {
   id            BigInt         @id @default(autoincrement())
   created_at    DateTime       @default(now()) @db.Timestamptz(6)
   updated_at    DateTime       @default(now()) @db.Timestamptz(6)
-  seller        String         @unique @db.Uuid
+  seller        String         @unique
   event_id      BigInt?
   event_disable event_disable? @relation(fields: [event_id], references: [id], onDelete: NoAction, onUpdate: NoAction)
-  users         users?         @relation(fields: [seller], references: [id], onDelete: Cascade)
+  user          User?          @relation(fields: [seller], references: [id], onDelete: Cascade)
 }
 
 model voucher_disable {
   id              BigInt            @id @default(autoincrement())
   created_at      DateTime          @default(now()) @db.Timestamptz(6)
   updated_at      DateTime          @default(now()) @db.Timestamptz(6)
-  seller          String?           @db.Uuid
+  seller          String?
   reason          String?
   event_id        BigInt?
   claimed         Boolean?
   invoice_success invoice_success[]
   event_disable   event_disable?    @relation(fields: [event_id], references: [id], onDelete: NoAction, onUpdate: NoAction)
-  users           users?            @relation(fields: [seller], references: [id], onDelete: SetNull)
-}
-
-model users {
-  id              String            @id @unique @db.Uuid
-  event_active    event_active?
-  event_disable   event_disable[]
-  invitation      invitation[]
-  invoice_fail    invoice_fail[]
-  invoice_pending invoice_pending?
-  invoice_success invoice_success[]
-  message         message[]
-  voucher_active  voucher_active?
-  voucher_disable voucher_disable[]
+  user            User?             @relation(fields: [seller], references: [id], onDelete: SetNull)
 }
