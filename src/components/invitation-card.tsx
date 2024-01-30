@@ -56,7 +56,7 @@ export function InvitationCard(props: ArrayElement<Awaited<ReturnType<typeof get
                   <MenuItem onClick={() => router.push(`/modify/${props.id}`)} icon={<BiEdit />}>
                     Edit
                   </MenuItem>
-                  <MenuItem onClick={() => router.push(`/comment/${props.id}`)} icon={<BiComment />}>
+                  <MenuItem onClick={() => router.push(`/in/comment/${props.id}`)} icon={<BiComment />}>
                     Komentar
                   </MenuItem>
                   {!notPaid && <MenuItem onClick={() => props.onDelete?.(props.id)} textColor="red" icon={<BiTrash color="red" />}>

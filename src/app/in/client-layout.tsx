@@ -5,51 +5,23 @@ import {Sidebar} from "@/components/sidebar";
 import {Pagerayu} from "@/components/pagerayu";
 import {BiMenu} from "react-icons/bi";
 import {VerticalLine} from "@/components/line";
-import {usePathname, useRouter} from "next/navigation";
-import {useEffect} from "react";
-import {accessLibrary} from "@/helpers/utils";
 import {SessionProvider} from "next-auth/react";
+import {Session} from "next-auth";
 
 type Props = {
   children: any;
-  session: any;
+  session: Session | null;
 }
 
-export function ManagementClientLayout(props: Props) {
+export function ManagementClientLayout({children, session}: Props) {
   const {isOpen, onOpen, onClose} = useDisclosure();
-  const user: any = undefined;
-  const router = useRouter();
-  const pathname = usePathname();
   const mobile = useBreakpointValue({
     base: true,
     md: false,
   });
 
-  useEffect(() => {
-    onClose();
-
-    // if(!user || (user instanceof AuthError) || !user.app_metadata.role) {
-    //   return;
-    // }
-
-    const access = accessLibrary.get("/" + pathname.split("/")[1]);
-
-    if(!access?.includes(user.app_metadata.role)) {
-      router.replace("/denied");
-    }
-
-  }, [pathname, user]);
-
-  // if(user instanceof AuthError) {
-  //   return redirect("/signin");
-  // }
-
-  if(!user || !user?.app_metadata.role) {
-    return null;
-  }
-
   return (
-    <SessionProvider session={props.session}>
+    <SessionProvider session={session}>
       <Flex
         overflow="clip"
         height="100vh"
@@ -57,7 +29,7 @@ export function ManagementClientLayout(props: Props) {
         flex="1">
         {/* Sidebar */}
         <Box display={["none", "none", "block"]}>
-          <Sidebar user={user} />
+          <Sidebar user={session?.user} />
         </Box>
         <VerticalLine />
         {/* Body */}
@@ -88,7 +60,7 @@ export function ManagementClientLayout(props: Props) {
             <DrawerOverlay />
             <DrawerContent>
               <DrawerCloseButton />
-              <Sidebar user={user} isMobile />
+              <Sidebar user={session?.user} isMobile />
             </DrawerContent>
           </Drawer>
           <Box
@@ -97,7 +69,7 @@ export function ManagementClientLayout(props: Props) {
             padding={["12px", "36px"]}
             width="100%"
             flex="1">
-            {props.children}
+            {children}
           </Box>
         </Flex>
       </Flex>

@@ -6,11 +6,12 @@ import {BiBookHeart, BiBookOpen, BiCart, BiCheese, BiCog, BiFlag, BiShieldQuarte
 import {Pagerayu} from "@/components/pagerayu";
 import Link from "next/link";
 import {HorizontalLine} from "@/components/line";
+import {DefaultUser} from "next-auth";
 
-export function Sidebar(props: {isMobile?: boolean, user: any}) {
-  // if(props.user instanceof AuthError) {
-  //   return <Box />;
-  // }
+export function Sidebar(props: {isMobile?: boolean, role?: string, user?: Omit<DefaultUser, "id">}) {
+  if(!props.role) {
+    return <Box />;
+  }
 
   return (
     <Flex
@@ -37,43 +38,43 @@ export function Sidebar(props: {isMobile?: boolean, user: any}) {
         flex="1"
         gap="0">
 
-        <SidebarMenu icon={BiSolidDashboard} path="/dashboard" role={props.user.app_metadata.role} >
+        <SidebarMenu icon={BiSolidDashboard} path="/in/dashboard" role={props.role} >
           Dashboard
         </SidebarMenu>
 
-        <SidebarMenu icon={BiBookHeart} path="/invitation" role={props.user.app_metadata.role} >
+        <SidebarMenu icon={BiBookHeart} path="/in/invitation" role={props.role} >
           Undangan
         </SidebarMenu>
 
-        <SidebarMenu icon={BiBookOpen} path="/catalog" role={props.user.app_metadata.role} >
+        <SidebarMenu icon={BiBookOpen} path="/in/catalog" role={props.role} >
           Katalog
         </SidebarMenu>
 
-        <SidebarMenu icon={BiCart} path="/checkout" role={props.user.app_metadata.role} >
+        <SidebarMenu icon={BiCart} path="/in/checkout" role={props.role} >
           Checkout
         </SidebarMenu>
 
-        <SidebarMenu icon={BiTransfer} path="/transaction" role={props.user.app_metadata.role} >
+        <SidebarMenu icon={BiTransfer} path="/in/transaction" role={props.role} >
           Transaksi
         </SidebarMenu>
 
-        <SidebarMenu icon={BiFlag} path="/report" role={props.user.app_metadata.role} >
+        <SidebarMenu icon={BiFlag} path="/in/report" role={props.role} >
           Pengaduan
         </SidebarMenu>
 
-        <SidebarMenu icon={BiTrash} path="/trash" role={props.user.app_metadata.role} >
+        <SidebarMenu icon={BiTrash} path="/in/trash" role={props.role} >
           Tempat Sampah
         </SidebarMenu>
 
-        <SidebarMenu icon={BiShieldQuarter} path="/admin" role={props.user.app_metadata.role} >
+        <SidebarMenu icon={BiShieldQuarter} path="/in/admin" role={props.role} >
           Admin
         </SidebarMenu>
 
-        <SidebarMenu icon={BiCheese} path="/owner" role={props.user.app_metadata.role} >
+        <SidebarMenu icon={BiCheese} path="/in/owner" role={props.role} >
           Owner
         </SidebarMenu>
 
-        <SidebarMenu icon={BiCog} path="/setting" role={props.user.app_metadata.role} >
+        <SidebarMenu icon={BiCog} path="/in/setting" role={props.role} >
           Pengaturan
         </SidebarMenu>
 
@@ -81,7 +82,7 @@ export function Sidebar(props: {isMobile?: boolean, user: any}) {
 
       <HorizontalLine />
 
-      {/* {(props.user && !(props.user instanceof AuthError)) && <Link
+      {props.user && <Link
         href="/profil">
         <VStack
           textAlign="center"
@@ -97,12 +98,12 @@ export function Sidebar(props: {isMobile?: boolean, user: any}) {
           <Text
             fontSize="0.6rem">Kompleks percetakan Kanggrasan</Text>
         </VStack>
-      </Link>} */}
+      </Link>}
 
-      {/* {!(props.user && !(props.user instanceof AuthError)) && <VStack margin="24px">
+      {props.user && <VStack margin="24px">
         <SkeletonCircle size="48px" />
         <SkeletonText width="100%" noOfLines={3} skeletonHeight={2} />
-      </VStack>} */}
+      </VStack>}
 
     </Flex>
   );

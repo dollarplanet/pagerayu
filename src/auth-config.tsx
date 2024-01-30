@@ -1,0 +1,32 @@
+import {PrismaAdapter} from "@auth/prisma-adapter";
+import {AuthOptions} from "next-auth";
+import {prismaServer} from "@/helpers/db";
+import Google from "next-auth/providers/google";
+
+export const authOptions: AuthOptions = {
+  adapter: PrismaAdapter(prismaServer) as any,
+  providers: [
+    Google({
+      clientId: process.env.GOOGLE_CLIENT_ID!,
+      clientSecret: process.env.GOOGLE_CLIENT_SECRET!,
+      authorization: {
+        params: {
+          prompt: "consent",
+        }
+      }
+    }),
+  ],
+  theme: {
+    colorScheme: "light",
+  },
+  pages: {
+    signIn: '/',
+    signOut: '/profile',
+  },
+  callbacks: {
+    async session({session, user}) {
+      session.role = user.role;
+      return session;
+    },
+  }
+};

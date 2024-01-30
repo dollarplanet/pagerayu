@@ -1,7 +1,7 @@
 import {ReactNode} from "react";
-import {ManagementClientLayout} from "@/app/(management)/client-layout";
+import {ManagementClientLayout} from "@/app/in/client-layout";
 import {getServerSession} from "next-auth";
-import {authOptions} from "@/app/api/auth/[...nextauth]/route";
+import {authOptions} from "@/auth-config";
 
 type Props = {
   children: ReactNode,

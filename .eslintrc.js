@@ -54,9 +54,6 @@ module.exports = {
     "camelcase": ["off"],
     "new-cap": ["off"],
     "spaced-comment": ["off"],
-    "no-restricted-imports": ["error", {
-      "patterns": [".*"],
-    }],
     "valid-jsdoc": ["off"],
     "guard-for-in": ["off"],
     "@typescript-eslint/ban-types": ["off"]

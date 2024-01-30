@@ -3,12 +3,12 @@
 import {FloatingActionButton} from "@/components/floating-action-button";
 import {FullScreenMessage} from "@/components/full-screen-message";
 import {notEmpty} from "@/helpers/validators";
-import {getFullInvitation} from "@/repositories/client/invitation-repository";
+import {getFullInvitation} from "@/repositories/client/in/invitation-repository";
 import {Accordion, AccordionIcon, AccordionItem, Text, FormControl, FormLabel, Input, FormErrorMessage, VStack, Box, Button, InputGroup, InputLeftAddon, InputLeftElement, Switch, Divider, Card, Heading, CardHeader, CardBody, Flex, Select} from "@chakra-ui/react";
 import {useEffect, useState} from "react";
 import {useForm} from "react-hook-form";
 import {BiMusic, BiSave, BiVideo} from "react-icons/bi";
-import {ModifyAccordionButton, ModifyAccordionPanel} from "@/app/(management)/modify/[id]/modify-accordions";
+import {ModifyAccordionButton, ModifyAccordionPanel} from "@/app/in/modify/[id]/modify-accordions";
 import {AutoTextarea} from "@/components/auto-textarea";
 import Image from "next/image";
 import {getPayment} from "@/repositories/client/payment-repository";

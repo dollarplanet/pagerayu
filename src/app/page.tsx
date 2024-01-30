@@ -43,7 +43,7 @@ export default function() {
               <BiChevronsRight size="2rem" />
             </motion.div>
             <Button
-              onClick={() => signIn("google", {callbackUrl: "/dashboard"})}
+              onClick={() => signIn("google", {callbackUrl: "/in/dashboard"})}
               leftIcon={<GoogleLogo />}
               variant="outline">
               Masuk dengan Google
