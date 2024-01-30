@@ -1,10 +1,11 @@
 "use client";
 
 import {GoogleLogo} from "@/components/google-logo";
-import {Avatar, AvatarGroup, Box, Button, Card, CardBody, CardHeader, Divider, Flex, HStack, Heading, SimpleGrid, Text, VStack} from "@chakra-ui/react";
+import {Avatar, AvatarGroup, Box, Button, Divider, Flex, HStack, Heading, SimpleGrid, Text, VStack} from "@chakra-ui/react";
 import {signIn} from "next-auth/react";
 import {BiChevronsLeft, BiChevronsRight} from "react-icons/bi";
 import {motion} from "framer-motion";
+import {FeatureCard} from "@/components/feature-card";
 
 export default function() {
   return (
@@ -90,18 +91,30 @@ export default function() {
           </VStack>
 
           <SimpleGrid columns={[1, 2, 3, 4]} gap="24px">
-            {[...Array(10)].map((_, i) => {
-              return (
-                <Card shadow="xl" _hover={{shadow: "2xl"}} key={i}>
-                  <CardHeader>
-                    <Heading size="md">Domain suka suka</Heading>
-                  </CardHeader>
-                  <CardBody color="gray">
-                    Buat subdomain anda sendiri sesuka hati, gratis!
-                  </CardBody>
-                </Card>
-              );
-            })}
+            <FeatureCard title="Domain Bebas">
+              Buat subdomain anda sendiri sesuka hati, gratis!
+            </FeatureCard>
+            <FeatureCard title="Kalimat Custom">
+              Anda dapat mengubah semua teks dalam undangan
+            </FeatureCard>
+            <FeatureCard title="Media Lengkap">
+              Dapat menggunakan foto, musik, dan video
+            </FeatureCard>
+            <FeatureCard title="Tema Eksklusif">
+              Tersedia berbagai tema unik dan siap pakai
+            </FeatureCard>
+            <FeatureCard title="Story">
+              Tambahkan cerita perjalanan hubungan bahagia anda
+            </FeatureCard>
+            <FeatureCard title="Lokasi GPS">
+              Pandu tamu anda dengan denah lokasi yang presisi
+            </FeatureCard>
+            <FeatureCard title="Hadiah Online">
+              Beritahu tamu anda informasi pengiriman hadiah online ke rekening anda
+            </FeatureCard>
+            <FeatureCard title="Hitung Mundur">
+              Ingatkan tamu anda tanggal dan waktu acaranya
+            </FeatureCard>
           </SimpleGrid>
         </VStack>
       </Box>
@@ -114,41 +127,21 @@ export default function() {
         <Heading>Q&A</Heading>
 
         <VStack align="stretch" marginTop="24px" gap="24px">
-          <Card shadow="xl" _hover={{shadow: "2xl"}}>
-            <CardHeader>
-              <Heading size="md">Berapa harga 1 undangan?</Heading>
-            </CardHeader>
-            <CardBody color="gray">
-              Hanya Rp. 70.000 sudah dapat semua fitur dan tema.
-            </CardBody>
-          </Card>
+          <FeatureCard title="Berapa harga 1 undangan">
+            Hanya Rp. 70.000 sudah dapat semua fitur dan tema.
+          </FeatureCard>
 
-          <Card shadow="xl" _hover={{shadow: "2xl"}}>
-            <CardHeader>
-              <Heading size="md">Metode pembayaran?</Heading>
-            </CardHeader>
-            <CardBody color="gray">
-              Mendukung berbagai macam transfer bank melalui Virtual Account dan E-Wallet di Indonesia.
-            </CardBody>
-          </Card>
+          <FeatureCard title="Metode pembayaran">
+            Mendukung berbagai macam transfer bank melalui Virtual Account dan E-Wallet di Indonesia.
+          </FeatureCard>
 
-          <Card shadow="xl" _hover={{shadow: "2xl"}}>
-            <CardHeader>
-              <Heading size="md">Berapa lama undangan jadi?</Heading>
-            </CardHeader>
-            <CardBody color="gray">
-              Undangan dapat diakses langsung setelah klik tombol buat undangan.
-            </CardBody>
-          </Card>
+          <FeatureCard title="Berapa lama undangan jadi">
+            Undangan dapat diakses langsung setelah klik tombol buat undangan.
+          </FeatureCard>
 
-          <Card shadow="xl" _hover={{shadow: "2xl"}}>
-            <CardHeader>
-              <Heading size="md">Apakah bisa menambahkan foto, musik, dan video?</Heading>
-            </CardHeader>
-            <CardBody color="gray">
-              Sangat bisa, gratis tanpa biaya tambahan.
-            </CardBody>
-          </Card>
+          <FeatureCard title="Apakah bisa menambahkan foto, musik, dan video">
+            Sangat bisa, gratis tanpa biaya tambahan.
+          </FeatureCard>
         </VStack>
       </Box>
 
