@@ -26,6 +26,7 @@ export const authOptions: AuthOptions = {
   callbacks: {
     async session({session, user}) {
       session.role = user.role;
+      session.user.id = user.id;
       return session;
     },
   }

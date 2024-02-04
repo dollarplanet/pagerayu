@@ -10,7 +10,7 @@ export default function() {
         <Text>
           Selamat datang
         </Text>
-        <Link href="/invitation">
+        <Link href="/in/invitation">
           <Button>
             Buat Undangan
           </Button>

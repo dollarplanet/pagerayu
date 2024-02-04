@@ -83,7 +83,7 @@ export function Sidebar(props: {isMobile?: boolean, role?: string, user?: Omit<D
       <HorizontalLine />
 
       {props.user && <Link
-        href="/profil">
+        href="/in/profil">
         <VStack
           textAlign="center"
           gap="0px"

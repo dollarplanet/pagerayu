@@ -1,105 +1,5 @@
 import {prismaServer} from "@/helpers/db";
 
-type InvoiceData = {
-  items: any,
-  creator: string,
-  customer: string,
-  external_id: string,
-  invoice_id?: string,
-  price: number | bigint | null | undefined,
-  url: string,
-  expired_at: Date,
-};
-
-export async function saveInvoice(data: InvoiceData) {
-  return await prismaServer.invoice_pending.create({
-    data: {
-      creator: data.creator,
-      customer: data.customer,
-      external_id: data.external_id,
-      invoice_id: data.invoice_id,
-      items: data.items,
-      price: data.price,
-      url: data.url,
-      expired_at: data.expired_at,
-    },
-  });
-}
-
-export async function deleteInvoice(creator: string, reason?: string) {
-  await prismaServer.$transaction(async (tr) => {
-    const res = await tr.invoice_pending.delete({
-      where: {
-        creator: creator,
-      },
-    });
-
-    await tr.invoice_fail.create({
-      data: {
-        customer: res.customer,
-        creator: res.creator,
-        expired_at: res.expired_at,
-        external_id: res.external_id,
-        invoice_id: res.invoice_id,
-        items: res.items as any,
-        price: res.price,
-        url: res.url,
-        reason: reason ?? "Pembuatan invoice baru",
-      }
-    });
-  });
-}
-
-export async function deleteInvoiceById(invoiceId: string, reason?: string) {
-  await prismaServer.$transaction(async (tr) => {
-    const res = await tr.invoice_pending.delete({
-      where: {
-        invoice_id: invoiceId,
-      }
-    });
-
-    await tr.invoice_fail.create({
-      data: {
-        customer: res.customer,
-        creator: res.creator,
-        expired_at: res.expired_at,
-        external_id: res.external_id,
-        invoice_id: res.invoice_id,
-        items: res.items as any,
-        price: res.price,
-        url: res.url,
-        reason: reason ?? "Kadaluarsa",
-      }
-    });
-  });
-}
-
-export async function getInvoiceId(creator: string) {
-  const res = await prismaServer.invoice_pending.findMany({
-    select: {
-      invoice_id: true
-    },
-    where: {
-      creator: creator,
-    }
-  });
-
-  return res;
-}
-
-export async function getInvoiceById(invoiceId: string) {
-  const res = await prismaServer.invoice_pending.findFirst({
-    select: {
-      items: true
-    },
-    where: {
-      invoice_id: invoiceId,
-    }
-  });
-
-  return res;
-}
-
 type PaidProps = {
   items: any,
   invoiceId: string,
@@ -109,7 +9,7 @@ type PaidProps = {
   channel: string,
 };
 
-export async function paidInvitationAtOnce(props: PaidProps) {
+export default async function(props: PaidProps) {
   await prismaServer.$transaction(async (tr) => {
     // update invitation status
     for(const item of props.items) {

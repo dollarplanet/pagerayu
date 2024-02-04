@@ -1,11 +1,8 @@
-"use client";
+import {ServerAuthValidate} from "@/components/server-auth-validate";
+import dynamic from 'next/dynamic';
 
-import {Box} from "@chakra-ui/react";
+const Component = dynamic(() => import("./client"));
 
-type Props = {
-  params: any;
-};
-
-export default function CommentPage(props: Props) {
-  return <Box>{props.params.id}</Box>;
+export default async function({params}: {params: any}) {
+  return await ServerAuthValidate(<Component id={params.id} />);
 }
