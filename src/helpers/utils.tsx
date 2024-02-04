@@ -58,3 +58,10 @@ export function isDirtyObject(candidate: any, initial: any) {
     }
   });
 }
+
+export const replacer = (key: any, value: any) =>
+  typeof value === "bigint" ? value.toString() : value;
+
+export function stringify(data: any) {
+  return JSON.stringify(data, replacer);
+}

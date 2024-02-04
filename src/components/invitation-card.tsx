@@ -53,7 +53,7 @@ export function InvitationCard(props: ArrayElement<Awaited<ReturnType<typeof get
                   <BiDotsVerticalRounded />
                 </MenuButton>
                 <MenuList>
-                  <MenuItem onClick={() => router.push(`/modify/${props.id}`)} icon={<BiEdit />}>
+                  <MenuItem onClick={() => router.push(`/in/modify/${props.id}`)} icon={<BiEdit />}>
                     Edit
                   </MenuItem>
                   <MenuItem onClick={() => router.push(`/in/comment/${props.id}`)} icon={<BiComment />}>

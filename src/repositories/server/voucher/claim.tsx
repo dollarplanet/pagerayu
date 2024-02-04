@@ -1,32 +1,7 @@
 import {prismaServer} from "@/helpers/db";
 import {randomInteger} from "@/helpers/utils";
 
-export async function createVoucher(seller: string) {
-  try {
-    await prismaServer.voucher_active.create({
-      data: {
-        seller: seller,
-      }
-    });
-  } catch(err) {
-    return;
-  }
-}
-
-export async function voucherOwnedBy(seller: string, id: number) {
-  const res = await prismaServer.voucher_active.findFirstOrThrow({
-    select: {
-      seller: true,
-    },
-    where: {
-      id: id,
-    },
-  });
-
-  return res.seller === seller;
-}
-
-export async function claimVoucher(id: number, invitation: number) {
+export default async function(id: number, invitation: number) {
   const random = randomInteger(3, 5);
 
   await prismaServer.$transaction(async (tr) => {

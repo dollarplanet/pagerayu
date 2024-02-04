@@ -1,85 +1,4 @@
 import {prismaServer} from "@/helpers/db";
-import {NotAcceptableError} from "@/models/error-model";
-
-export async function invitationExist(url: string) {
-  const res = await prismaServer.invitation.count({
-    where: {
-      url: url,
-    }
-  });
-
-  return res > 0;
-}
-
-export async function isFirstInvitation(creator: string) {
-  const res = await prismaServer.invitation.count({
-    where: {
-      creator: creator,
-    }
-  });
-
-  return res === 0;
-}
-
-export async function wasCreatedBy(id: number, creator: string) {
-  const res = await prismaServer.invitation.findMany({
-    select: {
-      creator: true,
-    },
-    where: {
-      id: id,
-    }
-  });
-
-  if(res.length === 0) return false;
-  return res[0].creator === creator;
-}
-
-export async function getInvitationById(id: number, creator: string) {
-  const res = await prismaServer.invitation.findFirstOrThrow({
-    select: {
-      status: true,
-      url: true,
-      man: true,
-      woman: true,
-    },
-    where: {
-      id: id,
-      creator: creator,
-    },
-  });
-
-  return res;
-}
-
-export async function notYetExpired(id: number) {
-  const res = await prismaServer.invitation.findFirstOrThrow({
-    select: {
-      expired_at: true,
-      status: true,
-    },
-    where: {
-      id: id,
-    },
-  });
-
-  if(!res || res.expired_at.getTime() > Date.now()) throw new NotAcceptableError("Undangan sudah kadaluarsa");
-
-  return res;
-}
-
-export async function throwInvitation(id: number) {
-  await prismaServer.invitation.update({
-    data: {
-      status: 35,
-      trashed_at: new Date(),
-      updated_at: new Date(),
-    },
-    where: {
-      id: id,
-    },
-  });
-}
 
 type CreateInvitationProps = {
   url: string,
@@ -89,7 +8,7 @@ type CreateInvitationProps = {
   creator: string,
 };
 
-export async function createInvitation(props: CreateInvitationProps) {
+export default async function(props: CreateInvitationProps) {
   const expiredDate = new Date();
   expiredDate.setDate(expiredDate.getDate() + 2);
 
@@ -157,21 +76,3 @@ export async function createInvitation(props: CreateInvitationProps) {
     },
   });
 }
-
-export async function invitationCanUseVoucher(id: number, creator: string) {
-  const res = await prismaServer.invitation.findFirst({
-    select: {
-      creator: true,
-      status: true,
-    },
-    where: {
-      id: id
-    },
-  });
-
-  if(!res) return false;
-
-  return (res.creator === creator) && (res.status < 20);
-}
-
-

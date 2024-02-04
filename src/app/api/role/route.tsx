@@ -5,7 +5,6 @@ import {
   PermissionDeniedError,
 } from "@/models/error-model";
 import {
-  changeRole,
   extractJWT,
   extractUser,
   getAccessGroup,
@@ -13,6 +12,7 @@ import {
 import {NextRequest} from "next/server";
 import {verify} from "jsonwebtoken";
 import {createVoucher} from "@/repositories/server/voucher-repository";
+import changeRole from "@/repositories/server/auth/change-role";
 
 async function verifyRequest(req: NextRequest) {
   const data = await req.json();
