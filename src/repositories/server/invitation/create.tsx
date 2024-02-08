@@ -12,6 +12,12 @@ export default async function(props: CreateInvitationProps) {
   const expiredDate = new Date();
   expiredDate.setDate(expiredDate.getDate() + 2);
 
+  const theme = await prismaServer.theme.findFirstOrThrow({
+    where: {
+      id: props.theme,
+    },
+  });
+
   await prismaServer.invitation.create({
     data: {
       url: props.url,
@@ -46,6 +52,14 @@ export default async function(props: CreateInvitationProps) {
           closing_sentence: "Atas kehadiran dan doa restunya, kami ucapkan terimakasih.",
           contract_at: new Date(),
           reception_at: new Date(),
+          bg: theme.bg,
+          decor_1: theme.decor_1,
+          decor_2: theme.decor_2,
+          decor_3: theme.decor_3,
+          decor_4: theme.decor_4,
+          decor_5: theme.decor_5,
+          divider: theme.divider,
+          frame: theme.frame,
           invitation_gift: {
             create: {
               payment_id: 1,
