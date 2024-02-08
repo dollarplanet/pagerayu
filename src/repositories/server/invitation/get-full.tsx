@@ -1,9 +1,8 @@
 import {prismaServer} from "@/helpers/db";
 
-export default async function(id: number) {
+export default async function(url: string) {
   const res = await prismaServer.invitation.findFirstOrThrow({
     include: {
-      theme: true,
       invitation_detail: {
         include: {
           invitation_gift: true,
@@ -12,7 +11,7 @@ export default async function(id: number) {
       }
     },
     where: {
-      id: id
+      url: url,
     },
   });
 

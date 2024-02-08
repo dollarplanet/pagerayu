@@ -7,9 +7,9 @@ export async function GET(req: NextRequest) {
   try {
     // check body
     const data = req.nextUrl.searchParams;
-    if(!data.get("id")) throw new BadRequestError("id");
+    if(!data.get("url")) throw new BadRequestError("url");
 
-    const res = await getFull(parseInt(data.get("id")!));
+    const res = await getFull(data.get("url")!);
 
     return new Response(
       stringify({
