@@ -6,7 +6,9 @@ type Props = {
   role: string,
 };
 
-
+/**
+ * Mengubah role user
+ */
 export default async function(props: Props) {
   await prismaServer.user.update({
     data: {

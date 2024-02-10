@@ -1,6 +1,9 @@
 import {prismaServer} from "@/helpers/db";
 import {randomInteger} from "@/helpers/utils";
 
+/**
+ * Claim voucher untuk satu undangan dan lakukan aftermath
+ */
 export default async function(id: number, invitation: number) {
   const random = randomInteger(3, 5);
 

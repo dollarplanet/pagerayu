@@ -1,19 +1,17 @@
+import {authOptions} from "@/auth-config";
 import {invoiceClient} from "@/helpers/xendit";
 import {BadRequestError, NotAcceptableError, PermissionDeniedError, errorDecode} from "@/models/error-model";
-import {extractUser, getAccessGroup} from "@/repositories/server/auth-repository";
-import {getInvitationById} from "@/repositories/server/invitation-repository";
-import {deleteInvoice, getInvoiceId, saveInvoice} from "@/repositories/server/invoice-repository";
+import getMinimal from "@/repositories/server/invitation/get-minimal";
+import deleteByCreator from "@/repositories/server/invoice/delete-by-creator";
+import getIds from "@/repositories/server/invoice/get-ids";
+import save from "@/repositories/server/invoice/save";
+import {getServerSession} from "next-auth";
 import {NextRequest} from "next/server";
 import {InvoiceItem} from "xendit-node/invoice/models";
 
-async function callerHaveAccess(req: NextRequest) {
-  const caller = await extractUser(req);
-  const access = await getAccessGroup("invitation__transaction");
-  if(!access.includes(caller.app_metadata.role)) throw new PermissionDeniedError();
-
-  return caller;
-}
-
+/**
+ * Bayar undangan sesuai role (seller / consumer)
+ */
 export async function POST(req: NextRequest) {
   try {
     // check body
@@ -27,11 +25,12 @@ export async function POST(req: NextRequest) {
     }
 
     // check caller access
-    const caller = await callerHaveAccess(req);
+    const session = await getServerSession(authOptions);
+    if(!session || !["seller", "consumer"].includes(session.role)) throw new PermissionDeniedError();
 
     // consumer only have 1 quota
     let price = 35000;
-    if(caller.app_metadata.role === null) {
+    if(session.role === "consumer") {
       price = 65000;
       const pass = data.invitations.length === 1;
       if(!pass) throw new NotAcceptableError("Anda hanya dapat membeli 1 undangan");
@@ -41,7 +40,8 @@ export async function POST(req: NextRequest) {
     const invDatas = [];
     let totalPrice = 0;
     for(const invitation of data.invitations) {
-      const invData = await getInvitationById(invitation, caller.id);
+      const invData = await getMinimal(invitation);
+      if(!invData) throw new NotAcceptableError("Beberapa undangan tidak valid");
       if(invData.status >= 40) throw new NotAcceptableError("Beberapa undangan sudah kadaluarsa");
       if(invData.status >= 30) throw new NotAcceptableError("Beberapa undangan ada di tempat sampah");
       if(invData.status >= 20) throw new NotAcceptableError("Beberapa undangan sudah dibayar");
@@ -50,7 +50,7 @@ export async function POST(req: NextRequest) {
     }
 
     // expire other invoice
-    const pendings = await getInvoiceId(caller.id);
+    const pendings = await getIds(session.user.id);
     for(const pending of pendings) {
       try {
         await invoiceClient.expireInvoice({
@@ -62,7 +62,7 @@ export async function POST(req: NextRequest) {
     }
 
     try {
-      await deleteInvoice(caller.id);
+      await deleteByCreator(session.user.id);
     } catch(err: any) {
       if (err.code != "P2025") throw err;
     }
@@ -83,21 +83,20 @@ export async function POST(req: NextRequest) {
         amount: totalPrice,
         currency: "IDR",
         customer: {
-          id: caller.id,
-          phoneNumber: caller.user_metadata.phone,
-          email: caller.email,
-          givenNames: caller.user_metadata.name,
+          id: session.user.id,
+          email: session.user.email,
+          givenNames: session.user.name,
         },
         items: items,
-        payerEmail: caller.email,
+        payerEmail: session.user.email ?? "",
         shouldSendEmail: true,
       }
     });
 
     try {
-      await saveInvoice({
-        creator: caller.id,
-        customer: caller.user_metadata.name,
+      await save({
+        creator: session.user.id,
+        customer: session.user.name ?? "",
         items: items,
         price: BigInt(totalPrice),
         expired_at: transaction.expiryDate,

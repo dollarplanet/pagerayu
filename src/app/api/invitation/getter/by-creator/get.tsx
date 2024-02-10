@@ -4,6 +4,9 @@ import {PermissionDeniedError, errorDecode} from "@/models/error-model";
 import getByCreator from "@/repositories/server/invitation/get-by-creator";
 import {getServerSession} from "next-auth";
 
+/**
+ * Ambil semua undangan milik creator
+ */
 export async function GET() {
   try {
     // check caller access
