@@ -1,5 +1,8 @@
 import {prismaServer} from "@/helpers/db";
 
+/**
+ * Pindah satu invoice ke disable dengan alasan
+ */
 export default async function(invoiceId: string, reason?: string) {
   await prismaServer.$transaction(async (tr) => {
     const res = await tr.invoice_pending.delete({

@@ -8,6 +8,9 @@ type CreateInvitationProps = {
   creator: string,
 };
 
+/**
+ * Membuat undangan dengan beberapa default value
+ */
 export default async function(props: CreateInvitationProps) {
   const expiredDate = new Date();
   expiredDate.setDate(expiredDate.getDate() + 2);

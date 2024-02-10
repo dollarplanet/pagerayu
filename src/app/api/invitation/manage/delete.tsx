@@ -5,6 +5,9 @@ import moveToTrash from "@/repositories/server/invitation/move-to-trash";
 import {getServerSession} from "next-auth";
 import {NextRequest} from "next/server";
 
+/**
+ * Pindahkan satu undangan ke trash
+ */
 export async function DELETE(req: NextRequest) {
   try {
     // check body

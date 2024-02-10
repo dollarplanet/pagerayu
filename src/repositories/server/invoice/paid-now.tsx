@@ -9,6 +9,9 @@ type PaidProps = {
   channel: string,
 };
 
+/**
+ * Ubah status invoice jadi paid dan lakukan beberapa aftermath
+ */
 export default async function(props: PaidProps) {
   await prismaServer.$transaction(async (tr) => {
     // update invitation status

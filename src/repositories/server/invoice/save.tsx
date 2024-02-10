@@ -11,6 +11,9 @@ type InvoiceData = {
   expired_at: Date,
 };
 
+/**
+ * Simpan invoice ke pending status
+ */
 export default async function(data: InvoiceData) {
   return await prismaServer.invoice_pending.create({
     data: {

@@ -1,5 +1,8 @@
 import {prismaServer} from "@/helpers/db";
 
+/**
+ * Pindah semua invoice pending dari creator ke disable 
+ */
 export default async function(creator: string, reason?: string) {
   await prismaServer.$transaction(async (tr) => {
     const res = await tr.invoice_pending.delete({

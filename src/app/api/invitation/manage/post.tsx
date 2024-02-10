@@ -6,6 +6,9 @@ import urlExist from "@/repositories/server/invitation/url-exist";
 import {getServerSession} from "next-auth";
 import {NextRequest} from "next/server";
 
+/**
+ * Buat undangan
+ */
 export async function POST(req: NextRequest) {
   try {
     // check body
