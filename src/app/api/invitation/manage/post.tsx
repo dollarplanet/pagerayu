@@ -50,7 +50,7 @@ export async function POST(req: NextRequest) {
 
     return new Response(
       JSON.stringify({
-        msg: "Berhasil",
+        message: "Berhasil",
       }),
       {headers: {"Content-Type": "application/json"}},
     );
