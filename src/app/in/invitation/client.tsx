@@ -2,79 +2,46 @@
 
 import {BiCheck, BiSearch, BiSolidAddToQueue} from "react-icons/bi";
 import {InvitationCard} from "@/components/invitation-card";
-import {useEffect, useRef, useState} from "react";
-import {getInvitationByCreator, searchInvitationByCreator} from "@/repositories/client/invitation-repository";
+import {useRef, useState} from "react";
 import {FullScreenMessage} from "@/components/full-screen-message";
-import {Box, Button, Center, Divider, Flex, Text, FormControl, FormErrorMessage, FormHelperText, FormLabel, HStack, Input, InputGroup, InputLeftAddon, InputRightElement, Modal, ModalBody, ModalCloseButton, ModalContent, ModalFooter, ModalHeader, ModalOverlay, Select, VStack, useDisclosure, useToast, AlertDialog, AlertDialogOverlay, AlertDialogContent, AlertDialogHeader, AlertDialogBody, AlertDialogFooter} from "@chakra-ui/react";
+import {Box, Button, Center, Divider, Flex, Text, FormControl, FormErrorMessage, FormHelperText, FormLabel, HStack, Input, InputGroup, InputLeftAddon, InputRightElement, Modal, ModalBody, ModalCloseButton, ModalContent, ModalFooter, ModalHeader, ModalOverlay, Select, VStack, useDisclosure, useToast, AlertDialog, AlertDialogOverlay, AlertDialogContent, AlertDialogHeader, AlertDialogBody, AlertDialogFooter, Spinner} from "@chakra-ui/react";
 import {useForm} from "react-hook-form";
 import {notEmpty, validName, validUrl} from "@/helpers/validators";
 import {getTheme} from "@/repositories/client/theme-repository";
 import {FloatingActionButton} from "@/components/floating-action-button";
+import useGetData from "./use-get-data";
 
 export default function InvitationPage() {
   const createDisclosure = useDisclosure();
   const deleteDisclosure = useDisclosure();
-  const [invitations, setInvitations] = useState<Awaited<ReturnType<typeof getInvitationByCreator>>["data"] | null | undefined>(undefined);
-  const start = useRef(0);
-  const user: any = undefined;
   const searchForm = useForm();
   const createForm = useForm();
   const toast = useToast();
   const [themes, setThemes] = useState<Awaited<ReturnType<typeof getTheme>>>([]);
   const cancelRef: any = useRef();
   const deleteCandidate = useRef(0);
+  const {invitations, getData, response, still} = useGetData();
 
-  // get invitations on user state change
-  useEffect(() => {
-    getData();
-  }, [user]);
+  async function searchData() {
+    // const query = (data.query ?? "").trim();
 
-  async function getData() {
-    setInvitations(undefined);
+    // if(!query || (query == "")) {
+    //   getData();
+    // } else {
+    //   // get invitations
+    //   const res = await searchInvitationByCreator({
+    //     creator: user.id,
+    //     start: start.current,
+    //     limit: 20,
+    //     search: query,
+    //   });
 
-    // return if user not exist yet
-    // if(!user || (user instanceof AuthError)) return;
-
-    // get invitations
-    const {data, error} = await getInvitationByCreator({
-      creator: user.id,
-      start: start.current,
-      limit: 20,
-    });
-
-    if(error) {
-      setInvitations(null);
-    } else {
-      setInvitations(data);
-    }
-  }
-
-  async function searchData(data: any) {
-    // if(!user || (user instanceof AuthError)) return;
-
-    setInvitations(undefined);
-
-    // return if user not exist yet
-
-    const query = (data.query ?? "").trim();
-
-    if(!query || (query == "")) {
-      getData();
-    } else {
-      // get invitations
-      const res = await searchInvitationByCreator({
-        creator: user.id,
-        start: start.current,
-        limit: 20,
-        search: query,
-      });
-
-      if(res.error) {
-        setInvitations([]);
-      } else {
-        setInvitations(res.data);
-      }
-    }
+    //   if(res.error) {
+    //     setInvitations([]);
+    //   } else {
+    //     setInvitations(res.data);
+    //   }
+    // }
   }
 
   async function onCreatePrompt() {
@@ -183,9 +150,7 @@ export default function InvitationPage() {
   }
 
   // render status screen
-  if(invitations === undefined) {
-    return <FullScreenMessage messageType="loading">Tunggu sebentar</FullScreenMessage>;
-  } else if(invitations === null) {
+  if(response.state === "fail") {
     return <FullScreenMessage messageType="warning">Terjadi kesalahan</FullScreenMessage>;
   }
 
@@ -338,15 +303,33 @@ export default function InvitationPage() {
 
       <Divider marginTop="16px" marginBottom="16px" width="100%" />
 
-      {(invitations.length === 0) &&
+      {(invitations.length === 0) && (response.state != "loading") &&
         <Center height="100%" flex="1">
           <FullScreenMessage messageType="warning">Data tidak ditemukan</FullScreenMessage>
         </Center>}
 
-      <Flex gap="5px" direction="column">
-        {invitations && invitations.map(function(value: any) {
-          return <InvitationCard key={value.url} {...value} onDelete={deleteConfirmation} />;
+      <Flex gap="5px" direction="column" paddingBottom="100px">
+        {invitations.map(function(value: any, index) {
+          return <InvitationCard key={value.url} {...value} index={index + 1} onDelete={deleteConfirmation} />;
         })}
+
+        <Flex paddingY="40px" width="100%" justify="center">
+
+          {still.current && (response.state != "loading") && <Button
+            colorScheme="blue"
+            onClick={getData}>
+            Tampilkan Lagi
+          </Button>}
+
+          {response.state == "loading" && <Flex
+            gap="0.5rem"
+            justify="center">
+            <Spinner />
+            <Text>
+              Memuat data
+            </Text>
+          </Flex>}
+        </Flex>
       </Flex>
     </Box>
   );
