@@ -9,7 +9,7 @@ export type InvitationResType = Awaited<ReturnType<typeof getByCreator>>;
 
 export default function() {
   const cursor = useRef(0);
-  const still = useRef(true);
+  const done = useRef(true);
   const [response, setResponse] = useState<ApiRes<InvitationResType>>({
     state: "loading",
   });
@@ -17,7 +17,7 @@ export default function() {
   const [invitations, setInvitations] = useState<InvitationResType>([]);
 
   useEffect(() => {
-    if (still.current) {
+    if (done.current) {
       getData();
     }
   }, []);
@@ -34,7 +34,7 @@ export default function() {
       });
       const res = await api.get(`/api/invitation/getter/by-creator?cursor=${cursor.current}`).json<any>();
       cursor.current = res.cursor;
-      still.current = res.data.length > 0;
+      done.current = res.done;
       setResponse({
         state: "success",
         data: res.data,
@@ -47,5 +47,5 @@ export default function() {
     }
   }
 
-  return {invitations, response, getData, still};
+  return {invitations, response, getData, done};
 }
