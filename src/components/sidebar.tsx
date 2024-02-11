@@ -1,6 +1,6 @@
 "use client";
 
-import {Avatar, Box, Flex, SkeletonCircle, SkeletonText, Text, VStack} from "@chakra-ui/react";
+import {Avatar, Box, Flex, Text, VStack} from "@chakra-ui/react";
 import {SidebarMenu} from "@/components/sidebar-menu";
 import {BiBookHeart, BiBookOpen, BiCart, BiCheese, BiCog, BiFlag, BiShieldQuarter, BiSolidDashboard, BiTransfer, BiTrash} from "react-icons/bi";
 import {Pagerayu} from "@/components/pagerayu";
@@ -99,11 +99,6 @@ export function Sidebar(props: {isMobile?: boolean, role?: string, user?: Omit<D
             fontSize="0.6rem">Kompleks percetakan Kanggrasan</Text>
         </VStack>
       </Link>}
-
-      {props.user && <VStack margin="24px">
-        <SkeletonCircle size="48px" />
-        <SkeletonText width="100%" noOfLines={3} skeletonHeight={2} />
-      </VStack>}
 
     </Flex>
   );

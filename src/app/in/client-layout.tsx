@@ -29,7 +29,7 @@ export function ManagementClientLayout({children, session}: Props) {
         flex="1">
         {/* Sidebar */}
         <Box display={["none", "none", "block"]}>
-          <Sidebar user={session?.user} />
+          <Sidebar role={session?.role} user={session?.user} />
         </Box>
         <VerticalLine />
         {/* Body */}
@@ -60,7 +60,7 @@ export function ManagementClientLayout({children, session}: Props) {
             <DrawerOverlay />
             <DrawerContent>
               <DrawerCloseButton />
-              <Sidebar user={session?.user} isMobile />
+              <Sidebar role={session?.role} user={session?.user} isMobile />
             </DrawerContent>
           </Drawer>
           <Box
