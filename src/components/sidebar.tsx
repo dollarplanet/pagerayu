@@ -8,7 +8,14 @@ import Link from "next/link";
 import {HorizontalLine} from "@/components/line";
 import {DefaultUser} from "next-auth";
 
-export function Sidebar(props: {isMobile?: boolean, role?: string, user?: Omit<DefaultUser, "id">}) {
+type Props = {
+  onClose?: () => void,
+  isMobile?: boolean,
+  role?: string,
+  user?: Omit<DefaultUser, "id">
+};
+
+export function Sidebar(props: Props) {
   if(!props.role) {
     return <Box />;
   }
@@ -38,43 +45,43 @@ export function Sidebar(props: {isMobile?: boolean, role?: string, user?: Omit<D
         flex="1"
         gap="0">
 
-        <SidebarMenu icon={BiSolidDashboard} path="/in/dashboard" role={props.role} >
+        <SidebarMenu onClick={props.onClose} icon={BiSolidDashboard} path="/in/dashboard" role={props.role} >
           Dashboard
         </SidebarMenu>
 
-        <SidebarMenu icon={BiBookHeart} path="/in/invitation" role={props.role} >
+        <SidebarMenu onClick={props.onClose} icon={BiBookHeart} path="/in/invitation" role={props.role} >
           Undangan
         </SidebarMenu>
 
-        <SidebarMenu icon={BiBookOpen} path="/in/catalog" role={props.role} >
+        <SidebarMenu onClick={props.onClose} icon={BiBookOpen} path="/in/catalog" role={props.role} >
           Katalog
         </SidebarMenu>
 
-        <SidebarMenu icon={BiCart} path="/in/checkout" role={props.role} >
+        <SidebarMenu onClick={props.onClose} icon={BiCart} path="/in/checkout" role={props.role} >
           Checkout
         </SidebarMenu>
 
-        <SidebarMenu icon={BiTransfer} path="/in/transaction" role={props.role} >
+        <SidebarMenu onClick={props.onClose} icon={BiTransfer} path="/in/transaction" role={props.role} >
           Transaksi
         </SidebarMenu>
 
-        <SidebarMenu icon={BiFlag} path="/in/report" role={props.role} >
+        <SidebarMenu onClick={props.onClose} icon={BiFlag} path="/in/report" role={props.role} >
           Pengaduan
         </SidebarMenu>
 
-        <SidebarMenu icon={BiTrash} path="/in/trash" role={props.role} >
+        <SidebarMenu onClick={props.onClose} icon={BiTrash} path="/in/trash" role={props.role} >
           Tempat Sampah
         </SidebarMenu>
 
-        <SidebarMenu icon={BiShieldQuarter} path="/in/admin" role={props.role} >
+        <SidebarMenu onClick={props.onClose} icon={BiShieldQuarter} path="/in/admin" role={props.role} >
           Admin
         </SidebarMenu>
 
-        <SidebarMenu icon={BiCheese} path="/in/owner" role={props.role} >
+        <SidebarMenu onClick={props.onClose} icon={BiCheese} path="/in/owner" role={props.role} >
           Owner
         </SidebarMenu>
 
-        <SidebarMenu icon={BiCog} path="/in/setting" role={props.role} >
+        <SidebarMenu onClick={props.onClose} icon={BiCog} path="/in/setting" role={props.role} >
           Pengaturan
         </SidebarMenu>
 

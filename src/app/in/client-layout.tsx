@@ -60,7 +60,7 @@ export function ManagementClientLayout({children, session}: Props) {
             <DrawerOverlay />
             <DrawerContent>
               <DrawerCloseButton />
-              <Sidebar role={session?.role} user={session?.user} isMobile />
+              <Sidebar onClose={onClose} role={session?.role} user={session?.user} isMobile />
             </DrawerContent>
           </Drawer>
           <Box
