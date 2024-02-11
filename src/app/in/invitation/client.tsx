@@ -20,7 +20,7 @@ export default function InvitationPage() {
   const [themes, setThemes] = useState<Awaited<ReturnType<typeof getTheme>>>([]);
   const cancelRef: any = useRef();
   const deleteCandidate = useRef(0);
-  const {invitations, getData, response, still} = useGetData();
+  const {invitations, getData, response, done} = useGetData();
 
   async function searchData() {
     // const query = (data.query ?? "").trim();
@@ -315,7 +315,7 @@ export default function InvitationPage() {
 
         <Flex paddingY="40px" width="100%" justify="center">
 
-          {still.current && (response.state != "loading") && <Button
+          {!done.current && (response.state != "loading") && <Button
             colorScheme="blue"
             onClick={getData}>
             Tampilkan Lagi

@@ -4,15 +4,15 @@ import {prismaServer} from "@/helpers/db";
 /**
  * Ambil semua undangan dari creator
  */
-export default async function(creator: string, cursor: number) { 
+export default async function(props: {creator: string, cursor: number, take: number}) { 
   const data = await prismaServer.invitation.findMany({
-    take: 10,
-    cursor: cursor > 0 ? {
-      id: cursor,
+    take: props.take,
+    cursor: props.cursor > 0 ? {
+      id: props.cursor,
     } : undefined,
-    skip: cursor === 0 ? 0 : 1,
+    skip: props.cursor === 0 ? 0 : 1,
     where: {
-      creator: creator
+      creator: props.creator
     },
     orderBy: [
       {

@@ -10,6 +10,8 @@ import {NextRequest} from "next/server";
  */
 export async function GET(req: NextRequest) {
   try {
+    const pageLimit = 10;
+
     // check body
     const data = req.nextUrl.searchParams;
     if(!data.get("cursor")) throw new BadRequestError("cursor");
@@ -18,13 +20,18 @@ export async function GET(req: NextRequest) {
     const session = await getServerSession(authOptions);
     if(!session || (session.role !== "seller")) throw new PermissionDeniedError();
 
-    const res = await getByCreator(session.user.id, parseInt(data.get("cursor")!));
+    const res = await getByCreator({
+      creator: session.user.id,
+      cursor: parseInt(data.get("cursor")!),
+      take: pageLimit,
+    });
 
     return new Response(
       stringify({
         message: "Berhasil",
         data: res,
         cursor: res.length > 0 ? res[res.length - 1].id : 0,
+        done: (res.length < pageLimit) || (res.length == 0),
       }),
       {headers: {"Content-Type": "application/json"}},
     );
