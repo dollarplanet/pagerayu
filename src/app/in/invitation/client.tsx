@@ -20,28 +20,16 @@ export default function InvitationPage() {
   const [themes, setThemes] = useState<Awaited<ReturnType<typeof getTheme>>>([]);
   const cancelRef: any = useRef();
   const deleteCandidate = useRef(0);
-  const {invitations, getData, response, done} = useGetData();
+  const {invitations, getData, response, done, searchData} = useGetData();
 
-  async function searchData() {
-    // const query = (data.query ?? "").trim();
+  async function search(data: any) {
+    const query = (data.query ?? "").trim();
 
-    // if(!query || (query == "")) {
-    //   getData();
-    // } else {
-    //   // get invitations
-    //   const res = await searchInvitationByCreator({
-    //     creator: user.id,
-    //     start: start.current,
-    //     limit: 20,
-    //     search: query,
-    //   });
-
-    //   if(res.error) {
-    //     setInvitations([]);
-    //   } else {
-    //     setInvitations(res.data);
-    //   }
-    // }
+    if(!query || (query == "")) {
+      getData();
+    } else {
+      searchData(query);
+    }
   }
 
   async function onCreatePrompt() {
@@ -279,7 +267,7 @@ export default function InvitationPage() {
 
       {/* Content Body */}
       <Flex gap="16px">
-        <form style={{flex: 1}} onSubmit={searchForm.handleSubmit(searchData)}>
+        <form style={{flex: 1}} onSubmit={searchForm.handleSubmit(search)}>
           <HStack>
             <FormControl>
               <InputGroup maxWidth="md">

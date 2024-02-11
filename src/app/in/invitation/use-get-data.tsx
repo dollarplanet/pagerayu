@@ -29,6 +29,10 @@ export default function() {
 
   async function getData() {
     try {
+      if (cursor.current == 0) {
+        setInvitations([]);
+      }
+      
       setResponse({
         state: "loading",
       });
@@ -47,5 +51,26 @@ export default function() {
     }
   }
 
-  return {invitations, response, getData, done};
+  async function searchData(query: string) {
+    try {
+      done.current = true;
+      cursor.current = 0;
+      setInvitations([]);
+      setResponse({
+        state: "loading",
+      });
+      const res = await api.get(`/api/invitation/getter/search-by-creator?query=${query}`).json<any>();
+      setResponse({
+        state: "success",
+        data: res.data,
+      });
+    } catch(err: any) {
+      setResponse({
+        state: "fail",
+        message: err.message,
+      });
+    }
+  }
+
+  return {invitations, response, getData, done, searchData};
 }
