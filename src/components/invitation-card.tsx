@@ -1,17 +1,18 @@
 "use client";
 
+import {InvitationResType} from "@/app/in/invitation/use-get-data";
 import {ArrayElement} from "@/helpers/utils";
-import {getInvitationByCreator} from "@/repositories/client/invitation-repository";
-import {Card, CardBody, Text, Flex, Heading, Stack, Button, useToast, Menu, MenuButton, MenuList, MenuItem} from "@chakra-ui/react";
+import {Card, CardBody, Text, Flex, Heading, Stack, Button, useToast, Menu, MenuButton, MenuList, MenuItem, HStack, Badge} from "@chakra-ui/react";
 import {useRouter} from "next/navigation";
 import {BiComment, BiDotsVerticalRounded, BiEdit, BiTrash} from "react-icons/bi";
 
 type Props = {
-  onDelete?: (id: number) => void,
-  onRecover?: (id: number) => void,
+  onDelete?: (id: bigint) => void,
+  onRecover?: (id: bigint) => void,
+  index: number,
 };
 
-export function InvitationCard(props: ArrayElement<Awaited<ReturnType<typeof getInvitationByCreator>>["data"]> & Props): JSX.Element {
+export function InvitationCard(props: ArrayElement<InvitationResType> & Props): JSX.Element {
   const onTrash = props.status >= 30 && props.status < 40;
   const notPaid = props.status < 20;
   const toast = useToast();
@@ -30,24 +31,26 @@ export function InvitationCard(props: ArrayElement<Awaited<ReturnType<typeof get
       <CardBody>
         <Flex direction={["column", "column", "row"]}>
           <Stack flex="1" gap="0">
-            <Heading size="md">
-              {props.man} & {props.woman}
-            </Heading>
+            <HStack>
+              <Badge>
+                {props.index}
+              </Badge>
+              <Heading size="md">
+                {props.man} & {props.woman}
+              </Heading>
+            </HStack>
             <Text>
               pagerayu.com/from/<span style={{fontWeight: "bold", color: "teal"}}>{props.url}</span>
             </Text>
           </Stack>
-
           <Flex marginTop={["10px", "10px", "0px"]} gap="5px" direction={["column", "column", "row"]}>
             {onTrash && <Button colorScheme="red" onClick={() => props.onRecover?.(props.id)}>
               Pulihkan
             </Button>}
-
             <Flex gap="5px">
               {!onTrash && <Button flex="1" onClick={notPaidToast}>
                 {notPaid ? "Belum Bayar" : "Lunas"}
               </Button>}
-
               {!onTrash && <Menu autoSelect={false}>
                 <MenuButton as={Button}>
                   <BiDotsVerticalRounded />
