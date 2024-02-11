@@ -7,12 +7,14 @@ import {Pagerayu} from "@/components/pagerayu";
 import Link from "next/link";
 import {HorizontalLine} from "@/components/line";
 import {DefaultUser} from "next-auth";
+import useBadges from "@/app/in/use-badges";
 
 type Props = {
   onClose?: () => void,
   isMobile?: boolean,
   role?: string,
   user?: Omit<DefaultUser, "id">
+  badges: ReturnType<typeof useBadges>,
 };
 
 export function Sidebar(props: Props) {
@@ -57,7 +59,7 @@ export function Sidebar(props: Props) {
           Katalog
         </SidebarMenu>
 
-        <SidebarMenu onClick={props.onClose} icon={BiCart} path="/in/checkout" role={props.role} >
+        <SidebarMenu badge={props.badges.count.unpaid} onClick={props.onClose} icon={BiCart} path="/in/checkout" role={props.role} >
           Checkout
         </SidebarMenu>
 

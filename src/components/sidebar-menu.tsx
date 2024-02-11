@@ -1,7 +1,7 @@
 "use client";
 
 import {accessLibrary} from "@/helpers/utils";
-import {HStack, Text} from "@chakra-ui/react";
+import {Badge, HStack, Text} from "@chakra-ui/react";
 import Link from "next/link";
 import {usePathname} from "next/navigation";
 import {useEffect, useState} from "react";
@@ -13,6 +13,7 @@ type Props = {
   onClick?: () => void,
   path: string,
   role?: string,
+  badge?: number,
 };
 
 export function SidebarMenu(props: Props) {
@@ -43,6 +44,12 @@ export function SidebarMenu(props: Props) {
         <Text>
           {props.children}
         </Text>
+        {props.badge && (props.badge > 0) && <Badge
+          colorScheme="red"
+          rounded="1rem"
+          variant="solid">
+          {props.badge}
+        </Badge>}
       </HStack>
     </Link>
   );

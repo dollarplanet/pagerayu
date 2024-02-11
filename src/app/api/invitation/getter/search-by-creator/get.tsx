@@ -6,7 +6,7 @@ import {getServerSession} from "next-auth";
 import {NextRequest} from "next/server";
 
 /**
- * Ambil semua undangan milik creator
+ * Cari undangan milik creator
  */
 export async function GET(req: NextRequest) {
   try {

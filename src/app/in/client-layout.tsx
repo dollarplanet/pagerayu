@@ -1,12 +1,13 @@
 "use client";
 
-import {Box, Flex, Button, Drawer, useDisclosure, DrawerOverlay, DrawerContent, DrawerCloseButton, useBreakpointValue} from "@chakra-ui/react";
+import {Box, Flex, Button, Drawer, useDisclosure, DrawerOverlay, DrawerContent, DrawerCloseButton, useBreakpointValue, Circle} from "@chakra-ui/react";
 import {Sidebar} from "@/components/sidebar";
 import {Pagerayu} from "@/components/pagerayu";
 import {BiMenu} from "react-icons/bi";
 import {VerticalLine} from "@/components/line";
 import {SessionProvider} from "next-auth/react";
 import {Session} from "next-auth";
+import useBadges from "./use-badges";
 
 type Props = {
   children: any;
@@ -15,6 +16,7 @@ type Props = {
 
 export function ManagementClientLayout({children, session}: Props) {
   const {isOpen, onOpen, onClose} = useDisclosure();
+  const badges = useBadges();
   const mobile = useBreakpointValue({
     base: true,
     md: false,
@@ -29,7 +31,7 @@ export function ManagementClientLayout({children, session}: Props) {
         flex="1">
         {/* Sidebar */}
         <Box display={["none", "none", "block"]}>
-          <Sidebar role={session?.role} user={session?.user} />
+          <Sidebar badges={badges} role={session?.role} user={session?.user} />
         </Box>
         <VerticalLine />
         {/* Body */}
@@ -50,9 +52,19 @@ export function ManagementClientLayout({children, session}: Props) {
             width="100%"
             height="50px">
             <Pagerayu />
-            <Button onClick={onOpen}>
-              <BiMenu />
-            </Button>
+            <Box position="relative">
+              <Button onClick={onOpen}>
+                <BiMenu />
+              </Button>
+
+              {(badges.all > 0) && <Circle
+                top="-0.1rem"
+                right="-0.2rem"
+                size="1rem"
+                position="absolute"
+                background="red.500"
+                zIndex={100} />}
+            </Box>
           </Flex>
           <Drawer
             onClose={onClose}
@@ -60,7 +72,7 @@ export function ManagementClientLayout({children, session}: Props) {
             <DrawerOverlay />
             <DrawerContent>
               <DrawerCloseButton />
-              <Sidebar onClose={onClose} role={session?.role} user={session?.user} isMobile />
+              <Sidebar badges={badges} onClose={onClose} role={session?.role} user={session?.user} isMobile />
             </DrawerContent>
           </Drawer>
           <Box
