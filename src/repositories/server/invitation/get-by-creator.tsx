@@ -12,7 +12,10 @@ export default async function(props: {creator: string, cursor: number, take: num
     } : undefined,
     skip: props.cursor === 0 ? 0 : 1,
     where: {
-      creator: props.creator
+      creator: props.creator,
+      status: {
+        lt: 30,
+      }
     },
     orderBy: [
       {
