@@ -1,6 +1,7 @@
 "use client";
 
 import {Box, HStack, Text} from "@chakra-ui/react";
+import Image from "next/image";
 import Link from "next/link";
 
 export function Pagerayu() {
@@ -8,14 +9,18 @@ export function Pagerayu() {
     <Box>
       <Link href="/">
         <HStack
-          gap="0"
-          align="end">
+          gap="0.5rem"
+          align="center">
+          <Box width="2rem" height="2rem">
+            <Image
+              alt="logo"
+              width={50}
+              height={50}
+              src="/logo-b.png" />
+          </Box>
           <Text
-            fontSize="1.5rem"
-            fontWeight="bold">Pagerayu</Text>
-          <Text
-            marginBottom="4px"
-            fontSize="0.8rem">.com</Text>
+            fontSize="1.2rem"
+            fontWeight="500">Pagerayu</Text>
         </HStack>
       </Link>
     </Box>

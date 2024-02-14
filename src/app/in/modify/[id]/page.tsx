@@ -9,7 +9,17 @@ const Component = dynamic(() => import("./client"));
 
 export default async function({params}: any) {
   const session = await getServerSession(authOptions);
-  const res = await getStatusCreator(params.id);
+  let res: Awaited<ReturnType<typeof getStatusCreator>> = {
+    status: 0,
+    creator: "",
+  };
+  
+  try {
+    res =  await getStatusCreator(params.id);
+  } catch(err) {
+    return redirect("/raise/forbidden");
+  }
+
   if ((res.creator !== session?.user.id) || (res.status >= 30)) {
     return redirect("/raise/forbidden");
   }
