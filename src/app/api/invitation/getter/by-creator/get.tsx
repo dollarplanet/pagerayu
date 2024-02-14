@@ -18,7 +18,7 @@ export async function GET(req: NextRequest) {
 
     // check caller access
     const session = await getServerSession(authOptions);
-    if(!session || (session.role !== "seller")) throw new PermissionDeniedError();
+    if(!session || !["seller", "consumer"].includes(session.role)) throw new PermissionDeniedError();
 
     const res = await getByCreator({
       creator: session.user.id,
