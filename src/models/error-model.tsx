@@ -1,4 +1,5 @@
 import {prismaServer} from "@/helpers/db";
+import {ZodError} from "zod";
 
 export async function errorDecode(err: any) {
   if(err instanceof ErrorBase) {
@@ -7,6 +8,14 @@ export async function errorDecode(err: any) {
       {
         headers: {"Content-Type": "application/json"},
         status: err.code,
+      },
+    );
+  } else if(err instanceof ZodError) {
+    return new Response(
+      process.env.DEVELOPMENT ? err.message : "Kesalahan paket.",
+      {
+        headers: {"Content-Type": "application/json"},
+        status: 400,
       },
     );
   } else {

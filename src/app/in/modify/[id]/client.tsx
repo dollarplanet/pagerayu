@@ -14,30 +14,41 @@ import useGetStory from "./use-get-story";
 import useGetPayment from "./use-get-payment";
 import {useEffect, useState} from "react";
 import {FullScreenMessage} from "@/components/full-screen-message";
+import {zodResolver} from "@hookform/resolvers/zod";
+import {zodAddStoryForm} from "@/zods/zod-add-story";
+import {z} from "zod";
+import {zodAddPaymentForm} from "@/zods/zod-add-payment";
 
 type Props = {
   params: any,
 };
 
 export default function ModifyPage({params}: Props) {
-  const {detail} = useGetDetail(params.id);
-  const {gift} = useGetGift(params.id);
-  const {story} = useGetStory(params.id);
   const payment = useGetPayment();
   const detailForm = useForm();
-  const storyForm = useForm();
-  const giftForm = useForm();
+  const storyForm = useForm<z.infer<typeof zodAddStoryForm>>({
+    resolver: zodResolver(zodAddStoryForm),
+  });
+  const giftForm = useForm<z.infer<typeof zodAddPaymentForm>>({
+    resolver: zodResolver(zodAddPaymentForm),
+  });
   const loader = useDisclosure({
     defaultIsOpen: true,
   });
   const [saveButton, setSaveButton] = useState(false);
+  const {detail} = useGetDetail(params.id);
+  const {gift} = useGetGift(params.id);
+  const {story, addStory} = useGetStory(params.id, () => {
+    storyForm.resetField("description");
+    storyForm.resetField("title");
+  });
 
   useEffect(() => {
     detailForm.reset(detail.data);
   }, [detail]);
 
   useEffect(() => {
-    if ((detail.state === "loading") || (gift.state === "loading") || (story.state === "loading")) {
+    if((detail.state === "loading") || (gift.state === "loading") || (story.state === "loading")) {
       loader.onOpen();
     } else {
       loader.onClose();
@@ -52,8 +63,11 @@ export default function ModifyPage({params}: Props) {
     console.log(Object.keys(data).filter((key) => detailForm.getFieldState(key).isDirty));
   }
 
-  async function storyFormSubmit(data: any) {
-    console.log(data);
+  function storyFormSubmit(data: z.infer<typeof zodAddStoryForm>) {
+    addStory({
+      inv_id: parseInt(params.id),
+      ...data
+    });
   }
 
   async function giftFormSubmit(data: any) {
@@ -400,13 +414,13 @@ export default function ModifyPage({params}: Props) {
             <VStack gap="10px" marginBottom="20px">
               {story.data?.map((value) => {
                 return (
-                  <Card key={value.id.toString()}>
+                  <Card width="100%" key={value.id.toString()}>
                     <CardHeader>
                       <Heading size="sm">{value.title}</Heading>
                     </CardHeader>
                     <CardBody>
-                      <VStack>
-                        <Text>{value.description}</Text>
+                      <VStack align="start">
+                        <Text textAlign="start">{value.description}</Text>
                         <Divider />
                         <Button alignSelf="end" colorScheme='red'>
                           Hapus
@@ -426,15 +440,14 @@ export default function ModifyPage({params}: Props) {
                   <InputGroup>
                     <Input
                       type="text"
-                      {...storyForm.register("title", {validate: notEmpty})} />
+                      {...storyForm.register("title")} />
                   </InputGroup>
                   <FormErrorMessage>{storyForm.formState.errors.title?.message as any}</FormErrorMessage>
                 </FormControl>
                 <FormControl isInvalid={storyForm.formState.errors.description?.message !== undefined}>
                   <FormLabel>Keterangan</FormLabel>
                   <InputGroup>
-                    <AutoTextarea
-                      {...storyForm.register("description", {validate: notEmpty})} />
+                    <AutoTextarea form={storyForm as any} reg="description" />
                   </InputGroup>
                   <FormErrorMessage>{storyForm.formState.errors.description?.message as any}</FormErrorMessage>
                 </FormControl>
@@ -490,7 +503,7 @@ export default function ModifyPage({params}: Props) {
                 <Heading alignSelf="flex-start">Tambah Rekening</Heading>
                 <FormControl isInvalid={giftForm.formState.errors?.payment_id?.message !== undefined}>
                   <FormLabel>Provider</FormLabel>
-                  <Select {...giftForm.register("payment_id", {validate: notEmpty, valueAsNumber: true})}>
+                  <Select defaultValue={1} {...giftForm.register("payment_id", {valueAsNumber: true})}>
                     {payment.data?.map((val) => {
                       return <option key={val.id} value={val.id}>{val.name}</option>;
                     })}
@@ -500,8 +513,8 @@ export default function ModifyPage({params}: Props) {
                 <FormControl isInvalid={giftForm.formState.errors.account_number?.message !== undefined}>
                   <FormLabel>Nomor Rekening/E-Wallet</FormLabel>
                   <Input
-                    type="number"
-                    {...giftForm.register("account_number", {valueAsNumber: true})} />
+                    type="text"
+                    {...giftForm.register("account_number")} />
                   <FormErrorMessage>{giftForm.formState.errors.account_number?.message as any}</FormErrorMessage>
                 </FormControl>
                 <FormControl isInvalid={giftForm.formState.errors.account_name?.message !== undefined}>
@@ -509,7 +522,7 @@ export default function ModifyPage({params}: Props) {
                   <InputGroup>
                     <Input
                       type="text"
-                      {...giftForm.register("account_name", {validate: notEmpty})} />
+                      {...giftForm.register("account_name")} />
                   </InputGroup>
                   <FormErrorMessage>{giftForm.formState.errors.account_name?.message as any}</FormErrorMessage>
                 </FormControl>

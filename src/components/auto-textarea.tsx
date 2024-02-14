@@ -4,7 +4,7 @@ import {Textarea, TextareaProps} from "@chakra-ui/react";
 import autosize from "autosize";
 import {useEffect, useRef} from "react";
 
-export function AutoTextarea(props: TextareaProps) {
+export function AutoTextarea(props: TextareaProps & {reg: string, form: any}) {
   const ref = useRef();
   useEffect(() => {
     autosize(ref.current as any);
@@ -17,6 +17,7 @@ export function AutoTextarea(props: TextareaProps) {
   return (
     <Textarea
       ref={ref}
+      {...props.form.register(props.reg)}
       {...props} />
   );
 }
