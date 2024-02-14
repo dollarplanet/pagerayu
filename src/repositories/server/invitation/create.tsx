@@ -29,6 +29,31 @@ export default async function(props: CreateInvitationProps) {
       creator: props.creator,
       theme_id: props.theme,
       expired_at: expiredDate,
+      invitation_gift: {
+        create: {
+          payment_id: 1,
+          account_name: "Pemilik Rekening",
+          account_number: "Nomor Rekening",
+        },
+      },
+      invitation_story: {
+        createMany: {
+          data: [
+            {
+              title: "Sekolah",
+              description: "Bertemu dikala pagi, melepas rindu sebelum pergi. Bertemu di kantin selepas sekolah.",
+            },
+            {
+              title: "Kuliah",
+              description: "Diri menjadi dewasa, sibuk semakin berkuasa. Kegiatan kampus yang padat memaksa untuk jarang bertemu.",
+            },
+            {
+              title: "Pelaminan",
+              description: "Seiring waktu keyakinan semakin padat. Bertahun menjalani, ditetapkan sudah penjaga hati. Kami bersumpah untuk saling mendampingi.",
+            },
+          ]
+        },
+      },
       invitation_detail: {
         create: {
           contract_address: "Jalan pelaminan raya",
@@ -63,31 +88,6 @@ export default async function(props: CreateInvitationProps) {
           decor_5: theme.decor_5,
           divider: theme.divider,
           frame: theme.frame,
-          invitation_gift: {
-            create: {
-              payment_id: 1,
-              account_name: "Pemilik Rekening",
-              account_number: "Nomor Rekening",
-            },
-          },
-          invitation_story: {
-            createMany: {
-              data: [
-                {
-                  title: "Sekolah",
-                  description: "Bertemu dikala pagi, melepas rindu sebelum pergi. Bertemu di kantin selepas sekolah.",
-                },
-                {
-                  title: "Kuliah",
-                  description: "Diri menjadi dewasa, sibuk semakin berkuasa. Kegiatan kampus yang padat memaksa untuk jarang bertemu.",
-                },
-                {
-                  title: "Pelaminan",
-                  description: "Seiring waktu keyakinan semakin padat. Bertahun menjalani, ditetapkan sudah penjaga hati. Kami bersumpah untuk saling mendampingi.",
-                },
-              ]
-            },
-          },
         },
       },
     },
