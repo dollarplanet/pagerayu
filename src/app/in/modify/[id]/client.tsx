@@ -2,7 +2,7 @@
 
 import {FloatingActionButton} from "@/components/floating-action-button";
 import {notEmpty} from "@/helpers/validators";
-import {Accordion, AccordionIcon, AccordionItem, Text, FormControl, FormLabel, Input, FormErrorMessage, VStack, Box, Button, InputGroup, InputLeftAddon, InputLeftElement, Switch, Divider, Card, Heading, CardHeader, CardBody, Flex, Select} from "@chakra-ui/react";
+import {Accordion, AccordionIcon, AccordionItem, Text, FormControl, FormLabel, Input, FormErrorMessage, VStack, Box, Button, InputGroup, InputLeftAddon, InputLeftElement, Switch, Divider, Card, Heading, CardHeader, CardBody, Flex, Select, Modal, ModalOverlay, ModalContent, useDisclosure} from "@chakra-ui/react";
 import {useForm} from "react-hook-form";
 import {BiMusic, BiSave, BiVideo} from "react-icons/bi";
 import {ModifyAccordionButton, ModifyAccordionPanel} from "@/app/in/modify/[id]/modify-accordions";
@@ -12,7 +12,7 @@ import useGetDetail from "./use-get-detail";
 import useGetGift from "./use-get-gift";
 import useGetStory from "./use-get-story";
 import useGetPayment from "./use-get-payment";
-import {useEffect} from "react";
+import {useEffect, useState} from "react";
 import {FullScreenMessage} from "@/components/full-screen-message";
 
 type Props = {
@@ -27,10 +27,26 @@ export default function ModifyPage({params}: Props) {
   const detailForm = useForm();
   const storyForm = useForm();
   const giftForm = useForm();
+  const loader = useDisclosure({
+    defaultIsOpen: true,
+  });
+  const [saveButton, setSaveButton] = useState(false);
 
   useEffect(() => {
     detailForm.reset(detail.data);
   }, [detail]);
+
+  useEffect(() => {
+    if ((detail.state === "loading") || (gift.state === "loading") || (story.state === "loading")) {
+      loader.onOpen();
+    } else {
+      loader.onClose();
+    }
+  }, [detail, gift, story]);
+
+  useEffect(() => {
+    setSaveButton((detailForm.formState.isDirty && detailForm.formState.isValid));
+  }, [detailForm.formState]);
 
   async function editFormSubmit(data: any) {
     console.log(Object.keys(data).filter((key) => detailForm.getFieldState(key).isDirty));
@@ -46,7 +62,14 @@ export default function ModifyPage({params}: Props) {
 
   return (
     <Box paddingBottom="64px" marginTop={["64px", "64px", "0px"]}>
-      {(detailForm.formState.isDirty && detailForm.formState.isValid) && <FloatingActionButton>
+      <Modal isOpen={loader.isOpen} onClose={() => {}}>
+        <ModalOverlay />
+        <ModalContent background="transparent" shadow="none">
+          <FullScreenMessage messageType="loading">Memproses data undangan</FullScreenMessage>
+        </ModalContent>
+      </Modal>
+
+      {saveButton && <FloatingActionButton>
         <Button
           colorScheme="blue"
           size="lg"
@@ -57,19 +80,14 @@ export default function ModifyPage({params}: Props) {
         </Button>
       </FloatingActionButton>}
 
-      {(detail.state === "success") && <Box>
+      <Box>
         <Heading>Edit undangan</Heading>
         <Text>pagerayu.com/from/<span style={{fontWeight: "bold", color: "blue", fontSize: "1.2rem"}}>{detail.data?.invitation.url}</span></Text>
         <Text fontSize="0.8rem" fontWeight="bold">{detail.data?.invitation.man} & {detail.data?.invitation.woman}</Text>
-      </Box>}
+      </Box>
 
-      <Accordion marginTop="24px" defaultIndex={0}>
-
-        {(detail.state === "loading") && <FullScreenMessage messageType="loading">
-          Memuat detail undangan
-        </FullScreenMessage>}
-
-        {(detail.state === "success") && <form id="editForm" onSubmit={detailForm.handleSubmit(editFormSubmit)}>
+      <Accordion marginTop="24px">
+        <form id="editForm" onSubmit={detailForm.handleSubmit(editFormSubmit)}>
           <AccordionItem>
             <ModifyAccordionButton>
               <Heading size="md" flex="1" textAlign="left">
@@ -369,13 +387,9 @@ export default function ModifyPage({params}: Props) {
               </VStack>
             </ModifyAccordionPanel>
           </AccordionItem>
-        </form>}
+        </form>
 
-        {(story.state === "loading") && <FullScreenMessage messageType="loading">
-          Memuat story undangan
-        </FullScreenMessage>}
-
-        {(story.state === "success") && <AccordionItem>
+        <AccordionItem>
           <ModifyAccordionButton>
             <Heading size="md" flex="1" textAlign="left">
               Story
@@ -430,13 +444,9 @@ export default function ModifyPage({params}: Props) {
               </VStack>
             </form>
           </ModifyAccordionPanel>
-        </AccordionItem>}
+        </AccordionItem>
 
-        {detail.state === "loading" && <FullScreenMessage messageType="loading">
-          Memuat payment undangan
-        </FullScreenMessage>}
-
-        {(payment.state === "success") && <AccordionItem>
+        <AccordionItem>
           <ModifyAccordionButton>
             <Heading size="md" flex="1" textAlign="left">
               Rekening Hadiah
@@ -509,7 +519,7 @@ export default function ModifyPage({params}: Props) {
               </VStack>
             </form>
           </ModifyAccordionPanel>
-        </AccordionItem>}
+        </AccordionItem>
       </Accordion>
     </Box>
   );
