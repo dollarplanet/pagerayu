@@ -2,7 +2,7 @@
 
 import {FloatingActionButton} from "@/components/floating-action-button";
 import {notEmpty} from "@/helpers/validators";
-import {Accordion, AccordionIcon, AccordionItem, Text, FormControl, FormLabel, Input, FormErrorMessage, VStack, Box, Button, InputGroup, InputLeftAddon, InputLeftElement, Switch, Divider, Card, Heading, CardHeader, CardBody, Flex, Select, Modal, ModalOverlay, ModalContent, useDisclosure} from "@chakra-ui/react";
+import {Accordion, AccordionIcon, AccordionItem, Text, FormControl, FormLabel, Input, FormErrorMessage, VStack, Box, Button, InputGroup, InputLeftAddon, InputLeftElement, Switch, Divider, Card, Heading, CardHeader, CardBody, Flex, Select, Modal, ModalOverlay, ModalContent, useDisclosure, AlertDialog, AlertDialogOverlay, AlertDialogContent, AlertDialogHeader, AlertDialogBody, AlertDialogFooter} from "@chakra-ui/react";
 import {useForm} from "react-hook-form";
 import {BiMusic, BiSave, BiVideo} from "react-icons/bi";
 import {ModifyAccordionButton, ModifyAccordionPanel} from "@/app/in/modify/[id]/modify-accordions";
@@ -12,7 +12,7 @@ import useGetDetail from "./use-get-detail";
 import useGetGift from "./use-get-gift";
 import useGetStory from "./use-get-story";
 import useGetPayment from "./use-get-payment";
-import {useEffect, useState} from "react";
+import {useEffect, useRef, useState} from "react";
 import {FullScreenMessage} from "@/components/full-screen-message";
 import {zodResolver} from "@hookform/resolvers/zod";
 import {zodAddStoryForm} from "@/zods/zod-add-story";
@@ -35,10 +35,13 @@ export default function ModifyPage({params}: Props) {
   const loader = useDisclosure({
     defaultIsOpen: true,
   });
+  const storyDeleteDialog = useDisclosure();
+  const storyDeleteDialogCancelRef = useRef();
+  const storyDeleteValueRef = useRef("0");
   const [saveButton, setSaveButton] = useState(false);
   const {detail} = useGetDetail(params.id);
   const {gift} = useGetGift(params.id);
-  const {story, addStory} = useGetStory(params.id, () => {
+  const {story, addStory, deleteStory} = useGetStory(params.id, () => {
     storyForm.resetField("description");
     storyForm.resetField("title");
   });
@@ -74,14 +77,53 @@ export default function ModifyPage({params}: Props) {
     console.log(data);
   }
 
+  function storyOnDelete() {
+    storyDeleteDialog.onClose();
+    deleteStory(storyDeleteValueRef.current, params.id);
+  }
+
+  function storyButtonDelete(id: bigint) {
+    storyDeleteValueRef.current = id.toString();
+    storyDeleteDialog.onOpen();
+  }
+
   return (
     <Box paddingBottom="64px" marginTop={["64px", "64px", "0px"]}>
+      {/* Loading dialog */}
       <Modal isOpen={loader.isOpen} onClose={() => {}}>
         <ModalOverlay />
         <ModalContent background="transparent" shadow="none">
           <FullScreenMessage messageType="loading">Memproses data undangan</FullScreenMessage>
         </ModalContent>
       </Modal>
+
+      {/* Story delete confirmation dialog */}
+      <AlertDialog
+        isOpen={storyDeleteDialog.isOpen}
+        leastDestructiveRef={storyDeleteDialogCancelRef as any}
+        onClose={storyDeleteDialog.onClose}
+      >
+        <AlertDialogOverlay>
+          <AlertDialogContent>
+            <AlertDialogHeader fontSize='lg' fontWeight='bold'>
+              Hapus Story
+            </AlertDialogHeader>
+
+            <AlertDialogBody>
+              Apakah anda yakin? Perubahan ini tidak dapat dibatalkan.
+            </AlertDialogBody>
+
+            <AlertDialogFooter>
+              <Button ref={storyDeleteDialogCancelRef as any} onClick={storyDeleteDialog.onClose}>
+                Batal
+              </Button>
+              <Button colorScheme='red' onClick={storyOnDelete} ml={3}>
+                Hapus
+              </Button>
+            </AlertDialogFooter>
+          </AlertDialogContent>
+        </AlertDialogOverlay>
+      </AlertDialog>
 
       {saveButton && <FloatingActionButton>
         <Button
@@ -422,7 +464,7 @@ export default function ModifyPage({params}: Props) {
                       <VStack align="start">
                         <Text textAlign="start">{value.description}</Text>
                         <Divider />
-                        <Button alignSelf="end" colorScheme='red'>
+                        <Button onClick={() => storyButtonDelete(value.id)} alignSelf="end" colorScheme='red'>
                           Hapus
                         </Button>
                       </VStack>
@@ -488,7 +530,7 @@ export default function ModifyPage({params}: Props) {
                           </Box>
                         </Flex>
                         <Divider />
-                        <Button alignSelf="end" colorScheme='red'>
+                        <Button alignSelf="end" colorScheme='red' type="button">
                           Hapus
                         </Button>
                       </VStack>
