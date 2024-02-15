@@ -1,6 +1,6 @@
 import {authOptions} from "@/auth-config";
 import {invoiceClient} from "@/helpers/xendit";
-import {BadRequestError, NotAcceptableError, PermissionDeniedError, errorDecode} from "@/models/error-model";
+import {NotAcceptableError, PermissionDeniedError, errorDecode} from "@/models/error-model";
 import getMinimal from "@/repositories/server/invitation/get-minimal";
 import deleteByCreator from "@/repositories/server/invoice/delete-by-creator";
 import getIds from "@/repositories/server/invoice/get-ids";
@@ -8,6 +8,7 @@ import save from "@/repositories/server/invoice/save";
 import {getServerSession} from "next-auth";
 import {NextRequest} from "next/server";
 import {InvoiceItem} from "xendit-node/invoice/models";
+import {z} from "zod";
 
 /**
  * Bayar undangan sesuai role (seller / consumer)
@@ -16,13 +17,10 @@ export async function POST(req: NextRequest) {
   try {
     // check body
     const data = await req.json();
-    try {
-      if(!data.invitations) throw new Error();
-      if(!(data.invitations.length > 0)) throw new Error();
-      if(data.invitations.length > 10) throw new Error();
-    } catch {
-      throw new BadRequestError("invitations");
-    }
+    const schema = z.object({
+      invitations: z.string().array().min(1).max(10),
+    });
+    schema.parse(data);
 
     // check caller access
     const session = await getServerSession(authOptions);
