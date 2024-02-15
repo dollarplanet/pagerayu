@@ -40,7 +40,7 @@ export default function(id: number, callback: () => void) {
         state: "loading",
         data: story.data,
       });
-      await api.post("/api/invitation/update/add-story", {
+      await api.post("/api/invitation/update/story", {
         json: data,
       }); 
       const res = await api.get(`/api/invitation/getter/story?id=${id}`).json<any>();
@@ -57,5 +57,30 @@ export default function(id: number, callback: () => void) {
     }
   }
 
-  return {story, getStoryData, addStory};
+  async function deleteStory(id: string, inv_id: number) {
+    try {
+      setStory({
+        state: "loading",
+        data: story.data,
+      });
+      await api.delete("/api/invitation/update/story", {
+        json: {
+          id: id,
+        },
+      }); 
+      const res = await api.get(`/api/invitation/getter/story?id=${inv_id}`).json<any>();
+      setStory({
+        state: "success",
+        data: res.data,
+      });
+      callback();
+    } catch(err: any) {
+      setStory({
+        state: "fail",
+        message: err.message,
+      });
+    }
+  }
+
+  return {story, getStoryData, addStory, deleteStory};
 }
