@@ -1,9 +1,10 @@
 import {authOptions} from "@/auth-config";
-import {BadRequestError, PermissionDeniedError, errorDecode} from "@/models/error-model";
+import {PermissionDeniedError, errorDecode} from "@/models/error-model";
 import getStatusCreator from "@/repositories/server/invitation/get-status-creator";
 import moveToTrash from "@/repositories/server/invitation/move-to-trash";
 import {getServerSession} from "next-auth";
 import {NextRequest} from "next/server";
+import {z} from "zod";
 
 /**
  * Pindahkan satu undangan ke trash
@@ -12,7 +13,10 @@ export async function DELETE(req: NextRequest) {
   try {
     // check body
     const data = await req.json();
-    if(!data.id) throw new BadRequestError("id");
+    const schema = z.object({
+      id: z.number(),
+    });
+    schema.parse(data);
 
     // check caller access
     const session = await getServerSession(authOptions);
