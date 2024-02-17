@@ -6,6 +6,7 @@ import {signIn} from "next-auth/react";
 import {BiChevronsLeft, BiChevronsRight} from "react-icons/bi";
 import {motion} from "framer-motion";
 import {FeatureCard} from "@/components/feature-card";
+import {Pagerayu} from "@/components/pagerayu";
 
 export default function() {
   return (
@@ -14,7 +15,7 @@ export default function() {
         padding={["36px", "36px", "100px"]}
         direction={["column", "column", "row"]}>
         <VStack gap="32px" align="start" flex="1">
-          <Text fontWeight="900">Pagerayu.com</Text>
+          <Pagerayu/>
           <Heading fontWeight="900">Undangan Pernikahan Online</Heading>
           <Flex gap="12px">
             <Box display={["none", "none", "block"]}>
