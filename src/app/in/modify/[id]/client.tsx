@@ -35,12 +35,22 @@ export default function ModifyPage({params}: Props) {
   const loader = useDisclosure({
     defaultIsOpen: true,
   });
+
   const storyDeleteDialog = useDisclosure();
   const storyDeleteDialogCancelRef = useRef();
   const storyDeleteValueRef = useRef("0");
+
+  const giftDeleteDialog = useDisclosure();
+  const giftDeleteDialogCancelRef = useRef();
+  const giftDeleteValueRef = useRef("0");
+
   const [saveButton, setSaveButton] = useState(false);
   const {detail} = useGetDetail(params.id);
-  const {gift} = useGetGift(params.id);
+  const {gift, addGift, deleteGift} = useGetGift(params.id, () => {
+    giftForm.resetField("payment_id");
+    giftForm.resetField("account_name");
+    giftForm.resetField("account_number");
+  });
   const {story, addStory, deleteStory} = useGetStory(params.id, () => {
     storyForm.resetField("description");
     storyForm.resetField("title");
@@ -74,7 +84,10 @@ export default function ModifyPage({params}: Props) {
   }
 
   async function giftFormSubmit(data: any) {
-    console.log(data);
+    addGift({
+      inv_id: parseInt(params.id),
+      ...data,
+    });
   }
 
   function storyOnDelete() {
@@ -85,6 +98,16 @@ export default function ModifyPage({params}: Props) {
   function storyButtonDelete(id: bigint) {
     storyDeleteValueRef.current = id.toString();
     storyDeleteDialog.onOpen();
+  }
+
+  function giftOnDelete() {
+    giftDeleteDialog.onClose();
+    deleteGift(giftDeleteValueRef.current, params.id);
+  }
+
+  function giftButtonDelete(id: bigint) {
+    giftDeleteValueRef.current = id.toString();
+    giftDeleteDialog.onOpen();
   }
 
   return (
@@ -118,6 +141,36 @@ export default function ModifyPage({params}: Props) {
                 Batal
               </Button>
               <Button colorScheme='red' onClick={storyOnDelete} ml={3}>
+                Hapus
+              </Button>
+            </AlertDialogFooter>
+          </AlertDialogContent>
+        </AlertDialogOverlay>
+      </AlertDialog>
+
+
+
+      {/* Gift delete confirmation dialog */}
+      <AlertDialog
+        isOpen={giftDeleteDialog.isOpen}
+        leastDestructiveRef={giftDeleteDialogCancelRef as any}
+        onClose={giftDeleteDialog.onClose}
+      >
+        <AlertDialogOverlay>
+          <AlertDialogContent>
+            <AlertDialogHeader fontSize='lg' fontWeight='bold'>
+              Hapus Rekening
+            </AlertDialogHeader>
+
+            <AlertDialogBody>
+              Apakah anda yakin? Perubahan ini tidak dapat dibatalkan.
+            </AlertDialogBody>
+
+            <AlertDialogFooter>
+              <Button ref={giftDeleteDialogCancelRef as any} onClick={giftDeleteDialog.onClose}>
+                Batal
+              </Button>
+              <Button colorScheme='red' onClick={giftOnDelete} ml={3}>
                 Hapus
               </Button>
             </AlertDialogFooter>
@@ -530,7 +583,7 @@ export default function ModifyPage({params}: Props) {
                           </Box>
                         </Flex>
                         <Divider />
-                        <Button alignSelf="end" colorScheme='red' type="button">
+                        <Button onClick={() => giftButtonDelete(value.id)} alignSelf="end" colorScheme='red' type="button">
                           Hapus
                         </Button>
                       </VStack>
