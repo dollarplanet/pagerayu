@@ -1,5 +1,7 @@
 // "use client";
 
+import {redirect} from "next/navigation";
+
 // import {usePublicInvitationDocument} from "@/repositories/client/invitation-repo";
 // import {FullScreenMessage} from "@/components/full-screen-message";
 // import dynamic from "next/dynamic";
@@ -40,3 +42,7 @@
 //     </div>
 //   );
 // }
+
+export default function() {
+  return redirect("/raise/forbidden");
+}

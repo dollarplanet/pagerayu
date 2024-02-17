@@ -127,7 +127,7 @@ export default function ModifyPage({params}: Props) {
         onClose={storyDeleteDialog.onClose}
       >
         <AlertDialogOverlay>
-          <AlertDialogContent>
+          <AlertDialogContent margin="1rem">
             <AlertDialogHeader fontSize='lg' fontWeight='bold'>
               Hapus Story
             </AlertDialogHeader>
@@ -157,7 +157,7 @@ export default function ModifyPage({params}: Props) {
         onClose={giftDeleteDialog.onClose}
       >
         <AlertDialogOverlay>
-          <AlertDialogContent>
+          <AlertDialogContent margin="1rem">
             <AlertDialogHeader fontSize='lg' fontWeight='bold'>
               Hapus Rekening
             </AlertDialogHeader>
