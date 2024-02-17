@@ -29,31 +29,31 @@ export default async function(props: CreateInvitationProps) {
       creator: props.creator,
       theme_id: props.theme,
       expired_at: expiredDate,
-      invitation_gift: {
-        create: {
-          payment_id: 1,
-          account_name: "Pemilik Rekening",
-          account_number: "Nomor Rekening",
-        },
-      },
-      invitation_story: {
-        createMany: {
-          data: [
-            {
-              title: "Sekolah",
-              description: "Bertemu dikala pagi, melepas rindu sebelum pergi. Bertemu di kantin selepas sekolah.",
-            },
-            {
-              title: "Kuliah",
-              description: "Diri menjadi dewasa, sibuk semakin berkuasa. Kegiatan kampus yang padat memaksa untuk jarang bertemu.",
-            },
-            {
-              title: "Pelaminan",
-              description: "Seiring waktu keyakinan semakin padat. Bertahun menjalani, ditetapkan sudah penjaga hati. Kami bersumpah untuk saling mendampingi.",
-            },
-          ]
-        },
-      },
+      // invitation_gift: {
+      //   create: {
+      //     payment_id: 1,
+      //     account_name: "Pemilik Rekening",
+      //     account_number: "Nomor Rekening",
+      //   },
+      // },
+      // invitation_story: {
+      //   createMany: {
+      //     data: [
+      //       {
+      //         title: "Sekolah",
+      //         description: "Bertemu dikala pagi, melepas rindu sebelum pergi. Bertemu di kantin selepas sekolah.",
+      //       },
+      //       {
+      //         title: "Kuliah",
+      //         description: "Diri menjadi dewasa, sibuk semakin berkuasa. Kegiatan kampus yang padat memaksa untuk jarang bertemu.",
+      //       },
+      //       {
+      //         title: "Pelaminan",
+      //         description: "Seiring waktu keyakinan semakin padat. Bertahun menjalani, ditetapkan sudah penjaga hati. Kami bersumpah untuk saling mendampingi.",
+      //       },
+      //     ]
+      //   },
+      // },
       invitation_detail: {
         create: {
           contract_address: "Jalan pelaminan raya",
@@ -66,20 +66,20 @@ export default async function(props: CreateInvitationProps) {
           woman_mother: "Ibu Wanita",
           woman_father: "Ayah Wanita",
           ladies_first: true,
-          gift_sentence: "Doa restu anda merupakan karunia yang sangat berarti bagi kami dan jika memberi adalah ungkapan tanda terimakasih anda, anda dapat memberi kado secara cashless.",
-          opening_sentence: "Assalamualaikum Wr.Wb Dengan Memohon Rahmat Dan Ridho Allah SWT Yang Telah Menciptakan Makhluk-Nya Secara Berpasang-Pasangan, Kami Bermaksud Menyelenggarakan Pernikahan Kami.",
-          greeting_warning: "Kartu ucapan ini dapat dilihat oleh semua orang. Harap menjaga privasi dan tidak menulis informasi sensitif.",
-          quote: "Dan di antara tanda-tanda (kebesaran)-Nya ialah Dia menciptakan pasangan-pasangan untukmu dari jenismu sendiri, agar kamu cenderung dan merasa tenteram kepadanya, dan Dia menjadikan di antaramu rasa kasih dan sayang.  - QS. Ar Rum :21 -",
-          contract_title: "Akad Nikah",
-          envelope_title: "Undangan Pernikahan",
-          upper_title: "We invite you to celebrate our wedding",
-          gift_title: "Wedding Gift",
-          greeting_title: "Kartu Ucapan",
-          reception_title: "Resepsi Pernikahan",
-          story_title: "Kisah Cinta",
-          closing_sentence: "Atas kehadiran dan doa restunya, kami ucapkan terimakasih.",
           contract_at: new Date(),
           reception_at: new Date(),
+          gift_sentence: theme.gift_sentence,
+          opening_sentence: theme.opening_sentence,
+          greeting_warning: theme.greeting_warning,
+          quote: theme.quote,
+          contract_title: theme.contract_title,
+          envelope_title: theme.envelope_title,
+          upper_title: theme.upper_title,
+          gift_title: theme.gift_title,
+          greeting_title: theme.greeting_title,
+          reception_title: theme.reception_title,
+          story_title: theme.story_title,
+          closing_sentence: theme.closing_sentence,
           bg: theme.bg,
           decor_1: theme.decor_1,
           decor_2: theme.decor_2,
