@@ -545,7 +545,7 @@ export default function ModifyPage({params}: Props) {
                 <Heading alignSelf="flex-start">Tambah Rekening</Heading>
                 <FormControl isInvalid={giftForm.formState.errors?.payment_id?.message !== undefined}>
                   <FormLabel>Provider</FormLabel>
-                  <Select defaultValue={1} {...giftForm.register("payment_id", {valueAsNumber: true})}>
+                  <Select placeholder="Pilih Bank/E-Wallet" {...giftForm.register("payment_id", {valueAsNumber: true})}>
                     {payment.data?.map((val) => {
                       return <option key={val.id} value={val.id}>{val.name}</option>;
                     })}
