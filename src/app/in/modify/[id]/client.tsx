@@ -3,7 +3,7 @@
 import {FloatingActionButton} from "@/components/floating-action-button";
 import {Accordion, AccordionIcon, AccordionItem, Text, FormControl, FormLabel, Input, FormErrorMessage, Box, Button, InputGroup, InputLeftAddon, InputLeftElement, Divider, Card, Heading, CardHeader, CardBody, Flex, Select, Modal, ModalOverlay, ModalContent, useDisclosure, AlertDialog, AlertDialogOverlay, AlertDialogContent, AlertDialogHeader, AlertDialogBody, AlertDialogFooter, VStack} from "@chakra-ui/react";
 import {useForm} from "react-hook-form";
-import {BiMusic, BiSave, BiVideo} from "react-icons/bi";
+import {BiChevronsDown, BiMusic, BiSave, BiVideo} from "react-icons/bi";
 import {ModifyAccordionButton, ModifyAccordionPanel} from "@/app/in/modify/[id]/modify-accordions";
 import {AutoTextarea} from "@/components/auto-textarea";
 import Image from "next/image";
@@ -11,13 +11,15 @@ import useGetDetail from "./use-get-detail";
 import useGetGift from "./use-get-gift";
 import useGetStory from "./use-get-story";
 import useGetPayment from "./use-get-payment";
-import {useEffect, useRef, useState} from "react";
+import {useCallback, useEffect, useRef, useState} from "react";
 import {FullScreenMessage} from "@/components/full-screen-message";
 import {zodResolver} from "@hookform/resolvers/zod";
 import {zodAddStoryForm} from "@/zods/zod-add-story";
 import {z} from "zod";
 import {zodAddPaymentForm} from "@/zods/zod-add-payment";
 import {zodDetailForm} from "@/zods/zod-invitation-detail";
+import Dropzone from "react-dropzone";
+import {motion} from "framer-motion";
 
 type Props = {
   params: any,
@@ -57,6 +59,7 @@ export default function ModifyPage({params}: Props) {
     storyForm.resetField("description");
     storyForm.resetField("title");
   });
+  const [selectedFiles, setSelectedFiles] = useState<File[]>([]);
 
   useEffect(() => {
     detailForm.reset(detail.data);
@@ -124,6 +127,46 @@ export default function ModifyPage({params}: Props) {
     giftDeleteValueRef.current = id.toString();
     giftDeleteDialog.onOpen();
   }
+
+  const onDrop = useCallback((files: File[]) => {
+    const accepted = [
+      "image/png",
+      "image/jpg",
+      "image/jpeg",
+      "image/webp",
+    ];
+
+    setSelectedFiles((prev) => {
+      let current: File[] = [];
+      current = files.filter((file) => {
+        const one = accepted.includes(file.type);
+        const two = !(prev.map((val) => val.name).includes(file.name));
+        let three = true;
+
+        if(!two && (prev.find((val) => (val.name === file.name) && (val.size === file.size))?.size === file.size)) {
+          three = false;
+        }
+
+        return one && three;
+      });
+
+      
+      const temp: File[] = [];
+
+      for (const cur of current) {
+        if (prev.length + temp.length < 12) {
+          temp.push(cur);
+        } else {
+          break;
+        }
+      }
+
+      return [
+        ...prev,
+        ...temp,
+      ];
+    });
+  }, []);
 
   return (
     <Box paddingBottom="64px" marginTop={["64px", "64px", "0px"]}>
@@ -654,6 +697,68 @@ export default function ModifyPage({params}: Props) {
                 </Button>
               </VStack>
             </form>
+          </ModifyAccordionPanel>
+        </AccordionItem>
+
+        <AccordionItem>
+          <ModifyAccordionButton>
+            <Heading size="md" flex="1" textAlign="left">
+              Galeri Foto
+            </Heading>
+            <AccordionIcon />
+          </ModifyAccordionButton>
+          <ModifyAccordionPanel>
+            {(selectedFiles.length < 12) && <Dropzone maxSize={5000000} maxFiles={12} onDrop={onDrop}>
+              {({getRootProps, getInputProps}) => (
+                <Card {...getRootProps()} padding="2rem">
+                  <CardBody>
+                    <VStack gap="1rem">
+                      <input {...getInputProps()} />
+                      <motion.div
+                        animate={{
+                          y: [0, 15, 0],
+                        }}
+                        transition={{
+                          duration: 1,
+                          repeat: Infinity,
+                          opacity: {
+                            duration: 0.5,
+                            repeat: Infinity
+                          }
+                        }}>
+                        <BiChevronsDown size="2rem" />
+                      </motion.div>
+                      <Text textAlign="center">Taruh foto disini atau klik untuk memilih dari explorer</Text>
+                    </VStack>
+                  </CardBody>
+                </Card>
+              )}
+            </Dropzone>}
+
+            <VStack justify="stretch" align="start" marginY="2rem">
+              {selectedFiles.map((val) => {
+                return (
+                  <Card width="100%">
+                    <CardBody>
+                      <Flex>
+                        <Text flex="1" key={val.name + val.size}>{val.name}</Text>
+                        <Button onClick={() => {
+                          setSelectedFiles((prev) => {
+                            return prev.filter((fil) => fil != val);
+                          });
+                        }} colorScheme="red" variant="outline">
+                          Batal
+                        </Button>
+                      </Flex>
+                    </CardBody>
+                  </Card>
+                );
+              })}
+            </VStack>
+
+            {(selectedFiles.length > 0) && <Button colorScheme="blue">
+              Upload
+            </Button>}
           </ModifyAccordionPanel>
         </AccordionItem>
       </Accordion>
