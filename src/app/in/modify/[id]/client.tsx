@@ -129,17 +129,10 @@ export default function ModifyPage({params}: Props) {
   }
 
   const onDrop = useCallback((files: File[]) => {
-    const accepted = [
-      "image/png",
-      "image/jpg",
-      "image/jpeg",
-      "image/webp",
-    ];
-
     setSelectedFiles((prev) => {
       let current: File[] = [];
       current = files.filter((file) => {
-        const one = accepted.includes(file.type);
+        const one = file.type.includes("image/");
         const two = !(prev.map((val) => val.name).includes(file.name));
         let three = true;
 
@@ -708,12 +701,12 @@ export default function ModifyPage({params}: Props) {
             <AccordionIcon />
           </ModifyAccordionButton>
           <ModifyAccordionPanel>
-            {(selectedFiles.length < 12) && <Dropzone maxSize={5000000} maxFiles={12} onDrop={onDrop}>
+            {(selectedFiles.length < 12) && <Dropzone maxSize={5000000} onDrop={onDrop}>
               {({getRootProps, getInputProps}) => (
-                <Card {...getRootProps()} padding="2rem">
+                <Card {...getRootProps()} padding="1rem">
                   <CardBody>
                     <VStack gap="1rem">
-                      <input {...getInputProps()} />
+                      <input {...getInputProps()} accept="image/*"/>
                       <motion.div
                         animate={{
                           y: [0, 15, 0],
@@ -728,7 +721,7 @@ export default function ModifyPage({params}: Props) {
                         }}>
                         <BiChevronsDown size="2rem" />
                       </motion.div>
-                      <Text textAlign="center">Taruh foto disini atau klik untuk memilih dari explorer</Text>
+                      <Text textAlign="center">Taruh foto disini atau klik untuk memilih dari galeri. Maximal 12 foto dengan ukuran tidak lebih dari 5MB per foto.</Text>
                     </VStack>
                   </CardBody>
                 </Card>
