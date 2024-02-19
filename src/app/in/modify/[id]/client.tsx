@@ -20,6 +20,8 @@ import {zodAddPaymentForm} from "@/zods/zod-add-payment";
 import {zodDetailForm} from "@/zods/zod-invitation-detail";
 import Dropzone from "react-dropzone";
 import {motion} from "framer-motion";
+import {allowedContentTypes} from "@/helpers/validators";
+import {upload} from "@vercel/blob/client";
 
 type Props = {
   params: any,
@@ -81,7 +83,6 @@ export default function ModifyPage({params}: Props) {
   }, [detailForm.formState]);
 
   async function editFormSubmit(data: any) {
-    console.log(data);
     const dirty: any = {};
     const dirties = Object.keys(data).filter((key) => detailForm.getFieldState(key as any).isDirty);
     for(const key of dirties) {
@@ -143,11 +144,11 @@ export default function ModifyPage({params}: Props) {
         return one && three;
       });
 
-      
+
       const temp: File[] = [];
 
-      for (const cur of current) {
-        if (prev.length + temp.length < 12) {
+      for(const cur of current) {
+        if(prev.length + temp.length < 12) {
           temp.push(cur);
         } else {
           break;
@@ -160,6 +161,24 @@ export default function ModifyPage({params}: Props) {
       ];
     });
   }, []);
+
+  async function uploadImage() {
+    for(const file of selectedFiles) {
+      await upload(
+        `gallery/${params.id}/${file.name}`,
+        file,
+        {
+          access: 'public',
+          handleUploadUrl: '/api/blob/upload',
+          multipart: true,
+          clientPayload: JSON.stringify({
+            id: parseInt(params.id),
+            folder: "gallery",
+          }),
+        },
+      );
+    }
+  }
 
   return (
     <Box paddingBottom="64px" marginTop={["64px", "64px", "0px"]}>
@@ -706,7 +725,7 @@ export default function ModifyPage({params}: Props) {
                 <Card {...getRootProps()} padding="1rem">
                   <CardBody>
                     <VStack gap="1rem">
-                      <input {...getInputProps()} accept="image/*"/>
+                      <input {...getInputProps()} accept={allowedContentTypes.join(", ")} />
                       <motion.div
                         animate={{
                           y: [0, 15, 0],
@@ -749,7 +768,7 @@ export default function ModifyPage({params}: Props) {
               })}
             </VStack>
 
-            {(selectedFiles.length > 0) && <Button colorScheme="blue">
+            {(selectedFiles.length > 0) && <Button onClick={uploadImage} colorScheme="blue">
               Upload
             </Button>}
           </ModifyAccordionPanel>
