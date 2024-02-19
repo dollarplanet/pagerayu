@@ -64,3 +64,5 @@ export function validName(value?: string) {
     return "Nama tidak valid";
   }
 }
+
+export const allowedContentTypes = ['image/jpeg', 'image/png', 'image/avif', 'image/webp', 'image/bmp'];
