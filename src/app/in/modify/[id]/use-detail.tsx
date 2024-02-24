@@ -5,17 +5,13 @@ import {toViewFormat} from "@/helpers/date-formatter";
 import {ApiRes} from "@/models/api-res";
 import getDetail from "@/repositories/invitation/get-detail";
 import {zodDetail} from "@/zods/zod-invitation-detail";
-import {useEffect, useState} from "react";
+import {useState} from "react";
 import {z} from "zod";
 
 export default function(id: number) {
   const [detail, setDetail] = useState<ApiRes<Awaited<ReturnType<typeof getDetail>>>>({
     state: "loading",
   });
-
-  useEffect(() => {
-    getDetailData();
-  }, []);
 
   async function getDetailData() {
     try {
@@ -64,5 +60,5 @@ export default function(id: number) {
     }
   }
 
-  return {detail, getDetailData, updateDetail};
+  return {detail, getDetailData, updateDetail, setDetail};
 }

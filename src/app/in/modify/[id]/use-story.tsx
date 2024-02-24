@@ -4,17 +4,13 @@ import {api} from "@/helpers/api";
 import {ApiRes} from "@/models/api-res";
 import getStories from "@/repositories/invitation/get-stories";
 import {zodAddStory} from "@/zods/zod-add-story";
-import {useEffect, useState} from "react";
+import {useState} from "react";
 import {z} from "zod";
 
 export default function(id: number, callback: () => void) {
   const [story, setStory] = useState<ApiRes<Awaited<ReturnType<typeof getStories>>>>({
     state: "loading",
   });
-
-  useEffect(() => {
-    getStoryData();
-  }, []);
 
   async function getStoryData() {
     try {
@@ -82,5 +78,5 @@ export default function(id: number, callback: () => void) {
     }
   }
 
-  return {story, getStoryData, addStory, deleteStory};
+  return {story, getStoryData, addStory, deleteStory, setStory};
 }
