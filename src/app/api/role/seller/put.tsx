@@ -1,9 +1,9 @@
 import {authOptions} from "@/auth-config";
 import {stringify} from "@/helpers/utils";
 import {BadRequestError, PermissionDeniedError, errorDecode} from "@/models/error-model";
-import changeRole from "@/repositories/server/auth/change-role";
-import getUser from "@/repositories/server/auth/get-user";
-import create from "@/repositories/server/voucher/create";
+import changeRole from "@/repositories/auth/change-role";
+import getUser from "@/repositories/auth/get-user";
+import create from "@/repositories/voucher/create";
 import {getServerSession} from "next-auth";
 import {NextRequest} from "next/server";
 

@@ -1,8 +1,8 @@
 import {authOptions} from "@/auth-config";
 import {stringify} from "@/helpers/utils";
 import {PermissionDeniedError, errorDecode} from "@/models/error-model";
-import deleteGift from "@/repositories/server/invitation/delete-gift";
-import getGiftCreator from "@/repositories/server/invitation/get-gift-creator";
+import deleteGift from "@/repositories/invitation/delete-gift";
+import getGiftCreator from "@/repositories/invitation/get-gift-creator";
 import {getServerSession} from "next-auth";
 import {NextRequest} from "next/server";
 import {z} from "zod";

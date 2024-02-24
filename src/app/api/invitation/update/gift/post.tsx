@@ -1,8 +1,8 @@
 import {authOptions} from "@/auth-config";
 import {stringify} from "@/helpers/utils";
 import {PermissionDeniedError, errorDecode} from "@/models/error-model";
-import addGift from "@/repositories/server/invitation/add-gift";
-import getStatusCreator from "@/repositories/server/invitation/get-status-creator";
+import addGift from "@/repositories/invitation/add-gift";
+import getStatusCreator from "@/repositories/invitation/get-status-creator";
 import {zodAddPayment} from "@/zods/zod-add-payment";
 import {getServerSession} from "next-auth";
 import {NextRequest} from "next/server";

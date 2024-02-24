@@ -2,7 +2,7 @@
 
 import {api} from "@/helpers/api";
 import {ApiRes} from "@/models/api-res";
-import getGift from "@/repositories/server/invitation/get-gift";
+import getGift from "@/repositories/invitation/get-gift";
 import {zodAddPayment} from "@/zods/zod-add-payment";
 import {useEffect, useState} from "react";
 import {z} from "zod";

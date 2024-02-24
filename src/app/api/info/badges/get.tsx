@@ -1,7 +1,7 @@
 import {authOptions} from "@/auth-config";
 import {stringify} from "@/helpers/utils";
 import {PermissionDeniedError, errorDecode} from "@/models/error-model";
-import countUnpaidByCreator from "@/repositories/server/invitation/count-unpaid-by-creator";
+import countUnpaidByCreator from "@/repositories/invitation/count-unpaid-by-creator";
 import {getServerSession} from "next-auth";
 
 /**

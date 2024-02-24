@@ -1,8 +1,8 @@
 import {authOptions} from "@/auth-config";
 import {BadRequestError, NotAcceptableError, PermissionDeniedError, errorDecode} from "@/models/error-model";
-import create from "@/repositories/server/invitation/create";
-import isFirstTime from "@/repositories/server/invitation/is-first-time";
-import urlExist from "@/repositories/server/invitation/url-exist";
+import create from "@/repositories/invitation/create";
+import isFirstTime from "@/repositories/invitation/is-first-time";
+import urlExist from "@/repositories/invitation/url-exist";
 import {getServerSession} from "next-auth";
 import {NextRequest} from "next/server";
 

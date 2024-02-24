@@ -1,7 +1,7 @@
 import {PermissionDeniedError, errorDecode} from "@/models/error-model";
-import deleteById from "@/repositories/server/invoice/delete-by-id";
-import getItems from "@/repositories/server/invoice/get-items";
-import paidNow from "@/repositories/server/invoice/paid-now";
+import deleteById from "@/repositories/invoice/delete-by-id";
+import getItems from "@/repositories/invoice/get-items";
+import paidNow from "@/repositories/invoice/paid-now";
 import {NextRequest} from "next/server";
 
 export async function POST(req: NextRequest) {

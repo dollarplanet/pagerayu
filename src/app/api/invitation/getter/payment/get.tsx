@@ -1,6 +1,6 @@
 import {stringify} from "@/helpers/utils";
 import {errorDecode} from "@/models/error-model";
-import getPayment from "@/repositories/server/invitation/get-payment";
+import getPayment from "@/repositories/invitation/get-payment";
 
 /**
  * Ambil story undangan

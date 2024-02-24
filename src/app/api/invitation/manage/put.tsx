@@ -1,7 +1,7 @@
 import {authOptions} from "@/auth-config";
 import {PermissionDeniedError, errorDecode} from "@/models/error-model";
-import getStatusCreator from "@/repositories/server/invitation/get-status-creator";
-import updateDetail from "@/repositories/server/invitation/update-detail";
+import getStatusCreator from "@/repositories/invitation/get-status-creator";
+import updateDetail from "@/repositories/invitation/update-detail";
 import {zodDetail} from "@/zods/zod-invitation-detail";
 import {getServerSession} from "next-auth";
 import {NextRequest} from "next/server";

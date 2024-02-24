@@ -1,7 +1,7 @@
 import {authOptions} from "@/auth-config";
 import {PermissionDeniedError, errorDecode} from "@/models/error-model";
-import getStatusCreator from "@/repositories/server/invitation/get-status-creator";
-import moveToTrash from "@/repositories/server/invitation/move-to-trash";
+import getStatusCreator from "@/repositories/invitation/get-status-creator";
+import moveToTrash from "@/repositories/invitation/move-to-trash";
 import {getServerSession} from "next-auth";
 import {NextRequest} from "next/server";
 import {z} from "zod";

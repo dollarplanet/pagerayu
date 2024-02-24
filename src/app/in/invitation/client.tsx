@@ -7,7 +7,6 @@ import {FullScreenMessage} from "@/components/full-screen-message";
 import {Box, Button, Center, Divider, Flex, Text, FormControl, FormErrorMessage, FormHelperText, FormLabel, HStack, Input, InputGroup, InputLeftAddon, InputRightElement, Modal, ModalBody, ModalCloseButton, ModalContent, ModalFooter, ModalHeader, ModalOverlay, Select, VStack, useDisclosure, useToast, AlertDialog, AlertDialogOverlay, AlertDialogContent, AlertDialogHeader, AlertDialogBody, AlertDialogFooter, Spinner} from "@chakra-ui/react";
 import {useForm} from "react-hook-form";
 import {notEmpty, validName, validUrl} from "@/helpers/validators";
-import {getTheme} from "@/repositories/client/theme-repository";
 import {FloatingActionButton} from "@/components/floating-action-button";
 import useGetData from "./use-get-data";
 
@@ -17,7 +16,7 @@ export default function InvitationPage() {
   const searchForm = useForm();
   const createForm = useForm();
   const toast = useToast();
-  const [themes, setThemes] = useState<Awaited<ReturnType<typeof getTheme>>>([]);
+  const [themes, setThemes] = useState<any[]>([]);
   const cancelRef: any = useRef();
   const deleteCandidate = useRef(0);
   const {invitations, getData, response, done, searchData} = useGetData();
@@ -42,7 +41,7 @@ export default function InvitationPage() {
     });
 
     try {
-      const res = await getTheme();
+      const res: any[] = [];
       setThemes(res);
       createDisclosure.onOpen();
     } catch {

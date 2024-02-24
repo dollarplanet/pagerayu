@@ -1,6 +1,6 @@
 import {stringify} from "@/helpers/utils";
 import {BadRequestError, errorDecode} from "@/models/error-model";
-import getStories from "@/repositories/server/invitation/get-stories";
+import getStories from "@/repositories/invitation/get-stories";
 import {NextRequest} from "next/server";
 
 /**
