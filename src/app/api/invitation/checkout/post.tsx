@@ -1,10 +1,10 @@
 import {authOptions} from "@/auth-config";
 import {invoiceClient} from "@/helpers/xendit";
 import {NotAcceptableError, PermissionDeniedError, errorDecode} from "@/models/error-model";
-import getMinimal from "@/repositories/server/invitation/get-minimal";
-import deleteByCreator from "@/repositories/server/invoice/delete-by-creator";
-import getIds from "@/repositories/server/invoice/get-ids";
-import save from "@/repositories/server/invoice/save";
+import getMinimal from "@/repositories/invitation/get-minimal";
+import deleteByCreator from "@/repositories/invoice/delete-by-creator";
+import getIds from "@/repositories/invoice/get-ids";
+import save from "@/repositories/invoice/save";
 import {getServerSession} from "next-auth";
 import {NextRequest} from "next/server";
 import {InvoiceItem} from "xendit-node/invoice/models";

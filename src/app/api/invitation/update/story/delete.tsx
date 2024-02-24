@@ -1,8 +1,8 @@
 import {authOptions} from "@/auth-config";
 import {stringify} from "@/helpers/utils";
 import {PermissionDeniedError, errorDecode} from "@/models/error-model";
-import deleteStory from "@/repositories/server/invitation/delete-story";
-import getStoryCreator from "@/repositories/server/invitation/get-story-creator";
+import deleteStory from "@/repositories/invitation/delete-story";
+import getStoryCreator from "@/repositories/invitation/get-story-creator";
 import {getServerSession} from "next-auth";
 import {NextRequest} from "next/server";
 import {z} from "zod";

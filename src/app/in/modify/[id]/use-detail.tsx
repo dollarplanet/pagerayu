@@ -3,7 +3,7 @@
 import {api} from "@/helpers/api";
 import {toViewFormat} from "@/helpers/date-formatter";
 import {ApiRes} from "@/models/api-res";
-import getDetail from "@/repositories/server/invitation/get-detail";
+import getDetail from "@/repositories/invitation/get-detail";
 import {zodDetail} from "@/zods/zod-invitation-detail";
 import {useEffect, useState} from "react";
 import {z} from "zod";

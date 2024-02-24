@@ -2,7 +2,7 @@
 
 import {api} from "@/helpers/api";
 import {ApiRes} from "@/models/api-res";
-import getByCreator from "@/repositories/server/invitation/get-by-creator";
+import getByCreator from "@/repositories/invitation/get-by-creator";
 import {useEffect, useRef, useState} from "react";
 
 export type InvitationResType = Awaited<ReturnType<typeof getByCreator>>;

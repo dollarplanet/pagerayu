@@ -2,7 +2,7 @@
 
 import {api} from "@/helpers/api";
 import {ApiRes} from "@/models/api-res";
-import getPayment from "@/repositories/server/invitation/get-payment";
+import getPayment from "@/repositories/invitation/get-payment";
 import {useEffect, useState} from "react";
 
 export default function() {

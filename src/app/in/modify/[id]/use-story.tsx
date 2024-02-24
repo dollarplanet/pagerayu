@@ -2,7 +2,7 @@
 
 import {api} from "@/helpers/api";
 import {ApiRes} from "@/models/api-res";
-import getStories from "@/repositories/server/invitation/get-stories";
+import getStories from "@/repositories/invitation/get-stories";
 import {zodAddStory} from "@/zods/zod-add-story";
 import {useEffect, useState} from "react";
 import {z} from "zod";

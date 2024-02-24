@@ -1,6 +1,6 @@
 import {authOptions} from "@/auth-config";
 import {ServerAuthValidate} from "@/components/server-auth-validate";
-import getStatusCreator from "@/repositories/server/invitation/get-status-creator";
+import getStatusCreator from "@/repositories/invitation/get-status-creator";
 import {getServerSession} from "next-auth";
 import dynamic from 'next/dynamic';
 import {redirect} from "next/navigation";

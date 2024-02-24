@@ -1,17 +1,17 @@
 "use client";
 
 import {FloatingActionButton} from "@/components/floating-action-button";
-import {Accordion, AccordionIcon, AccordionItem, Text, FormControl, FormLabel, Input, FormErrorMessage, Box, Button, InputGroup, InputLeftAddon, InputLeftElement, Divider, Card, Heading, CardHeader, CardBody, Flex, Select, Modal, ModalOverlay, ModalContent, useDisclosure, AlertDialog, AlertDialogOverlay, AlertDialogContent, AlertDialogHeader, AlertDialogBody, AlertDialogFooter, VStack} from "@chakra-ui/react";
+import {Accordion, AccordionIcon, AccordionItem, Text, FormControl, FormLabel, Input, FormErrorMessage, Box, Button, InputGroup, InputLeftAddon, InputLeftElement, Divider, Card, Heading, CardHeader, CardBody, Flex, Select, Modal, ModalOverlay, ModalContent, useDisclosure, AlertDialog, AlertDialogOverlay, AlertDialogContent, AlertDialogHeader, AlertDialogBody, AlertDialogFooter, VStack, SimpleGrid} from "@chakra-ui/react";
 import {useForm} from "react-hook-form";
 import {BiChevronsDown, BiMusic, BiSave, BiVideo} from "react-icons/bi";
 import {ModifyAccordionButton, ModifyAccordionPanel} from "@/app/in/modify/[id]/modify-accordions";
 import {AutoTextarea} from "@/components/auto-textarea";
 import Image from "next/image";
-import useGetDetail from "./use-get-detail";
-import useGetGift from "./use-get-gift";
-import useGetStory from "./use-get-story";
-import useGetPayment from "./use-get-payment";
-import {useCallback, useEffect, useRef, useState} from "react";
+import useDetail from "./use-detail";
+import useGift from "./use-gift";
+import useStory from "./use-story";
+import usePayment from "./use-payment";
+import {useEffect, useRef, useState} from "react";
 import {FullScreenMessage} from "@/components/full-screen-message";
 import {zodResolver} from "@hookform/resolvers/zod";
 import {zodAddStoryForm} from "@/zods/zod-add-story";
@@ -21,14 +21,14 @@ import {zodDetailForm} from "@/zods/zod-invitation-detail";
 import Dropzone from "react-dropzone";
 import {motion} from "framer-motion";
 import {allowedContentTypes} from "@/helpers/validators";
-import {upload} from "@vercel/blob/client";
+import useGallery from "./use-gallery";
 
 type Props = {
   params: any,
 };
 
 export default function ModifyPage({params}: Props) {
-  const payment = useGetPayment();
+  const payment = usePayment();
   const detailForm = useForm<z.infer<typeof zodDetailForm>>({
     resolver: zodResolver(zodDetailForm),
   });
@@ -51,17 +51,18 @@ export default function ModifyPage({params}: Props) {
   const giftDeleteValueRef = useRef("0");
 
   const [saveButton, setSaveButton] = useState(false);
-  const {detail, updateDetail} = useGetDetail(params.id);
-  const {gift, addGift, deleteGift} = useGetGift(params.id, () => {
+  const {detail, updateDetail} = useDetail(params.id);
+  const {gift, addGift, deleteGift} = useGift(params.id, () => {
     giftForm.resetField("payment_id");
     giftForm.resetField("account_name");
     giftForm.resetField("account_number");
   });
-  const {story, addStory, deleteStory} = useGetStory(params.id, () => {
+  const {story, addStory, deleteStory} = useStory(params.id, () => {
     storyForm.resetField("description");
     storyForm.resetField("title");
   });
-  const [selectedFiles, setSelectedFiles] = useState<File[]>([]);
+  const {selectedFiles, onDrop, uploadImage, onCancel, gallery} = useGallery(params.id);
+  const [remain, setRemain] = useState(12 - (gallery.data?.blobs.length ?? 0) - selectedFiles.length);
 
   useEffect(() => {
     detailForm.reset(detail.data);
@@ -71,12 +72,12 @@ export default function ModifyPage({params}: Props) {
   }, [detail]);
 
   useEffect(() => {
-    if((detail.state === "loading") || (gift.state === "loading") || (story.state === "loading")) {
+    if((detail.state === "loading") || (gift.state === "loading") || (story.state === "loading") || (gallery.state === "loading")) {
       loader.onOpen();
     } else {
       loader.onClose();
     }
-  }, [detail, gift, story]);
+  }, [detail, gift, story, gallery]);
 
   useEffect(() => {
     setSaveButton((detailForm.formState.isDirty && detailForm.formState.isValid));
@@ -94,6 +95,10 @@ export default function ModifyPage({params}: Props) {
       ...dirty,
     });
   }
+
+  useEffect(() => {
+    setRemain(12 - (gallery.data?.blobs.length ?? 0) - selectedFiles.length);
+  }, [selectedFiles, gallery]);
 
   function storyFormSubmit(data: z.infer<typeof zodAddStoryForm>) {
     addStory({
@@ -127,57 +132,6 @@ export default function ModifyPage({params}: Props) {
   function giftButtonDelete(id: bigint) {
     giftDeleteValueRef.current = id.toString();
     giftDeleteDialog.onOpen();
-  }
-
-  const onDrop = useCallback((files: File[]) => {
-    setSelectedFiles((prev) => {
-      let current: File[] = [];
-      current = files.filter((file) => {
-        const one = file.type.includes("image/");
-        const two = !(prev.map((val) => val.name).includes(file.name));
-        let three = true;
-
-        if(!two && (prev.find((val) => (val.name === file.name) && (val.size === file.size))?.size === file.size)) {
-          three = false;
-        }
-
-        return one && three;
-      });
-
-
-      const temp: File[] = [];
-
-      for(const cur of current) {
-        if(prev.length + temp.length < 12) {
-          temp.push(cur);
-        } else {
-          break;
-        }
-      }
-
-      return [
-        ...prev,
-        ...temp,
-      ];
-    });
-  }, []);
-
-  async function uploadImage() {
-    for(const file of selectedFiles) {
-      await upload(
-        `gallery/${params.id}/${file.name}`,
-        file,
-        {
-          access: 'public',
-          handleUploadUrl: '/api/blob/upload',
-          multipart: true,
-          clientPayload: JSON.stringify({
-            id: parseInt(params.id),
-            folder: "gallery",
-          }),
-        },
-      );
-    }
   }
 
   return (
@@ -720,31 +674,45 @@ export default function ModifyPage({params}: Props) {
             <AccordionIcon />
           </ModifyAccordionButton>
           <ModifyAccordionPanel>
-            {(selectedFiles.length < 12) && <Dropzone maxSize={5000000} onDrop={onDrop}>
-              {({getRootProps, getInputProps}) => (
-                <Card {...getRootProps()} padding="1rem">
-                  <CardBody>
-                    <VStack gap="1rem">
-                      <input {...getInputProps()} accept={allowedContentTypes.join(", ")} />
-                      <motion.div
-                        animate={{
-                          y: [0, 15, 0],
-                        }}
-                        transition={{
-                          duration: 1,
-                          repeat: Infinity,
-                          opacity: {
-                            duration: 0.5,
-                            repeat: Infinity
-                          }
-                        }}>
-                        <BiChevronsDown size="2rem" />
-                      </motion.div>
-                      <Text textAlign="center">Taruh foto disini atau klik untuk memilih dari galeri. Maximal 12 foto dengan ukuran tidak lebih dari 5MB per foto.</Text>
-                    </VStack>
-                  </CardBody>
-                </Card>
-              )}
+            <SimpleGrid columns={[2, 3, 4]} gap="1rem">
+              {gallery.data?.blobs.map((val) => {
+                return (
+                  <Box w="100%">
+                    <Image style={{
+                      objectFit: "contain"
+                    }} alt="image" width={200} height={200} src={val.url} />
+                  </Box>
+                );
+              })}
+            </SimpleGrid>
+
+            {(remain > 0) && (gallery.state != "loading") && <Dropzone maxSize={5000000} onDrop={onDrop}>
+              {({getRootProps, getInputProps}) => {
+                return (
+                  <Card {...getRootProps()} padding="1rem">
+                    <CardBody>
+                      <VStack gap="1rem">
+                        <input {...getInputProps()} accept={allowedContentTypes.join(", ")} />
+                        <motion.div
+                          animate={{
+                            y: [0, 15, 0],
+                          }}
+                          transition={{
+                            duration: 1,
+                            repeat: Infinity,
+                            opacity: {
+                              duration: 0.5,
+                              repeat: Infinity
+                            }
+                          }}>
+                          <BiChevronsDown size="2rem" />
+                        </motion.div>
+                        <Text textAlign="center">Taruh foto disini atau klik untuk memilih dari galeri. Tersisa {remain} foto dengan ukuran tidak lebih dari 5MB per foto.</Text>
+                      </VStack>
+                    </CardBody>
+                  </Card>
+                );
+              }}
             </Dropzone>}
 
             <VStack justify="stretch" align="start" marginY="2rem">
@@ -754,11 +722,7 @@ export default function ModifyPage({params}: Props) {
                     <CardBody>
                       <Flex>
                         <Text flex="1" key={val.name + val.size}>{val.name}</Text>
-                        <Button onClick={() => {
-                          setSelectedFiles((prev) => {
-                            return prev.filter((fil) => fil != val);
-                          });
-                        }} colorScheme="red" variant="outline">
+                        <Button onClick={() => onCancel(val)} colorScheme="red" variant="outline">
                           Batal
                         </Button>
                       </Flex>

@@ -1,8 +1,8 @@
 import {authOptions} from "@/auth-config";
 import {BadRequestError, NotAcceptableError, PermissionDeniedError, errorDecode} from "@/models/error-model";
-import getStatusCreator from "@/repositories/server/invitation/get-status-creator";
-import claim from "@/repositories/server/voucher/claim";
-import getSeller from "@/repositories/server/voucher/get-seller";
+import getStatusCreator from "@/repositories/invitation/get-status-creator";
+import claim from "@/repositories/voucher/claim";
+import getSeller from "@/repositories/voucher/get-seller";
 import {getServerSession} from "next-auth";
 import {NextRequest} from "next/server";
 
