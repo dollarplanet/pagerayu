@@ -9,6 +9,9 @@ export default function(id: string) {
   const [gallery, setGallery] = useState<ApiRes<ListBlobResult>>({
     state: "loading",
   });
+  const [galleryLoad, setGalleryLoad] = useState<ApiRes<string>>({
+    state: "success",
+  });
 
   const getGallery = async () => {
     try {
@@ -16,7 +19,7 @@ export default function(id: string) {
         state: "loading",
         data: gallery.data,
       });
-      const res = await api.get(`/api/invitation/getter/gallery-list?id=${id}`).json<any>();
+      const res = await api.get(`/api/invitation/gallery?id=${id}`).json<any>();
       setGallery({
         state: "success",
         data: res.data,
@@ -69,23 +72,59 @@ export default function(id: string) {
   }, []);
 
   async function uploadImage() {
-    for(const file of selectedFiles) {
-      await upload(
-        `gallery/${id}/${file.name}`,
-        file,
-        {
-          access: 'public',
-          handleUploadUrl: '/api/blob/upload',
-        },
-      );
+    try {
+      for(const file of selectedFiles) {
+        setGalleryLoad({
+          state: "loading",
+          data: file.name,
+        });
+
+        await upload(
+          `gallery/${id}/${file.name}`,
+          file,
+          {
+            access: 'public',
+            handleUploadUrl: '/api/blob/upload',
+          },
+        );
+      }
+    } finally {
+      setGalleryLoad({
+        state: "success",
+      });
+      setSelectedFiles([]);
+      getGallery();
     }
-    setSelectedFiles([]);
-    getGallery();
   }
+
+  const deleteGallery = async (url: string) => {
+    try {
+      setGallery({
+        state: "loading",
+        data: gallery.data,
+      });
+      await api.delete(`/api/invitation/gallery`, {
+        json: {
+          url: url,
+        }
+      });
+      const res = await api.get(`/api/invitation/gallery?id=${id}`).json<any>();
+      setGallery({
+        state: "success",
+        data: res.data,
+      });
+    } catch(err: any) {
+      setGallery({
+        state: "fail",
+        message: err.message,
+        data: gallery.data,
+      });
+    }
+  };
 
   useEffect(() => {
     getGallery();
   }, []);
 
-  return {selectedFiles, uploadImage, onDrop, onCancel, gallery};
+  return {selectedFiles, uploadImage, onDrop, onCancel, gallery, galleryLoad, deleteGallery};
 }
