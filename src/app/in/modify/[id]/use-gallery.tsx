@@ -2,7 +2,7 @@ import {api} from "@/helpers/api";
 import {ApiRes} from "@/models/api-res";
 import {ListBlobResult} from "@vercel/blob";
 import {upload} from "@vercel/blob/client";
-import {useCallback, useEffect, useState} from "react";
+import {useCallback, useState} from "react";
 
 export default function(id: string) {
   const [selectedFiles, setSelectedFiles] = useState<File[]>([]);
@@ -122,9 +122,5 @@ export default function(id: string) {
     }
   };
 
-  useEffect(() => {
-    getGallery();
-  }, []);
-
-  return {selectedFiles, uploadImage, onDrop, onCancel, gallery, galleryLoad, deleteGallery};
+  return {selectedFiles, uploadImage, onDrop, onCancel, gallery, galleryLoad, deleteGallery, setGallery};
 }

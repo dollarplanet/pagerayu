@@ -22,13 +22,15 @@ import Dropzone from "react-dropzone";
 import {motion} from "framer-motion";
 import {allowedContentTypes} from "@/helpers/validators";
 import useGallery from "./use-gallery";
+import {api} from "@/helpers/api";
+import {toViewFormat} from "@/helpers/date-formatter";
 
 type Props = {
   params: any,
 };
 
 export default function ModifyPage({params}: Props) {
-  const payment = usePayment();
+  const {payment, setPayment} = usePayment();
   const detailForm = useForm<z.infer<typeof zodDetailForm>>({
     resolver: zodResolver(zodDetailForm),
   });
@@ -55,17 +57,17 @@ export default function ModifyPage({params}: Props) {
   const galleryDeleteValueRef = useRef("0");
 
   const [saveButton, setSaveButton] = useState(false);
-  const {detail, updateDetail} = useDetail(params.id);
-  const {gift, addGift, deleteGift} = useGift(params.id, () => {
+  const {detail, updateDetail, setDetail} = useDetail(params.id);
+  const {gift, addGift, deleteGift, setGift} = useGift(params.id, () => {
     giftForm.resetField("payment_id");
     giftForm.resetField("account_name");
     giftForm.resetField("account_number");
   });
-  const {story, addStory, deleteStory} = useStory(params.id, () => {
+  const {story, addStory, deleteStory, setStory} = useStory(params.id, () => {
     storyForm.resetField("description");
     storyForm.resetField("title");
   });
-  const {selectedFiles, onDrop, uploadImage, onCancel, gallery, galleryLoad, deleteGallery} = useGallery(params.id);
+  const {selectedFiles, onDrop, uploadImage, onCancel, gallery, galleryLoad, deleteGallery, setGallery} = useGallery(params.id);
   const [remain, setRemain] = useState(12 - (gallery.data?.blobs.length ?? 0) - selectedFiles.length);
 
   useEffect(() => {
@@ -103,6 +105,74 @@ export default function ModifyPage({params}: Props) {
   useEffect(() => {
     setRemain(12 - (gallery.data?.blobs.length ?? 0) - selectedFiles.length);
   }, [selectedFiles, gallery]);
+
+  async function getInitialData() {
+    try {
+      setDetail({
+        state: "loading",
+      });
+      setGift({
+        state: "loading",
+      });
+      setStory({
+        state: "loading",
+      });
+      setPayment({
+        state: "loading",
+      });
+      setGallery({
+        state: "loading",
+      });
+      const res = await api.get(`/api/invitation/getter/modify-initial?id=${params.id}`).json<any>();
+      res.data.detail.reception_at = toViewFormat(res.data.detail.reception_at);
+      res.data.detail.contract_at = toViewFormat(res.data.detail.contract_at);
+      setDetail({
+        state: "success",
+        data: res.data.detail,
+      });
+      setGift({
+        state: "success",
+        data: res.data.gift,
+      });
+      setStory({
+        state: "success",
+        data: res.data.story,
+      });
+      setPayment({
+        state: "success",
+        data: res.data.payment,
+      });
+      setGallery({
+        state: "success",
+        data: res.data.gallery,
+      });
+    } catch(err: any) {
+      setDetail({
+        state: "fail",
+        message: err.message,
+      });
+      setGift({
+        state: "fail",
+        message: err.message,
+      });
+      setStory({
+        state: "fail",
+        message: err.message,
+      });
+      setPayment({
+        state: "fail",
+        message: err.message,
+      });
+      setGallery({
+        state: "fail",
+        message: err.message,
+      });
+    }
+  }
+
+  useEffect(() => {
+    getInitialData();
+  }, []);
 
   function storyFormSubmit(data: z.infer<typeof zodAddStoryForm>) {
     addStory({
