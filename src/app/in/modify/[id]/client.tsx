@@ -1,9 +1,9 @@
 "use client";
 
 import {FloatingActionButton} from "@/components/floating-action-button";
-import {Accordion, AccordionIcon, AccordionItem, Text, FormControl, FormLabel, Input, FormErrorMessage, Box, Button, InputGroup, InputLeftAddon, InputLeftElement, Divider, Card, Heading, CardHeader, CardBody, Flex, Select, Modal, ModalOverlay, ModalContent, useDisclosure, AlertDialog, AlertDialogOverlay, AlertDialogContent, AlertDialogHeader, AlertDialogBody, AlertDialogFooter, VStack, SimpleGrid} from "@chakra-ui/react";
+import {Accordion, AccordionIcon, AccordionItem, Text, FormControl, FormLabel, Input, FormErrorMessage, Box, Button, InputGroup, InputLeftAddon, InputLeftElement, Divider, Card, Heading, CardHeader, CardBody, Flex, Select, Modal, ModalOverlay, ModalContent, useDisclosure, AlertDialog, AlertDialogOverlay, AlertDialogContent, AlertDialogHeader, AlertDialogBody, AlertDialogFooter, VStack, SimpleGrid, Circle} from "@chakra-ui/react";
 import {useForm} from "react-hook-form";
-import {BiChevronsDown, BiMusic, BiSave, BiVideo} from "react-icons/bi";
+import {BiChevronsDown, BiMusic, BiSave, BiSolidTrash, BiVideo} from "react-icons/bi";
 import {ModifyAccordionButton, ModifyAccordionPanel} from "@/app/in/modify/[id]/modify-accordions";
 import {AutoTextarea} from "@/components/auto-textarea";
 import Image from "next/image";
@@ -50,6 +50,10 @@ export default function ModifyPage({params}: Props) {
   const giftDeleteDialogCancelRef = useRef();
   const giftDeleteValueRef = useRef("0");
 
+  const galleryDeleteDialog = useDisclosure();
+  const galleryDeleteDialogCancelRef = useRef();
+  const galleryDeleteValueRef = useRef("0");
+
   const [saveButton, setSaveButton] = useState(false);
   const {detail, updateDetail} = useDetail(params.id);
   const {gift, addGift, deleteGift} = useGift(params.id, () => {
@@ -61,7 +65,7 @@ export default function ModifyPage({params}: Props) {
     storyForm.resetField("description");
     storyForm.resetField("title");
   });
-  const {selectedFiles, onDrop, uploadImage, onCancel, gallery} = useGallery(params.id);
+  const {selectedFiles, onDrop, uploadImage, onCancel, gallery, galleryLoad, deleteGallery} = useGallery(params.id);
   const [remain, setRemain] = useState(12 - (gallery.data?.blobs.length ?? 0) - selectedFiles.length);
 
   useEffect(() => {
@@ -134,6 +138,16 @@ export default function ModifyPage({params}: Props) {
     giftDeleteDialog.onOpen();
   }
 
+  function galleryOnDelete() {
+    galleryDeleteDialog.onClose();
+    deleteGallery(galleryDeleteValueRef.current);
+  }
+
+  function galleryButtonDelete(id: string) {
+    galleryDeleteValueRef.current = id.toString();
+    galleryDeleteDialog.onOpen();
+  }
+
   return (
     <Box paddingBottom="64px" marginTop={["64px", "64px", "0px"]}>
       {/* Loading dialog */}
@@ -141,6 +155,14 @@ export default function ModifyPage({params}: Props) {
         <ModalOverlay />
         <ModalContent background="transparent" shadow="none">
           <FullScreenMessage messageType="loading">Memproses data undangan</FullScreenMessage>
+        </ModalContent>
+      </Modal>
+
+      {/* Gallery Loading dialog */}
+      <Modal isOpen={galleryLoad.state === "loading"} onClose={() => {}}>
+        <ModalOverlay />
+        <ModalContent background="transparent" shadow="none">
+          <FullScreenMessage messageType="loading">Mengupload {galleryLoad.data}</FullScreenMessage>
         </ModalContent>
       </Modal>
 
@@ -172,8 +194,6 @@ export default function ModifyPage({params}: Props) {
         </AlertDialogOverlay>
       </AlertDialog>
 
-
-
       {/* Gift delete confirmation dialog */}
       <AlertDialog
         isOpen={giftDeleteDialog.isOpen}
@@ -195,6 +215,34 @@ export default function ModifyPage({params}: Props) {
                 Batal
               </Button>
               <Button colorScheme='red' onClick={giftOnDelete} ml={3}>
+                Hapus
+              </Button>
+            </AlertDialogFooter>
+          </AlertDialogContent>
+        </AlertDialogOverlay>
+      </AlertDialog>
+
+      {/* Gallery delete confirmation dialog */}
+      <AlertDialog
+        isOpen={galleryDeleteDialog.isOpen}
+        leastDestructiveRef={galleryDeleteDialogCancelRef as any}
+        onClose={galleryDeleteDialog.onClose}
+      >
+        <AlertDialogOverlay>
+          <AlertDialogContent margin="1rem">
+            <AlertDialogHeader fontSize='lg' fontWeight='bold'>
+              Hapus Foto
+            </AlertDialogHeader>
+
+            <AlertDialogBody>
+              Apakah anda yakin? Perubahan ini tidak dapat dibatalkan.
+            </AlertDialogBody>
+
+            <AlertDialogFooter>
+              <Button ref={galleryDeleteDialogCancelRef as any} onClick={galleryDeleteDialog.onClose}>
+                Batal
+              </Button>
+              <Button colorScheme='red' onClick={galleryOnDelete} ml={3}>
                 Hapus
               </Button>
             </AlertDialogFooter>
@@ -674,10 +722,13 @@ export default function ModifyPage({params}: Props) {
             <AccordionIcon />
           </ModifyAccordionButton>
           <ModifyAccordionPanel>
-            <SimpleGrid columns={[2, 3, 4]} gap="1rem">
+            <SimpleGrid pt="1rem" columns={[3, 4]} gap="1rem">
               {gallery.data?.blobs.map((val) => {
                 return (
-                  <Box w="100%">
+                  <Box key={val.url} w="100%" pos="relative">
+                    <Circle  onClick={() => galleryButtonDelete(val.url)} cursor="pointer" top="-0.5rem" right="-0.5rem" size="2rem" position="absolute" background="red.500" zIndex={100}>
+                      <BiSolidTrash color="white" />
+                    </Circle>
                     <Image style={{
                       objectFit: "contain"
                     }} alt="image" width={200} height={200} src={val.url} />
