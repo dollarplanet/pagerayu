@@ -51,13 +51,17 @@ export default async function(props: PaidProps) {
     });
 
     // select user role
-    const role = await tr.$queryRaw<{raw_app_metadata: any}[]>`
-      select raw_app_metadata from auth.users
-      where concat(id, '') = ${deleted.creator}
-    `;
+    const role = (await tr.user.findFirstOrThrow({
+      select: {
+        role: true,
+      },
+      where: {
+        id: deleted.creator,
+      }
+    })).role;
 
     // if seller
-    if((role.length > 0) && (role[0].raw_app_metadata.role === "seller")) {
+    if((role.length > 0) && (role === "seller")) {
       // select current active event 
       const events = await tr.event_active.findMany({
         select: {

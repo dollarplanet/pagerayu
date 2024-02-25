@@ -9,7 +9,7 @@ export default async function(creator: string) {
     where: {
       creator: creator,
       status: {
-        lt: 20,
+        lt: 15,
       }
     },
   });
