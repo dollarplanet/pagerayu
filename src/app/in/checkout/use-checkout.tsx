@@ -5,7 +5,7 @@ import {useEffect, useState} from "react";
 import json from "json-bigint";
 
 export default function() {
-  const [checkout, setCheckout] = useState<ApiRes<any>>({
+  const [checkout, setCheckout] = useState<ApiRes<string>>({
     state: "success",
   });
   const [unpaid, setUnpaid] = useState<ApiRes<Awaited<ReturnType<typeof getUnpaid>>>>({
@@ -38,15 +38,16 @@ export default function() {
         state: "loading",
       });
 
-      await api.post("/api/invitation/checkout", {
+      const res = await api.post("/api/invitation/checkout", {
         json: {
           invitations: selected.map((val) => val.toString()),
         },
-      }).text();
+      }).json<any>();
       setSelected([]);
       getUnpaidData();
       setCheckout({
         state: "success",
+        data: res.url,
       });
     } catch(err: any) {
       setCheckout({
