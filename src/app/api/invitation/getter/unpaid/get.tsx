@@ -1,8 +1,8 @@
 import {authOptions} from "@/auth-config";
-import {stringify} from "@/helpers/utils";
 import {PermissionDeniedError, errorDecode} from "@/models/error-model";
 import getUnpaid from "@/repositories/invitation/get-unpaid";
 import {getServerSession} from "next-auth";
+import json from "json-bigint";
 
 
 /**
@@ -18,7 +18,7 @@ export async function GET() {
     const res = await getUnpaid(session.user.id);
 
     return new Response(
-      stringify({
+      json.stringify({
         message: "Berhasil",
         data: res,
       }),

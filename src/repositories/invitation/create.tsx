@@ -6,6 +6,7 @@ type CreateInvitationProps = {
   woman: string,
   theme: number,
   creator: string,
+  tag: number,
 };
 
 /**
@@ -28,6 +29,7 @@ export default async function(props: CreateInvitationProps) {
       woman: props.woman,
       creator: props.creator,
       theme_id: props.theme,
+      tag: props.tag,
       expired_at: expiredDate,
       // invitation_gift: {
       //   create: {
