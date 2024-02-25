@@ -10,6 +10,9 @@ export default async function(creator: string) {
       man: true,
       woman: true,
       id: true,
+      url: true,
+      tag: true,
+      status: true,
     },
     where: {
       creator: creator,
@@ -17,9 +20,14 @@ export default async function(creator: string) {
         lt: 20,
       }
     },
-    orderBy: {
-      created_at: "desc",
-    },
+    orderBy: [
+      {
+        status: "asc",
+      },
+      {
+        created_at: "desc",
+      }
+    ],
   });
 
   return data;

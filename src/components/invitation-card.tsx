@@ -23,6 +23,7 @@ export function InvitationCard(props: ArrayElement<InvitationResType> & Props): 
     toast({
       description: "Bayar di menu Checkout",
       status: "info",
+      duration: 1000,
     });
   }
 

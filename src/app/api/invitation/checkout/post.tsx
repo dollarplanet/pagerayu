@@ -2,6 +2,7 @@ import {authOptions} from "@/auth-config";
 import {invoiceClient} from "@/helpers/xendit";
 import {NotAcceptableError, PermissionDeniedError, errorDecode} from "@/models/error-model";
 import getMinimal from "@/repositories/invitation/get-minimal";
+import updateOnInvoice from "@/repositories/invitation/update-on-invoice";
 import deleteByCreator from "@/repositories/invoice/delete-by-creator";
 import getIds from "@/repositories/invoice/get-ids";
 import save from "@/repositories/invoice/save";
@@ -16,10 +17,10 @@ import {z} from "zod";
 export async function POST(req: NextRequest) {
   try {
     // check body
-    const data = await req.json();
     const schema = z.object({
       invitations: z.string().array().min(1).max(10),
     });
+    const data: z.infer<typeof schema> = await req.json();
     schema.parse(data);
 
     // check caller access
@@ -38,7 +39,7 @@ export async function POST(req: NextRequest) {
     const invDatas = [];
     let totalPrice = 0;
     for(const invitation of data.invitations) {
-      const invData = await getMinimal(invitation);
+      const invData = await getMinimal(BigInt(invitation));
       if(invData.status >= 40) throw new NotAcceptableError("Beberapa undangan sudah kadaluarsa");
       if(invData.status >= 30) throw new NotAcceptableError("Beberapa undangan ada di tempat sampah");
       if(invData.status >= 20) throw new NotAcceptableError("Beberapa undangan sudah dibayar");
@@ -91,6 +92,7 @@ export async function POST(req: NextRequest) {
     });
 
     try {
+      await updateOnInvoice(data.invitations.map((val) => BigInt(val)));
       await save({
         creator: session.user.id,
         customer: session.user.name ?? "",

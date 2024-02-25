@@ -78,7 +78,6 @@ export function ManagementClientLayout({children, session}: Props) {
           <Box
             overflowY="scroll"
             height="100%"
-            padding={["12px", "36px"]}
             width="100%"
             flex="1">
             {children}

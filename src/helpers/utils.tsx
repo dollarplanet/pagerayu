@@ -1,6 +1,6 @@
 import {toViewFormat, toViewFromDate} from "@/helpers/date-formatter";
 
-export type ArrayElement<ArrayType extends readonly unknown[] | null> = 
+export type ArrayElement<ArrayType extends readonly unknown[] | null> =
   ArrayType extends readonly (infer ElementType)[] ? ElementType : never;
 
 export function uniqueNameMaker() {
@@ -51,7 +51,7 @@ export function randomInteger(min: number, max: number) {
 
 export function isDirtyObject(candidate: any, initial: any) {
   return Object.keys(candidate).every((key) => {
-    if (["reception_at", "contract_at"].includes(key)) {
+    if(["reception_at", "contract_at"].includes(key)) {
       return toViewFromDate(candidate[key]) != toViewFormat(initial[key]);
     } else {
       return candidate[key] != initial[key];
@@ -64,4 +64,31 @@ export const replacer = (key: any, value: any) =>
 
 export function stringify(data: any) {
   return JSON.stringify(data, replacer);
+}
+
+export function money(value: number) {
+  let reversed = "";
+  let holder = "";
+  let final = "";
+  let index = 1;
+  
+  for(const char of value.toString()) {
+    reversed = char + reversed;
+  }
+
+  for(const char of reversed) {
+    holder += (index % 3 === 0) ? (char + ".") : char;
+    index += 1;
+  }
+  
+  for(const char of holder) {
+    final = char + final;
+  }
+
+  
+  if (final[0] === ".") {
+    return "Rp "+ final.slice(1, final.length);
+  }
+
+  return "Rp "+ final;
 }
