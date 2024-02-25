@@ -6,6 +6,7 @@ import {useCallback, useEffect} from "react";
 import {BiSolidCheckCircle, BiCircle} from "react-icons/bi";
 import {money} from "@/helpers/utils";
 import useCheckout from "./use-checkout";
+import {useRouter} from "next/navigation";
 
 export default function() {
   const {checkout, checkoutNow, unpaid, selected, setSelected} = useCheckout();
@@ -13,6 +14,7 @@ export default function() {
     defaultIsOpen: true,
   });
   const toast = useToast();
+  const router = useRouter();
 
   const totalPrice = useCallback(() => {
     let price = 0;
@@ -24,6 +26,9 @@ export default function() {
   }, [selected]);
 
   useEffect(() => {
+    if ((checkout.state === "success") && (checkout.data)) {
+      router.push(checkout.data);
+    }
     if((unpaid.state === "loading"), (checkout.state === "loading")) {
       loader.onOpen();
     } else {
