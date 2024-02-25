@@ -1,6 +1,8 @@
 import {PermissionDeniedError, errorDecode} from "@/models/error-model";
+import updateOffInvoice from "@/repositories/invitation/update-off-invoice";
 import deleteById from "@/repositories/invoice/delete-by-id";
 import getItems from "@/repositories/invoice/get-items";
+import getItemsFail from "@/repositories/invoice/get-items-fail";
 import paidNow from "@/repositories/invoice/paid-now";
 import {NextRequest} from "next/server";
 
@@ -13,7 +15,9 @@ export async function POST(req: NextRequest) {
     const invoice = await req.json();
 
     if(invoice.status === "EXPIRED") {
-      deleteById(invoice.id);
+      const invDB = await getItemsFail(invoice.id);
+      await updateOffInvoice((invDB?.items as any).map((val: any) => val?.referenceId));
+      await deleteById(invoice.id);
     } else if(invoice.status === "PAID") {
       const invDB = await getItems(invoice.id);
       if(invDB) {
