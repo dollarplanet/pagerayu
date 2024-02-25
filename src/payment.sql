@@ -6,7 +6,7 @@ values
 ('BluePay', '/payments/bluepay.png'),
 ('BNI', '/payments/bni.png'),
 ('BRI', '/payments/bri.png'),
-('BSI', '/payments/bri.png'),
+('BSI', '/payments/bsi.png'),
 ('BTN', '/payments/btn.png'),
 ('Bukopin', '/payments/bukopin.png'),
 ('Cashbac', '/payments/cashbac.png'),
