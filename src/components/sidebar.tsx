@@ -59,11 +59,11 @@ export function Sidebar(props: Props) {
           Katalog
         </SidebarMenu>
 
-        <SidebarMenu badge={props.badges.count.unpaid} onClick={props.onClose} icon={BiCart} path="/in/checkout" role={props.role} >
+        <SidebarMenu badge={props.badges.unpaid} onClick={props.onClose} icon={BiCart} path="/in/checkout" role={props.role} >
           Checkout
         </SidebarMenu>
 
-        <SidebarMenu onClick={props.onClose} icon={BiTransfer} path="/in/transaction" role={props.role} >
+        <SidebarMenu badge={props.badges.invoice} onClick={props.onClose} icon={BiTransfer} path="/in/transaction" role={props.role} >
           Transaksi
         </SidebarMenu>
 
