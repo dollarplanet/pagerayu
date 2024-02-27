@@ -2,6 +2,7 @@ import {authOptions} from "@/auth-config";
 import {stringify} from "@/helpers/utils";
 import {PermissionDeniedError, errorDecode} from "@/models/error-model";
 import countUnpaidByCreator from "@/repositories/invitation/count-unpaid-by-creator";
+import getIds from "@/repositories/invoice/get-ids";
 import {getServerSession} from "next-auth";
 
 /**
@@ -14,12 +15,14 @@ export async function GET() {
     if(!session) throw new PermissionDeniedError();
 
     const unpaid = await countUnpaidByCreator(session.user.id);
+    const pendingInvoice = await getIds(session.user.id);
 
     return new Response(
       stringify({
         message: "Berhasil",
         data: {
           unpaid: unpaid,
+          invoice: pendingInvoice.length,
         },
       }),
       {headers: {"Content-Type": "application/json"}},

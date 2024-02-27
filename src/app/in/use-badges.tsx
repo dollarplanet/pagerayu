@@ -6,6 +6,7 @@ import {useEffect, useState} from "react";
 
 export default function() {
   const [unpaid, setUnpaid] = useState(0);
+  const [invoice, setInvoice] = useState(0);
   const pathname = usePathname();
   const [all, setAll] = useState(0);
 
@@ -14,9 +15,10 @@ export default function() {
       .json<any>()
       .then((res) => {
         setUnpaid(res.data.unpaid);
-        setAll(res.data.unpaid + 0);
+        setInvoice(res.data.invoice);
+        setAll(res.data.unpaid + res.data.invoice + 0);
       });
   }, [pathname]);
 
-  return {count: {unpaid}, all};
+  return {unpaid, invoice, all};
 }

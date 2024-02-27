@@ -1,6 +1,6 @@
 "use client";
 
-import {Box, Flex, Button, Drawer, useDisclosure, DrawerOverlay, DrawerContent, DrawerCloseButton, useBreakpointValue, Circle} from "@chakra-ui/react";
+import {Box, Flex, Button, Badge, Drawer, useDisclosure, DrawerOverlay, DrawerContent, DrawerCloseButton, useBreakpointValue} from "@chakra-ui/react";
 import {Sidebar} from "@/components/sidebar";
 import {Pagerayu} from "@/components/pagerayu";
 import {BiMenu} from "react-icons/bi";
@@ -57,13 +57,15 @@ export function ManagementClientLayout({children, session}: Props) {
                 <BiMenu />
               </Button>
 
-              {(badges.all > 0) && <Circle
+              {(badges.all > 0) && <Badge
                 top="-0.1rem"
                 right="-0.2rem"
-                size="1rem"
+                colorScheme="red"
                 position="absolute"
-                background="red.500"
-                zIndex={100} />}
+                rounded="1rem"
+                variant="solid">
+                {badges.all}
+              </Badge>}
             </Box>
           </Flex>
           <Drawer
