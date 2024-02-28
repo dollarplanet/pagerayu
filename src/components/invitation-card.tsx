@@ -4,7 +4,7 @@ import {InvitationResType} from "@/app/in/invitation/use-get-data";
 import {ArrayElement} from "@/helpers/utils";
 import {Card, CardBody, Text, Flex, Heading, Stack, Button, useToast, Menu, MenuButton, MenuList, MenuItem, HStack, Badge} from "@chakra-ui/react";
 import {useRouter} from "next/navigation";
-import {BiComment, BiDotsVerticalRounded, BiEdit, BiTrash} from "react-icons/bi";
+import {BiComment, BiEdit, BiGridAlt, BiTrash} from "react-icons/bi";
 
 type Props = {
   onDelete?: (id: bigint) => void,
@@ -49,12 +49,12 @@ export function InvitationCard(props: ArrayElement<InvitationResType> & Props): 
               Pulihkan
             </Button>}
             <Flex gap="5px">
-              {!onTrash && <Button flex="1" onClick={notPaidToast}>
+              {!onTrash && <Button flex="1" onClick={notPaidToast} colorScheme={notPaid ? "red" : "green"} variant={notPaid ? "solid" : "outline"}>
                 {notPaid ? "Belum Bayar" : "Lunas"}
               </Button>}
               {!onTrash && <Menu autoSelect={false}>
-                <MenuButton as={Button}>
-                  <BiDotsVerticalRounded />
+                <MenuButton as={Button} colorScheme="purple">
+                  <BiGridAlt />
                 </MenuButton>
                 <MenuList>
                   <MenuItem onClick={() => router.push(`/in/modify/${props.id}`)} icon={<BiEdit />}>

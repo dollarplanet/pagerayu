@@ -1,6 +1,6 @@
 "use client";
 
-import {Badge, Text, Box, Button, Card, CardBody, Flex, HStack, Heading, Modal, ModalContent, ModalOverlay, Stack, VStack, useDisclosure, useToast} from "@chakra-ui/react";
+import {Badge, Text, Box, Button, Card, CardBody, Flex, HStack, Heading, Modal, ModalContent, ModalOverlay, Stack, VStack, useDisclosure, useToast, BreadcrumbItem, Breadcrumb} from "@chakra-ui/react";
 import {FullScreenMessage} from "@/components/full-screen-message";
 import {useCallback, useEffect} from "react";
 import {BiSolidCheckCircle, BiCircle} from "react-icons/bi";
@@ -29,7 +29,7 @@ export default function() {
     if ((checkout.state === "success") && (checkout.data)) {
       router.push(checkout.data);
     }
-    if((unpaid.state === "loading"), (checkout.state === "loading")) {
+    if((unpaid.state === "loading") || (checkout.state === "loading")) {
       loader.onOpen();
     } else {
       loader.onClose();
@@ -61,9 +61,23 @@ export default function() {
       <Modal isOpen={loader.isOpen} onClose={() => {}}>
         <ModalOverlay />
         <ModalContent background="transparent" shadow="none">
-          <FullScreenMessage messageType="loading">Memproses data</FullScreenMessage>
+          <FullScreenMessage messageType="loading">Mohon tunggu ...</FullScreenMessage>
         </ModalContent>
       </Modal>
+      
+      <Breadcrumb>
+        <BreadcrumbItem>
+          <Text>dashboard</Text>
+        </BreadcrumbItem>
+        <BreadcrumbItem>
+          <Text>checkout</Text>
+        </BreadcrumbItem>
+      </Breadcrumb>
+      <Heading>Bayar Undangan</Heading>
+
+      <Text my="1rem">
+        Centang undangan yang akan dibayar, maksimal 10 undangan per transaksi. Mohon jangan sampai salah pilih.
+      </Text>
 
       {(totalPrice() > 0) && <Box zIndex={200} w={["100%", "100%", "calc(100% - 250px)"]} h="75px" bgColor="teal.600" pos="fixed" bottom="0">
         <Flex align="center" h="100%" px="20px">
@@ -86,6 +100,7 @@ export default function() {
           const checkVisible = (val.status < 15) && ((selected.length < 10) || selected.includes(val.id));
           return (
             <Card
+              key={val.id.toString()}
               bgColor={val.status >= 15 ? "gray.300" : undefined}
               onClick={() => (val.status < 15) && select(val.id)}
               cursor={val.status < 15 ? "pointer" : undefined}
