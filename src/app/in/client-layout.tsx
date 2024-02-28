@@ -79,6 +79,8 @@ export function ManagementClientLayout({children, session}: Props) {
           </Drawer>
           <Box
             overflowY="scroll"
+            px="1rem"
+            py="2rem"
             height="100%"
             width="100%"
             flex="1">

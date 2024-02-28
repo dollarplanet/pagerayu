@@ -224,7 +224,7 @@ export default function ModifyPage({params}: Props) {
       <Modal isOpen={loader.isOpen} onClose={() => {}}>
         <ModalOverlay />
         <ModalContent background="transparent" shadow="none">
-          <FullScreenMessage messageType="loading">Memproses data undangan</FullScreenMessage>
+          <FullScreenMessage messageType="loading">Mohon tunggu ...</FullScreenMessage>
         </ModalContent>
       </Modal>
 
