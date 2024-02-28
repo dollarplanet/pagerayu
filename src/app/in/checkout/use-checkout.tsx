@@ -18,7 +18,6 @@ export default function() {
       setUnpaid({
         state: "loading",
       });
-      await new Promise( resolve => setTimeout(resolve, 3000) );
 
       const res = await api.get("/api/invitation/getter/unpaid").text();
       setUnpaid({
