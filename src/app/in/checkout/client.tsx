@@ -56,7 +56,7 @@ export default function() {
   }, []);
 
   return (
-    <Box paddingBottom="64px" marginTop={["64px", "64px", "0px"]}>
+    <Box>
       {/* Loading dialog */}
       <Modal isOpen={loader.isOpen} onClose={() => {}}>
         <ModalOverlay />

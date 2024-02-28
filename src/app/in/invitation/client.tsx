@@ -48,7 +48,7 @@ export default function InvitationPage() {
 
   // render actual screen
   return (
-    <Box marginTop={["52px", "52px", "0px"]} height="100%">
+    <Box>
       {/* Delete Confirmation Dialog */}
       <AlertDialog
         onClose={deleteDisclosure.onClose}

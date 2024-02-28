@@ -80,7 +80,7 @@ export function ManagementClientLayout({children, session}: Props) {
           <Box
             overflowY="scroll"
             px="1rem"
-            py="2rem"
+            py={{base: "4rem", md: "2rem"}}
             height="100%"
             width="100%"
             flex="1">
