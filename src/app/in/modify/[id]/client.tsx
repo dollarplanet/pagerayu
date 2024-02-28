@@ -1,7 +1,7 @@
 "use client";
 
 import {FloatingActionButton} from "@/components/floating-action-button";
-import {Accordion, AccordionIcon, AccordionItem, Text, FormControl, FormLabel, Input, FormErrorMessage, Box, Button, InputGroup, InputLeftAddon, InputLeftElement, Divider, Card, Heading, CardHeader, CardBody, Flex, Select, Modal, ModalOverlay, ModalContent, useDisclosure, AlertDialog, AlertDialogOverlay, AlertDialogContent, AlertDialogHeader, AlertDialogBody, AlertDialogFooter, VStack, SimpleGrid, Circle} from "@chakra-ui/react";
+import {Accordion, AccordionIcon, AccordionItem, Text, FormControl, FormLabel, Input, FormErrorMessage, Box, Button, InputGroup, InputLeftAddon, InputLeftElement, Divider, Card, Heading, CardHeader, CardBody, Flex, Select, Modal, ModalOverlay, ModalContent, useDisclosure, AlertDialog, AlertDialogOverlay, AlertDialogContent, AlertDialogHeader, AlertDialogBody, AlertDialogFooter, VStack, SimpleGrid, Circle, Breadcrumb, BreadcrumbItem} from "@chakra-ui/react";
 import {useForm} from "react-hook-form";
 import {BiChevronsDown, BiMusic, BiSave, BiSolidTrash, BiVideo} from "react-icons/bi";
 import {ModifyAccordionButton, ModifyAccordionPanel} from "@/app/in/modify/[id]/modify-accordions";
@@ -332,9 +332,24 @@ export default function ModifyPage({params}: Props) {
       </FloatingActionButton>}
 
       <Box>
+        <Breadcrumb>
+          <BreadcrumbItem>
+            <Text>dashboard</Text>
+          </BreadcrumbItem>
+          <BreadcrumbItem>
+            <Text>undangan</Text>
+          </BreadcrumbItem>
+          <BreadcrumbItem>
+            <Text>edit</Text>
+          </BreadcrumbItem>
+        </Breadcrumb>
         <Heading>Edit undangan</Heading>
         <Text>pagerayu.com/from/<span style={{fontWeight: "bold", color: "blue", fontSize: "1.2rem"}}>{detail.data?.invitation.url}</span></Text>
         <Text fontSize="0.8rem" fontWeight="bold">{detail.data?.invitation.man} & {detail.data?.invitation.woman}</Text>
+
+        <Text my="1rem">
+          Edit undangan anda, jangan lupa untuk klik tombol simpan karena fitur simpan otomatis belum tersedia.
+        </Text>
       </Box>
 
       <Accordion marginTop="24px">
@@ -796,7 +811,7 @@ export default function ModifyPage({params}: Props) {
               {gallery.data?.blobs.map((val) => {
                 return (
                   <Box key={val.url} w="100%" pos="relative">
-                    <Circle  onClick={() => galleryButtonDelete(val.url)} cursor="pointer" top="-0.5rem" right="-0.5rem" size="2rem" position="absolute" background="red.500" zIndex={100}>
+                    <Circle onClick={() => galleryButtonDelete(val.url)} cursor="pointer" top="-0.5rem" right="-0.5rem" size="2rem" position="absolute" background="red.500" zIndex={100}>
                       <BiSolidTrash color="white" />
                     </Circle>
                     <Image style={{
