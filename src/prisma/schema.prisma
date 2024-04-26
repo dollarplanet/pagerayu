@@ -202,7 +202,7 @@ model invoice_fail {
   created_at  DateTime  @default(now()) @db.Timestamptz(6)
   updated_at  DateTime  @default(now()) @db.Timestamptz(6)
   items       Json?     @db.Json
-  price       BigInt?
+  price       Int?
   method      String?
   expired_at  DateTime? @db.Timestamptz(6)
   reason      String?
@@ -219,7 +219,7 @@ model invoice_pending {
   created_at  DateTime  @default(now()) @db.Timestamptz(6)
   updated_at  DateTime  @default(now()) @db.Timestamptz(6)
   items       Json?     @db.Json
-  price       BigInt?
+  price       Int?
   expired_at  DateTime? @db.Timestamptz(6)
   creator     String    @unique
   external_id String    @unique
@@ -234,7 +234,7 @@ model invoice_success {
   created_at      DateTime         @default(now()) @db.Timestamptz(6)
   updated_at      DateTime         @default(now()) @db.Timestamptz(6)
   items           Json?            @db.Json
-  price           BigInt?
+  price           Int?
   method          String?
   expired_at      DateTime?        @db.Timestamptz(6)
   paid_at         DateTime         @default(now()) @db.Timestamptz(6)

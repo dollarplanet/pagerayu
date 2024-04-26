@@ -97,7 +97,7 @@ export async function POST(req: NextRequest) {
         creator: session.user.id,
         customer: session.user.name ?? "",
         items: items,
-        price: BigInt(totalPrice),
+        price: totalPrice,
         expired_at: transaction.expiryDate,
         external_id: transaction.externalId,
         url: transaction.invoiceUrl,
