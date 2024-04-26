@@ -6,7 +6,7 @@ type InvoiceData = {
   customer: string,
   external_id: string,
   invoice_id?: string,
-  price: number | bigint | null | undefined,
+  price: number | null | undefined,
   url: string,
   expired_at: Date,
 };
