@@ -6,6 +6,17 @@ import getItemsFail from "@/repositories/invoice/get-items-fail";
 import paidNow from "@/repositories/invoice/paid-now";
 import {NextRequest} from "next/server";
 
+/**
+ * Fungsi ini digunakan untuk menangani permintaan POST pada webhook invoice.
+ * Proses:
+ * - Memverifikasi token permintaan.
+ * - Memproses invoice berdasarkan statusnya (PAID atau EXPIRED).
+ * - Mengembalikan respons dengan pesan "Berhasil" dalam format JSON.
+ * - Jika terjadi kesalahan, akan mengembalikan error yang sesuai.
+ */
+// PAID
+// EXPIRED
+
 export async function POST(req: NextRequest) {
   try {
     // verify request token

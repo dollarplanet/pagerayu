@@ -6,9 +6,24 @@ import urlExist from "@/repositories/invitation/url-exist";
 import {getServerSession} from "next-auth";
 import {NextRequest} from "next/server";
 
+
 /**
- * Buat undangan
+ * POST - Membuat undangan baru.
+ *
+ * Endpoint ini digunakan untuk membuat undangan baru dengan data yang diberikan.
+ *
+ * Proses:
+ * 1. Memvalidasi data masukan seperti URL, nama pria, nama wanita, dan tema.
+ * 2. Memeriksa sesi pengguna dan memastikan bahwa pengguna memiliki peran 'consumer' atau 'seller'.
+ * 3. Memeriksa apakah URL sudah digunakan.
+ * 4. Jika pengguna adalah 'consumer', memeriksa apakah ini adalah pembuatan undangan pertama mereka.
+ * 5. Membuat undangan baru dengan data yang diberikan.
+ *
+ * Respon:
+ * - Sukses: Mengembalikan pesan "Berhasil".
+ * - Gagal: Mengembalikan error yang sesuai, misalnya jika data masukan tidak valid atau pengguna tidak memiliki izin yang cukup.
  */
+
 export async function POST(req: NextRequest) {
   try {
     // check body

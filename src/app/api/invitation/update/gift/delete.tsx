@@ -7,6 +7,20 @@ import {getServerSession} from "next-auth";
 import {NextRequest} from "next/server";
 import {z} from "zod";
 
+/**
+ * Fungsi ini digunakan untuk menghapus hadiah berdasarkan ID yang diberikan.
+ *
+ * Proses:
+ * 1. Memvalidasi data masukan dengan skema yang telah ditentukan.
+ * 2. Memeriksa sesi pengguna dan memastikan bahwa pengguna memiliki peran 'seller' atau 'consumer'.
+ * 3. Memeriksa apakah pengguna adalah pembuat hadiah dan status hadiah memungkinkan untuk dihapus.
+ * 4. Menggunakan fungsi 'deleteGift' dari '@/repositories/invitation/delete-gift' untuk menghapus hadiah.
+ *
+ * Respon:
+ * - Sukses: Mengembalikan pesan "Berhasil".
+ * - Gagal: Mengembalikan error yang sesuai.
+ */
+
 export async function DELETE(req: NextRequest) {
   try {
     // check body

@@ -4,8 +4,20 @@ import {list} from "@vercel/blob";
 import {NextRequest} from "next/server";
 
 /**
- * Ambil list gallery dari undangan
+ * GET - Mengambil daftar gambar dari galeri undangan berdasarkan ID undangan.
+ *
+ * Endpoint ini digunakan untuk mengambil semua gambar yang tersimpan dalam galeri undangan
+ * berdasarkan ID undangan yang diberikan melalui parameter query.
+ *
+ * Proses:
+ * 1. Memvalidasi keberadaan parameter 'id' dalam query.
+ * 2. Menggunakan fungsi 'list' dari '@vercel/blob' untuk mengambil daftar gambar berdasarkan prefix.
+ *
+ * Respon:
+ * - Sukses: Mengembalikan daftar gambar dalam format JSON.
+ * - Gagal: Mengembalikan error yang sesuai, misalnya jika parameter 'id' tidak diberikan.
  */
+
 export async function GET(req: NextRequest) {
   try {
     // check body

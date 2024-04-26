@@ -6,8 +6,24 @@ import {getServerSession} from "next-auth";
 import {NextRequest} from "next/server";
 
 /**
- * Ambil semua undangan milik creator
+ * GET - Mengambil undangan berdasarkan pembuatnya.
+ *
+ * Endpoint ini digunakan untuk mengambil daftar undangan yang dibuat oleh pengguna yang terautentikasi.
+ * Pengguna harus terautentikasi dan memiliki peran 'seller' atau 'consumer'.
+ *
+ * Parameter Query:
+ * - cursor: integer - Cursor untuk pagination, menunjukkan ID terakhir dari undangan yang diambil sebelumnya.
+ *
+ * Proses:
+ * 1. Memvalidasi keberadaan parameter 'cursor' dalam query.
+ * 2. Memeriksa akses pengguna dan memastikan pengguna adalah 'seller' atau 'consumer'.
+ * 3. Mengambil data undangan berdasarkan ID pembuat dan cursor yang diberikan.
+ *
+ * Respon:
+ * - Sukses: Mengembalikan daftar undangan dalam format JSON.
+ * - Gagal: Mengembalikan error yang sesuai, misalnya jika parameter 'cursor' tidak diberikan atau pengguna tidak memiliki akses.
  */
+
 export async function GET(req: NextRequest) {
   try {
     const pageLimit = 10;

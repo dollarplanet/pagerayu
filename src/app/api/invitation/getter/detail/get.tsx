@@ -4,8 +4,19 @@ import getDetail from "@/repositories/invitation/get-detail";
 import {NextRequest} from "next/server";
 
 /**
- * Ambil detail undangan
+ * GET - Mengambil detail undangan berdasarkan ID.
+ *
+ * Endpoint ini digunakan untuk mengambil detail undangan berdasarkan ID yang diberikan melalui parameter query.
+ *
+ * Proses:
+ * 1. Memvalidasi keberadaan parameter 'id' dalam query.
+ * 2. Menggunakan fungsi 'getDetail' dari '@/repositories/invitation/get-detail' untuk mengambil detail undangan.
+ *
+ * Respon:
+ * - Sukses: Mengembalikan detail undangan dalam format JSON.
+ * - Gagal: Mengembalikan error yang sesuai, misalnya jika parameter 'id' tidak diberikan.
  */
+
 export async function GET(req: NextRequest) {
   try {
     // check body

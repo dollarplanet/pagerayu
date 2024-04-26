@@ -6,6 +6,19 @@ import getUser from "@/repositories/auth/get-user";
 import {getServerSession} from "next-auth";
 import {NextRequest} from "next/server";
 
+/**
+ * Fungsi ini digunakan untuk menghapus peran seorang pengguna menjadi 'consumer'.
+ * Proses:
+ * 1. Memeriksa data masukan untuk keberadaan kandidat.
+ * 2. Memeriksa bahwa kandidat bukan pemanggil fungsi.
+ * 3. Memeriksa kevalidan pengguna kandidat.
+ * 4. Mengubah peran pengguna menjadi 'consumer' menggunakan fungsi 'changeRole'.
+ * 
+ * Respon:
+ * - Sukses: Mengembalikan pesan "Berhasil" dalam format JSON.
+ * - Gagal: Mengembalikan error yang sesuai.
+ */
+
 export async function DELETE(req: NextRequest) {
   try {
     const data = await req.json();
