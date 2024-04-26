@@ -12,8 +12,25 @@ import {InvoiceItem} from "xendit-node/invoice/models";
 import {z} from "zod";
 
 /**
- * Bayar undangan sesuai role (seller / consumer)
+ * POST - Membuat invoice untuk pembelian undangan.
+ *
+ * Endpoint ini digunakan untuk membuat invoice baru berdasarkan undangan yang dipilih oleh pengguna.
+ * Pengguna harus terautentikasi dan memiliki peran 'seller' atau 'consumer'.
+ * 
+ * Request Body:
+ * - invitations: Array of string - ID undangan yang ingin dibeli.
+ *
+ * Proses:
+ * 1. Validasi jumlah undangan yang dibeli sesuai dengan peran pengguna.
+ * 2. Memeriksa keberadaan dan status undangan.
+ * 3. Membatalkan invoice yang masih tertunda untuk pengguna yang sama.
+ * 4. Membuat invoice baru dengan status pending.
+ *
+ * Respon:
+ * - Sukses: Mengembalikan detail invoice yang telah dibuat.
+ * - Gagal: Mengembalikan error yang sesuai, misalnya jika undangan tidak valid atau melebihi kuota.
  */
+
 export async function POST(req: NextRequest) {
   try {
     // check body

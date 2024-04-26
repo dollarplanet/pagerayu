@@ -7,6 +7,13 @@ import {getServerSession} from "next-auth";
 import {NextRequest} from "next/server";
 import {z} from "zod";
 
+/**
+ * Menghapus cerita berdasarkan ID yang diberikan dalam request.
+ * Hanya penjual (seller) dan konsumen (consumer) yang dapat menghapus cerita.
+ * Jika pengguna bukan pembuat cerita atau status cerita sudah lebih dari 30, akan menimbulkan PermissionDeniedError.
+ * Jika berhasil menghapus cerita, akan mengembalikan pesan "Berhasil".
+ */
+
 export async function DELETE(req: NextRequest) {
   try {
     // check body

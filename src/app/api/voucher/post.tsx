@@ -6,6 +6,21 @@ import getSeller from "@/repositories/voucher/get-seller";
 import {getServerSession} from "next-auth";
 import {NextRequest} from "next/server";
 
+/**
+ * Fungsi ini digunakan untuk menangani permintaan POST pada voucher.
+ * Proses:
+ * 1. Memeriksa data body permintaan.
+ * 2. Memeriksa akses pengguna dengan peran 'seller'.
+ * 3. Memeriksa kevalidan undangan.
+ * 4. Memeriksa pemilik undangan.
+ * 5. Memeriksa status undangan sebelum klaim.
+ * 6. Melakukan klaim voucher menggunakan fungsi 'claim'.
+ * 
+ * Respon:
+ * - Sukses: Mengembalikan pesan "Berhasil" dalam format JSON.
+ * - Gagal: Mengembalikan error yang sesuai.
+ */
+
 export async function POST(req: NextRequest) {
   try {
     // check request body

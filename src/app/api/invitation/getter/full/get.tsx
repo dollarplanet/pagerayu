@@ -4,8 +4,20 @@ import getFull from "@/repositories/invitation/get-full";
 import {NextRequest} from "next/server";
 
 /**
- * Ambil satu undangan lengkap
+ * GET - Mengambil detail lengkap undangan berdasarkan URL.
+ *
+ * Endpoint ini digunakan untuk mengambil informasi lengkap dari undangan yang spesifik
+ * berdasarkan URL yang diberikan melalui parameter query.
+ *
+ * Proses:
+ * 1. Memvalidasi keberadaan parameter 'url' dalam query.
+ * 2. Menggunakan fungsi 'getFull' dari '@/repositories/invitation/get-full' untuk mengambil data lengkap undangan.
+ *
+ * Respon:
+ * - Sukses: Mengembalikan informasi lengkap undangan dalam format JSON.
+ * - Gagal: Mengembalikan error yang sesuai, misalnya jika parameter 'url' tidak diberikan.
  */
+
 export async function GET(req: NextRequest) {
   try {
     // check body

@@ -7,8 +7,11 @@ type Props = {
 };
 
 /**
- * Mengubah role user
+ * Fungsi ini digunakan untuk mengubah peran seorang pengguna.
+ * 
+ * @param {Props} props - Objek yang berisi id pengguna, sponsor, dan peran baru.
  */
+
 export default async function(props: Props) {
   await prismaServer.user.update({
     data: {

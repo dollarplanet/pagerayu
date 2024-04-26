@@ -4,8 +4,16 @@ import getStories from "@/repositories/invitation/get-stories";
 import {NextRequest} from "next/server";
 
 /**
- * Ambil story undangan
+ * Endpoint ini digunakan untuk mengambil cerita berdasarkan ID yang diberikan.
+ * ID harus disertakan sebagai parameter pencarian dalam URL permintaan.
+ * 
+ * Contoh permintaan yang valid:
+ * GET /api/invitation/getter/story/get?id=123
+ * 
+ * Respon yang berhasil akan mengembalikan data cerita dalam format JSON.
+ * Jika ID tidak disertakan atau terjadi kesalahan lain, akan mengembalikan pesan kesalahan yang sesuai.
  */
+
 export async function GET(req: NextRequest) {
   try {
     // check body

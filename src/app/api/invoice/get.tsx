@@ -6,8 +6,20 @@ import {getServerSession} from "next-auth";
 import {NextRequest} from "next/server";
 
 /**
- * Ambil semua invoice milik creator
+ * Fungsi ini digunakan untuk mengambil data invoice berdasarkan pembuatnya.
+ * Data invoice akan diambil berdasarkan cursor yang diberikan.
+ * 
+ * Proses:
+ * 1. Memeriksa apakah cursor telah diberikan dalam data URL.
+ * 2. Memeriksa sesi pengguna dan memastikan bahwa pengguna memiliki peran 'seller' atau 'consumer'.
+ * 3. Mengambil data invoice berdasarkan pembuatnya menggunakan fungsi 'getByCreator'.
+ * 4. Mengembalikan data invoice dalam format JSON beserta cursor dan status selesai.
+ * 
+ * Respon:
+ * - Sukses: Mengembalikan pesan "Berhasil" dalam format JSON.
+ * - Gagal: Mengembalikan error yang sesuai.
  */
+
 export async function GET(req: NextRequest) {
   try {
     const pageLimit = 5;

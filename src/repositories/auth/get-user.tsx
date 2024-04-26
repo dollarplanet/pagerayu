@@ -1,8 +1,11 @@
 import {prismaServer} from "@/helpers/db";
 
 /**
- * Ambil data user berdasarkan id
+ * Mendapatkan data pengguna berdasarkan ID
+ * @param id - ID pengguna
+ * @returns Data pengguna yang ditemukan
  */
+
 export default async function(id: string) {
   const res = await prismaServer.user.findUniqueOrThrow({
     where: {

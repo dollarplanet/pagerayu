@@ -7,8 +7,25 @@ import {NextRequest} from "next/server";
 import {z} from "zod";
 
 /**
- * Hapus satu foto dari galery
+ * DELETE - Menghapus gambar dari galeri undangan.
+ *
+ * Endpoint ini digunakan untuk menghapus gambar yang spesifik dari galeri undangan berdasarkan URL yang diberikan.
+ * Pengguna harus terautentikasi dan memiliki peran 'consumer' atau 'seller'.
+ * Pengguna hanya dapat menghapus gambar dari galeri yang mereka buat dan jika status undangan belum mencapai 30.
+ *
+ * Request Body:
+ * - url: string - URL gambar yang ingin dihapus.
+ *
+ * Proses:
+ * 1. Validasi URL dan memastikan formatnya benar.
+ * 2. Memeriksa akses pengguna dan memastikan pengguna adalah pembuat undangan.
+ * 3. Menghapus gambar dari penyimpanan.
+ *
+ * Respon:
+ * - Sukses: Mengembalikan pesan keberhasilan.
+ * - Gagal: Mengembalikan error yang sesuai, misalnya jika URL tidak valid atau pengguna tidak memiliki akses.
  */
+
 export async function DELETE(req: NextRequest) {
   try {
     // check body

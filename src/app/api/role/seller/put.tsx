@@ -7,6 +7,21 @@ import create from "@/repositories/voucher/create";
 import {getServerSession} from "next-auth";
 import {NextRequest} from "next/server";
 
+/**
+ * Fungsi ini digunakan untuk mengubah peran seorang pengguna menjadi 'seller'.
+ * Proses:
+ * 1. Memeriksa data masukan untuk keberadaan kandidat.
+ * 2. Memeriksa bahwa kandidat bukan pemanggil fungsi.
+ * 3. Memeriksa kevalidan pengguna kandidat.
+ * 4. Memeriksa sponsor kandidat sebelum mengubah peran.
+ * 5. Mengubah peran pengguna menjadi 'seller' menggunakan fungsi 'changeRole'.
+ * 6. Jika kandidat memiliki voucher, membuat voucher menggunakan fungsi 'create'.
+ * 
+ * Respon:
+ * - Sukses: Mengembalikan pesan "Berhasil" dalam format JSON.
+ * - Gagal: Mengembalikan error yang sesuai.
+ */
+
 export async function PUT(req: NextRequest) {
   try {
     const data = await req.json();

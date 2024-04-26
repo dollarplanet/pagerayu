@@ -7,8 +7,21 @@ import {NextRequest} from "next/server";
 import {z} from "zod";
 
 /**
- * Pindahkan satu undangan ke trash
+ * DELETE - Menghapus undangan.
+ *
+ * Endpoint ini digunakan untuk menghapus undangan berdasarkan ID yang diberikan.
+ *
+ * Proses:
+ * 1. Memvalidasi data masukan dengan skema yang telah ditentukan.
+ * 2. Memeriksa sesi pengguna dan memastikan bahwa pengguna memiliki peran 'seller'.
+ * 3. Memeriksa apakah pengguna adalah pembuat undangan dan status undangan memungkinkan untuk dihapus.
+ * 4. Menggunakan fungsi 'moveToTrash' dari '@/repositories/invitation/move-to-trash' untuk memindahkan undangan ke tempat sampah.
+ *
+ * Respon:
+ * - Sukses: Mengembalikan pesan "Berhasil".
+ * - Gagal: Mengembalikan error yang sesuai.
  */
+
 export async function DELETE(req: NextRequest) {
   try {
     // check body

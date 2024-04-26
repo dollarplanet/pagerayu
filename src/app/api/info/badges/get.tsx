@@ -6,8 +6,21 @@ import getIds from "@/repositories/invoice/get-ids";
 import {getServerSession} from "next-auth";
 
 /**
- * Ambil informasi badges
+ * GET - Mengambil informasi tentang jumlah undangan yang belum dibayar dan jumlah invoice yang tertunda.
+ *
+ * Endpoint ini digunakan untuk mengambil jumlah undangan yang belum dibayar dan jumlah invoice yang tertunda
+ * berdasarkan pengguna yang terautentikasi.
+ *
+ * Proses:
+ * 1. Memvalidasi sesi pengguna.
+ * 2. Menghitung jumlah undangan yang belum dibayar oleh pembuat.
+ * 3. Mengambil ID dari invoice yang tertunda.
+ *
+ * Respon:
+ * - Sukses: Mengembalikan jumlah undangan yang belum dibayar dan jumlah invoice yang tertunda.
+ * - Gagal: Mengembalikan error yang sesuai, misalnya jika pengguna tidak terautentikasi.
  */
+
 export async function GET() {
   try {
 // check caller access

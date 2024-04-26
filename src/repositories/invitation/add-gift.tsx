@@ -3,8 +3,10 @@ import {zodAddPayment} from "@/zods/zod-add-payment";
 import {z} from "zod";
 
 /**
- * Tambah payment gift berdasarkan inv id
+ * Menambahkan data pembayaran untuk undangan
+ * @param props - Data pembayaran yang akan ditambahkan
  */
+
 export default async function(props: z.infer<typeof zodAddPayment>) {
   await prismaServer.invitation_gift.create({
     data: props,
