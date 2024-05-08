@@ -1,9 +1,9 @@
-import {authOptions} from "@/auth-config";
+import {auth} from "@/auth-config";
 import {PermissionDeniedError, errorDecode} from "@/models/error-model";
 import getStatusCreator from "@/repositories/invitation/get-status-creator";
 import updateDetail from "@/repositories/invitation/update-detail";
 import {zodDetail} from "@/zods/zod-invitation-detail";
-import {getServerSession} from "next-auth";
+
 import {NextRequest} from "next/server";
 import {z} from "zod";
 
@@ -30,7 +30,7 @@ export async function PUT(req: NextRequest) {
     zodDetail.parse(data);
 
     // check caller
-    const session = await getServerSession(authOptions);
+    const session = await auth();
     if (session && !["seller", "consumer"].includes(session.role)) throw new PermissionDeniedError();
     const stat = await getStatusCreator(data.inv_id);
     if ((stat.status >= 30) || (stat.creator !== session?.user.id)) throw new PermissionDeniedError();

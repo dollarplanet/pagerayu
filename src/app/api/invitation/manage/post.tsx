@@ -1,9 +1,9 @@
-import {authOptions} from "@/auth-config";
+import {auth} from "@/auth-config";
 import {BadRequestError, NotAcceptableError, PermissionDeniedError, errorDecode} from "@/models/error-model";
 import create from "@/repositories/invitation/create";
 import isFirstTime from "@/repositories/invitation/is-first-time";
 import urlExist from "@/repositories/invitation/url-exist";
-import {getServerSession} from "next-auth";
+
 import {NextRequest} from "next/server";
 
 
@@ -42,7 +42,7 @@ export async function POST(req: NextRequest) {
     if(!nameRegex.test(data.woman)) throw new NotAcceptableError("Nama wanita tidak valid");
 
     // check caller access
-    const session = await getServerSession(authOptions);
+    const session = await auth();
     if(!session || !["consumer", "seller"].includes(session.role)) throw new PermissionDeniedError();
 
     // check url available

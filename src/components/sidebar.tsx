@@ -6,14 +6,14 @@ import {BiBookHeart, BiBookOpen, BiCart, BiCheese, BiCog, BiFlag, BiShieldQuarte
 import {Pagerayu} from "@/components/pagerayu";
 import Link from "next/link";
 import {HorizontalLine} from "@/components/line";
-import {DefaultUser} from "next-auth";
+import {Session} from "next-auth";
 import useBadges from "@/app/in/use-badges";
 
 type Props = {
   onClose?: () => void,
   isMobile?: boolean,
   role?: string,
-  user?: Omit<DefaultUser, "id">
+  user?: Pick<Session, "user">["user"]
   badges: ReturnType<typeof useBadges>,
 };
 

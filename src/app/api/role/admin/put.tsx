@@ -1,9 +1,9 @@
-import {authOptions} from "@/auth-config";
+import {auth} from "@/auth-config";
 import {stringify} from "@/helpers/utils";
 import {BadRequestError, PermissionDeniedError, errorDecode} from "@/models/error-model";
 import changeRole from "@/repositories/auth/change-role";
 import getUser from "@/repositories/auth/get-user";
-import {getServerSession} from "next-auth";
+
 import {NextRequest} from "next/server";
 
 /**
@@ -28,7 +28,7 @@ export async function PUT(req: NextRequest) {
     if(!data.candidate) throw new BadRequestError("candidate");
 
     // Check candidate not the caller
-    const session = await getServerSession(authOptions);
+    const session = await auth();
     if(!session || (session.role !== "owner")) throw new PermissionDeniedError();
     if(data.candidate == session?.user.id) throw new BadRequestError("caller");
 

@@ -36,7 +36,7 @@ export function InvitationCard(props: ArrayElement<InvitationResType> & Props): 
               <Badge>
                 {props.index}
               </Badge>
-              <Heading size="md">
+              <Heading size="sm">
                 {props.man} & {props.woman}
               </Heading>
             </HStack>

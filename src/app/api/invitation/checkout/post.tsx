@@ -1,4 +1,4 @@
-import {authOptions} from "@/auth-config";
+import {auth} from "@/auth-config";
 import {invoiceClient} from "@/helpers/xendit";
 import {NotAcceptableError, PermissionDeniedError, errorDecode} from "@/models/error-model";
 import getMinimal from "@/repositories/invitation/get-minimal";
@@ -6,7 +6,7 @@ import updateOnInvoice from "@/repositories/invitation/update-on-invoice";
 import deleteByCreator from "@/repositories/invoice/delete-by-creator";
 import getIds from "@/repositories/invoice/get-ids";
 import save from "@/repositories/invoice/save";
-import {getServerSession} from "next-auth";
+
 import {NextRequest} from "next/server";
 import {InvoiceItem} from "xendit-node/invoice/models";
 import {z} from "zod";
@@ -41,7 +41,7 @@ export async function POST(req: NextRequest) {
     schema.parse(data);
 
     // check caller access
-    const session = await getServerSession(authOptions);
+    const session = await auth();
     if(!session || !["seller", "consumer"].includes(session.role)) throw new PermissionDeniedError();
 
     // consumer only have 1 quota

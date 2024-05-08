@@ -1,7 +1,7 @@
-import {authOptions} from "@/auth-config";
+import {auth} from "@/auth-config";
 import {PermissionDeniedError, errorDecode} from "@/models/error-model";
 import getUnpaid from "@/repositories/invitation/get-unpaid";
-import {getServerSession} from "next-auth";
+
 import json from "json-bigint";
 
 /**
@@ -21,7 +21,7 @@ import json from "json-bigint";
 export async function GET() {
   try {
     // check caller access
-    const session = await getServerSession(authOptions);
+    const session = await auth();
     if(!session || !["seller", "consumer"].includes(session.role)) throw new PermissionDeniedError();
 
     // get data

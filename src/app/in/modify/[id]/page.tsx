@@ -1,14 +1,14 @@
-import {authOptions} from "@/auth-config";
+import {auth} from "@/auth-config";
 import {ServerAuthValidate} from "@/components/server-auth-validate";
 import getStatusCreator from "@/repositories/invitation/get-status-creator";
-import {getServerSession} from "next-auth";
+
 import dynamic from 'next/dynamic';
 import {redirect} from "next/navigation";
 
 const Component = dynamic(() => import("./client"));
 
 export default async function({params}: any) {
-  const session = await getServerSession(authOptions);
+  const session = await auth();
   let res: Awaited<ReturnType<typeof getStatusCreator>> = {
     status: 0,
     creator: "",

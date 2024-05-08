@@ -1,8 +1,8 @@
-import {authOptions} from "@/auth-config";
+import {auth} from "@/auth-config";
 import {PermissionDeniedError, errorDecode} from "@/models/error-model";
 import getStatusCreator from "@/repositories/invitation/get-status-creator";
 import {del} from "@vercel/blob";
-import {getServerSession} from "next-auth";
+
 import {NextRequest} from "next/server";
 import {z} from "zod";
 
@@ -43,7 +43,7 @@ export async function DELETE(req: NextRequest) {
     if (folder != "gallery") throw new PermissionDeniedError();
 
     // check caller access
-    const session = await getServerSession(authOptions);
+    const session = await auth();
     if(!session || !["consumer", "seller"].includes(session.role)) throw new PermissionDeniedError();
     const check = await getStatusCreator(id);
     if(

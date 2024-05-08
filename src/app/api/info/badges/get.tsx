@@ -1,9 +1,9 @@
-import {authOptions} from "@/auth-config";
+import {auth} from "@/auth-config";
 import {stringify} from "@/helpers/utils";
 import {PermissionDeniedError, errorDecode} from "@/models/error-model";
 import countUnpaidByCreator from "@/repositories/invitation/count-unpaid-by-creator";
 import getIds from "@/repositories/invoice/get-ids";
-import {getServerSession} from "next-auth";
+
 
 /**
  * GET - Mengambil informasi tentang jumlah undangan yang belum dibayar dan jumlah invoice yang tertunda.
@@ -24,7 +24,7 @@ import {getServerSession} from "next-auth";
 export async function GET() {
   try {
 // check caller access
-    const session = await getServerSession(authOptions);
+    const session = await auth();
     if(!session) throw new PermissionDeniedError();
 
     const unpaid = await countUnpaidByCreator(session.user.id);

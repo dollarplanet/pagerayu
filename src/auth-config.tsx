@@ -1,9 +1,9 @@
 import {PrismaAdapter} from "@auth/prisma-adapter";
-import {AuthOptions} from "next-auth";
+import Auth from "next-auth";
 import {prismaServer} from "@/helpers/db";
 import Google from "next-auth/providers/google";
 
-export const authOptions: AuthOptions = {
+export const { auth, handlers, signIn, signOut } = Auth({
   adapter: PrismaAdapter(prismaServer) as any,
   providers: [
     Google({
@@ -33,4 +33,4 @@ export const authOptions: AuthOptions = {
       return session;
     },
   }
-};
+});
