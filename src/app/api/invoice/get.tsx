@@ -1,8 +1,8 @@
-import {authOptions} from "@/auth-config";
+import {auth} from "@/auth-config";
 import {stringify} from "@/helpers/utils";
 import {BadRequestError, PermissionDeniedError, errorDecode} from "@/models/error-model";
 import getByCreator from "@/repositories/invoice/get-by-creator";
-import {getServerSession} from "next-auth";
+
 import {NextRequest} from "next/server";
 
 /**
@@ -29,7 +29,7 @@ export async function GET(req: NextRequest) {
     if(!data.get("cursor")) throw new BadRequestError("cursor");
 
     // check caller access
-    const session = await getServerSession(authOptions);
+    const session = await auth();
     if(!session || !["seller", "consumer"].includes(session.role)) throw new PermissionDeniedError();
 
     const res = await getByCreator({

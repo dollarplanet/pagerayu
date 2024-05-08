@@ -1,9 +1,9 @@
-import {authOptions} from "@/auth-config";
+import {auth} from "@/auth-config";
 import {BadRequestError, NotAcceptableError, PermissionDeniedError, errorDecode} from "@/models/error-model";
 import getStatusCreator from "@/repositories/invitation/get-status-creator";
 import claim from "@/repositories/voucher/claim";
 import getSeller from "@/repositories/voucher/get-seller";
-import {getServerSession} from "next-auth";
+
 import {NextRequest} from "next/server";
 
 /**
@@ -29,7 +29,7 @@ export async function POST(req: NextRequest) {
     if(!data.id) throw new BadRequestError("id");
 
     // check access
-    const session = await getServerSession(authOptions);
+    const session = await auth();
     if(!session || (session.role !== "seller")) throw new PermissionDeniedError();
 
     // check invitation valid

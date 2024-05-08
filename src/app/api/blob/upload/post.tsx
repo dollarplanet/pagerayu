@@ -1,10 +1,10 @@
-import {authOptions} from '@/auth-config';
+import {auth} from '@/auth-config';
 import {allowedContentTypes} from '@/helpers/validators';
 import {PermissionDeniedError, errorDecode} from '@/models/error-model';
 import getStatusCreator from '@/repositories/invitation/get-status-creator';
 import {list} from '@vercel/blob';
 import {handleUpload, type HandleUploadBody} from '@vercel/blob/client';
-import {getServerSession} from 'next-auth';
+
 import {NextResponse} from 'next/server';
 
 export async function POST(request: Request) {
@@ -38,7 +38,7 @@ export async function POST(request: Request) {
         if(pathnames.length !== 3) throw new PermissionDeniedError();
         const folder = pathnames[0];
         const id = parseInt(pathnames[1]);
-        const session = await getServerSession(authOptions);
+        const session = await auth();
         if(session && !["seller", "consumer"].includes(session.role)) throw new PermissionDeniedError();
         if(!["gallery", "profile"].includes(folder)) throw new PermissionDeniedError();
         const stat = await getStatusCreator(id);

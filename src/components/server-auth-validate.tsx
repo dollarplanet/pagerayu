@@ -1,9 +1,9 @@
-import {authOptions} from "@/auth-config";
-import {getServerSession} from "next-auth";
+import {auth} from "@/auth-config";
+
 import {redirect} from "next/navigation";
 
 export async function ServerAuthValidate(component: any) {
-  const session = await getServerSession(authOptions);
+  const session = await auth();
 
   if (session == null) return redirect("/");
 

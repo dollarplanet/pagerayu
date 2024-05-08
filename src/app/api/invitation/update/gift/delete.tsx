@@ -1,9 +1,9 @@
-import {authOptions} from "@/auth-config";
+import {auth} from "@/auth-config";
 import {stringify} from "@/helpers/utils";
 import {PermissionDeniedError, errorDecode} from "@/models/error-model";
 import deleteGift from "@/repositories/invitation/delete-gift";
 import getGiftCreator from "@/repositories/invitation/get-gift-creator";
-import {getServerSession} from "next-auth";
+
 import {NextRequest} from "next/server";
 import {z} from "zod";
 
@@ -31,7 +31,7 @@ export async function DELETE(req: NextRequest) {
     schema.parse(data);
 
     // check caller
-    const session = await getServerSession(authOptions);
+    const session = await auth();
     if(session && !["seller", "consumer"].includes(session.role)) throw new PermissionDeniedError();
     const stat = await getGiftCreator(data.id);
     if((stat.status >= 30) || (stat.creator !== session?.user.id)) throw new PermissionDeniedError();
