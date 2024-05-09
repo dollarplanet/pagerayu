@@ -1,8 +1,7 @@
-import {ServerAuthValidate} from "@/components/server-auth-validate";
-import dynamic from 'next/dynamic';
+"use client";
 
-const Component = dynamic(() => import("./client"));
+import {Box} from "@chakra-ui/react";
 
-export default async function() {
-  return await ServerAuthValidate(<Component />);
+export default function AdminPage () {
+  return <Box></Box>;
 }

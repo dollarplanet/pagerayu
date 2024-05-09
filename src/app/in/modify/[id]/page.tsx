@@ -1,5 +1,4 @@
 import {auth} from "@/auth-config";
-import {ServerAuthValidate} from "@/components/server-auth-validate";
 import getStatusCreator from "@/repositories/invitation/get-status-creator";
 
 import dynamic from 'next/dynamic';
@@ -24,5 +23,5 @@ export default async function({params}: any) {
     return redirect("/raise/forbidden");
   }
 
-  return await ServerAuthValidate(<Component params={params} />);
+  return <Component params={params} />;
 }
