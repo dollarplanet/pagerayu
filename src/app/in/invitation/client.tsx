@@ -15,7 +15,7 @@ export default function InvitationPage() {
   const searchForm = useForm();
   const cancelRef: any = useRef();
   const deleteCandidate = useRef(0);
-  const {invitations, getData, response, done, searchData} = useGetData();
+  const {invitations, getData, response, done} = useGetData();
   const loader = useDisclosure({
     defaultIsOpen: true,
   });
@@ -34,7 +34,7 @@ export default function InvitationPage() {
     if(!query || (query == "")) {
       getData();
     } else {
-      searchData(query);
+      getData(query);
     }
   }
 
@@ -136,7 +136,7 @@ export default function InvitationPage() {
           </Stack>
         </Center>}
 
-      <Flex gap="5px" direction="column" paddingBottom="100px">
+      <Flex mt="1rem" gap="5px" direction="column" paddingBottom="100px">
         {invitations.map(function(value: any, index) {
           return <InvitationCard key={value.url} {...value} index={index + 1} onDelete={deleteConfirmation} />;
         })}
@@ -145,7 +145,7 @@ export default function InvitationPage() {
 
           {!done.current && (response.state != "loading") && <Button
             colorScheme="blue"
-            onClick={getData}>
+            onClick={() => getData()}>
             Tampilkan Lagi
           </Button>}
         </Flex>

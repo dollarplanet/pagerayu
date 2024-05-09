@@ -31,7 +31,7 @@ export async function GET(req: NextRequest) {
     const data = req.nextUrl.searchParams;
     if(!data.get("cursor")) throw new BadRequestError("cursor");
 
-    // check caller access
+    // check caller access  
     const session = await auth();
     if(!session || !["seller", "consumer"].includes(session.role)) throw new PermissionDeniedError();
 
@@ -39,6 +39,7 @@ export async function GET(req: NextRequest) {
       creator: session.user.email!,
       cursor: parseInt(data.get("cursor")!),
       take: pageLimit,
+      query: data.get("query") ?? undefined,
     });
 
     return new Response(
