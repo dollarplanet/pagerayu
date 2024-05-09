@@ -4,7 +4,7 @@ import {prismaServer} from "@/helpers/db";
  * Ambil creator dari payment
  */
 export default async function(id: number) {
-  const res = await prismaServer.invitation_gift.findFirstOrThrow({
+  const res = await prismaServer.invitationGift.findFirstOrThrow({
     select: {
       invitation: {
         select: {

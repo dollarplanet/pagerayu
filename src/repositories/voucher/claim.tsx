@@ -9,19 +9,19 @@ export default async function(id: number, invitation: number) {
 
   await prismaServer.$transaction(async (tr) => {
     // delete active voucher
-    const res = await tr.voucher_active.delete({
+    const res = await tr.voucherActive.delete({
       where: {
         id: id,
       }
     });
 
     // save disabled voucher
-    await tr.voucher_disable.create({
+    await tr.voucherDisable.create({
       data: {
         seller: res.seller,
         reason: "Terpakai",
         claimed: true,
-        event_id: res.event_id,
+        eventId: res.eventId,
       }
     });
 
@@ -36,19 +36,19 @@ export default async function(id: number, invitation: number) {
     });
 
     // create new event
-    await tr.event_active.upsert({
+    await tr.eventActive.upsert({
       where: {
         seller: res.seller,
       },
       create: {
         seller: res.seller,
         challenge: random,
-        challenge_remain: random,
+        challengeRemain: random,
       },
       update: {
         challenge: random,
-        challenge_remain: random,
-        updated_at: new Date(),
+        challengeRemain: random,
+        updatedAt: new Date(),
       }
     });
   });

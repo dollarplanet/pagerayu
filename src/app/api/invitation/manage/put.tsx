@@ -32,8 +32,8 @@ export async function PUT(req: NextRequest) {
     // check caller
     const session = await auth();
     if (session && !["seller", "consumer"].includes(session.role)) throw new PermissionDeniedError();
-    const stat = await getStatusCreator(data.inv_id);
-    if ((stat.status >= 30) || (stat.creator !== session?.user.id)) throw new PermissionDeniedError();
+    const stat = await getStatusCreator(data.invId);
+    if ((stat.status >= 30) || (stat.creator !== session?.user.email)) throw new PermissionDeniedError();
 
     // update
     await updateDetail(data);

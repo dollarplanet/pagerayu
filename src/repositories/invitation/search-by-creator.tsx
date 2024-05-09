@@ -25,7 +25,7 @@ export default async function(props: {creator: string, take: number, query: stri
         status: "asc",
       },
       {
-        created_at: "desc",
+        createdAt: "desc",
       },
       {
         id: "asc",

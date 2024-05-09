@@ -19,8 +19,8 @@ export default function(id: number) {
         state: "loading",
       });
       const res = await api.get(`/api/invitation/getter/detail?id=${id}`).json<any>();
-      res.data.reception_at = toViewFormat(res.data.reception_at);
-      res.data.contract_at = toViewFormat(res.data.contract_at);
+      res.data.receptionAt = toViewFormat(res.data.receptionAt);
+      res.data.contractAt = toViewFormat(res.data.contractAt);
       setDetail({
         state: "success",
         data: res.data,
@@ -46,8 +46,8 @@ export default function(id: number) {
         json: data,
       }); 
       const res = await api.get(`/api/invitation/getter/detail?id=${id}`).json<any>();
-      res.data.reception_at = toViewFormat(res.data.reception_at);
-      res.data.contract_at = toViewFormat(res.data.contract_at);
+      res.data.receptionAt = toViewFormat(res.data.receptionAt);
+      res.data.contractAt = toViewFormat(res.data.contractAt);
       setDetail({
         state: "success",
         data: res.data,

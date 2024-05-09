@@ -5,19 +5,19 @@ import {prismaServer} from "@/helpers/db";
  */
 export default async function(creator: string, reason?: string) {
   await prismaServer.$transaction(async (tr) => {
-    const res = await tr.invoice_pending.delete({
+    const res = await tr.invoicePending.delete({
       where: {
         creator: creator,
       },
     });
 
-    await tr.invoice_fail.create({
+    await tr.invoiceFail.create({
       data: {
         customer: res.customer,
         creator: res.creator,
-        expired_at: res.expired_at,
-        external_id: res.external_id,
-        invoice_id: res.invoice_id,
+        expiredAt: res.expiredAt,
+        externalId: res.externalId,
+        invoiceId: res.invoiceId,
         items: res.items as any,
         price: res.price,
         url: res.url,

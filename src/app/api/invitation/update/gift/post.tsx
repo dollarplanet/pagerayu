@@ -1,5 +1,4 @@
 import {auth} from "@/auth-config";
-import {stringify} from "@/helpers/utils";
 import {PermissionDeniedError, errorDecode} from "@/models/error-model";
 import addGift from "@/repositories/invitation/add-gift";
 import getStatusCreator from "@/repositories/invitation/get-status-creator";
@@ -32,14 +31,14 @@ export async function POST(req: NextRequest) {
     // check caller
     const session = await auth();
     if (session && !["seller", "consumer"].includes(session.role)) throw new PermissionDeniedError();
-    const stat = await getStatusCreator(data.inv_id);
-    if ((stat.status >= 30) || (stat.creator !== session?.user.id)) throw new PermissionDeniedError();
+    const stat = await getStatusCreator(data.invId);
+    if ((stat.status >= 30) || (stat.creator !== session?.user.email)) throw new PermissionDeniedError();
 
     // add data
     await addGift(data);
 
     return new Response(
-      stringify({
+      JSON.stringify({
         message: "Berhasil",
       }),
       {headers: {"Content-Type": "application/json"}},

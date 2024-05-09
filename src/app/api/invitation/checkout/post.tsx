@@ -35,7 +35,7 @@ export async function POST(req: NextRequest) {
   try {
     // check body
     const schema = z.object({
-      invitations: z.string().array().min(1).max(10),
+      invitations: z.number().array().min(1).max(10),
     });
     const data: z.infer<typeof schema> = await req.json();
     schema.parse(data);
@@ -56,7 +56,7 @@ export async function POST(req: NextRequest) {
     const invDatas = [];
     let totalPrice = 0;
     for(const invitation of data.invitations) {
-      const invData = await getMinimal(BigInt(invitation));
+      const invData = await getMinimal(invitation);
       if(invData.status >= 40) throw new NotAcceptableError("Beberapa undangan sudah kadaluarsa");
       if(invData.status >= 30) throw new NotAcceptableError("Beberapa undangan ada di tempat sampah");
       if(invData.status >= 20) throw new NotAcceptableError("Beberapa undangan sudah dibayar");
@@ -69,7 +69,7 @@ export async function POST(req: NextRequest) {
     for(const pending of pendings) {
       try {
         await invoiceClient.expireInvoice({
-          invoiceId: pending.invoice_id ?? "",
+          invoiceId: pending.invoiceId ?? "",
         });
       } catch {
         continue;
@@ -109,16 +109,16 @@ export async function POST(req: NextRequest) {
     });
 
     try {
-      await updateOnInvoice(data.invitations.map((val) => BigInt(val)));
+      await updateOnInvoice(data.invitations.map((val) => val));
       await save({
         creator: session.user.id,
         customer: session.user.name ?? "",
         items: items,
         price: totalPrice,
-        expired_at: transaction.expiryDate,
-        external_id: transaction.externalId,
+        expiredAt: transaction.expiryDate,
+        externalId: transaction.externalId,
         url: transaction.invoiceUrl,
-        invoice_id: transaction.id,
+        invoiceId: transaction.id,
       });
     } catch {
       invoiceClient.expireInvoice({

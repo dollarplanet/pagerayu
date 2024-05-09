@@ -8,7 +8,7 @@ import {z} from "zod";
  */
 
 export default async function(props: z.infer<typeof zodAddPayment>) {
-  await prismaServer.invitation_gift.create({
+  await prismaServer.invitationGift.create({
     data: props,
   });
 }

@@ -1,4 +1,3 @@
-import {stringify} from "@/helpers/utils";
 import {BadRequestError, errorDecode} from "@/models/error-model";
 import getModifyInit from "@/repositories/invitation/get-modify-init";
 import {list} from "@vercel/blob";
@@ -33,7 +32,7 @@ export async function GET(req: NextRequest) {
     const res = await getModifyInit(parseInt(data.get("id")!));
 
     return new Response(
-      stringify({
+      JSON.stringify({
         message: "Berhasil",
         data: {
           gallery: gallery,

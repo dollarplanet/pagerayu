@@ -15,7 +15,7 @@ export async function GET(request: NextRequest) {
     prefix: "gallery/",
     mode: "folded",
   });
-  const folders = galleries.folders.map((val) => BigInt(val.split("/")[1]));
+  const folders = galleries.folders.map((val) => parseInt(val.split("/")[1]));
   const ids = await getAllId();
   const diffs = folders.filter((val) => {
     return !ids.includes(val);

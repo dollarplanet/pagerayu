@@ -1,5 +1,4 @@
 import {auth} from "@/auth-config";
-import {stringify} from "@/helpers/utils";
 import {BadRequestError, PermissionDeniedError, errorDecode} from "@/models/error-model";
 import changeRole from "@/repositories/auth/change-role";
 import getUser from "@/repositories/auth/get-user";
@@ -29,7 +28,7 @@ export async function DELETE(req: NextRequest) {
     // Check candidate not the caller
     const session = await auth();
     if(!session || (session.role !== "owner")) throw new PermissionDeniedError();
-    if(data.candidate == session?.user.id) throw new BadRequestError("caller");
+    if(data.candidate == session?.user.email) throw new BadRequestError("caller");
 
     // Check candidate user valid
     const candidate = await getUser(data.candidate);
@@ -37,13 +36,13 @@ export async function DELETE(req: NextRequest) {
 
     // change
     await changeRole({
-      id: candidate.id,
+      email: candidate.email,
       role: "consumer",
       sponsor: null,
     });
 
     return new Response(
-      stringify({
+      JSON.stringify({
         message: "Berhasil",
       }),
       {headers: {"Content-Type": "application/json"}},

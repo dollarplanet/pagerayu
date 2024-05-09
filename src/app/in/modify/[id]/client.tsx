@@ -59,9 +59,9 @@ export default function ModifyPage({params}: Props) {
   const [saveButton, setSaveButton] = useState(false);
   const {detail, updateDetail, setDetail} = useDetail(params.id);
   const {gift, addGift, deleteGift, setGift} = useGift(params.id, () => {
-    giftForm.resetField("payment_id");
-    giftForm.resetField("account_name");
-    giftForm.resetField("account_number");
+    giftForm.resetField("paymentId");
+    giftForm.resetField("accountName");
+    giftForm.resetField("accountNumber");
   });
   const {story, addStory, deleteStory, setStory} = useStory(params.id, () => {
     storyForm.resetField("description");
@@ -72,8 +72,8 @@ export default function ModifyPage({params}: Props) {
 
   useEffect(() => {
     detailForm.reset(detail.data);
-    detailForm.resetField("ladies_first", {
-      defaultValue: (detail.data?.ladies_first ? "true" : "false") as any,
+    detailForm.resetField("ladiesFirst", {
+      defaultValue: (detail.data?.ladiesFirst ? "true" : "false") as any,
     });
   }, [detail]);
 
@@ -97,7 +97,7 @@ export default function ModifyPage({params}: Props) {
     }
 
     updateDetail({
-      inv_id: parseInt(params.id),
+      invId: parseInt(params.id),
       ...dirty,
     });
   }
@@ -124,8 +124,8 @@ export default function ModifyPage({params}: Props) {
         state: "loading",
       });
       const res = await api.get(`/api/invitation/getter/modify-initial?id=${params.id}`).json<any>();
-      res.data.detail.reception_at = toViewFormat(res.data.detail.reception_at);
-      res.data.detail.contract_at = toViewFormat(res.data.detail.contract_at);
+      res.data.detail.receptionAt = toViewFormat(res.data.detail.receptionAt);
+      res.data.detail.contractAt = toViewFormat(res.data.detail.contractAt);
       setDetail({
         state: "success",
         data: res.data.detail,
@@ -176,14 +176,14 @@ export default function ModifyPage({params}: Props) {
 
   function storyFormSubmit(data: z.infer<typeof zodAddStoryForm>) {
     addStory({
-      inv_id: parseInt(params.id),
+      invId: parseInt(params.id),
       ...data
     });
   }
 
   async function giftFormSubmit(data: any) {
     addGift({
-      inv_id: parseInt(params.id),
+      invId: parseInt(params.id),
       ...data,
     });
   }
@@ -193,7 +193,7 @@ export default function ModifyPage({params}: Props) {
     deleteStory(storyDeleteValueRef.current, params.id);
   }
 
-  function storyButtonDelete(id: bigint) {
+  function storyButtonDelete(id: number) {
     storyDeleteValueRef.current = id.toString();
     storyDeleteDialog.onOpen();
   }
@@ -203,7 +203,7 @@ export default function ModifyPage({params}: Props) {
     deleteGift(giftDeleteValueRef.current, params.id);
   }
 
-  function giftButtonDelete(id: bigint) {
+  function giftButtonDelete(id: number) {
     giftDeleteValueRef.current = id.toString();
     giftDeleteDialog.onOpen();
   }
@@ -363,26 +363,26 @@ export default function ModifyPage({params}: Props) {
             </ModifyAccordionButton>
             <ModifyAccordionPanel>
               <VStack gap="10px">
-                <FormControl isInvalid={detailForm.formState.errors.man_nickname?.message !== undefined}>
+                <FormControl isInvalid={detailForm.formState.errors.manNickname?.message !== undefined}>
                   <FormLabel>Panggilan Pria</FormLabel>
                   <Input
                     type="text"
-                    {...detailForm.register("man_nickname")} />
-                  <FormErrorMessage>{detailForm.formState.errors.man_nickname?.message as any}</FormErrorMessage>
+                    {...detailForm.register("manNickname")} />
+                  <FormErrorMessage>{detailForm.formState.errors.manNickname?.message as any}</FormErrorMessage>
                 </FormControl>
-                <FormControl isInvalid={detailForm.formState.errors.man_father?.message !== undefined}>
+                <FormControl isInvalid={detailForm.formState.errors.manFather?.message !== undefined}>
                   <FormLabel>Ayah Pria</FormLabel>
                   <Input
                     type="text"
-                    {...detailForm.register("man_father")} />
-                  <FormErrorMessage>{detailForm.formState.errors.man_father?.message as any}</FormErrorMessage>
+                    {...detailForm.register("manFather")} />
+                  <FormErrorMessage>{detailForm.formState.errors.manFather?.message as any}</FormErrorMessage>
                 </FormControl>
-                <FormControl isInvalid={detailForm.formState.errors.man_mother?.message !== undefined}>
+                <FormControl isInvalid={detailForm.formState.errors.manMother?.message !== undefined}>
                   <FormLabel>Ibu Pria</FormLabel>
                   <Input
                     type="text"
-                    {...detailForm.register("man_mother")} />
-                  <FormErrorMessage>{detailForm.formState.errors.man_mother?.message as any}</FormErrorMessage>
+                    {...detailForm.register("manMother")} />
+                  <FormErrorMessage>{detailForm.formState.errors.manMother?.message as any}</FormErrorMessage>
                 </FormControl>
               </VStack>
             </ModifyAccordionPanel>
@@ -397,26 +397,26 @@ export default function ModifyPage({params}: Props) {
             </ModifyAccordionButton>
             <ModifyAccordionPanel>
               <VStack gap="10px">
-                <FormControl isInvalid={detailForm.formState.errors.woman_nickname?.message !== undefined}>
+                <FormControl isInvalid={detailForm.formState.errors.womanNickname?.message !== undefined}>
                   <FormLabel>Panggilan Wanita</FormLabel>
                   <Input
                     type="text"
-                    {...detailForm.register("woman_nickname")} />
-                  <FormErrorMessage>{detailForm.formState.errors.woman_nickname?.message as any}</FormErrorMessage>
+                    {...detailForm.register("womanNickname")} />
+                  <FormErrorMessage>{detailForm.formState.errors.womanNickname?.message as any}</FormErrorMessage>
                 </FormControl>
-                <FormControl isInvalid={detailForm.formState.errors.woman_father?.message !== undefined}>
+                <FormControl isInvalid={detailForm.formState.errors.womanFather?.message !== undefined}>
                   <FormLabel>Ayah Wanita</FormLabel>
                   <Input
                     type="text"
-                    {...detailForm.register("woman_father")} />
-                  <FormErrorMessage>{detailForm.formState.errors.woman_father?.message as any}</FormErrorMessage>
+                    {...detailForm.register("womanFather")} />
+                  <FormErrorMessage>{detailForm.formState.errors.womanFather?.message as any}</FormErrorMessage>
                 </FormControl>
-                <FormControl isInvalid={detailForm.formState.errors.woman_mother?.message !== undefined}>
+                <FormControl isInvalid={detailForm.formState.errors.womanMother?.message !== undefined}>
                   <FormLabel>Ibu Wanita</FormLabel>
                   <Input
                     type="text"
-                    {...detailForm.register("woman_mother")} />
-                  <FormErrorMessage>{detailForm.formState.errors.woman_mother?.message as any}</FormErrorMessage>
+                    {...detailForm.register("womanMother")} />
+                  <FormErrorMessage>{detailForm.formState.errors.womanMother?.message as any}</FormErrorMessage>
                 </FormControl>
               </VStack>
             </ModifyAccordionPanel>
@@ -431,92 +431,92 @@ export default function ModifyPage({params}: Props) {
             </ModifyAccordionButton>
             <ModifyAccordionPanel>
               <VStack gap="10px">
-                <FormControl isInvalid={detailForm.formState.errors.reception_address?.message !== undefined}>
+                <FormControl isInvalid={detailForm.formState.errors.receptionAddress?.message !== undefined}>
                   <FormLabel>Alamat Resepsi</FormLabel>
                   <Input
                     type="text"
-                    {...detailForm.register("reception_address")} />
-                  <FormErrorMessage>{detailForm.formState.errors.reception_address?.message as any}</FormErrorMessage>
+                    {...detailForm.register("receptionAddress")} />
+                  <FormErrorMessage>{detailForm.formState.errors.receptionAddress?.message as any}</FormErrorMessage>
                 </FormControl>
-                <FormControl isInvalid={detailForm.formState.errors.contract_address?.message !== undefined}>
+                <FormControl isInvalid={detailForm.formState.errors.contractAddress?.message !== undefined}>
                   <FormLabel>Alamat Akad</FormLabel>
                   <Input
                     type="text"
-                    {...detailForm.register("contract_address")} />
-                  <FormErrorMessage>{detailForm.formState.errors.contract_address?.message as any}</FormErrorMessage>
+                    {...detailForm.register("contractAddress")} />
+                  <FormErrorMessage>{detailForm.formState.errors.contractAddress?.message as any}</FormErrorMessage>
                 </FormControl>
 
-                <FormControl isInvalid={detailForm.formState.errors.reception_latitude?.message !== undefined}>
+                <FormControl isInvalid={detailForm.formState.errors.receptionLatitude?.message !== undefined}>
                   <FormLabel>GPS Resepsi</FormLabel>
                   <InputGroup>
                     <InputLeftAddon width="7rem">
                       Latitude
                     </InputLeftAddon>
                     <Input
-                      {...detailForm.register("reception_latitude", {
+                      {...detailForm.register("receptionLatitude", {
                         valueAsNumber: true,
                         pattern: /^(0|[1-9]\d*)(\.\d+)?$/ as any,
                       })} />
                   </InputGroup>
-                  <FormErrorMessage>{detailForm.formState.errors.reception_latitude?.message as any}</FormErrorMessage>
+                  <FormErrorMessage>{detailForm.formState.errors.receptionLatitude?.message as any}</FormErrorMessage>
                 </FormControl>
-                <FormControl isInvalid={detailForm.formState.errors.reception_longitude?.message !== undefined}>
+                <FormControl isInvalid={detailForm.formState.errors.receptionLongitude?.message !== undefined}>
                   <InputGroup>
                     <InputLeftAddon width="7rem">
                       Longitude
                     </InputLeftAddon>
                     <Input
-                      {...detailForm.register("reception_longitude", {
+                      {...detailForm.register("receptionLongitude", {
                         valueAsNumber: true,
                         pattern: /^(0|[1-9]\d*)(\.\d+)?$/ as any,
                       })} />
                   </InputGroup>
-                  <FormErrorMessage>{detailForm.formState.errors.reception_longitude?.message as any}</FormErrorMessage>
+                  <FormErrorMessage>{detailForm.formState.errors.receptionLongitude?.message as any}</FormErrorMessage>
                 </FormControl>
 
-                <FormControl isInvalid={detailForm.formState.errors.contract_latitude?.message !== undefined}>
+                <FormControl isInvalid={detailForm.formState.errors.contractLatitude?.message !== undefined}>
                   <FormLabel>GPS Akad</FormLabel>
                   <InputGroup>
                     <InputLeftAddon width="7rem">
                       Latitude
                     </InputLeftAddon>
                     <Input
-                      {...detailForm.register("contract_latitude", {
+                      {...detailForm.register("contractLatitude", {
                         valueAsNumber: true,
                         pattern: /^(0|[1-9]\d*)(\.\d+)?$/ as any,
                       })} />
                   </InputGroup>
-                  <FormErrorMessage>{detailForm.formState.errors.contract_latitude?.message as any}</FormErrorMessage>
+                  <FormErrorMessage>{detailForm.formState.errors.contractLatitude?.message as any}</FormErrorMessage>
                 </FormControl>
-                <FormControl isInvalid={detailForm.formState.errors.contract_longitude?.message !== undefined}>
+                <FormControl isInvalid={detailForm.formState.errors.contractLongitude?.message !== undefined}>
                   <InputGroup>
                     <InputLeftAddon width="7rem">
                       Longitude
                     </InputLeftAddon>
                     <Input
-                      {...detailForm.register("contract_longitude", {
+                      {...detailForm.register("contractLongitude", {
                         valueAsNumber: true,
                         pattern: /^(0|[1-9]\d*)(\.\d+)?$/ as any,
                       })} />
                   </InputGroup>
-                  <FormErrorMessage>{detailForm.formState.errors.contract_longitude?.message as any}</FormErrorMessage>
+                  <FormErrorMessage>{detailForm.formState.errors.contractLongitude?.message as any}</FormErrorMessage>
                 </FormControl>
 
-                <FormControl isInvalid={detailForm.formState.errors.reception_at?.message !== undefined}>
+                <FormControl isInvalid={detailForm.formState.errors.receptionAt?.message !== undefined}>
                   <FormLabel>Tanggal Resepsi</FormLabel>
                   <Input
                     type="datetime-local"
                     step="any"
-                    {...detailForm.register("reception_at")} />
-                  <FormErrorMessage>{detailForm.formState.errors.reception_at?.message as any}</FormErrorMessage>
+                    {...detailForm.register("receptionAt")} />
+                  <FormErrorMessage>{detailForm.formState.errors.receptionAt?.message as any}</FormErrorMessage>
                 </FormControl>
-                <FormControl isInvalid={detailForm.formState.errors.contract_at?.message !== undefined}>
+                <FormControl isInvalid={detailForm.formState.errors.contractAt?.message !== undefined}>
                   <FormLabel>Tanggal Akad</FormLabel>
                   <Input
                     type="datetime-local"
                     step="any"
-                    {...detailForm.register("contract_at")} />
-                  <FormErrorMessage>{detailForm.formState.errors.contract_at?.message as any}</FormErrorMessage>
+                    {...detailForm.register("contractAt")} />
+                  <FormErrorMessage>{detailForm.formState.errors.contractAt?.message as any}</FormErrorMessage>
                 </FormControl>
               </VStack>
             </ModifyAccordionPanel>
@@ -531,61 +531,61 @@ export default function ModifyPage({params}: Props) {
             </ModifyAccordionButton>
             <ModifyAccordionPanel>
               <VStack gap="10px">
-                <FormControl isInvalid={detailForm.formState.errors.contract_title?.message !== undefined}>
+                <FormControl isInvalid={detailForm.formState.errors.contractTitle?.message !== undefined}>
                   <FormLabel>Judul Akad</FormLabel>
                   <Input
                     type="text"
-                    {...detailForm.register("contract_title")} />
-                  <FormErrorMessage>{detailForm.formState.errors.contract_title?.message as any}</FormErrorMessage>
+                    {...detailForm.register("contractTitle")} />
+                  <FormErrorMessage>{detailForm.formState.errors.contractTitle?.message as any}</FormErrorMessage>
                 </FormControl>
-                <FormControl isInvalid={detailForm.formState.errors.reception_title?.message !== undefined}>
+                <FormControl isInvalid={detailForm.formState.errors.receptionTitle?.message !== undefined}>
                   <FormLabel>Judul Resepsi</FormLabel>
                   <Input
                     type="text"
-                    {...detailForm.register("reception_title")} />
-                  <FormErrorMessage>{detailForm.formState.errors.reception_title?.message as any}</FormErrorMessage>
+                    {...detailForm.register("receptionTitle")} />
+                  <FormErrorMessage>{detailForm.formState.errors.receptionTitle?.message as any}</FormErrorMessage>
                 </FormControl>
-                <FormControl isInvalid={detailForm.formState.errors.envelope_title?.message !== undefined}>
+                <FormControl isInvalid={detailForm.formState.errors.envelopeTitle?.message !== undefined}>
                   <FormLabel>Judul Amplop</FormLabel>
                   <Input
                     type="text"
-                    {...detailForm.register("envelope_title")} />
-                  <FormErrorMessage>{detailForm.formState.errors.envelope_title?.message as any}</FormErrorMessage>
+                    {...detailForm.register("envelopeTitle")} />
+                  <FormErrorMessage>{detailForm.formState.errors.envelopeTitle?.message as any}</FormErrorMessage>
                 </FormControl>
-                <FormControl isInvalid={detailForm.formState.errors.upper_title?.message !== undefined}>
+                <FormControl isInvalid={detailForm.formState.errors.upperTitle?.message !== undefined}>
                   <FormLabel>Judul Atas</FormLabel>
                   <Input
                     type="text"
-                    {...detailForm.register("upper_title")} />
-                  <FormErrorMessage>{detailForm.formState.errors.upper_title?.message as any}</FormErrorMessage>
+                    {...detailForm.register("upperTitle")} />
+                  <FormErrorMessage>{detailForm.formState.errors.upperTitle?.message as any}</FormErrorMessage>
                 </FormControl>
-                <FormControl isInvalid={detailForm.formState.errors.gift_title?.message !== undefined}>
+                <FormControl isInvalid={detailForm.formState.errors.giftTitle?.message !== undefined}>
                   <FormLabel>Judul Hadiah</FormLabel>
                   <Input
                     type="text"
-                    {...detailForm.register("gift_title")} />
-                  <FormErrorMessage>{detailForm.formState.errors.gift_title?.message as any}</FormErrorMessage>
+                    {...detailForm.register("giftTitle")} />
+                  <FormErrorMessage>{detailForm.formState.errors.giftTitle?.message as any}</FormErrorMessage>
                 </FormControl>
-                <FormControl isInvalid={detailForm.formState.errors.greeting_title?.message !== undefined}>
+                <FormControl isInvalid={detailForm.formState.errors.greetingTitle?.message !== undefined}>
                   <FormLabel>Judul Ucapan</FormLabel>
                   <Input
                     type="text"
-                    {...detailForm.register("greeting_title")} />
-                  <FormErrorMessage>{detailForm.formState.errors.greeting_title?.message as any}</FormErrorMessage>
+                    {...detailForm.register("greetingTitle")} />
+                  <FormErrorMessage>{detailForm.formState.errors.greetingTitle?.message as any}</FormErrorMessage>
                 </FormControl>
-                <FormControl isInvalid={detailForm.formState.errors.story_title?.message !== undefined}>
+                <FormControl isInvalid={detailForm.formState.errors.storyTitle?.message !== undefined}>
                   <FormLabel>Judul Story</FormLabel>
                   <Input
                     type="text"
-                    {...detailForm.register("story_title")} />
-                  <FormErrorMessage>{detailForm.formState.errors.story_title?.message as any}</FormErrorMessage>
+                    {...detailForm.register("storyTitle")} />
+                  <FormErrorMessage>{detailForm.formState.errors.storyTitle?.message as any}</FormErrorMessage>
                 </FormControl>
-                <FormControl isInvalid={detailForm.formState.errors.opening_sentence?.message !== undefined}>
+                <FormControl isInvalid={detailForm.formState.errors.openingSentence?.message !== undefined}>
                   <FormLabel>Kalimat Pembuka</FormLabel>
                   <Input
                     type="text"
-                    {...detailForm.register("opening_sentence")} />
-                  <FormErrorMessage>{detailForm.formState.errors.opening_sentence?.message as any}</FormErrorMessage>
+                    {...detailForm.register("openingSentence")} />
+                  <FormErrorMessage>{detailForm.formState.errors.openingSentence?.message as any}</FormErrorMessage>
                 </FormControl>
                 <FormControl isInvalid={detailForm.formState.errors.quote?.message !== undefined}>
                   <FormLabel>Quote</FormLabel>
@@ -594,26 +594,26 @@ export default function ModifyPage({params}: Props) {
                     {...detailForm.register("quote")} />
                   <FormErrorMessage>{detailForm.formState.errors.quote?.message as any}</FormErrorMessage>
                 </FormControl>
-                <FormControl isInvalid={detailForm.formState.errors.gift_sentence?.message !== undefined}>
+                <FormControl isInvalid={detailForm.formState.errors.giftSentence?.message !== undefined}>
                   <FormLabel>Kalimat Hadiah</FormLabel>
                   <Input
                     type="text"
-                    {...detailForm.register("gift_sentence")} />
-                  <FormErrorMessage>{detailForm.formState.errors.gift_sentence?.message as any}</FormErrorMessage>
+                    {...detailForm.register("giftSentence")} />
+                  <FormErrorMessage>{detailForm.formState.errors.giftSentence?.message as any}</FormErrorMessage>
                 </FormControl>
-                <FormControl isInvalid={detailForm.formState.errors.greeting_warning?.message !== undefined}>
+                <FormControl isInvalid={detailForm.formState.errors.greetingWarning?.message !== undefined}>
                   <FormLabel>Peringatan Kartu Ucapan</FormLabel>
                   <Input
                     type="text"
-                    {...detailForm.register("greeting_warning")} />
-                  <FormErrorMessage>{detailForm.formState.errors.greeting_warning?.message as any}</FormErrorMessage>
+                    {...detailForm.register("greetingWarning")} />
+                  <FormErrorMessage>{detailForm.formState.errors.greetingWarning?.message as any}</FormErrorMessage>
                 </FormControl>
-                <FormControl isInvalid={detailForm.formState.errors.closing_sentence?.message !== undefined}>
+                <FormControl isInvalid={detailForm.formState.errors.closingSentence?.message !== undefined}>
                   <FormLabel>Kalimat Penutup</FormLabel>
                   <Input
                     type="text"
-                    {...detailForm.register("closing_sentence")} />
-                  <FormErrorMessage>{detailForm.formState.errors.closing_sentence?.message as any}</FormErrorMessage>
+                    {...detailForm.register("closingSentence")} />
+                  <FormErrorMessage>{detailForm.formState.errors.closingSentence?.message as any}</FormErrorMessage>
                 </FormControl>
               </VStack>
             </ModifyAccordionPanel>
@@ -630,7 +630,7 @@ export default function ModifyPage({params}: Props) {
               <VStack gap="10px">
                 <FormControl>
                   <FormLabel>Urutan</FormLabel>
-                  <Select {...detailForm.register("ladies_first", {
+                  <Select {...detailForm.register("ladiesFirst", {
                     setValueAs: (val) => {
                       return val == "true" ? true : false;
                     }
@@ -748,8 +748,8 @@ export default function ModifyPage({params}: Props) {
                           </Box>
                           <Box flex="1">
                             <Text fontSize="0.8rem">{value.payment?.name}</Text>
-                            <Heading size="md">{value.account_number}</Heading>
-                            <Text>{value.account_name}</Text>
+                            <Heading size="md">{value.accountNumber}</Heading>
+                            <Text>{value.accountName}</Text>
                           </Box>
                         </Flex>
                         <Divider />
@@ -766,30 +766,30 @@ export default function ModifyPage({params}: Props) {
               <VStack gap="10px">
                 <Divider />
                 <Heading alignSelf="flex-start">Tambah Rekening</Heading>
-                <FormControl isInvalid={giftForm.formState.errors?.payment_id?.message !== undefined}>
+                <FormControl isInvalid={giftForm.formState.errors?.paymentId?.message !== undefined}>
                   <FormLabel>Provider</FormLabel>
-                  <Select placeholder="Pilih Bank/E-Wallet" {...giftForm.register("payment_id", {valueAsNumber: true})}>
+                  <Select placeholder="Pilih Bank/E-Wallet" {...giftForm.register("paymentId", {valueAsNumber: true})}>
                     {payment.data?.map((val) => {
                       return <option key={val.id} value={val.id}>{val.name}</option>;
                     })}
                   </Select>
-                  <FormErrorMessage>{giftForm.formState.errors?.payment_id?.message as any}</FormErrorMessage>
+                  <FormErrorMessage>{giftForm.formState.errors?.paymentId?.message as any}</FormErrorMessage>
                 </FormControl>
-                <FormControl isInvalid={giftForm.formState.errors.account_number?.message !== undefined}>
+                <FormControl isInvalid={giftForm.formState.errors.accountNumber?.message !== undefined}>
                   <FormLabel>Nomor Rekening/E-Wallet</FormLabel>
                   <Input
                     type="text"
-                    {...giftForm.register("account_number")} />
-                  <FormErrorMessage>{giftForm.formState.errors.account_number?.message as any}</FormErrorMessage>
+                    {...giftForm.register("accountNumber")} />
+                  <FormErrorMessage>{giftForm.formState.errors.accountNumber?.message as any}</FormErrorMessage>
                 </FormControl>
-                <FormControl isInvalid={giftForm.formState.errors.account_name?.message !== undefined}>
+                <FormControl isInvalid={giftForm.formState.errors.accountName?.message !== undefined}>
                   <FormLabel>Pemilik Rekening</FormLabel>
                   <InputGroup>
                     <Input
                       type="text"
-                      {...giftForm.register("account_name")} />
+                      {...giftForm.register("accountName")} />
                   </InputGroup>
-                  <FormErrorMessage>{giftForm.formState.errors.account_name?.message as any}</FormErrorMessage>
+                  <FormErrorMessage>{giftForm.formState.errors.accountName?.message as any}</FormErrorMessage>
                 </FormControl>
                 <Button alignSelf="flex-start" type="submit" form="giftForm" colorScheme="green">
                   Tambah

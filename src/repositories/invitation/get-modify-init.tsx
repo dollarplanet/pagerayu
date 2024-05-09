@@ -7,13 +7,13 @@ import getPayment from "./get-payment";
 export default async function(id: number) {
   const res = await prismaServer.invitation.findFirstOrThrow({
     include: {
-      invitation_detail: true,
-      invitation_gift: {
+      invitationDetail: true,
+      invitationGift: {
         include: {
           payment: true,
         },
       },
-      invitation_story: true,
+      invitationStory: true,
     },
     where: {
       id: id,
@@ -28,10 +28,10 @@ export default async function(id: number) {
       woman: res.woman,
       url: res.url,
     },
-    ...res.invitation_detail[0],
+    ...res.invitationDetail[0],
   };
-  const gift = res.invitation_gift;
-  const story = res.invitation_story;
+  const gift = res.invitationGift;
+  const story = res.invitationStory;
 
   return {
     detail: detail,

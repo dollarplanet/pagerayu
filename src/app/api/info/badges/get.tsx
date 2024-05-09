@@ -1,5 +1,4 @@
 import {auth} from "@/auth-config";
-import {stringify} from "@/helpers/utils";
 import {PermissionDeniedError, errorDecode} from "@/models/error-model";
 import countUnpaidByCreator from "@/repositories/invitation/count-unpaid-by-creator";
 import getIds from "@/repositories/invoice/get-ids";
@@ -31,7 +30,7 @@ export async function GET() {
     const pendingInvoice = await getIds(session.user.id);
 
     return new Response(
-      stringify({
+      JSON.stringify({
         message: "Berhasil",
         data: {
           unpaid: unpaid,

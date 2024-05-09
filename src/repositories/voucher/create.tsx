@@ -5,7 +5,7 @@ import {prismaServer} from "@/helpers/db";
  */
 export default async function(seller: string) {
   try {
-    await prismaServer.voucher_active.create({
+    await prismaServer.voucherActive.create({
       data: {
         seller: seller,
       }

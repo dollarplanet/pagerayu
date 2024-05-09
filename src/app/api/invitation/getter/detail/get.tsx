@@ -1,4 +1,3 @@
-import {stringify} from "@/helpers/utils";
 import {BadRequestError, errorDecode} from "@/models/error-model";
 import getDetail from "@/repositories/invitation/get-detail";
 import {NextRequest} from "next/server";
@@ -26,7 +25,7 @@ export async function GET(req: NextRequest) {
     const res = await getDetail(parseInt(data.get("id")!));
 
     return new Response(
-      stringify({
+      JSON.stringify({
         message: "Berhasil",
         data: res,
       }),

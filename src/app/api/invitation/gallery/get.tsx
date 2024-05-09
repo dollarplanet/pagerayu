@@ -1,4 +1,3 @@
-import {stringify} from "@/helpers/utils";
 import {BadRequestError, errorDecode} from "@/models/error-model";
 import {list} from "@vercel/blob";
 import {NextRequest} from "next/server";
@@ -29,7 +28,7 @@ export async function GET(req: NextRequest) {
     });
 
     return new Response(
-      stringify({
+      JSON.stringify({
         message: "Berhasil",
         data: res,
       }),

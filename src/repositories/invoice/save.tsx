@@ -4,27 +4,27 @@ type InvoiceData = {
   items: any,
   creator: string,
   customer: string,
-  external_id: string,
-  invoice_id?: string,
+  externalId: string,
+  invoiceId?: string,
   price: number | null | undefined,
   url: string,
-  expired_at: Date,
+  expiredAt: Date,
 };
 
 /**
  * Simpan invoice ke pending status
  */
 export default async function(data: InvoiceData) {
-  return await prismaServer.invoice_pending.create({
+  return await prismaServer.invoicePending.create({
     data: {
       creator: data.creator,
       customer: data.customer,
-      external_id: data.external_id,
-      invoice_id: data.invoice_id,
+      externalId: data.externalId,
+      invoiceId: data.invoiceId,
       items: data.items,
       price: data.price,
       url: data.url,
-      expired_at: data.expired_at,
+      expiredAt: data.expiredAt,
     },
   });
 }
