@@ -4,9 +4,11 @@ import {BiSearch} from "react-icons/bi";
 import {InvitationCard} from "@/components/invitation-card";
 import {useEffect, useRef} from "react";
 import {FullScreenMessage} from "@/components/full-screen-message";
-import {Box, Button, Center, Flex, Text, FormControl, FormErrorMessage, Input, InputGroup, InputRightElement, Modal, ModalContent, ModalOverlay, useDisclosure, AlertDialog, AlertDialogOverlay, AlertDialogContent, AlertDialogHeader, AlertDialogBody, AlertDialogFooter, Heading, Breadcrumb, BreadcrumbItem} from "@chakra-ui/react";
+import {Box, Button, Center, Flex, Text, FormControl, FormErrorMessage, Input, InputGroup, InputRightElement, Modal, ModalContent, ModalOverlay, useDisclosure, AlertDialog, AlertDialogOverlay, AlertDialogContent, AlertDialogHeader, AlertDialogBody, AlertDialogFooter, Heading, Breadcrumb, BreadcrumbItem, Stack, VStack} from "@chakra-ui/react";
 import {useForm} from "react-hook-form";
 import useGetData from "./use-get-data";
+import Image from "next/image";
+import Link from "next/link";
 
 export default function InvitationPage() {
   const deleteDisclosure = useDisclosure();
@@ -114,8 +116,24 @@ export default function InvitationPage() {
       </form>
 
       {(invitations.length === 0) && (response.state != "loading") &&
-        <Center height="100%" flex="1">
-          <FullScreenMessage messageType="warning">Data tidak ditemukan</FullScreenMessage>
+        <Center pt="1rem" height="100%" flex="1">
+          <Stack
+            gap="3rem"
+            align="center"
+            direction={["column", "column", "row"]}>
+            <VStack fontSize="0.5rem" align="start">
+              <Image
+                alt="Image"
+                width={300}
+                height={300}
+                src="/image/empty.png" />
+              <Link href="https://www.freepik.com/free-vector/empty-concept-illustration_18840616.htm">Image by storyset on Freepik</Link>
+            </VStack>
+            <Flex textAlign="center" direction="column" align={["center", "center", "start"]}>
+              <Text color="grey" fontWeight="bold">Kosong</Text>
+              <Text color="grey">data tidak ditemukan</Text>
+            </Flex>
+          </Stack>
         </Center>}
 
       <Flex gap="5px" direction="column" paddingBottom="100px">
