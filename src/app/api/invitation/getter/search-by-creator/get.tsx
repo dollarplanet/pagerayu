@@ -33,7 +33,7 @@ export async function GET(req: NextRequest) {
     if(!session || !["seller", "consumer"].includes(session.role)) throw new PermissionDeniedError();
 
     const res = await searchByCreator({
-      creator: session.user.id,
+      creator: session.user.email!,
       take: pageLimit,
       query: data.get("query")!,
     });

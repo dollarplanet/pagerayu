@@ -36,7 +36,7 @@ export async function DELETE(req: NextRequest) {
     if(!session || (session.role !== "seller")) throw new PermissionDeniedError();
     const check = await getStatusCreator(data.id);
     if(
-      (check.creator !== session.user.id) ||
+      (check.creator !== session.user.email!) ||
       (check.status < 20) ||
       (check.status >= 30)) {
       throw new PermissionDeniedError();
