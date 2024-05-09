@@ -79,7 +79,7 @@ export default function() {
         Centang undangan yang akan dibayar, maksimal 10 undangan per transaksi. Mohon jangan sampai salah pilih.
       </Text>
 
-      {(totalPrice() > 0) && <Box zIndex={200} w={["100%", "100%", "calc(100% - 250px)"]} h="75px" bgColor="teal.600" pos="fixed" bottom="0">
+      {(totalPrice() > 0) && <Box ml="-1rem" zIndex={200} w={["100%", "100%", "calc(100% - 250px)"]} h="75px" bgColor="teal.600" pos="fixed" bottom="0">
         <Flex align="center" h="100%" px="20px">
           <VStack flex="1" h="100%" align="stretch" color="white" justify="center">
             <Text fontSize="0.5rem">
@@ -115,7 +115,7 @@ export default function() {
                       <Badge>
                         {index + 1}
                       </Badge>
-                      <Heading size="md">
+                      <Heading size="sm">
                         {val.man} & {val.woman}
                       </Heading>
                     </HStack>

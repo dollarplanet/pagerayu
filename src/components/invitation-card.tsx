@@ -2,7 +2,8 @@
 
 import {InvitationResType} from "@/app/in/invitation/use-get-data";
 import {ArrayElement} from "@/helpers/utils";
-import {Card, CardBody, Text, Flex, Heading, Stack, Button, useToast, Menu, MenuButton, MenuList, MenuItem, HStack, Badge} from "@chakra-ui/react";
+import {Card, CardBody, Text, Flex, Heading, Stack, Button, Menu, MenuButton, MenuList, MenuItem, HStack, Badge} from "@chakra-ui/react";
+import Link from "next/link";
 import {useRouter} from "next/navigation";
 import {BiComment, BiEdit, BiGridAlt, BiTrash} from "react-icons/bi";
 
@@ -15,17 +16,7 @@ type Props = {
 export function InvitationCard(props: ArrayElement<InvitationResType> & Props): JSX.Element {
   const onTrash = props.status >= 30 && props.status < 40;
   const notPaid = props.status < 20;
-  const toast = useToast();
   const router = useRouter();
-
-  function notPaidToast() {
-    if(props.status >= 20) return;
-    toast({
-      description: "Bayar di menu Checkout",
-      status: "info",
-      duration: 1000,
-    });
-  }
 
   return (
     <Card>
@@ -49,9 +40,11 @@ export function InvitationCard(props: ArrayElement<InvitationResType> & Props): 
               Pulihkan
             </Button>}
             <Flex gap="5px">
-              {!onTrash && <Button flex="1" onClick={notPaidToast} colorScheme={notPaid ? "red" : "green"} variant={notPaid ? "solid" : "outline"}>
-                {notPaid ? "Belum Bayar" : "Lunas"}
-              </Button>}
+              {!onTrash && <Link href="/in/checkout">
+                <Button flex="1" colorScheme={notPaid ? "red" : "green"} variant={notPaid ? "solid" : "outline"}>
+                  {notPaid ? "Belum Bayar" : "Lunas"}
+                </Button>
+              </Link>}
               {!onTrash && <Menu autoSelect={false}>
                 <MenuButton as={Button} colorScheme="purple">
                   <BiGridAlt />
