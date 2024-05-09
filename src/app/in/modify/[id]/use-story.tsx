@@ -53,7 +53,7 @@ export default function(id: number, callback: () => void) {
     }
   }
 
-  async function deleteStory(id: string, inv_id: number) {
+  async function deleteStory(id: string, invId: number) {
     try {
       setStory({
         state: "loading",
@@ -64,7 +64,7 @@ export default function(id: number, callback: () => void) {
           id: id,
         },
       }); 
-      const res = await api.get(`/api/invitation/getter/story?id=${inv_id}`).json<any>();
+      const res = await api.get(`/api/invitation/getter/story?id=${invId}`).json<any>();
       setStory({
         state: "success",
         data: res.data,

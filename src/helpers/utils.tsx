@@ -51,19 +51,12 @@ export function randomInteger(min: number, max: number) {
 
 export function isDirtyObject(candidate: any, initial: any) {
   return Object.keys(candidate).every((key) => {
-    if(["reception_at", "contract_at"].includes(key)) {
+    if(["receptionAt", "contractAt"].includes(key)) {
       return toViewFromDate(candidate[key]) != toViewFormat(initial[key]);
     } else {
       return candidate[key] != initial[key];
     }
   });
-}
-
-export const replacer = (key: any, value: any) =>
-  typeof value === "bigint" ? value.toString() : value;
-
-export function stringify(data: any) {
-  return JSON.stringify(data, replacer);
 }
 
 export function money(value: number) {

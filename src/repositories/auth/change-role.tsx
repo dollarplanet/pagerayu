@@ -1,7 +1,7 @@
 import {prismaServer} from "@/helpers/db";
 
 type Props = {
-  id: string,
+  email: string,
   sponsor: string | null,
   role: string,
 };
@@ -20,7 +20,7 @@ export default async function(props: Props) {
       voucher: false,
     },
     where: {
-      id: props.id
+      email: props.email
     }
   });
 }

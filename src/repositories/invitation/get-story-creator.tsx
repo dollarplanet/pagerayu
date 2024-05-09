@@ -4,7 +4,7 @@ import {prismaServer} from "@/helpers/db";
  * Ambil creator dari story
  */
 export default async function(id: number) {
-  const res = await prismaServer.invitation_story.findFirstOrThrow({
+  const res = await prismaServer.invitationStory.findFirstOrThrow({
     select: {
       invitation: {
         select: {

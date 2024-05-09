@@ -9,320 +9,285 @@ datasource db {
   directUrl = env("POSTGRES_URL_NON_POOLING")
 }
 
-model Account {
-  id                String  @id @default(cuid())
-  userId            String
-  type              String
-  provider          String
-  providerAccountId String
-  refresh_token     String? @db.Text
-  access_token      String? @db.Text
-  expires_at        Int?
-  token_type        String?
-  scope             String?
-  id_token          String? @db.Text
-  session_state     String?
-
-  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
-
-  @@unique([provider, providerAccountId])
+model user {
+  id             Int              @default(autoincrement())
+  name           String?
+  nickname       String?
+  birthdate      String?
+  phoneNumber      String?
+  email          String           @id @unique
+  image          String?
+  role           String           @default("consumer")
+  sponsor        String?
+  voucher        Boolean          @default(true)
+  eventActive    eventActive?
+  eventDisable   eventDisable[]
+  invitation     invitation[]
+  invoiceFail    invoiceFail[]
+  invoicePending invoicePending?
+  invoiceSuccess invoiceSuccess[]
+  message        message[]
+  voucherActive  voucherActive?
+  voucherDisable voucherDisable[]
 }
 
-model Session {
-  id           String   @id @default(cuid())
-  sessionToken String   @unique
-  userId       String
-  expires      DateTime
-  user         User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+model accessGroup {
+  id        Int      @id @default(autoincrement())
+  createdAt DateTime @default(now()) @db.Timestamptz(6)
+  access    String
+  groups    String[]
 }
 
-model User {
-  id              String            @id @default(cuid())
-  name            String?
-  email           String?           @unique
-  emailVerified   DateTime?
-  image           String?
-  role            String            @default("consumer")
-  sponsor         String?
-  voucher         Boolean           @default(true)
-  accounts        Account[]
-  sessions        Session[]
-  event_active    event_active?
-  event_disable   event_disable[]
-  invitation      invitation[]
-  invoice_fail    invoice_fail[]
-  invoice_pending invoice_pending?
-  invoice_success invoice_success[]
-  message         message[]
-  voucher_active  voucher_active?
-  voucher_disable voucher_disable[]
+model eventActive {
+  id              Int       @id @default(autoincrement())
+  createdAt       DateTime  @default(now()) @db.Timestamptz(6)
+  updatedAt       DateTime  @default(now()) @db.Timestamptz(6)
+  expiredAt       DateTime? @db.Timestamptz(6)
+  seller          String    @unique
+  challenge       Int       @db.SmallInt
+  challengeRemain Int       @db.SmallInt
+  user            user?     @relation(fields: [seller], references: [email], onDelete: Cascade)
 }
 
-model VerificationToken {
-  identifier String
-  token      String   @unique
-  expires    DateTime
-
-  @@unique([identifier, token])
-}
-
-model access_group {
-  id         BigInt   @id @default(autoincrement())
-  created_at DateTime @default(now()) @db.Timestamptz(6)
-  access     String
-  groups     String[]
-}
-
-model event_active {
-  id               BigInt    @id @default(autoincrement())
-  created_at       DateTime  @default(now()) @db.Timestamptz(6)
-  updated_at       DateTime  @default(now()) @db.Timestamptz(6)
-  expired_at       DateTime? @db.Timestamptz(6)
-  seller           String    @unique
-  challenge        Int       @db.SmallInt
-  challenge_remain Int       @db.SmallInt
-  user             User?     @relation(fields: [seller], references: [id], onDelete: Cascade)
-}
-
-model event_disable {
-  id              BigInt            @id @default(autoincrement())
-  created_at      DateTime          @default(now()) @db.Timestamptz(6)
-  updated_at      DateTime          @default(now()) @db.Timestamptz(6)
-  expired_at      DateTime?         @db.Timestamptz(6)
-  seller          String?
-  challenge       Int               @db.SmallInt
-  finished_at     DateTime          @default(now()) @db.Timestamptz(6)
-  is_success      Boolean?
-  voucher_active  voucher_active[]
-  voucher_disable voucher_disable[]
-  user            User?             @relation(fields: [seller], references: [id], onDelete: SetNull)
+model eventDisable {
+  id             Int              @id @default(autoincrement())
+  createdAt      DateTime         @default(now()) @db.Timestamptz(6)
+  updatedAt      DateTime         @default(now()) @db.Timestamptz(6)
+  expiredAt      DateTime?        @db.Timestamptz(6)
+  seller         String?
+  challenge      Int              @db.SmallInt
+  finishedAt     DateTime         @default(now()) @db.Timestamptz(6)
+  isSuccess      Boolean?
+  voucherActive  voucherActive[]
+  voucherDisable voucherDisable[]
+  user           user?            @relation(fields: [seller], references: [email], onDelete: SetNull)
 }
 
 model invitation {
-  id                  BigInt                @id(map: "inv_detail_pkey") @default(autoincrement())
-  created_at          DateTime              @default(now()) @db.Timestamptz(6)
-  expired_checked     Boolean               @default(false)
-  man                 String?
-  woman               String?
-  status              Int                   @default(1) @db.SmallInt
-  theme_id            BigInt
-  url                 String                @unique
-  tag                 Int                   @default(70)
-  expired_at          DateTime              @default(now()) @db.Timestamptz(6)
-  trashed_at          DateTime?             @db.Timestamptz(6)
-  updated_at          DateTime              @default(now()) @db.Timestamptz(6)
-  invitation_detail   invitation_detail[]
-  invitation_greeting invitation_greeting[]
-  invitation_gift     invitation_gift[]
-  invitation_story    invitation_story[]
-  user                User?                 @relation(fields: [creator], references: [id], onDelete: SetDefault)
-  creator             String?               @default("6d0d373d-1c60-40a4-b72c-a4e027913620")
+  id                 Int                  @id(map: "invDetailPkey") @default(autoincrement())
+  createdAt          DateTime             @default(now()) @db.Timestamptz(6)
+  expiredChecked     Boolean              @default(false)
+  man                String?
+  woman              String?
+  status             Int                  @default(1) @db.SmallInt
+  themeId            Int
+  url                String               @unique
+  tag                Int                  @default(70)
+  expiredAt          DateTime             @default(now()) @db.Timestamptz(6)
+  trashedAt          DateTime?            @db.Timestamptz(6)
+  updatedAt          DateTime             @default(now()) @db.Timestamptz(6)
+  invitationDetail   invitationDetail[]
+  invitationGreeting invitationGreeting[]
+  invitationGift     invitationGift[]
+  invitationStory    invitationStory[]
+  user               user?                @relation(fields: [creator], references: [email], onDelete: SetDefault)
+  creator            String?              @default("6d0d373d-1c60-40a4-b72c-a4e027913620")
 }
 
-model invitation_detail {
-  id                  BigInt     @id @default(autoincrement())
-  created_at          DateTime   @default(now()) @db.Timestamptz(6)
-  contract_address    String     @default("")
-  reception_address   String     @default("")
-  inv_id              BigInt     @unique
-  contract_latitude   Float      @default(0)
-  contract_longitude  Float      @default(0)
-  reception_latitude  Float      @default(0)
-  reception_longitude Float      @default(0)
-  music               String     @default("")
-  video               String     @default("")
-  man_nickname        String     @default("")
-  man_mother          String     @default("")
-  man_father          String     @default("")
-  woman_nickname      String     @default("")
-  woman_mother        String     @default("")
-  woman_father        String     @default("")
-  ladies_first        Boolean    @default(false)
-  gift_sentence       String     @default("")
-  opening_sentence    String     @default("")
-  greeting_warning    String     @default("")
-  quote               String     @default("")
-  contract_title      String     @default("")
-  envelope_title      String     @default("")
-  upper_title         String     @default("")
-  gift_title          String     @default("")
-  greeting_title      String     @default("")
-  reception_title     String     @default("")
-  story_title         String     @default("")
-  closing_sentence    String     @default("")
-  contract_at         DateTime   @default(now()) @db.Timestamptz(6)
-  reception_at        DateTime   @default(now()) @db.Timestamptz(6)
-  updated_at          DateTime   @default(now()) @db.Timestamptz(6)
-  bg                  String?
-  decor_1             String?
-  decor_2             String?
-  decor_3             String?
-  decor_4             String?
-  decor_5             String?
-  divider             String?
-  frame               String?
-  invitation          invitation @relation(fields: [inv_id], references: [id], onDelete: Cascade, onUpdate: NoAction)
+model invitationDetail {
+  id                 Int        @id @default(autoincrement())
+  createdAt          DateTime   @default(now()) @db.Timestamptz(6)
+  contractAddress    String     @default("")
+  receptionAddress   String     @default("")
+  invId              Int        @unique
+  contractLatitude   Float      @default(0)
+  contractLongitude  Float      @default(0)
+  receptionLatitude  Float      @default(0)
+  receptionLongitude Float      @default(0)
+  music              String     @default("")
+  video              String     @default("")
+  manNickname        String     @default("")
+  manMother          String     @default("")
+  manFather          String     @default("")
+  womanNickname      String     @default("")
+  womanMother        String     @default("")
+  womanFather        String     @default("")
+  ladiesFirst        Boolean    @default(false)
+  giftSentence       String     @default("")
+  openingSentence    String     @default("")
+  greetingWarning    String     @default("")
+  quote              String     @default("")
+  contractTitle      String     @default("")
+  envelopeTitle      String     @default("")
+  upperTitle         String     @default("")
+  giftTitle          String     @default("")
+  greetingTitle      String     @default("")
+  receptionTitle     String     @default("")
+  storyTitle         String     @default("")
+  closingSentence    String     @default("")
+  contractAt         DateTime   @default(now()) @db.Timestamptz(6)
+  receptionAt        DateTime   @default(now()) @db.Timestamptz(6)
+  updatedAt          DateTime   @default(now()) @db.Timestamptz(6)
+  bg                 String?
+  decor1             String?
+  decor2             String?
+  decor3             String?
+  decor4             String?
+  decor5             String?
+  divider            String?
+  frame              String?
+  invitation         invitation @relation(fields: [invId], references: [id], onDelete: Cascade, onUpdate: NoAction)
 }
 
-model invitation_gift {
-  id             BigInt     @id @default(autoincrement())
-  created_at     DateTime   @default(now()) @db.Timestamptz(6)
-  inv_id         BigInt
-  account_name   String?
-  account_number String?
-  payment_id     Int
-  updated_at     DateTime   @default(now()) @db.Timestamptz(6)
-  invitation     invitation @relation(fields: [inv_id], references: [id], onDelete: Cascade, onUpdate: NoAction)
-  payment        payment    @relation(fields: [payment_id], references: [id], onDelete: NoAction, onUpdate: NoAction)
+model invitationGift {
+  id            Int        @id @default(autoincrement())
+  createdAt     DateTime   @default(now()) @db.Timestamptz(6)
+  invId         Int
+  accountName   String?
+  accountNumber String?
+  paymentId     Int
+  updatedAt     DateTime   @default(now()) @db.Timestamptz(6)
+  invitation    invitation @relation(fields: [invId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  payment       payment    @relation(fields: [paymentId], references: [id], onDelete: NoAction, onUpdate: NoAction)
 }
 
-model invitation_greeting {
-  id          BigInt     @id @default(autoincrement())
-  created_at  DateTime   @default(now()) @db.Timestamptz(6)
+model invitationGreeting {
+  id          Int        @id @default(autoincrement())
+  createdAt   DateTime   @default(now()) @db.Timestamptz(6)
   writer      String?
   description String?
   present     Boolean    @default(true)
-  inv_id      BigInt
-  updated_at  DateTime   @default(now()) @db.Timestamptz(6)
-  invitation  invitation @relation(fields: [inv_id], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  invId       Int
+  updatedAt   DateTime   @default(now()) @db.Timestamptz(6)
+  invitation  invitation @relation(fields: [invId], references: [id], onDelete: Cascade, onUpdate: NoAction)
 }
 
-model invitation_story {
-  id          BigInt     @id @default(autoincrement())
-  created_at  DateTime   @default(now()) @db.Timestamptz(6)
-  inv_id      BigInt
+model invitationStory {
+  id          Int        @id @default(autoincrement())
+  createdAt   DateTime   @default(now()) @db.Timestamptz(6)
+  invId       Int
   description String?
   title       String?
-  updated_at  DateTime   @default(now()) @db.Timestamptz(6)
-  invitation  invitation @relation(fields: [inv_id], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  updatedAt   DateTime   @default(now()) @db.Timestamptz(6)
+  invitation  invitation @relation(fields: [invId], references: [id], onDelete: Cascade, onUpdate: NoAction)
 }
 
-model invoice_fail {
-  id          BigInt    @id @default(autoincrement())
-  created_at  DateTime  @default(now()) @db.Timestamptz(6)
-  updated_at  DateTime  @default(now()) @db.Timestamptz(6)
-  items       Json?     @db.Json
-  price       Int?
-  method      String?
-  expired_at  DateTime? @db.Timestamptz(6)
-  reason      String?
-  creator     String?
-  external_id String?
-  url         String?
-  invoice_id  String?
-  customer    String
-  user        User?     @relation(fields: [creator], references: [id], onDelete: SetNull)
+model invoiceFail {
+  id         Int       @id @default(autoincrement())
+  createdAt  DateTime  @default(now()) @db.Timestamptz(6)
+  updatedAt  DateTime  @default(now()) @db.Timestamptz(6)
+  items      Json?     @db.Json
+  price      Int?
+  method     String?
+  expiredAt  DateTime? @db.Timestamptz(6)
+  reason     String?
+  creator    String?
+  externalId String?
+  url        String?
+  invoiceId  String?
+  customer   String
+  user       user?     @relation(fields: [creator], references: [email], onDelete: SetNull)
 }
 
-model invoice_pending {
-  id          BigInt    @id @default(autoincrement())
-  created_at  DateTime  @default(now()) @db.Timestamptz(6)
-  updated_at  DateTime  @default(now()) @db.Timestamptz(6)
-  items       Json?     @db.Json
-  price       Int?
-  expired_at  DateTime? @db.Timestamptz(6)
-  creator     String    @unique
-  external_id String    @unique
-  url         String?
-  invoice_id  String?   @unique
-  customer    String
-  user        User?     @relation(fields: [creator], references: [id], onDelete: Cascade)
+model invoicePending {
+  id         Int       @id @default(autoincrement())
+  createdAt  DateTime  @default(now()) @db.Timestamptz(6)
+  updatedAt  DateTime  @default(now()) @db.Timestamptz(6)
+  items      Json?     @db.Json
+  price      Int?
+  expiredAt  DateTime? @db.Timestamptz(6)
+  creator    String    @unique
+  externalId String    @unique
+  url        String?
+  invoiceId  String?   @unique
+  customer   String
+  user       user?     @relation(fields: [creator], references: [email], onDelete: Cascade)
 }
 
-model invoice_success {
-  id              BigInt           @id @default(autoincrement())
-  created_at      DateTime         @default(now()) @db.Timestamptz(6)
-  updated_at      DateTime         @default(now()) @db.Timestamptz(6)
-  items           Json?            @db.Json
-  price           Int?
-  method          String?
-  expired_at      DateTime?        @db.Timestamptz(6)
-  paid_at         DateTime         @default(now()) @db.Timestamptz(6)
-  creator         String?
-  voucher_id      BigInt?
-  external_id     String?
-  url             String?
-  invoice_id      String?
-  customer        String
-  paid_amount     BigInt?
-  channel         String?
-  voucher_disable voucher_disable? @relation(fields: [voucher_id], references: [id], onDelete: NoAction, onUpdate: NoAction)
-  user            User?            @relation(fields: [creator], references: [id], onDelete: SetNull)
+model invoiceSuccess {
+  id             Int             @id @default(autoincrement())
+  createdAt      DateTime        @default(now()) @db.Timestamptz(6)
+  updatedAt      DateTime        @default(now()) @db.Timestamptz(6)
+  items          Json?           @db.Json
+  price          Int?
+  method         String?
+  expiredAt      DateTime?       @db.Timestamptz(6)
+  paidAt         DateTime        @default(now()) @db.Timestamptz(6)
+  creator        String?
+  voucherId      Int?
+  externalId     String?
+  url            String?
+  invoiceId      String?
+  customer       String
+  paidAmount     Int?
+  channel        String?
+  voucherDisable voucherDisable? @relation(fields: [voucherId], references: [id], onDelete: NoAction, onUpdate: NoAction)
+  user           user?           @relation(fields: [creator], references: [email], onDelete: SetNull)
 }
 
 model log {
-  id         BigInt   @id @default(autoincrement())
-  created_at DateTime @default(now()) @db.Timestamptz(6)
-  message    String?
+  id        Int      @id @default(autoincrement())
+  createdAt DateTime @default(now()) @db.Timestamptz(6)
+  message   String?
 }
 
 model message {
-  id          BigInt    @id @default(autoincrement())
-  created_at  DateTime  @default(now()) @db.Timestamptz(6)
-  updated_at  DateTime  @default(now()) @db.Timestamptz(6)
+  id          Int       @id @default(autoincrement())
+  createdAt   DateTime  @default(now()) @db.Timestamptz(6)
+  updatedAt   DateTime  @default(now()) @db.Timestamptz(6)
   title       String?
   description String?
-  expired_at  DateTime? @db.Timestamptz(6)
+  expiredAt   DateTime? @db.Timestamptz(6)
   target      String
   read        Boolean   @default(false)
-  user        User?     @relation(fields: [target], references: [id], onDelete: Cascade)
+  user        user?     @relation(fields: [target], references: [email], onDelete: Cascade)
 }
 
 model payment {
-  id              Int               @id @default(autoincrement())
-  created_at      DateTime          @default(now()) @db.Timestamptz(6)
-  name            String?
-  logo            String?
-  updated_at      DateTime          @default(now()) @db.Timestamptz(6)
-  invitation_gift invitation_gift[]
+  id             Int              @id @default(autoincrement())
+  createdAt      DateTime         @default(now()) @db.Timestamptz(6)
+  name           String?
+  logo           String?
+  updatedAt      DateTime         @default(now()) @db.Timestamptz(6)
+  invitationGift invitationGift[]
 }
 
 model theme {
-  id               BigInt   @id @default(autoincrement())
-  created_at       DateTime @default(now()) @db.Timestamptz(6)
-  updated_at       DateTime @default(now()) @db.Timestamptz(6)
-  name             String?
-  bg               String?
-  decor_1          String?
-  decor_2          String?
-  decor_3          String?
-  decor_4          String?
-  decor_5          String?
-  divider          String?
-  frame            String?
-  gift_sentence    String   @default("")
-  opening_sentence String   @default("")
-  greeting_warning String   @default("")
-  quote            String   @default("")
-  contract_title   String   @default("")
-  envelope_title   String   @default("")
-  upper_title      String   @default("")
-  gift_title       String   @default("")
-  greeting_title   String   @default("")
-  reception_title  String   @default("")
-  story_title      String   @default("")
-  closing_sentence String   @default("")
+  id              Int      @id @default(autoincrement())
+  createdAt       DateTime @default(now()) @db.Timestamptz(6)
+  updatedAt       DateTime @default(now()) @db.Timestamptz(6)
+  name            String?
+  bg              String?
+  decor1          String?
+  decor2          String?
+  decor3          String?
+  decor4          String?
+  decor5          String?
+  divider         String?
+  frame           String?
+  giftSentence    String   @default("")
+  openingSentence String   @default("")
+  greetingWarning String   @default("")
+  quote           String   @default("")
+  contractTitle   String   @default("")
+  envelopeTitle   String   @default("")
+  upperTitle      String   @default("")
+  giftTitle       String   @default("")
+  greetingTitle   String   @default("")
+  receptionTitle  String   @default("")
+  storyTitle      String   @default("")
+  closingSentence String   @default("")
 }
 
-model voucher_active {
-  id            BigInt         @id @default(autoincrement())
-  created_at    DateTime       @default(now()) @db.Timestamptz(6)
-  updated_at    DateTime       @default(now()) @db.Timestamptz(6)
-  seller        String         @unique
-  event_id      BigInt?
-  event_disable event_disable? @relation(fields: [event_id], references: [id], onDelete: NoAction, onUpdate: NoAction)
-  user          User?          @relation(fields: [seller], references: [id], onDelete: Cascade)
+model voucherActive {
+  id           Int           @id @default(autoincrement())
+  createdAt    DateTime      @default(now()) @db.Timestamptz(6)
+  updatedAt    DateTime      @default(now()) @db.Timestamptz(6)
+  seller       String        @unique
+  eventId      Int?
+  eventDisable eventDisable? @relation(fields: [eventId], references: [id], onDelete: NoAction, onUpdate: NoAction)
+  user         user?         @relation(fields: [seller], references: [email], onDelete: Cascade)
 }
 
-model voucher_disable {
-  id              BigInt            @id @default(autoincrement())
-  created_at      DateTime          @default(now()) @db.Timestamptz(6)
-  updated_at      DateTime          @default(now()) @db.Timestamptz(6)
-  seller          String?
-  reason          String?
-  event_id        BigInt?
-  claimed         Boolean?
-  invoice_success invoice_success[]
-  event_disable   event_disable?    @relation(fields: [event_id], references: [id], onDelete: NoAction, onUpdate: NoAction)
-  user            User?             @relation(fields: [seller], references: [id], onDelete: SetNull)
+model voucherDisable {
+  id             Int              @id @default(autoincrement())
+  createdAt      DateTime         @default(now()) @db.Timestamptz(6)
+  updatedAt      DateTime         @default(now()) @db.Timestamptz(6)
+  seller         String?
+  reason         String?
+  eventId        Int?
+  claimed        Boolean?
+  invoiceSuccess invoiceSuccess[]
+  eventDisable   eventDisable?    @relation(fields: [eventId], references: [id], onDelete: NoAction, onUpdate: NoAction)
+  user           user?            @relation(fields: [seller], references: [email], onDelete: SetNull)
 }

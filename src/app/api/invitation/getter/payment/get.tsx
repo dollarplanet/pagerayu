@@ -1,4 +1,3 @@
-import {stringify} from "@/helpers/utils";
 import {errorDecode} from "@/models/error-model";
 import getPayment from "@/repositories/invitation/get-payment";
 
@@ -20,7 +19,7 @@ export async function GET() {
     const res = await getPayment();
 
     return new Response(
-      stringify({
+      JSON.stringify({
         message: "Berhasil",
         data: res,
       }),

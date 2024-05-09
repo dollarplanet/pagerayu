@@ -1,4 +1,3 @@
-import {stringify} from "@/helpers/utils";
 import {BadRequestError, errorDecode} from "@/models/error-model";
 import getFull from "@/repositories/invitation/get-full";
 import {NextRequest} from "next/server";
@@ -27,7 +26,7 @@ export async function GET(req: NextRequest) {
     const res = await getFull(data.get("url")!);
 
     return new Response(
-      stringify({
+      JSON.stringify({
         message: "Berhasil",
         data: res,
       }),

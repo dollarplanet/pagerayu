@@ -42,7 +42,7 @@ export async function POST(request: Request) {
         if(session && !["seller", "consumer"].includes(session.role)) throw new PermissionDeniedError();
         if(!["gallery", "profile"].includes(folder)) throw new PermissionDeniedError();
         const stat = await getStatusCreator(id);
-        if((stat.status >= 30) || (stat.creator !== session?.user.id)) throw new PermissionDeniedError();
+        if((stat.status >= 30) || (stat.creator !== session?.user.email)) throw new PermissionDeniedError();
 
         // count existing
         const prefix = `${folder}/${id}/`;

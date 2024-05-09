@@ -5,18 +5,18 @@ import {prismaServer} from "@/helpers/db";
  */
 export default async function(urls: string[]) {
   for(const url of urls) {
-    const expired_at = (await prismaServer.invitation.findFirstOrThrow({
+    const expiredAt = (await prismaServer.invitation.findFirstOrThrow({
       select: {
-        expired_at: true,
+        expiredAt: true,
       },
       where: {
         url: url,
       }
-    })).expired_at;
+    })).expiredAt;
 
     await prismaServer.invitation.update({
       data: {
-        status: (expired_at.getTime() < (new Date).getTime()) ? 10 : 1,
+        status: (expiredAt.getTime() < (new Date).getTime()) ? 10 : 1,
       },
       where: {
         url: url,

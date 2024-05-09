@@ -1,5 +1,4 @@
 import {auth} from "@/auth-config";
-import {stringify} from "@/helpers/utils";
 import {PermissionDeniedError, errorDecode} from "@/models/error-model";
 import deleteGift from "@/repositories/invitation/delete-gift";
 import getGiftCreator from "@/repositories/invitation/get-gift-creator";
@@ -26,7 +25,7 @@ export async function DELETE(req: NextRequest) {
     // check body
     const data = await req.json();
     const schema = z.object({
-      id: z.coerce.bigint(),
+      id: z.number(),
     });
     schema.parse(data);
 
@@ -34,13 +33,13 @@ export async function DELETE(req: NextRequest) {
     const session = await auth();
     if(session && !["seller", "consumer"].includes(session.role)) throw new PermissionDeniedError();
     const stat = await getGiftCreator(data.id);
-    if((stat.status >= 30) || (stat.creator !== session?.user.id)) throw new PermissionDeniedError();
+    if((stat.status >= 30) || (stat.creator !== session?.user.email)) throw new PermissionDeniedError();
 
     // delete
     await deleteGift(data.id);
 
     return new Response(
-      stringify({
+      JSON.stringify({
         message: "Berhasil",
       }),
       {headers: {"Content-Type": "application/json"}},

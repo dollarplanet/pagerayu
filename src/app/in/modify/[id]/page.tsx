@@ -20,7 +20,7 @@ export default async function({params}: any) {
     return redirect("/raise/forbidden");
   }
 
-  if ((res.creator !== session?.user.id) || (res.status >= 30)) {
+  if ((res.creator !== session?.user.email) || (res.status >= 30)) {
     return redirect("/raise/forbidden");
   }
 

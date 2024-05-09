@@ -4,7 +4,7 @@ import {prismaServer} from "@/helpers/db";
  * Ambil data detail undangan berdasarkan id
  */
 export default async function(id: number) {
-  const res = await prismaServer.invitation_detail.findFirstOrThrow({
+  const res = await prismaServer.invitationDetail.findFirstOrThrow({
     include: {
       invitation: {
         select: {
@@ -15,7 +15,7 @@ export default async function(id: number) {
       },
     },
     where: {
-      inv_id: id,
+      invId: id,
     },
   });
 

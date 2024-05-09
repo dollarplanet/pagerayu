@@ -2,8 +2,6 @@ import {auth} from "@/auth-config";
 import {PermissionDeniedError, errorDecode} from "@/models/error-model";
 import getUnpaid from "@/repositories/invitation/get-unpaid";
 
-import json from "json-bigint";
-
 /**
  * GET - Mengambil undangan yang belum dibayar.
  *
@@ -28,7 +26,7 @@ export async function GET() {
     const res = await getUnpaid(session.user.id);
 
     return new Response(
-      json.stringify({
+      JSON.stringify({
         message: "Berhasil",
         data: res,
       }),

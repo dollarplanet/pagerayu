@@ -22,7 +22,7 @@ export default async function(props: {creator: string, cursor: number, take: num
         status: "asc",
       },
       {
-        created_at: "desc",
+        createdAt: "desc",
       },
       {
         id: "asc",

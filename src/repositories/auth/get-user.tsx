@@ -6,10 +6,10 @@ import {prismaServer} from "@/helpers/db";
  * @returns Data pengguna yang ditemukan
  */
 
-export default async function(id: string) {
+export default async function(email: string) {
   const res = await prismaServer.user.findUniqueOrThrow({
     where: {
-      id: id
+      email: email
     },
   });
 

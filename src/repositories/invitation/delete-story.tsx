@@ -3,8 +3,8 @@ import {prismaServer} from "@/helpers/db";
 /**
  * Hapus story berdasarkan id
  */
-export default async function(id: bigint) {
-  await prismaServer.invitation_story.delete({
+export default async function(id: number) {
+  await prismaServer.invitationStory.delete({
     where: {
       id: id,
     }

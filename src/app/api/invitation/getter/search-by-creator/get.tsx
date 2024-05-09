@@ -1,5 +1,4 @@
 import {auth} from "@/auth-config";
-import {stringify} from "@/helpers/utils";
 import {BadRequestError, PermissionDeniedError, errorDecode} from "@/models/error-model";
 import searchByCreator from "@/repositories/invitation/search-by-creator";
 
@@ -40,7 +39,7 @@ export async function GET(req: NextRequest) {
     });
 
     return new Response(
-      stringify({
+      JSON.stringify({
         message: "Berhasil",
         data: res,
       }),

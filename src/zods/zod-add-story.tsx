@@ -10,6 +10,6 @@ const schema = {
 export const zodAddStoryForm = z.object(schema);
 
 export const zodAddStory = z.object({
-  inv_id: z.number(),
+  invId: z.number(),
   ...schema,
 });

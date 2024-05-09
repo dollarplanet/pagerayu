@@ -27,25 +27,25 @@ export default async function(props: PaidProps) {
     }
 
     // delete invoice from pending table
-    const deleted = await tr.invoice_pending.delete({
+    const deleted = await tr.invoicePending.delete({
       where: {
-        invoice_id: props.invoiceId,
+        invoiceId: props.invoiceId,
       }
     });
 
-    await tr.invoice_success.create({
+    await tr.invoiceSuccess.create({
       data: {
         items: deleted.items as any,
         price: deleted.price,
-        expired_at: deleted.expired_at,
-        paid_at: props.paidAt,
+        expiredAt: deleted.expiredAt,
+        paidAt: props.paidAt,
         method: props.method,
         creator: deleted.creator,
-        external_id: deleted.external_id,
+        externalId: deleted.externalId,
         url: deleted.url,
-        invoice_id: deleted.invoice_id,
+        invoiceId: deleted.invoiceId,
         customer: deleted.customer,
-        paid_amount: props.amount,
+        paidAmount: props.amount,
         channel: props.channel,
       }
     });
@@ -56,18 +56,18 @@ export default async function(props: PaidProps) {
         role: true,
       },
       where: {
-        id: deleted.creator,
+        email: deleted.creator,
       }
     })).role;
 
     // if seller
     if((role.length > 0) && (role === "seller")) {
       // select current active event 
-      const events = await tr.event_active.findMany({
+      const events = await tr.eventActive.findMany({
         select: {
           id: true,
           challenge: true,
-          challenge_remain: true,
+          challengeRemain: true,
         },
         where: {
           seller: deleted.creator,
@@ -76,41 +76,41 @@ export default async function(props: PaidProps) {
 
       if(events.length > 0) {
         // check challenge remain
-        const remain = events[0].challenge_remain - props.items.length;
+        const remain = events[0].challengeRemain - props.items.length;
 
         if(remain <= 0) {
           // save event into disable
-          const disabledEvent = await tr.event_disable.create({
+          const disabledEvent = await tr.eventDisable.create({
             data: {
               seller: deleted.creator,
               challenge: events[0].challenge,
-              is_success: true,
+              isSuccess: true,
             }
           });
 
           // create new voucher
-          await tr.voucher_active.upsert({
+          await tr.voucherActive.upsert({
             where: {
               seller: deleted.creator,
             },
             create: {
               seller: deleted.creator,
-              event_id: disabledEvent.id,
+              eventId: disabledEvent.id,
             },
             update: {}
           });
 
           // delete active event
-          await tr.event_active.delete({
+          await tr.eventActive.delete({
             where: {
               id: events[0].id,
             },
           });
         } else {
           // update challenge remain
-          await tr.event_active.update({
+          await tr.eventActive.update({
             data: {
-              challenge_remain: remain,
+              challengeRemain: remain,
             },
             where: {
               seller: deleted.creator,

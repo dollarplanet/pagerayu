@@ -53,7 +53,7 @@ export default function(id: number, callback: () => void) {
     }
   }
 
-  async function deleteGift(id: string, inv_id: number) {
+  async function deleteGift(id: string, invId: number) {
     try {
       setGift({
         state: "loading",
@@ -64,7 +64,7 @@ export default function(id: number, callback: () => void) {
           id: id,
         },
       }); 
-      const res = await api.get(`/api/invitation/getter/gift?id=${inv_id}`).json<any>();
+      const res = await api.get(`/api/invitation/getter/gift?id=${invId}`).json<any>();
       setGift({
         state: "success",
         data: res.data,

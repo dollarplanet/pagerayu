@@ -1,10 +1,9 @@
-import {PrismaAdapter} from "@auth/prisma-adapter";
 import Auth from "next-auth";
-import {prismaServer} from "@/helpers/db";
 import Google from "next-auth/providers/google";
+import {prismaServer} from "./helpers/db";
+import {sql} from "@vercel/postgres";
 
-export const { auth, handlers, signIn, signOut } = Auth({
-  adapter: PrismaAdapter(prismaServer) as any,
+export const {auth, handlers, signIn, signOut} = Auth({
   providers: [
     Google({
       clientId: process.env.GOOGLE_CLIENT_ID!,
@@ -25,12 +24,41 @@ export const { auth, handlers, signIn, signOut } = Auth({
     signIn: '/',
     signOut: '/profile',
   },
+  session: {strategy: 'jwt'},
   callbacks: {
-    async session({session, user}) {
-      session.role = user.role;
-      session.user.sponsor = user.sponsor;
-      session.user.id = user.id;
+    async signIn({user, profile}) {
+      if(user.email) {
+        await prismaServer.user.upsert({
+          create: {
+            email: user.email,
+            name: user.name,
+            image: user.image,
+            nickname: profile?.nickname,
+            birthdate: profile?.birthdate,
+            phoneNumber: profile?.phone_number,
+          },
+          update: {
+            name: user.name,
+            image: user.image,
+            nickname: profile?.nickname,
+            birthdate: profile?.birthdate,
+            phoneNumber: profile?.phone_number,
+          },
+          where: {
+            email: user.email,
+          },
+        });
+      }
+      return (user.email != null) && (user.email != undefined);
+    },
+    async session({session}) {
+      const {rows} = await sql`select role from public.user where email = ${session.user.email}`;
+
+      session.role = rows[0].role;
+
       return session;
     },
-  }
+
+  },
+
 });

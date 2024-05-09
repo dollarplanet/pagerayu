@@ -25,7 +25,7 @@ export default async function(creator: string) {
         status: "asc",
       },
       {
-        created_at: "desc",
+        createdAt: "desc",
       }
     ],
   });

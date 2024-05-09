@@ -9,7 +9,7 @@ import {z} from "zod";
  */
 
 export default async function(props: z.infer<typeof zodAddStory>) {
-  await prismaServer.invitation_story.create({
+  await prismaServer.invitationStory.create({
     data: props,
   });
 }

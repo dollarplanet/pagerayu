@@ -4,7 +4,7 @@ import {prismaServer} from "@/helpers/db";
  * Ambil semua invoice success dan pending dari creator
  */
 export default async function(props: {creator: string, cursor: number, take: number}) {
-  const suc = await prismaServer.invoice_success.findMany({
+  const suc = await prismaServer.invoiceSuccess.findMany({
     take: props.take,
     cursor: props.cursor > 0 ? {
       id: props.cursor,
@@ -15,14 +15,14 @@ export default async function(props: {creator: string, cursor: number, take: num
     },
     orderBy: [
       {
-        created_at: "desc",
+        createdAt: "desc",
       },
       {
         id: "asc",
       }
     ],
   });
-  const pen = await prismaServer.invoice_pending.findMany({
+  const pen = await prismaServer.invoicePending.findMany({
     where: {
       creator: props.creator,
     }

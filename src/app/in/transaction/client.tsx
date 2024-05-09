@@ -47,7 +47,7 @@ export default function() {
       <Card maxW="md" mt="1rem" variant="outline" bgColor="green.100">
         <CardBody>
           <Heading size="sm">
-            {response.data?.pending[0].external_id}
+            {response.data?.pending[0].externalId}
           </Heading>
           <Text>{money(response.data?.pending[0].price ?? 0)}</Text>
         </CardBody>

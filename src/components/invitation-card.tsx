@@ -7,8 +7,8 @@ import {useRouter} from "next/navigation";
 import {BiComment, BiEdit, BiGridAlt, BiTrash} from "react-icons/bi";
 
 type Props = {
-  onDelete?: (id: bigint) => void,
-  onRecover?: (id: bigint) => void,
+  onDelete?: (id: number) => void,
+  onRecover?: (id: number) => void,
   index: number,
 };
 

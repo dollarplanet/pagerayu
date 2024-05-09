@@ -36,7 +36,7 @@ export default function() {
     }
   }, [unpaid, checkout]);
 
-  const select = useCallback((id: bigint | number) => {
+  const select = useCallback((id: number) => {
     setSelected((prev) => {
       if((prev.length > 9) && !prev.includes(id)) {
         toast({
