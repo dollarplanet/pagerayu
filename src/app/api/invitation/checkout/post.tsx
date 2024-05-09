@@ -65,7 +65,7 @@ export async function POST(req: NextRequest) {
     }
 
     // expire other invoice
-    const pendings = await getIds(session.user.id);
+    const pendings = await getIds(session.user.email!);
     for(const pending of pendings) {
       try {
         await invoiceClient.expireInvoice({
@@ -77,7 +77,7 @@ export async function POST(req: NextRequest) {
     }
 
     try {
-      await deleteByCreator(session.user.id);
+      await deleteByCreator(session.user.email!);
     } catch(err: any) {
       if (err.code != "P2025") throw err;
     }
@@ -98,7 +98,7 @@ export async function POST(req: NextRequest) {
         amount: totalPrice,
         currency: "IDR",
         customer: {
-          id: session.user.id,
+          id: session.user.email!,
           email: session.user.email,
           givenNames: session.user.name,
         },
@@ -111,7 +111,7 @@ export async function POST(req: NextRequest) {
     try {
       await updateOnInvoice(data.invitations.map((val) => val));
       await save({
-        creator: session.user.id,
+        creator: session.user.email!,
         customer: session.user.name ?? "",
         items: items,
         price: totalPrice,

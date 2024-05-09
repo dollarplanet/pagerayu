@@ -39,14 +39,14 @@ export async function PUT(req: NextRequest) {
     if(!candidate) throw new BadRequestError("candidate invalid");
     if(
       candidate.sponsor &&
-      candidate.sponsor != session.user.id
+      candidate.sponsor != session.user.email!
     ) throw new PermissionDeniedError();
 
     // change
     await changeRole({
       email: candidate.email,
       role: "seller",
-      sponsor: session.user.id,
+      sponsor: session.user.email!,
     });
 
     // create voucher

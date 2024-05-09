@@ -23,7 +23,7 @@ export async function GET() {
     if(!session || !["seller", "consumer"].includes(session.role)) throw new PermissionDeniedError();
 
     // get data
-    const res = await getUnpaid(session.user.id);
+    const res = await getUnpaid(session.user.email!);
 
     return new Response(
       JSON.stringify({

@@ -51,12 +51,12 @@ export async function POST(req: NextRequest) {
 
     // consumer only have 1 quota
     if(session.role === "consumer") {
-      const firstTime = await isFirstTime(session.user.id);
+      const firstTime = await isFirstTime(session.user.email!);
       if(!firstTime) throw new NotAcceptableError("Anda hanya dapat membuat 1 undangan");
     }
 
     await create({
-      creator: session.user.id,
+      creator: session.user.email!,
       man: data.man,
       theme: data.theme,
       url: data.url,

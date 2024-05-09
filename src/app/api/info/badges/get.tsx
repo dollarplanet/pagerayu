@@ -26,8 +26,8 @@ export async function GET() {
     const session = await auth();
     if(!session) throw new PermissionDeniedError();
 
-    const unpaid = await countUnpaidByCreator(session.user.id);
-    const pendingInvoice = await getIds(session.user.id);
+    const unpaid = await countUnpaidByCreator(session.user.email!);
+    const pendingInvoice = await getIds(session.user.email!);
 
     return new Response(
       JSON.stringify({
