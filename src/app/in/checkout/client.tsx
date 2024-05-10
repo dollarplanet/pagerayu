@@ -1,6 +1,23 @@
 "use client";
 
-import {Badge, Text, Box, Button, Card, CardBody, Flex, HStack, Heading, Modal, ModalContent, ModalOverlay, Stack, VStack, useDisclosure, useToast, BreadcrumbItem, Breadcrumb} from "@chakra-ui/react";
+import {
+  Badge,
+  Text,
+  Box,
+  Button,
+  Card,
+  CardBody,
+  Flex,
+  HStack,
+  Heading,
+  Modal,
+  ModalContent,
+  ModalOverlay,
+  Stack,
+  VStack,
+  useDisclosure,
+  useToast,
+} from "@chakra-ui/react";
 import {FullScreenMessage} from "@/components/full-screen-message";
 import {useCallback, useEffect} from "react";
 import {BiSolidCheckCircle, BiCircle} from "react-icons/bi";
@@ -26,7 +43,7 @@ export default function() {
   }, [selected]);
 
   useEffect(() => {
-    if ((checkout.state === "success") && (checkout.data)) {
+    if((checkout.state === "success") && (checkout.data)) {
       router.push(checkout.data);
     }
     if((unpaid.state === "loading") || (checkout.state === "loading")) {
@@ -64,15 +81,7 @@ export default function() {
           <FullScreenMessage messageType="loading">Mohon tunggu ...</FullScreenMessage>
         </ModalContent>
       </Modal>
-      
-      <Breadcrumb>
-        <BreadcrumbItem>
-          <Text>dashboard</Text>
-        </BreadcrumbItem>
-        <BreadcrumbItem>
-          <Text>checkout</Text>
-        </BreadcrumbItem>
-      </Breadcrumb>
+
       <Heading>Bayar Undangan</Heading>
 
       <Text my="1rem">

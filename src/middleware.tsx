@@ -15,16 +15,16 @@ import {NextRequest, NextResponse} from "next/server";
  * @param {NextRequest} request The request object from Next.js
  * @returns {Promise<NextResponse>} A promise that resolves to a response object
  */
-export async function middleware(request: NextRequest){
+export async function middleware(request: NextRequest) {
   const session = await auth();
 
-  if (!session) {
+  if(!session) {
     // User is not logged in, redirect to login page
     return NextResponse.redirect(new URL('/', request.url));
   }
 
   // Check if the user has the required role to access the page
-  if ((session.role !== 'seller' && session.role !== 'consumer') && (
+  if((session.role !== 'seller' && session.role !== 'consumer') && (
     request.url.includes('/in/invitation') ||
     request.url.includes('/in/checkout') ||
     request.url.includes('/in/transaction') ||
@@ -37,13 +37,17 @@ export async function middleware(request: NextRequest){
     return NextResponse.redirect(new URL('/raise/forbidden', request.url));
   }
 
-  if (session.role !== 'admin' && request.url.includes('/in/admin')) {
+  if(session.role !== 'admin' && request.url.includes('/in/admin')) {
     // User doesn't have the required role, redirect to forbidden page
     return NextResponse.redirect(new URL('/raise/forbidden', request.url));
   }
 
-  if (session.role !== 'owner' && request.url.includes('/in/owner')) {
+  if(session.role !== 'owner' && request.url.includes('/in/owner')) {
     // User doesn't have the required role, redirect to forbidden page
+    return NextResponse.redirect(new URL('/raise/forbidden', request.url));
+  }
+
+  if(request.url.includes('/in/create') && !request.url.includes('?id=')) {
     return NextResponse.redirect(new URL('/raise/forbidden', request.url));
   }
 }

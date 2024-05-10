@@ -2,7 +2,18 @@
 
 import {useEffect} from "react";
 import useGetData from "./use-get-data";
-import {Box, Breadcrumb, BreadcrumbItem, Card, CardBody, CardFooter, Heading, Modal, ModalContent, ModalOverlay, Text, useDisclosure} from "@chakra-ui/react";
+import {
+  Box,
+  Card,
+  CardBody,
+  CardFooter,
+  Heading,
+  Modal,
+  ModalContent,
+  ModalOverlay,
+  Text,
+  useDisclosure,
+} from "@chakra-ui/react";
 import {FullScreenMessage} from "@/components/full-screen-message";
 import {money} from "@/helpers/utils";
 
@@ -28,14 +39,6 @@ export default function() {
         </ModalContent>
       </Modal>
 
-      <Breadcrumb>
-        <BreadcrumbItem>
-          <Text>dashboard</Text>
-        </BreadcrumbItem>
-        <BreadcrumbItem>
-          <Text>transaksi</Text>
-        </BreadcrumbItem>
-      </Breadcrumb>
       <Heading>Transaksi</Heading>
 
       <Text my="1rem">
