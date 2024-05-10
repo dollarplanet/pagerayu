@@ -1,12 +1,26 @@
 "use client";
 
 import {GoogleLogo} from "@/components/google-logo";
-import {Avatar, AvatarGroup, Box, Button, Divider, Flex, HStack, Heading, SimpleGrid, Text, VStack} from "@chakra-ui/react";
+import {
+  Avatar,
+  AvatarGroup,
+  Box,
+  Button,
+  Divider,
+  Flex,
+  HStack,
+  Heading,
+  SimpleGrid,
+  Stack,
+  Text,
+  VStack,
+} from "@chakra-ui/react";
 import {signIn} from "next-auth/react";
-import {BiChevronsLeft, BiChevronsRight} from "react-icons/bi";
+import {BiCategoryAlt, BiChevronsLeft, BiChevronsRight} from "react-icons/bi";
 import {motion} from "framer-motion";
 import {FeatureCard} from "@/components/feature-card";
 import {Pagerayu} from "@/components/pagerayu";
+import Link from "next/link";
 
 export default function() {
   return (
@@ -15,7 +29,7 @@ export default function() {
         padding={["36px", "36px", "100px"]}
         direction={["column", "column", "row"]}>
         <VStack gap="32px" align="start" flex="1">
-          <Pagerayu/>
+          <Pagerayu />
           <Heading fontWeight="900">Undangan Pernikahan Online</Heading>
           <Flex gap="12px">
             <Box display={["none", "none", "block"]}>
@@ -24,48 +38,54 @@ export default function() {
                 <Avatar bg="blue.300" name="G" />
                 <Avatar bg="orange.300" name="R" />
               </AvatarGroup>
-            </Box>
+            </Box>  
             <Text flex="1" color="gray">Sebarkan momen bahagia anda dengan undangan yang istimewa hanya <span style={{fontWeight: "bold"}}>Rp 70k</span> (1 harga untuk semua tema), masuk dan buat sekarang!</Text>
           </Flex>
-          <HStack alignSelf="center">
-            <motion.div
-              animate={{
-                x: [0, 15, 0],
-                scale: [1, 0.7, 1]
-              }}
-              transition={{
-                duration: 1,
-                repeat: Infinity,
-                opacity: {
-                  duration: 0.5,
-                  repeat: Infinity
-                }
-              }}>
-              <BiChevronsRight size="2rem" />
-            </motion.div>
-            <Button
-              onClick={() => signIn("google", {callbackUrl: "/in/dashboard"})}
-              leftIcon={<GoogleLogo />}
-              variant="outline">
-              Masuk dengan Google
-            </Button>
-            <motion.div
-              animate={{
-                x: [0, -15, 0],
-                scale: [1, 0.7, 1]
-              }}
-              transition={{
-                duration: 1,
-                repeat: Infinity,
-                opacity: {
-                  duration: 0.5,
-                  repeat: Infinity
-                }
-              }}>
+          <Stack align="center" direction={["column", "column", "row"]}>
+            <HStack alignSelf="center">
+              <motion.div
+                animate={{
+                  x: [0, 15, 0],
+                  scale: [1, 0.7, 1]
+                }}
+                transition={{
+                  duration: 1,
+                  repeat: Infinity,
+                  opacity: {
+                    duration: 0.5,
+                    repeat: Infinity
+                  }
+                }}>
+                <BiChevronsRight size="2rem" />
+              </motion.div>
+              <Button
+                onClick={() => signIn("google", {callbackUrl: "/in/dashboard"})}
+                leftIcon={<GoogleLogo />}
+                variant="outline">
+                Masuk dengan Google
+              </Button>
+              <motion.div
+                animate={{
+                  x: [0, -15, 0],
+                  scale: [1, 0.7, 1]
+                }}
+                transition={{
+                  duration: 1,
+                  repeat: Infinity,
+                  opacity: {
+                    duration: 0.5,
+                    repeat: Infinity
+                  }
+                }}>
+                <BiChevronsLeft size="2rem" />
+              </motion.div>
+            </HStack>
 
-              <BiChevronsLeft size="2rem" />
-            </motion.div>
-          </HStack>
+            <Link href="/katalog">
+              <Button
+                leftIcon={<BiCategoryAlt />}>Lihat Katalog</Button>
+            </Link>
+          </Stack>
         </VStack>
         <VStack flex="1">
           {/* Display image */}
