@@ -55,7 +55,7 @@ export function Sidebar(props: Props) {
           Undangan
         </SidebarMenu>
 
-        <SidebarMenu onClick={props.onClose} icon={BiBookOpen} path="/in/catalog" role={props.role} >
+        <SidebarMenu onClick={props.onClose} icon={BiBookOpen} path="/katalog" role={props.role} >
           Katalog
         </SidebarMenu>
 
