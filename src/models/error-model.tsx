@@ -1,7 +1,13 @@
 import {prismaServer} from "@/helpers/db";
 import {ZodError} from "zod";
 
-export async function errorDecode(err: any) {
+
+/**
+ * Decode error and return response
+ * @param {any} err - Error to be decoded
+ * @returns {Promise<Response>} Decoded response
+ */
+export async function errorDecode(err: any): Promise<Response> {
   if(err instanceof ErrorBase) {
     return new Response(
       err.message,
