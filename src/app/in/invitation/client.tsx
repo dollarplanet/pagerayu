@@ -4,7 +4,31 @@ import {BiSearch} from "react-icons/bi";
 import {InvitationCard} from "@/components/invitation-card";
 import {useEffect, useRef} from "react";
 import {FullScreenMessage} from "@/components/full-screen-message";
-import {Box, Button, Center, Flex, Text, FormControl, FormErrorMessage, Input, InputGroup, InputRightElement, Modal, ModalContent, ModalOverlay, useDisclosure, AlertDialog, AlertDialogOverlay, AlertDialogContent, AlertDialogHeader, AlertDialogBody, AlertDialogFooter, Heading, Breadcrumb, BreadcrumbItem, Stack, VStack} from "@chakra-ui/react";
+import {
+  Box,
+  Button,
+  Center,
+  Flex,
+  Text,
+  FormControl,
+  FormErrorMessage,
+  Input,
+  InputGroup,
+  InputRightElement,
+  Modal,
+  ModalContent,
+  ModalOverlay,
+  useDisclosure,
+  AlertDialog,
+  AlertDialogOverlay,
+  AlertDialogContent,
+  AlertDialogHeader,
+  AlertDialogBody,
+  AlertDialogFooter,
+  Heading,
+  Stack,
+  VStack,
+} from "@chakra-ui/react";
 import {useForm} from "react-hook-form";
 import useGetData from "./use-get-data";
 import Image from "next/image";
@@ -84,15 +108,6 @@ export default function InvitationPage() {
         </ModalContent>
       </Modal>
 
-      {/* Content Body */}
-      <Breadcrumb>
-        <BreadcrumbItem>
-          <Text>dashboard</Text>
-        </BreadcrumbItem>
-        <BreadcrumbItem>
-          <Text>undangan</Text>
-        </BreadcrumbItem>
-      </Breadcrumb>
       <Heading mb="2rem">Undangan Anda</Heading>
 
       <form style={{flex: 1}} onSubmit={searchForm.handleSubmit(search)}>
