@@ -1,4 +1,5 @@
 import {auth} from "@/auth-config";
+import {prices} from "@/helpers/utils";
 import {BadRequestError, NotAcceptableError, PermissionDeniedError, errorDecode} from "@/models/error-model";
 import create from "@/repositories/invitation/create";
 import isFirstTime from "@/repositories/invitation/is-first-time";
@@ -61,7 +62,7 @@ export async function POST(req: NextRequest) {
       theme: data.theme,
       url: data.url,
       woman: data.woman,
-      tag: session.role === "consumer" ? 70000 : 35000,
+      tag: prices(session.role),
     });
 
     return new Response(

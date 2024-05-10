@@ -7,7 +7,14 @@ export function uniqueNameMaker() {
   return Date.now().toString() + Math.floor(Math.random() * 100).toString();
 }
 
-export function errorTranslate(err: any) {
+
+
+/**
+ * Translate error message from server
+ * @param {Error} err error object from server
+ * @return {string} translated error message
+ */
+export function errorTranslate(err: any): string {
   const str = err.message;
 
   switch(str) {
@@ -28,6 +35,9 @@ export function errorTranslate(err: any) {
   }
 }
 
+/**
+ * List of access library
+ */
 export const accessLibrary = new Map([
   ["/in/trash", ["seller"]],
   ["/in/dashboard", ["owner", "seller", "admin", "consumer"]],
@@ -45,11 +55,23 @@ export const accessLibrary = new Map([
 ]
 );
 
-export function randomInteger(min: number, max: number) {
+/**
+ * Generate a random integer between min (included) and max (included)
+ * @param {number} min The minimum value
+ * @param {number} max The maximum value
+ * @returns {number} The random integer
+ */
+export function randomInteger(min: number, max: number): number {
   return Math.floor(Math.random() * (max - min + 1)) + min;
 }
 
-export function isDirtyObject(candidate: any, initial: any) {
+/**
+ * Check if an object is dirty compared to its initial value
+ * @param {Object} candidate The modified object
+ * @param {Object} initial The initial object
+ * @returns {boolean} Whether the object is dirty
+ */
+export function isDirtyObject(candidate: any, initial: any): boolean {
   return Object.keys(candidate).every((key) => {
     if(["receptionAt", "contractAt"].includes(key)) {
       return toViewFromDate(candidate[key]) != toViewFormat(initial[key]);
@@ -59,7 +81,13 @@ export function isDirtyObject(candidate: any, initial: any) {
   });
 }
 
-export function money(value: number) {
+
+/**
+ * Formats a number into a money string
+ * @param {number} value The value to format
+ * @returns {string} The formatted money
+ */
+export function money(value: number): string {
   let reversed = "";
   let holder = "";
   let final = "";
@@ -84,4 +112,19 @@ export function money(value: number) {
   }
 
   return "Rp "+ final;
+}
+
+/**
+ * Get prices based on role
+ * @param {string} role Role name
+ * @returns {number} Price
+ */
+export function prices(role: string): number {
+  let temp = 70000;
+
+  if (role === "seller") {
+    temp = 35000;
+  }
+
+  return temp;
 }

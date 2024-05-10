@@ -14,7 +14,7 @@ model user {
   name           String?
   nickname       String?
   birthdate      String?
-  phoneNumber      String?
+  phoneNumber    String?
   email          String           @id @unique
   image          String?
   role           String           @default("consumer")
@@ -72,7 +72,7 @@ model invitation {
   status             Int                  @default(1) @db.SmallInt
   themeId            Int
   url                String               @unique
-  tag                Int                  
+  tag                Int
   expiredAt          DateTime             @default(now()) @db.Timestamptz(6)
   trashedAt          DateTime?            @db.Timestamptz(6)
   updatedAt          DateTime             @default(now()) @db.Timestamptz(6)
@@ -247,6 +247,8 @@ model theme {
   createdAt       DateTime @default(now()) @db.Timestamptz(6)
   updatedAt       DateTime @default(now()) @db.Timestamptz(6)
   name            String?
+  demo            String?
+  thumb           String?
   bg              String?
   decor1          String?
   decor2          String?
