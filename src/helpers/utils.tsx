@@ -41,7 +41,7 @@ export function errorTranslate(err: any): string {
 export const accessLibrary = new Map([
   ["/in/trash", ["seller"]],
   ["/in/dashboard", ["owner", "seller", "admin", "consumer"]],
-  ["/in/catalog", ["owner", "seller", "admin", "consumer"]],
+  ["/katalog", ["owner", "seller", "admin", "consumer"]],
   ["/in/checkout", ["seller", "consumer"]],
   ["/in/transaction", ["seller", "consumer"]],
   ["/in/report", ["seller", "consumer"]],

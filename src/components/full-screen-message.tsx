@@ -18,8 +18,8 @@ export function FullScreenMessage(props: Props) {
   }
 
   return (
-    <Center zIndex={100} bgColor="#00000055" height="100%">
-      <Card bgColor="white" zIndex={100000}>
+    <Center height="100%">
+      <Card bgColor="white">
         <CardBody>
           <HStack>
             {icon}
