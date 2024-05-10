@@ -72,7 +72,7 @@ model invitation {
   status             Int                  @default(1) @db.SmallInt
   themeId            Int
   url                String               @unique
-  tag                Int                  @default(70)
+  tag                Int                  
   expiredAt          DateTime             @default(now()) @db.Timestamptz(6)
   trashedAt          DateTime?            @db.Timestamptz(6)
   updatedAt          DateTime             @default(now()) @db.Timestamptz(6)

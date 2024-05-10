@@ -20,7 +20,7 @@ export default function() {
     let price = 0;
     const all = unpaid.data?.filter((val) => selected.includes(val.id));
     for(const item of(all ?? [])) {
-      price += item.tag * 1000;
+      price += item.tag;
     }
     return price;
   }, [selected]);
@@ -123,7 +123,7 @@ export default function() {
                       pagerayu.com/from/<span style={{fontWeight: "bold", color: "teal"}}>{val.url}</span>
                     </Text>
                     <Text fontWeight="bold" textColor="orange.500" fontSize="0.7rem">
-                      {val.status >= 15 ? "Menunggu pembayaran" : money(val.tag * 1000)}
+                      {val.status >= 15 ? "Menunggu pembayaran" : money(val.tag)}
                     </Text>
                   </Stack>
                 </Flex>

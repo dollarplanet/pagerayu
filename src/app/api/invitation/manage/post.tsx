@@ -61,7 +61,7 @@ export async function POST(req: NextRequest) {
       theme: data.theme,
       url: data.url,
       woman: data.woman,
-      tag: session.role === "consumer" ? 70 : 35,
+      tag: session.role === "consumer" ? 70000 : 35000,
     });
 
     return new Response(
