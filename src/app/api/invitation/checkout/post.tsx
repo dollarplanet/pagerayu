@@ -22,28 +22,33 @@ export async function POST(req: NextRequest) {
     if(!session || !["seller", "consumer"].includes(session.role)) throw new PermissionDeniedError();
 
     // consumer only have 1 quota
-    let price = 35000;
     if(session.role === "consumer") {
-      price = 65000;
       const pass = data.invitations.length === 1;
-      if(!pass) throw new NotAcceptableError("Anda hanya dapat membeli 1 undangan");
+      const temp = await prismaServer.invitation.count({
+        where: {
+          creator: session.user.email,
+        }
+      });
+      if((!pass) || (temp > 0)) throw new NotAcceptableError("Anda hanya dapat membeli 1 undangan");
     }
 
     // check invitation valid
-    const invDatas = [];
-    let totalPrice = 0;
-    for(const invitation of data.invitations) {
-      const invData = await prismaServer.invitation.findFirstOrThrow({
-        where: {
-          id: invitation
-        },
-      });
+    const invDatas = await prismaServer.invitation.findMany({
+      where: {
+        id: {
+          in: data.invitations,
+        }
+      }
+    });
+
+    for(const invData of invDatas) {
       if(invData.status >= 40) throw new NotAcceptableError("Beberapa undangan sudah kadaluarsa");
       if(invData.status >= 30) throw new NotAcceptableError("Beberapa undangan ada di tempat sampah");
       if(invData.status >= 20) throw new NotAcceptableError("Beberapa undangan sudah dibayar");
-      totalPrice += price;
-      invDatas.push(invData);
     }
+
+    // Total price
+    const totalPrice = invDatas.reduce((prev, curr) => prev + curr.tag, 0);
 
     // expire other invoice
     const pendings = await getIds(session.user.email!);
@@ -86,7 +91,7 @@ export async function POST(req: NextRequest) {
     // create invoice
     const items: InvoiceItem[] = invDatas.map((inv) => ({
       name: `${inv.url} (${inv.man} & ${inv.woman})`,
-      price: price,
+      price: inv.tag,
       referenceId: inv.url,
       quantity: 1,
       url: `https://www.pagerayu.com/from/${inv.url}`,
@@ -110,16 +115,16 @@ export async function POST(req: NextRequest) {
     });
 
     try {
-      for(const id of data.invitations.map((val) => val)) {
-        await prismaServer.invitation.update({
-          data: {
-            status: 15,
-          },
-          where: {
-            id: id,
+      await prismaServer.invitation.updateMany({
+        data: {
+          status: 15,
+        },
+        where: {
+          id: {
+            in: data.invitations,
           }
-        });
-      }
+        }
+      });
 
       // save to pending
       await prismaServer.invoicePending.create({
@@ -138,6 +143,7 @@ export async function POST(req: NextRequest) {
       invoiceClient.expireInvoice({
         invoiceId: transaction.id ?? "",
       });
+
       throw new NotAcceptableError("Transaksi lebih dari satu");
     }
 
