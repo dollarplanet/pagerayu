@@ -6,11 +6,13 @@ declare module "next-auth" {
     user: {
       id: string,
       sponsor?: string,
+      hasVoucher?: bool,
     } & DefaultSession['user'];
   }
   
   interface User extends DefaultUser{
     role: string,
     sponsor?: string,
+    hasVoucher?: boolean,
   }
 }

@@ -39,7 +39,7 @@ export default function() {
 
       const res = await api.post("/api/invitation/checkout", {
         json: {
-          invitations: selected.map((val) => val.toString()),
+          invitations: selected,
         },
       }).json<any>();
       setSelected([]);

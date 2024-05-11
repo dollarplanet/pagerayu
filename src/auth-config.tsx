@@ -36,6 +36,7 @@ export const {auth, handlers, signIn, signOut} = Auth({
             nickname: profile?.nickname,
             birthdate: profile?.birthdate,
             phoneNumber: profile?.phone_number,
+            address: profile?.address?.formatted,
           },
           update: {
             name: user.name,
@@ -43,6 +44,7 @@ export const {auth, handlers, signIn, signOut} = Auth({
             nickname: profile?.nickname,
             birthdate: profile?.birthdate,
             phoneNumber: profile?.phone_number,
+            address: profile?.address?.formatted,
           },
           where: {
             email: user.email,
@@ -52,9 +54,11 @@ export const {auth, handlers, signIn, signOut} = Auth({
       return (user.email != null) && (user.email != undefined);
     },
     async session({session}) {
-      const {rows} = await sql`select role from public.user where email = ${session.user.email}`;
+      const {rows} = await sql`select role, sponsor, voucher from public.user where email = ${session.user.email}`;
 
       session.role = rows[0].role;
+      session.user.sponsor = rows[0].sponsor;
+      session.user.hasVoucher = rows[0].voucher;
 
       return session;
     },
