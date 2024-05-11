@@ -1,10 +1,26 @@
 "use client";
-import {Box, Button, FormControl, FormErrorMessage, FormHelperText, FormLabel, Heading, Input, useToast, VStack} from "@chakra-ui/react";
+import {
+  Box,
+  Button,
+  Card,
+  CardBody,
+  Flex,
+  FormControl,
+  FormErrorMessage,
+  FormHelperText,
+  FormLabel,
+  Heading,
+  Input,
+  useToast,
+  VStack,
+} from "@chakra-ui/react";
 import {useForm} from "react-hook-form";
 import useCreate from "./use-create";
 import {zodResolver} from "@hookform/resolvers/zod";
 import {zodCreateInvitationForm} from "@/zods/zod-create-invitation";
 import {useEffect} from "react";
+import useGetData from "./use-get-data";
+import Image from "next/image";
 
 export default function() {
   const {handleSubmit, register, formState: {errors}} = useForm({
@@ -12,6 +28,7 @@ export default function() {
   });
   const {response, createInvitation} = useCreate();
   const toast = useToast();
+  const theme = useGetData();
 
   useEffect(() => {
     if(response.state == "loading") {
@@ -24,9 +41,29 @@ export default function() {
     }
   }, [response]);
 
+  useEffect(() => {
+    if(theme.response.state == "loading") {
+      toast({
+        description: "Memuat data tema",
+        status: "loading",
+      });
+    } else {
+      toast.closeAll();
+    }
+  }, [theme.response]);
+
   return (
     <Box>
       <Heading mb="2rem">Buat Undangan</Heading>
+
+      {(theme.response.state == "success") && <Card mb="2rem" maxW="sm">
+        <CardBody>
+          <Flex rounded="lg" overflow="clip" height={["100px", "120px", "150px", "180px"]}>
+            <Image style={{objectFit: "cover"}} alt="image" src={theme.response.data?.thumb ?? "/dummy/main.jpg"} width={400} height={400} />
+          </Flex>
+          <Heading size="md">{theme.response.data?.name}</Heading>
+        </CardBody>
+      </Card>}
 
       <form onSubmit={handleSubmit((data: any) => createInvitation(data))}>
         <VStack maxWidth="md" align="stretch" gap="1rem">
