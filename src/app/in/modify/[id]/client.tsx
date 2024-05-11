@@ -157,7 +157,7 @@ export default function ModifyPage({params}: Props) {
       setGallery({
         state: "loading",
       });
-      const res = await api.get(`/api/invitation/getter/modify-initial?id=${params.id}`).json<any>();
+      const res = await api.get(`/api/invitation/modify-initial?id=${params.id}`).json<any>();
       res.data.detail.receptionAt = toViewFormat(res.data.detail.receptionAt);
       res.data.detail.contractAt = toViewFormat(res.data.detail.contractAt);
       setDetail({

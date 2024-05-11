@@ -1,6 +1,6 @@
 "use client";
 
-import {InvitationGetterStory} from "@/app/api/invitation/getter/story/get";
+import {InvitationGetterStory} from "@/app/api/invitation/story/get";
 import {api} from "@/helpers/api";
 import {ApiRes} from "@/models/api-res";
 import {zodAddStory} from "@/zods/zod-add-story";
@@ -17,7 +17,7 @@ export default function(id: number, callback: () => void) {
       setStory({
         state: "loading",
       });
-      const res = await api.get(`/api/invitation/getter/story?id=${id}`).json<any>();
+      const res = await api.get(`/api/invitation/story?id=${id}`).json<any>();
       setStory({
         state: "success",
         data: res.data,
@@ -39,7 +39,7 @@ export default function(id: number, callback: () => void) {
       await api.post("/api/invitation/update/story", {
         json: data,
       }); 
-      const res = await api.get(`/api/invitation/getter/story?id=${id}`).json<any>();
+      const res = await api.get(`/api/invitation/story?id=${id}`).json<any>();
       setStory({
         state: "success",
         data: res.data,
@@ -64,7 +64,7 @@ export default function(id: number, callback: () => void) {
           id: id,
         },
       }); 
-      const res = await api.get(`/api/invitation/getter/story?id=${invId}`).json<any>();
+      const res = await api.get(`/api/invitation/story?id=${invId}`).json<any>();
       setStory({
         state: "success",
         data: res.data,

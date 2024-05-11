@@ -1,6 +1,6 @@
 "use client";
 
-import {InvitationGetterByCreator} from "@/app/api/invitation/getter/by-creator/get";
+import {InvitationGetterByCreator} from "@/app/api/invitation/by-creator/get";
 import {api} from "@/helpers/api";
 import {ApiRes} from "@/models/api-res";
 import {useEffect, useRef, useState} from "react";
@@ -41,7 +41,7 @@ export default function() {
       setResponse({
         state: "loading",
       });
-      const res = await api.get(`/api/invitation/getter/by-creator?cursor=${cursor.current}` + (query ? `&query=${query}` : "")).json<any>();
+      const res = await api.get(`/api/invitation/by-creator?cursor=${cursor.current}` + (query ? `&query=${query}` : "")).json<any>();
       cursor.current = res.cursor;
       done.current = res.done;
       setResponse({

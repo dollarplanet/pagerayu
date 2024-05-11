@@ -1,6 +1,6 @@
 "use client";
 
-import {InvitationGetterByCreator} from "@/app/api/invitation/getter/by-creator/get";
+import {InvitationGetterByCreator} from "@/app/api/invitation/by-creator/get";
 import {ArrayElement} from "@/helpers/utils";
 import {Card, CardBody, Text, Flex, Heading, Stack, Button, Menu, MenuButton, MenuList, MenuItem, HStack, Badge} from "@chakra-ui/react";
 import Link from "next/link";
