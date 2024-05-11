@@ -1,6 +1,6 @@
 import {auth} from "@/auth-config";
+import {prismaServer} from "@/helpers/db";
 import {PermissionDeniedError, errorDecode} from "@/models/error-model";
-import countUnpaidByCreator from "@/repositories/invitation/count-unpaid-by-creator";
 import getIds from "@/repositories/invoice/get-ids";
 
 
@@ -22,11 +22,18 @@ import getIds from "@/repositories/invoice/get-ids";
 
 export async function GET() {
   try {
-// check caller access
+    // check caller access
     const session = await auth();
     if(!session) throw new PermissionDeniedError();
 
-    const unpaid = await countUnpaidByCreator(session.user.email!);
+    const unpaid = await prismaServer.invitation.count({
+      where: {
+        creator: session.user.email,
+        status: {
+          lt: 15,
+        }
+      },
+    });
     const pendingInvoice = await getIds(session.user.email!);
 
     return new Response(

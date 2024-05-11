@@ -1,8 +1,6 @@
 import {auth} from "@/auth-config";
+import {prismaServer} from "@/helpers/db";
 import {PermissionDeniedError, errorDecode} from "@/models/error-model";
-import deleteGift from "@/repositories/invitation/delete-gift";
-import getGiftCreator from "@/repositories/invitation/get-gift-creator";
-
 import {NextRequest} from "next/server";
 import {z} from "zod";
 
@@ -32,11 +30,29 @@ export async function DELETE(req: NextRequest) {
     // check caller
     const session = await auth();
     if(session && !["seller", "consumer"].includes(session.role)) throw new PermissionDeniedError();
-    const stat = await getGiftCreator(data.id);
+
+    const temp = await prismaServer.invitationGift.findFirstOrThrow({
+      select: {
+        invitation: {
+          select: {
+            creator: true,
+            status: true,
+          }
+        }
+      },
+      where: {
+        id: data.id
+      },
+    });
+    const stat = temp.invitation;
     if((stat.status >= 30) || (stat.creator !== session?.user.email)) throw new PermissionDeniedError();
 
     // delete
-    await deleteGift(data.id);
+    await prismaServer.invitationGift.delete({
+      where: {
+        id: data.id,
+      }
+    });
 
     return new Response(
       JSON.stringify({

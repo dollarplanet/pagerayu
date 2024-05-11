@@ -1,11 +1,11 @@
 "use client";
 
+import {InvitationGetterPayment} from "@/app/api/invitation/getter/payment/get";
 import {ApiRes} from "@/models/api-res";
-import getPayment from "@/repositories/invitation/get-payment";
 import {useState} from "react";
 
 export default function() {
-  const [payment, setPayment] = useState<ApiRes<Awaited<ReturnType<typeof getPayment>>>>({
+  const [payment, setPayment] = useState<ApiRes<InvitationGetterPayment>>({
     state: "loading",
   });
 

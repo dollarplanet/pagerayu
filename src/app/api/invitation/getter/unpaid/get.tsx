@@ -1,20 +1,37 @@
 import {auth} from "@/auth-config";
+import {prismaServer} from "@/helpers/db";
 import {PermissionDeniedError, errorDecode} from "@/models/error-model";
-import getUnpaid from "@/repositories/invitation/get-unpaid";
 
-/**
- * GET - Mengambil undangan yang belum dibayar.
- *
- * Endpoint ini digunakan untuk mengambil semua undangan yang belum dibayar oleh pengguna.
- *
- * Proses:
- * 1. Memeriksa sesi pengguna dan memastikan bahwa pengguna memiliki peran 'seller' atau 'consumer'.
- * 2. Menggunakan fungsi 'getUnpaid' dari '@/repositories/invitation/get-unpaid' untuk mengambil undangan yang belum dibayar.
- *
- * Respon:
- * - Sukses: Mengembalikan undangan yang belum dibayar dalam format JSON.
- * - Gagal: Mengembalikan error yang sesuai, misalnya jika pengguna tidak memiliki izin yang cukup.
- */
+async function getUnpaid(creator: string) {
+  const data = await prismaServer.invitation.findMany({
+    select: {
+      man: true,
+      woman: true,
+      id: true,
+      url: true,
+      tag: true,
+      status: true,
+    },
+    where: {
+      creator: creator,
+      status: {
+        lt: 20,
+      }
+    },
+    orderBy: [
+      {
+        status: "asc",
+      },
+      {
+        createdAt: "desc",
+      }
+    ],
+  });
+
+  return data;
+}
+
+export type InvitationGetterUnpaid = Awaited<ReturnType<typeof getUnpaid>>;
 
 export async function GET() {
   try {

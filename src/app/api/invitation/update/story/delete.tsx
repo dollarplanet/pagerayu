@@ -1,7 +1,6 @@
 import {auth} from "@/auth-config";
+import {prismaServer} from "@/helpers/db";
 import {PermissionDeniedError, errorDecode} from "@/models/error-model";
-import deleteStory from "@/repositories/invitation/delete-story";
-import getStoryCreator from "@/repositories/invitation/get-story-creator";
 
 import {NextRequest} from "next/server";
 import {z} from "zod";
@@ -12,7 +11,6 @@ import {z} from "zod";
  * Jika pengguna bukan pembuat cerita atau status cerita sudah lebih dari 30, akan menimbulkan PermissionDeniedError.
  * Jika berhasil menghapus cerita, akan mengembalikan pesan "Berhasil".
  */
-
 export async function DELETE(req: NextRequest) {
   try {
     // check body
@@ -25,11 +23,28 @@ export async function DELETE(req: NextRequest) {
     // check caller
     const session = await auth();
     if(session && !["seller", "consumer"].includes(session.role)) throw new PermissionDeniedError();
-    const stat = await getStoryCreator(data.id);
-    if((stat.status >= 30) || (stat.creator !== session?.user.email)) throw new PermissionDeniedError();
+
+    const stat = await prismaServer.invitationStory.findFirstOrThrow({
+      select: {
+        invitation: {
+          select: {
+            creator: true,
+            status: true,
+          }
+        }
+      },
+      where: {
+        id: data.id
+      },
+    });
+    if((stat.invitation.status >= 30) || (stat.invitation.creator !== session?.user.email)) throw new PermissionDeniedError();
 
     // delete
-    await deleteStory(data.id);
+    await prismaServer.invitationStory.delete({
+      where: {
+        id: data.id,
+      }
+    });
 
     return new Response(
       JSON.stringify({

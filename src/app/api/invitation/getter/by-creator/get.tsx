@@ -1,27 +1,48 @@
 import {auth} from "@/auth-config";
+import {prismaServer} from "@/helpers/db";
 import {BadRequestError, PermissionDeniedError, errorDecode} from "@/models/error-model";
-import getByCreator from "@/repositories/invitation/get-by-creator";
-
 import {NextRequest} from "next/server";
 
-/**
- * GET - Mengambil undangan berdasarkan pembuatnya.
- *
- * Endpoint ini digunakan untuk mengambil daftar undangan yang dibuat oleh pengguna yang terautentikasi.
- * Pengguna harus terautentikasi dan memiliki peran 'seller' atau 'consumer'.
- *
- * Parameter Query:
- * - cursor: integer - Cursor untuk pagination, menunjukkan ID terakhir dari undangan yang diambil sebelumnya.
- *
- * Proses:
- * 1. Memvalidasi keberadaan parameter 'cursor' dalam query.
- * 2. Memeriksa akses pengguna dan memastikan pengguna adalah 'seller' atau 'consumer'.
- * 3. Mengambil data undangan berdasarkan ID pembuat dan cursor yang diberikan.
- *
- * Respon:
- * - Sukses: Mengembalikan daftar undangan dalam format JSON.
- * - Gagal: Mengembalikan error yang sesuai, misalnya jika parameter 'cursor' tidak diberikan atau pengguna tidak memiliki akses.
- */
+async function getByCreator(props: {creator: string, cursor: number, take: number, query?: string}) {
+  const search = props.query ? props.query.replace(/[^A-Za-z0-9 ]+/g, '').replace(/\s+/g, ' | ') : undefined;
+  const data = await prismaServer.invitation.findMany({
+    take: props.take,
+    cursor: props.cursor > 0 ? {
+      id: props.cursor,
+    } : undefined,
+    skip: props.cursor === 0 ? 0 : 1,
+    where: {
+      creator: props.creator,
+      status: {
+        lt: 30,
+      },
+      url: {
+        search: search,
+      },
+      man: {
+        search: search,
+      },
+      woman: {
+        search: search,
+      },
+    },
+    orderBy: [
+      {
+        status: "asc",
+      },
+      {
+        createdAt: "desc",
+      },
+      {
+        id: "asc",
+      }
+    ],
+  });
+
+  return data;
+}
+
+export type InvitationGetterByCreator = Awaited<ReturnType<typeof getByCreator>>;
 
 export async function GET(req: NextRequest) {
   try {

@@ -1,5 +1,5 @@
+import {prismaServer} from "@/helpers/db";
 import {BadRequestError, errorDecode} from "@/models/error-model";
-import getModifyInit from "@/repositories/invitation/get-modify-init";
 import {list} from "@vercel/blob";
 import {NextRequest} from "next/server";
 
@@ -29,7 +29,40 @@ export async function GET(req: NextRequest) {
       prefix: `gallery/${data.get("id")}`,
     });
 
-    const res = await getModifyInit(parseInt(data.get("id")!));
+    const temp = await prismaServer.invitation.findFirstOrThrow({
+      include: {
+        invitationDetail: true,
+        invitationGift: {
+          include: {
+            payment: true,
+          },
+        },
+        invitationStory: true,
+      },
+      where: {
+        id: parseInt(data.get("id")!),
+      }
+    });
+
+    const payment = await prismaServer.payment.findMany();
+
+    const detail = {
+      invitation: {
+        man: temp.man,
+        woman: temp.woman,
+        url: temp.url,
+      },
+      ...temp.invitationDetail[0],
+    };
+    const gift = temp.invitationGift;
+    const story = temp.invitationStory;
+
+    const res = {
+      detail: detail,
+      gift: gift,
+      story: story,
+      payment: payment,
+    };
 
     return new Response(
       JSON.stringify({

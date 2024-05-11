@@ -1,17 +1,18 @@
+import {prismaServer} from "@/helpers/db";
 import {BadRequestError, errorDecode} from "@/models/error-model";
-import getStories from "@/repositories/invitation/get-stories";
 import {NextRequest} from "next/server";
 
-/**
- * Endpoint ini digunakan untuk mengambil cerita berdasarkan ID yang diberikan.
- * ID harus disertakan sebagai parameter pencarian dalam URL permintaan.
- * 
- * Contoh permintaan yang valid:
- * GET /api/invitation/getter/story/get?id=123
- * 
- * Respon yang berhasil akan mengembalikan data cerita dalam format JSON.
- * Jika ID tidak disertakan atau terjadi kesalahan lain, akan mengembalikan pesan kesalahan yang sesuai.
- */
+async function getStories(id: number) {
+  const res = await prismaServer.invitationStory.findMany({
+    where: {
+      invId: id,
+    },
+  });
+
+  return res;
+}
+
+export type InvitationGetterStory = Awaited<ReturnType<typeof getStories>>;
 
 export async function GET(req: NextRequest) {
   try {

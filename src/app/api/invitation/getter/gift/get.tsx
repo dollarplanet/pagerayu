@@ -1,21 +1,21 @@
+import {prismaServer} from "@/helpers/db";
 import {BadRequestError, errorDecode} from "@/models/error-model";
-import getGift from "@/repositories/invitation/get-gift";
 import {NextRequest} from "next/server";
 
-/**
- * GET - Mengambil hadiah undangan berdasarkan ID.
- *
- * Endpoint ini digunakan untuk mengambil detail hadiah dari undangan yang spesifik
- * berdasarkan ID undangan yang diberikan melalui parameter query.
- *
- * Proses:
- * 1. Memvalidasi keberadaan parameter 'id' dalam query.
- * 2. Menggunakan fungsi 'getGift' dari '@/repositories/invitation/get-gift' untuk mengambil detail hadiah.
- *
- * Respon:
- * - Sukses: Mengembalikan detail hadiah dalam format JSON.
- * - Gagal: Mengembalikan error yang sesuai, misalnya jika parameter 'id' tidak diberikan.
- */
+async function getGift(id: number) {
+  const res = await prismaServer.invitationGift.findMany({
+    include: {
+      payment: true,
+    },
+    where: {
+      invId: id,
+    },
+  });
+
+  return res;
+}
+
+export type InvitationGetterGift = Awaited<ReturnType<typeof getGift>>;
 
 export async function GET(req: NextRequest) {
   try {

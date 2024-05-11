@@ -1,14 +1,14 @@
 "use client";
 
+import {InvitationGetterGift} from "@/app/api/invitation/getter/gift/get";
 import {api} from "@/helpers/api";
 import {ApiRes} from "@/models/api-res";
-import getGift from "@/repositories/invitation/get-gift";
 import {zodAddPayment} from "@/zods/zod-add-payment";
 import {useState} from "react";
 import {z} from "zod";
 
 export default function(id: number, callback: () => void) {
-  const [gift, setGift] = useState<ApiRes<Awaited<ReturnType<typeof getGift>>>>({
+  const [gift, setGift] = useState<ApiRes<InvitationGetterGift>>({
     state: "loading",
   });
 

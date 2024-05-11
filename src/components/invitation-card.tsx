@@ -1,6 +1,6 @@
 "use client";
 
-import {InvitationResType} from "@/app/in/invitation/use-get-data";
+import {InvitationGetterByCreator} from "@/app/api/invitation/getter/by-creator/get";
 import {ArrayElement} from "@/helpers/utils";
 import {Card, CardBody, Text, Flex, Heading, Stack, Button, Menu, MenuButton, MenuList, MenuItem, HStack, Badge} from "@chakra-ui/react";
 import Link from "next/link";
@@ -13,7 +13,7 @@ type Props = {
   index: number,
 };
 
-export function InvitationCard(props: ArrayElement<InvitationResType> & Props): JSX.Element {
+export function InvitationCard(props: ArrayElement<InvitationGetterByCreator> & Props): JSX.Element {
   const onTrash = props.status >= 30 && props.status < 40;
   const notPaid = props.status < 20;
   const router = useRouter();

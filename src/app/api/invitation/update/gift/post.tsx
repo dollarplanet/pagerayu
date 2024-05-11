@@ -1,6 +1,6 @@
 import {auth} from "@/auth-config";
+import {prismaServer} from "@/helpers/db";
 import {PermissionDeniedError, errorDecode} from "@/models/error-model";
-import addGift from "@/repositories/invitation/add-gift";
 import getStatusCreator from "@/repositories/invitation/get-status-creator";
 import {zodAddPayment} from "@/zods/zod-add-payment";
 
@@ -35,7 +35,9 @@ export async function POST(req: NextRequest) {
     if ((stat.status >= 30) || (stat.creator !== session?.user.email)) throw new PermissionDeniedError();
 
     // add data
-    await addGift(data);
+    await prismaServer.invitationGift.create({
+      data: data,
+    });
 
     return new Response(
       JSON.stringify({

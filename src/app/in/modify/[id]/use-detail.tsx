@@ -1,15 +1,15 @@
 "use client";
 
+import {InvitationGetterDetail} from "@/app/api/invitation/getter/detail/get";
 import {api} from "@/helpers/api";
 import {toViewFormat} from "@/helpers/date-formatter";
 import {ApiRes} from "@/models/api-res";
-import getDetail from "@/repositories/invitation/get-detail";
 import {zodDetail} from "@/zods/zod-invitation-detail";
 import {useState} from "react";
 import {z} from "zod";
 
 export default function(id: number) {
-  const [detail, setDetail] = useState<ApiRes<Awaited<ReturnType<typeof getDetail>>>>({
+  const [detail, setDetail] = useState<ApiRes<InvitationGetterDetail>>({
     state: "loading",
   });
 

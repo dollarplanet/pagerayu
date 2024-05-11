@@ -1,8 +1,8 @@
 import {auth} from "@/auth-config";
+import {prismaServer} from "@/helpers/db";
 import {BadRequestError, PermissionDeniedError, errorDecode} from "@/models/error-model";
 import changeRole from "@/repositories/auth/change-role";
 import getUser from "@/repositories/auth/get-user";
-import create from "@/repositories/voucher/create";
 
 import {NextRequest} from "next/server";
 
@@ -51,7 +51,15 @@ export async function PUT(req: NextRequest) {
 
     // create voucher
     if (candidate.voucher) {
-      await create(candidate.email);
+      try {
+        await prismaServer.voucherActive.create({
+          data: {
+            seller: candidate.email,
+          }
+        });
+      } catch(err) {
+        // do nothing
+      }
     }
 
     return new Response(
