@@ -1,4 +1,4 @@
-import getAllId from "@/repositories/invitation/get-all-id";
+import {prismaServer} from "@/helpers/db";
 import {del, list} from "@vercel/blob";
 import {NextRequest} from "next/server";
 
@@ -16,7 +16,13 @@ export async function GET(request: NextRequest) {
     mode: "folded",
   });
   const folders = galleries.folders.map((val) => parseInt(val.split("/")[1]));
-  const ids = await getAllId();
+
+  const temps = await prismaServer.invitation.findMany({
+    select: {
+      id: true,
+    },
+  });
+  const ids = temps.map((val) => val.id);
   const diffs = folders.filter((val) => {
     return !ids.includes(val);
   });

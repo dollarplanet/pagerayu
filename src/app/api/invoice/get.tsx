@@ -1,23 +1,41 @@
 import {auth} from "@/auth-config";
+import {prismaServer} from "@/helpers/db";
 import {BadRequestError, PermissionDeniedError, errorDecode} from "@/models/error-model";
-import getByCreator from "@/repositories/invoice/get-by-creator";
 
 import {NextRequest} from "next/server";
 
-/**
- * Fungsi ini digunakan untuk mengambil data invoice berdasarkan pembuatnya.
- * Data invoice akan diambil berdasarkan cursor yang diberikan.
- * 
- * Proses:
- * 1. Memeriksa apakah cursor telah diberikan dalam data URL.
- * 2. Memeriksa sesi pengguna dan memastikan bahwa pengguna memiliki peran 'seller' atau 'consumer'.
- * 3. Mengambil data invoice berdasarkan pembuatnya menggunakan fungsi 'getByCreator'.
- * 4. Mengembalikan data invoice dalam format JSON beserta cursor dan status selesai.
- * 
- * Respon:
- * - Sukses: Mengembalikan pesan "Berhasil" dalam format JSON.
- * - Gagal: Mengembalikan error yang sesuai.
- */
+async function getByCreator(props: {creator: string, cursor: number, take: number}) {
+  const suc = await prismaServer.invoiceSuccess.findMany({
+    take: props.take,
+    cursor: props.cursor > 0 ? {
+      id: props.cursor,
+    } : undefined,
+    skip: props.cursor === 0 ? 0 : 1,
+    where: {
+      creator: props.creator,
+    },
+    orderBy: [
+      {
+        createdAt: "desc",
+      },
+      {
+        id: "asc",
+      }
+    ],
+  });
+  const pen = await prismaServer.invoicePending.findMany({
+    where: {
+      creator: props.creator,
+    }
+  });
+
+  return {
+    success: suc,
+    pending: pen,
+  };
+}
+
+export type InvoiceGet = Awaited<ReturnType<typeof getByCreator>>;
 
 export async function GET(req: NextRequest) {
   try {

@@ -1,7 +1,7 @@
 import {auth} from "@/auth-config";
+import {prismaServer} from "@/helpers/db";
 import {PermissionDeniedError, errorDecode} from "@/models/error-model";
 import getStatusCreator from "@/repositories/invitation/get-status-creator";
-import moveToTrash from "@/repositories/invitation/move-to-trash";
 
 import {NextRequest} from "next/server";
 import {z} from "zod";
@@ -42,7 +42,16 @@ export async function DELETE(req: NextRequest) {
       throw new PermissionDeniedError();
     }
 
-    await moveToTrash(data.id);
+    await prismaServer.invitation.update({
+      data: {
+        status: 35,
+        trashedAt: new Date(),
+        updatedAt: new Date(),
+      },
+      where: {
+        id: data.id,
+      },
+    });
 
     return new Response(
       JSON.stringify({

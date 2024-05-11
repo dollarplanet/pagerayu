@@ -1,13 +1,13 @@
+import {InvitationGetterUnpaid} from "@/app/api/invitation/getter/unpaid/get";
 import {api} from "@/helpers/api";
 import {ApiRes} from "@/models/api-res";
-import getUnpaid from "@/repositories/invitation/get-unpaid";
 import {useEffect, useState} from "react";
 
 export default function() {
   const [checkout, setCheckout] = useState<ApiRes<string>>({
     state: "success",
   });
-  const [unpaid, setUnpaid] = useState<ApiRes<Awaited<ReturnType<typeof getUnpaid>>>>({
+  const [unpaid, setUnpaid] = useState<ApiRes<InvitationGetterUnpaid>>({
     state: "loading",
   });
   const [selected, setSelected] = useState<(number)[]>([]);

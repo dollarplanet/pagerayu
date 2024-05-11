@@ -1,35 +1,12 @@
 import {auth} from "@/auth-config";
+import {prismaServer} from "@/helpers/db";
 import {invoiceClient} from "@/helpers/xendit";
 import {NotAcceptableError, PermissionDeniedError, errorDecode} from "@/models/error-model";
-import getMinimal from "@/repositories/invitation/get-minimal";
-import updateOnInvoice from "@/repositories/invitation/update-on-invoice";
-import deleteByCreator from "@/repositories/invoice/delete-by-creator";
 import getIds from "@/repositories/invoice/get-ids";
-import save from "@/repositories/invoice/save";
 
 import {NextRequest} from "next/server";
 import {InvoiceItem} from "xendit-node/invoice/models";
 import {z} from "zod";
-
-/**
- * POST - Membuat invoice untuk pembelian undangan.
- *
- * Endpoint ini digunakan untuk membuat invoice baru berdasarkan undangan yang dipilih oleh pengguna.
- * Pengguna harus terautentikasi dan memiliki peran 'seller' atau 'consumer'.
- * 
- * Request Body:
- * - invitations: Array of string - ID undangan yang ingin dibeli.
- *
- * Proses:
- * 1. Validasi jumlah undangan yang dibeli sesuai dengan peran pengguna.
- * 2. Memeriksa keberadaan dan status undangan.
- * 3. Membatalkan invoice yang masih tertunda untuk pengguna yang sama.
- * 4. Membuat invoice baru dengan status pending.
- *
- * Respon:
- * - Sukses: Mengembalikan detail invoice yang telah dibuat.
- * - Gagal: Mengembalikan error yang sesuai, misalnya jika undangan tidak valid atau melebihi kuota.
- */
 
 export async function POST(req: NextRequest) {
   try {
@@ -56,7 +33,11 @@ export async function POST(req: NextRequest) {
     const invDatas = [];
     let totalPrice = 0;
     for(const invitation of data.invitations) {
-      const invData = await getMinimal(invitation);
+      const invData = await prismaServer.invitation.findFirstOrThrow({
+        where: {
+          id: invitation
+        },
+      });
       if(invData.status >= 40) throw new NotAcceptableError("Beberapa undangan sudah kadaluarsa");
       if(invData.status >= 30) throw new NotAcceptableError("Beberapa undangan ada di tempat sampah");
       if(invData.status >= 20) throw new NotAcceptableError("Beberapa undangan sudah dibayar");
@@ -77,9 +58,29 @@ export async function POST(req: NextRequest) {
     }
 
     try {
-      await deleteByCreator(session.user.email!);
+      await prismaServer.$transaction(async (tr) => {
+        const res = await tr.invoicePending.delete({
+          where: {
+            creator: session.user.email!,
+          },
+        });
+
+        await tr.invoiceFail.create({
+          data: {
+            customer: res.customer,
+            creator: res.creator,
+            expiredAt: res.expiredAt,
+            externalId: res.externalId,
+            invoiceId: res.invoiceId,
+            items: res.items as any,
+            price: res.price,
+            url: res.url,
+            reason: "Pembuatan invoice baru",
+          }
+        });
+      });
     } catch(err: any) {
-      if (err.code != "P2025") throw err;
+      if(err.code != "P2025") throw err;
     }
 
     // create invoice
@@ -109,16 +110,29 @@ export async function POST(req: NextRequest) {
     });
 
     try {
-      await updateOnInvoice(data.invitations.map((val) => val));
-      await save({
-        creator: session.user.email!,
-        customer: session.user.name ?? "",
-        items: items,
-        price: totalPrice,
-        expiredAt: transaction.expiryDate,
-        externalId: transaction.externalId,
-        url: transaction.invoiceUrl,
-        invoiceId: transaction.id,
+      for(const id of data.invitations.map((val) => val)) {
+        await prismaServer.invitation.update({
+          data: {
+            status: 15,
+          },
+          where: {
+            id: id,
+          }
+        });
+      }
+
+      // save to pending
+      await prismaServer.invoicePending.create({
+        data: {
+          creator: session.user.email!,
+          customer: session.user.name ?? "",
+          externalId: transaction.externalId,
+          invoiceId: transaction.id,
+          items: items as any,
+          price: totalPrice,
+          url: transaction.invoiceUrl,
+          expiredAt: transaction.expiryDate,
+        },
       });
     } catch {
       invoiceClient.expireInvoice({

@@ -1,14 +1,14 @@
 "use client";
 
+import {InvitationGetterStory} from "@/app/api/invitation/getter/story/get";
 import {api} from "@/helpers/api";
 import {ApiRes} from "@/models/api-res";
-import getStories from "@/repositories/invitation/get-stories";
 import {zodAddStory} from "@/zods/zod-add-story";
 import {useState} from "react";
 import {z} from "zod";
 
 export default function(id: number, callback: () => void) {
-  const [story, setStory] = useState<ApiRes<Awaited<ReturnType<typeof getStories>>>>({
+  const [story, setStory] = useState<ApiRes<InvitationGetterStory>>({
     state: "loading",
   });
 

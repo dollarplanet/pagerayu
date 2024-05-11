@@ -1,5 +1,5 @@
+import {prismaServer} from "@/helpers/db";
 import {BadRequestError, errorDecode} from "@/models/error-model";
-import getFull from "@/repositories/invitation/get-full";
 import {NextRequest} from "next/server";
 
 /**
@@ -23,7 +23,16 @@ export async function GET(req: NextRequest) {
     const data = req.nextUrl.searchParams;
     if(!data.get("url")) throw new BadRequestError("url");
 
-    const res = await getFull(data.get("url")!);
+    const res = await prismaServer.invitation.findFirstOrThrow({
+      include: {
+        invitationGift: true,
+        invitationStory: true,
+        invitationDetail: true,
+      },
+      where: {
+        url: data.get("url")!,
+      },
+    });
 
     return new Response(
       JSON.stringify({

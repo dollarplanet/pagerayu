@@ -1,21 +1,19 @@
 "use client";
 
+import {InvitationGetterByCreator} from "@/app/api/invitation/getter/by-creator/get";
 import {api} from "@/helpers/api";
 import {ApiRes} from "@/models/api-res";
-import getByCreator from "@/repositories/invitation/get-by-creator";
 import {useEffect, useRef, useState} from "react";
-
-export type InvitationResType = Awaited<ReturnType<typeof getByCreator>>;
 
 export default function() {
   const cursor = useRef(0);
   const done = useRef(true);
   const queryHolder = useRef(undefined as String | undefined);
-  const [response, setResponse] = useState<ApiRes<InvitationResType>>({
+  const [response, setResponse] = useState<ApiRes<InvitationGetterByCreator>>({
     state: "loading",
   });
 
-  const [invitations, setInvitations] = useState<InvitationResType>([]);
+  const [invitations, setInvitations] = useState<InvitationGetterByCreator>([]);
 
   useEffect(() => {
     if(done.current) {

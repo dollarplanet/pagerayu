@@ -1,8 +1,8 @@
 import {auth} from "@/auth-config";
+import {prismaServer} from "@/helpers/db";
+import {randomInteger} from "@/helpers/utils";
 import {BadRequestError, NotAcceptableError, PermissionDeniedError, errorDecode} from "@/models/error-model";
 import getStatusCreator from "@/repositories/invitation/get-status-creator";
-import claim from "@/repositories/voucher/claim";
-import getSeller from "@/repositories/voucher/get-seller";
 
 import {NextRequest} from "next/server";
 
@@ -34,13 +34,66 @@ export async function POST(req: NextRequest) {
 
     // check invitation valid
     const invitation = await getStatusCreator(data.invitation);
-    const owner = await getSeller(data.id);
+    const owner = (await prismaServer.voucherActive.findFirstOrThrow({
+      select: {
+        seller: true,
+      },
+      where: {
+        id: data.id,
+      },
+    })).seller;
     if(!invitation) throw new PermissionDeniedError();
     if(owner !== invitation.creator) throw new PermissionDeniedError();
     if(invitation.status >= 20) throw new NotAcceptableError("Voucher tidak bisa digunakan untuk undangan ini");
 
     // perform
-    await claim(data.id, data.invitation);
+    const random = randomInteger(3, 5);
+
+  await prismaServer.$transaction(async (tr) => {
+    // delete active voucher
+    const res = await tr.voucherActive.delete({
+      where: {
+        id: data.id,
+      }
+    });
+
+    // save disabled voucher
+    await tr.voucherDisable.create({
+      data: {
+        seller: res.seller,
+        reason: "Terpakai",
+        claimed: true,
+        eventId: res.eventId,
+      }
+    });
+
+    // update invitation status
+    await tr.invitation.update({
+      where: {
+        id: data.invitation,
+      },
+      data: {
+        status: 20,
+      }
+    });
+
+    // create new event
+    await tr.eventActive.upsert({
+      where: {
+        seller: res.seller,
+      },
+      create: {
+        seller: res.seller,
+        challenge: random,
+        challengeRemain: random,
+      },
+      update: {
+        challenge: random,
+        challengeRemain: random,
+        updatedAt: new Date(),
+      }
+    });
+  });
 
     return new Response(
       JSON.stringify({

@@ -1,20 +1,18 @@
 "use client";
 
+import {InvoiceGet} from "@/app/api/invoice/get";
 import {api} from "@/helpers/api";
 import {ApiRes} from "@/models/api-res";
-import getByCreator from "@/repositories/invoice/get-by-creator";
 import {useEffect, useRef, useState} from "react";
-
-export type InvitationResType = Awaited<ReturnType<typeof getByCreator>>;
 
 export default function() {
   const cursor = useRef(0);
   const done = useRef(true);
-  const [response, setResponse] = useState<ApiRes<InvitationResType>>({
+  const [response, setResponse] = useState<ApiRes<InvoiceGet>>({
     state: "loading",
   });
 
-  const [invoices, setInvoices] = useState<InvitationResType["success"]>([]);
+  const [invoices, setInvoices] = useState<InvoiceGet["success"]>([]);
 
   useEffect(() => {
     if (done.current) {
