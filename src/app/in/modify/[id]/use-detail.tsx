@@ -1,6 +1,6 @@
 "use client";
 
-import {InvitationGetterDetail} from "@/app/api/invitation/getter/detail/get";
+import {InvitationGetterDetail} from "@/app/api/invitation/detail/get";
 import {api} from "@/helpers/api";
 import {toViewFormat} from "@/helpers/date-formatter";
 import {ApiRes} from "@/models/api-res";
@@ -18,7 +18,7 @@ export default function(id: number) {
       setDetail({
         state: "loading",
       });
-      const res = await api.get(`/api/invitation/getter/detail?id=${id}`).json<any>();
+      const res = await api.get(`/api/invitation/detail?id=${id}`).json<any>();
       res.data.receptionAt = toViewFormat(res.data.receptionAt);
       res.data.contractAt = toViewFormat(res.data.contractAt);
       setDetail({
@@ -45,7 +45,7 @@ export default function(id: number) {
       await api.put("/api/invitation/manage", {
         json: data,
       }); 
-      const res = await api.get(`/api/invitation/getter/detail?id=${id}`).json<any>();
+      const res = await api.get(`/api/invitation/detail?id=${id}`).json<any>();
       res.data.receptionAt = toViewFormat(res.data.receptionAt);
       res.data.contractAt = toViewFormat(res.data.contractAt);
       setDetail({

@@ -1,4 +1,4 @@
-import {InvitationGetterUnpaid} from "@/app/api/invitation/getter/unpaid/get";
+import {InvitationGetterUnpaid} from "@/app/api/invitation/unpaid/get";
 import {api} from "@/helpers/api";
 import {ApiRes} from "@/models/api-res";
 import {useEffect, useState} from "react";
@@ -18,7 +18,7 @@ export default function() {
         state: "loading",
       });
 
-      const res = await api.get("/api/invitation/getter/unpaid").text();
+      const res = await api.get("/api/invitation/unpaid").text();
       setUnpaid({
         state: "success",
         data: JSON.parse(res).data,

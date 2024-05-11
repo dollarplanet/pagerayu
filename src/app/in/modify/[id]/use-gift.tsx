@@ -1,6 +1,6 @@
 "use client";
 
-import {InvitationGetterGift} from "@/app/api/invitation/getter/gift/get";
+import {InvitationGetterGift} from "@/app/api/invitation/gift/get";
 import {api} from "@/helpers/api";
 import {ApiRes} from "@/models/api-res";
 import {zodAddPayment} from "@/zods/zod-add-payment";
@@ -17,7 +17,7 @@ export default function(id: number, callback: () => void) {
       setGift({
         state: "loading",
       });
-      const res = await api.get(`/api/invitation/getter/gift?id=${id}`).json<any>();
+      const res = await api.get(`/api/invitation/gift?id=${id}`).json<any>();
       setGift({
         state: "success",
         data: res.data,
@@ -39,7 +39,7 @@ export default function(id: number, callback: () => void) {
       await api.post("/api/invitation/update/gift", {
         json: data,
       }); 
-      const res = await api.get(`/api/invitation/getter/gift?id=${id}`).json<any>();
+      const res = await api.get(`/api/invitation/gift?id=${id}`).json<any>();
       setGift({
         state: "success",
         data: res.data,
@@ -64,7 +64,7 @@ export default function(id: number, callback: () => void) {
           id: id,
         },
       }); 
-      const res = await api.get(`/api/invitation/getter/gift?id=${invId}`).json<any>();
+      const res = await api.get(`/api/invitation/gift?id=${invId}`).json<any>();
       setGift({
         state: "success",
         data: res.data,
