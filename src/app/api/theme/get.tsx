@@ -10,7 +10,7 @@ import getKatalog from "@/repositories/theme/get-katalog";
  * @example
  * import {fetch} from "whatwg-fetch";
  * 
- * fetch("/api/theme/katalog", {
+ * fetch("/api/theme", {
  *   method: "GET",
  * })
  *   .then(res => res.json())
