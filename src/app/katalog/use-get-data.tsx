@@ -21,7 +21,7 @@ export default function() {
       setResponse({
         state: "loading",
       });
-      const res = await api.get("/api/theme/katalog").json<any>();
+      const res = await api.get("/api/theme").json<any>();
       setResponse({
         state: "success",
         data: res.data,
