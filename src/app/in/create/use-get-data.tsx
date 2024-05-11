@@ -4,6 +4,7 @@ import {api} from "@/helpers/api";
 import {ArrayElement} from "@/helpers/utils";
 import {ApiRes} from "@/models/api-res";
 import getKatalog from "@/repositories/theme/get-katalog";
+import {useToast} from "@chakra-ui/react";
 import {useSearchParams} from "next/navigation";
 import {useEffect, useState} from "react";
 
@@ -14,6 +15,7 @@ export default function() {
     state: "loading",
   });
   const params = useSearchParams();
+  const toast = useToast();
 
   useEffect(() => {
     getData();
@@ -23,6 +25,10 @@ export default function() {
     try {
       setResponse({
         state: "loading",
+      });
+      toast({
+        description: "Memuat data tema",
+        status: "loading",
       });
       const res = await api.get("/api/theme?id=" + params.get("id")).json<any>();
       setResponse({
@@ -34,6 +40,8 @@ export default function() {
         state: "fail",
         message: err.message,
       });
+    } finally {
+      toast.closeAll();
     }
   }
 

@@ -1,6 +1,7 @@
 import {api} from "@/helpers/api";
 import {ApiRes} from "@/models/api-res";
 import {zodCreateInvitationForm} from "@/zods/zod-create-invitation";
+import {useToast} from "@chakra-ui/react";
 import {useRouter, useSearchParams} from "next/navigation";
 import {useState} from "react";
 import {z} from "zod";
@@ -11,11 +12,16 @@ export default function() {
   });
   const params = useSearchParams();
   const router = useRouter();
+  const toast = useToast();
 
   async function createInvitation(data: z.infer<typeof zodCreateInvitationForm>) {
     try {
       setResponse({
         state: "loading",
+      });
+      toast({
+        description: "Membuat Undangan",
+        status: "loading",
       });
       await api.post("/api/invitation/manage", {
         json: {
@@ -32,6 +38,8 @@ export default function() {
         state: "fail",
         message: err.message,
       });
+    } finally {
+      toast.closeAll();
     }
   }
 
