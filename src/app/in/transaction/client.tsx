@@ -8,6 +8,7 @@ import {
   CardBody,
   CardFooter,
   Heading,
+  HStack,
   Modal,
   ModalContent,
   ModalOverlay,
@@ -16,6 +17,10 @@ import {
 } from "@chakra-ui/react";
 import {FullScreenMessage} from "@/components/full-screen-message";
 import {money} from "@/helpers/utils";
+import Link from "next/link";
+import {doubleNumber, indonesianFormatShort} from "@/helpers/date-formatter";
+import {useTimer} from "react-timer-hook";
+import {BiHelpCircle} from "react-icons/bi";
 
 export default function() {
   const {response} = useGetData();
@@ -28,6 +33,24 @@ export default function() {
       loader.onClose();
     }
   }, [response]);
+
+  const Countdown = (props: {expiryTimestamp: Date}) => {
+    const {hours, minutes, seconds} = useTimer({
+      expiryTimestamp: props.expiryTimestamp,
+    });
+
+    return (
+      <Box>
+        <HStack color="gray" fontSize="x-large" fontWeight="bold">
+          <Text>{doubleNumber(hours)}</Text>
+          <Text>:</Text>
+          <Text>{doubleNumber(minutes)}</Text>
+          <Text>:</Text>
+          <Text color="gray.600">{doubleNumber(seconds)}</Text>
+        </HStack>
+      </Box>
+    );
+  };
 
   return (
     <Box>
@@ -47,17 +70,24 @@ export default function() {
       <Heading size="md">
         Transaksi tertunda
       </Heading>
-      <Card maxW="md" mt="1rem" variant="outline" bgColor="green.100">
-        <CardBody>
-          <Heading size="sm">
-            {response.data?.pending[0].externalId}
-          </Heading>
-          <Text>{money(response.data?.pending[0].price ?? 0)}</Text>
-        </CardBody>
-        <CardFooter>
-          <Text>Klik disini untuk melanjutkan transaksi</Text>
-        </CardFooter>
-      </Card>
+      {(response.state == "success") && response.data?.pending && <Card as={Link} href={response.data?.pending?.url ?? "/"} maxW="md" mt="1rem" variant="outline" border="1px solid blue" bgColor="blue.100">
+          <CardBody>
+            <Heading size="md">
+              {response.data?.pending.externalId}
+            </Heading>
+            <Text>{money(response.data?.pending.price ?? 0)}</Text>
+            <Text color="blue.600" mt="1rem" fontWeight="medium" fontSize="x-small">Bayar Sebelum</Text>
+            <Text>{indonesianFormatShort(response.data?.pending.expiredAt as any)}</Text>
+            <Text mt="1rem" fontWeight="medium" fontSize="x-small">Waktu Tersisa</Text>
+            <Countdown expiryTimestamp={new Date((response.data?.pending?.expiredAt ?? 0))} />
+          </CardBody>
+          <CardFooter>
+            <HStack fontSize="small" color="blue.600">
+              <BiHelpCircle />
+              <Text>Klik kartu ini untuk membayar</Text>
+            </HStack>
+          </CardFooter>
+        </Card>}
     </Box>
   );
 }
