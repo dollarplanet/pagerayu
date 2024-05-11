@@ -96,6 +96,8 @@ export async function POST(req: NextRequest) {
     const transaction = await invoiceClient.createInvoice({
       data: {
         externalId: transactionId,
+        successRedirectUrl: process.env.XENDIT_SUCCESS_REDIRECT,
+        failureRedirectUrl: process.env.XENDIT_FAILURE_REDIRECT,
         amount: totalPrice,
         currency: "IDR",
         customer: {
