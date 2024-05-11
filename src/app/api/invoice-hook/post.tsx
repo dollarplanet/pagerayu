@@ -13,7 +13,6 @@ import {NextRequest} from "next/server";
  * If the token is valid, the API will update the status of the corresponding invoice in the database.
  *
  * @param {NextRequest} req Next.js request object
- * @returns {Promise<void>}
  */
 export async function POST(req: NextRequest) {
   try {
@@ -21,7 +20,7 @@ export async function POST(req: NextRequest) {
     if(token !== process.env.XENDIT_WEBHOOK_TOKEN) throw new PermissionDeniedError();
 
     const invoice = await req.json();
-
+    
     if(invoice.status === "EXPIRED") {
       const invDB = await prismaServer.invoiceFail.findFirst({
         select: {
@@ -32,7 +31,7 @@ export async function POST(req: NextRequest) {
         }
       });
 
-      for(const url of(invDB?.items as any).map((val: any) => val?.referenceId)) {
+      for(const url of (invDB?.items as any).map((val: any) => val?.referenceId)) {
         const expiredAt = (await prismaServer.invitation.findFirstOrThrow({
           select: {
             expiredAt: true,
