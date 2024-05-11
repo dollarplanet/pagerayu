@@ -11,14 +11,12 @@ import {
   FormLabel,
   Heading,
   Input,
-  useToast,
   VStack,
 } from "@chakra-ui/react";
 import {useForm} from "react-hook-form";
 import useCreate from "./use-create";
 import {zodResolver} from "@hookform/resolvers/zod";
 import {zodCreateInvitationForm} from "@/zods/zod-create-invitation";
-import {useEffect} from "react";
 import useGetData from "./use-get-data";
 import Image from "next/image";
 
@@ -27,30 +25,7 @@ export default function() {
     resolver: zodResolver(zodCreateInvitationForm),
   });
   const {response, createInvitation} = useCreate();
-  const toast = useToast();
   const theme = useGetData();
-
-  useEffect(() => {
-    if(response.state == "loading") {
-      toast({
-        description: "Membuat Undangan",
-        status: "loading",
-      });
-    } else {
-      toast.closeAll();
-    }
-  }, [response]);
-
-  useEffect(() => {
-    if(theme.response.state == "loading") {
-      toast({
-        description: "Memuat data tema",
-        status: "loading",
-      });
-    } else {
-      toast.closeAll();
-    }
-  }, [theme.response]);
 
   return (
     <Box>
