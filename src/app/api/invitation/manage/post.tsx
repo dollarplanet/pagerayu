@@ -1,9 +1,11 @@
 import {auth} from "@/auth-config";
 import {prismaServer} from "@/helpers/db";
 import {prices} from "@/helpers/utils";
-import {BadRequestError, NotAcceptableError, PermissionDeniedError, errorDecode} from "@/models/error-model";
+import {NotAcceptableError, PermissionDeniedError, errorDecode} from "@/models/error-model";
+import {zodCreateInvitation} from "@/zods/zod-create-invitation";
 
 import {NextRequest} from "next/server";
+import {z} from "zod";
 
 
 /**
@@ -25,20 +27,10 @@ import {NextRequest} from "next/server";
 
 export async function POST(req: NextRequest) {
   try {
+
     // check body
-    const data = await req.json();
-    if(!data.url) throw new BadRequestError("url");
-    if(!data.man) throw new BadRequestError("man");
-    if(!data.woman) throw new BadRequestError("woman");
-    if(!data.theme) throw new BadRequestError("theme");
-
-    const urlRegex = new RegExp(/^[a-zA-Z0-9.-]*$/);
-    if(!urlRegex.test(data.url)) throw new NotAcceptableError("URL tidak valid");
-    data.url = (data.url as string).toLowerCase();
-
-    const nameRegex = new RegExp(/\b([A-ZÀ-ÿ][-,a-z. ']+[ ]*)+/);
-    if(!nameRegex.test(data.man)) throw new NotAcceptableError("Nama pria tidak valid");
-    if(!nameRegex.test(data.woman)) throw new NotAcceptableError("Nama wanita tidak valid");
+    const data: z.infer<typeof zodCreateInvitation> = await req.json();
+    zodCreateInvitation.parse(data);
 
     // check caller access
     const session = await auth();
