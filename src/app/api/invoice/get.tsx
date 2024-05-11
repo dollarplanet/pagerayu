@@ -23,7 +23,7 @@ async function getByCreator(props: {creator: string, cursor: number, take: numbe
       }
     ],
   });
-  const pen = await prismaServer.invoicePending.findMany({
+  const pen = await prismaServer.invoicePending.findUnique({
     where: {
       creator: props.creator,
     }

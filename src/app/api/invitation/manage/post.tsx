@@ -51,10 +51,8 @@ export async function POST(req: NextRequest) {
         where: {
           creator: session.user.email,
         },
-        take: 1,
       });
-      const firstTime = temps === 0;
-      if(!firstTime) throw new NotAcceptableError("Anda hanya dapat membuat 1 undangan");
+      if(temps > 0) throw new NotAcceptableError("Anda hanya dapat membuat 1 undangan");
     }
 
     const expiredDate = new Date();

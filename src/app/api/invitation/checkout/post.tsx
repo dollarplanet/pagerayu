@@ -24,12 +24,7 @@ export async function POST(req: NextRequest) {
     // consumer only have 1 quota
     if(session.role === "consumer") {
       const pass = data.invitations.length === 1;
-      const temp = await prismaServer.invitation.count({
-        where: {
-          creator: session.user.email,
-        }
-      });
-      if((!pass) || (temp > 0)) throw new NotAcceptableError("Anda hanya dapat membeli 1 undangan");
+      if(!pass) throw new NotAcceptableError("Anda hanya dapat membeli 1 undangan");
     }
 
     // check invitation valid
