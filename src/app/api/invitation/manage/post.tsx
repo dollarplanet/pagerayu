@@ -46,14 +46,14 @@ export async function POST(req: NextRequest) {
     if(exist) throw new NotAcceptableError("Url sudah digunakan");
 
     // consumer only have 1 quota
-    if(session.role === "consumer") {
-      const temps = await prismaServer.invitation.count({
-        where: {
-          creator: session.user.email,
-        },
-      });
-      if(temps > 0) throw new NotAcceptableError("Anda hanya dapat membuat 1 undangan");
-    }
+    // if(session.role === "consumer") {
+    //   const temps = await prismaServer.invitation.count({
+    //     where: {
+    //       creator: session.user.email,
+    //     },
+    //   });
+    //   if(temps > 0) throw new NotAcceptableError("Anda hanya dapat membuat 1 undangan");
+    // }
 
     const expiredDate = new Date();
     expiredDate.setDate(expiredDate.getDate() + 2);
