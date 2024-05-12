@@ -125,7 +125,8 @@ export async function POST(req: NextRequest) {
                 .reduce((acc: any, curr: any) => curr.name + " " + acc, "")
                 .replace("(", "")
                 .replace(")", "")
-                .replace("&", ""),
+                .replace("&", "")
+                .replace(/\s+/g, " "),
             }
           });
 
