@@ -122,7 +122,7 @@ export async function POST(req: NextRequest) {
               paidAmount: invoice.amount,
               channel: invoice.payment_channel,
               invSearch: (deleted.items as any)
-                .reduce((curr: any, prev: any) => curr.name + " " + prev, "")
+                .reduce((acc: any, curr: any) => curr.name + " " + acc, "")
                 .replace("(", "")
                 .replace(")", "")
                 .replace("&", ""),
