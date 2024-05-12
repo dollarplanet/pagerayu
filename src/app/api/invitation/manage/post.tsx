@@ -32,6 +32,9 @@ export async function POST(req: NextRequest) {
     const data: z.infer<typeof zodCreateInvitation> = await req.json();
     zodCreateInvitation.parse(data);
 
+    // lower case url
+    data.url = data.url.toLowerCase();
+
     // check caller access
     const session = await auth();
     if(!session || !["consumer", "seller"].includes(session.role)) throw new PermissionDeniedError();
