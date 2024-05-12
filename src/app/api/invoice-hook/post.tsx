@@ -20,7 +20,7 @@ export async function POST(req: NextRequest) {
     if(token !== process.env.XENDIT_WEBHOOK_TOKEN) throw new PermissionDeniedError();
 
     const invoice = await req.json();
-    
+
     if(invoice.status === "EXPIRED") {
       const invDB = await prismaServer.invoiceFail.findFirst({
         select: {
@@ -31,7 +31,7 @@ export async function POST(req: NextRequest) {
         }
       });
 
-      for(const url of (invDB?.items as any).map((val: any) => val?.referenceId)) {
+      for(const url of(invDB?.items as any).map((val: any) => val?.referenceId)) {
         const expiredAt = (await prismaServer.invitation.findFirstOrThrow({
           select: {
             expiredAt: true,
@@ -89,7 +89,7 @@ export async function POST(req: NextRequest) {
       if(invDB) {
         await prismaServer.$transaction(async (tr) => {
           // update invitation status
-          for(const item of (invDB.items as any)) {
+          for(const item of(invDB.items as any)) {
             await tr.invitation.update({
               data: {
                 status: 20,
@@ -99,14 +99,14 @@ export async function POST(req: NextRequest) {
               }
             });
           }
-      
+
           // delete invoice from pending table
           const deleted = await tr.invoicePending.delete({
             where: {
               invoiceId: invoice.id,
             }
           });
-      
+
           await tr.invoiceSuccess.create({
             data: {
               items: deleted.items as any,
@@ -121,9 +121,14 @@ export async function POST(req: NextRequest) {
               customer: deleted.customer,
               paidAmount: invoice.amount,
               channel: invoice.payment_channel,
+              invSearch: (deleted.items as any)
+                .reduce((curr: any, prev: any) => curr.name + " " + prev, "")
+                .replace("(", "")
+                .replace(")", "")
+                .replace("&", ""),
             }
           });
-      
+
           // select user role
           const role = (await tr.user.findFirstOrThrow({
             select: {
@@ -133,7 +138,7 @@ export async function POST(req: NextRequest) {
               email: deleted.creator,
             }
           })).role;
-      
+
           // if seller
           if((role.length > 0) && (role === "seller")) {
             // select current active event 
@@ -147,11 +152,11 @@ export async function POST(req: NextRequest) {
                 seller: deleted.creator,
               }
             });
-      
+
             if(events.length > 0) {
               // check challenge remain
               const remain = events[0].challengeRemain - (invDB.items as any).length;
-      
+
               if(remain <= 0) {
                 // save event into disable
                 const disabledEvent = await tr.eventDisable.create({
@@ -161,7 +166,7 @@ export async function POST(req: NextRequest) {
                     isSuccess: true,
                   }
                 });
-      
+
                 // create new voucher
                 await tr.voucherActive.upsert({
                   where: {
@@ -173,7 +178,7 @@ export async function POST(req: NextRequest) {
                   },
                   update: {}
                 });
-      
+
                 // delete active event
                 await tr.eventActive.delete({
                   where: {
