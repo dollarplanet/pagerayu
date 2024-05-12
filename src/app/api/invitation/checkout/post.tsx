@@ -22,10 +22,10 @@ export async function POST(req: NextRequest) {
     if(!session || !["seller", "consumer"].includes(session.role)) throw new PermissionDeniedError();
 
     // consumer only have 1 quota
-    if(session.role === "consumer") {
-      const pass = data.invitations.length === 1;
-      if(!pass) throw new NotAcceptableError("Anda hanya dapat membeli 1 undangan");
-    }
+    // if(session.role === "consumer") {
+    //   const pass = data.invitations.length === 1;
+    //   if(!pass) throw new NotAcceptableError("Anda hanya dapat membeli 1 undangan");
+    // }
 
     // check invitation valid
     const invDatas = await prismaServer.invitation.findMany({
