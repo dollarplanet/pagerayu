@@ -202,6 +202,7 @@ model invoiceSuccess {
   items          Json?           @db.Json
   price          Int?
   method         String?
+  invSearch      String?
   expiredAt      DateTime?       @db.Timestamptz(6)
   paidAt         DateTime        @default(now()) @db.Timestamptz(6)
   creator        String?

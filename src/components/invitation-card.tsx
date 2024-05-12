@@ -19,7 +19,7 @@ export function InvitationCard(props: ArrayElement<InvitationGetterByCreator> & 
   const router = useRouter();
 
   return (
-    <Card>
+    <Card size="sm">
       <CardBody>
         <Flex direction={["column", "column", "row"]}>
           <Stack flex="1" gap="0">

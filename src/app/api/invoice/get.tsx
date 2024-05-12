@@ -4,7 +4,8 @@ import {BadRequestError, PermissionDeniedError, errorDecode} from "@/models/erro
 
 import {NextRequest} from "next/server";
 
-async function getByCreator(props: {creator: string, cursor: number, take: number}) {
+async function getByCreator(props: {creator: string, cursor: number, take: number, query?: string}) {
+  const search = props.query ? props.query.replace(/\s+/g, ' | ') : undefined;
   const suc = await prismaServer.invoiceSuccess.findMany({
     take: props.take,
     cursor: props.cursor > 0 ? {
@@ -13,6 +14,12 @@ async function getByCreator(props: {creator: string, cursor: number, take: numbe
     skip: props.cursor === 0 ? 0 : 1,
     where: {
       creator: props.creator,
+      externalId: {
+        search: search,
+      },
+      invSearch: {
+        search: search,
+      },
     },
     orderBy: [
       {
@@ -39,7 +46,7 @@ export type InvoiceGet = Awaited<ReturnType<typeof getByCreator>>;
 
 export async function GET(req: NextRequest) {
   try {
-    const pageLimit = 5;
+    const pageLimit = 10;
 
     // check body
     const data = req.nextUrl.searchParams;
@@ -53,6 +60,7 @@ export async function GET(req: NextRequest) {
       creator: session.user.email!,
       cursor: parseInt(data.get("cursor")!),
       take: pageLimit,
+      query: data.get("query") ?? undefined,
     });
 
     return new Response(
