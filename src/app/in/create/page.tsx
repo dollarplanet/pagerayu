@@ -4,6 +4,7 @@ import {
   Button,
   Card,
   CardBody,
+  Center,
   Flex,
   FormControl,
   FormErrorMessage,
@@ -11,6 +12,7 @@ import {
   FormLabel,
   Heading,
   Input,
+  Text,
   VStack,
 } from "@chakra-ui/react";
 import {useForm} from "react-hook-form";
@@ -32,10 +34,16 @@ export default function() {
       <Heading mb="2rem">Buat Undangan</Heading>
 
       {(theme.response.state == "success") && <Card mb="2rem" maxW="sm">
-        <CardBody>
-          <Flex rounded="lg" overflow="clip" height={["100px", "120px", "150px", "180px"]}>
+        <CardBody overflow="clip">
+          {theme.response.data?.thumb && <Flex rounded="lg" overflow="clip" height={["100px", "120px", "150px", "180px"]}>
             <Image style={{objectFit: "cover"}} alt="image" src={theme.response.data?.thumb ?? "/dummy/main.jpg"} width={400} height={400} />
-          </Flex>
+          </Flex>}
+
+          {!theme.response.data?.thumb && <Box width="100%" height={["100px", "120px", "150px", "180px"]}>
+            <Center>
+              <Text transform="rotate(30deg)" fontSize="10rem" color="gray.200" fontWeight="bold">{(theme.response.data?.name ?? "").slice(0, 3)}</Text>
+            </Center>
+          </Box>}
           <Heading size="md">{theme.response.data?.name}</Heading>
         </CardBody>
       </Card>}
