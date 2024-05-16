@@ -16,13 +16,11 @@ import {
   VStack,
 } from "@chakra-ui/react";
 import Image from "next/image";
-import { BiHelpCircle, BiSolidEnvelope } from "react-icons/bi";
-import {MdVisibility} from "react-icons/md";
+import {BiHelpCircle, BiSolidEnvelope} from "react-icons/bi";
 import useGetData from "./use-get-data";
 import {useSession, signIn} from "next-auth/react";
 import {money} from "@/helpers/utils";
 import {useRouter} from "next/navigation";
-import Link from "next/link";
 import {FullScreenMessage} from "@/components/full-screen-message";
 
 export default function() {
@@ -40,7 +38,7 @@ export default function() {
 
   return (
     <Box>
-      {((status == "loading") || (response.state == "loading"))  && <Box position="absolute" width="100%" height="100vh">
+      {((status == "loading") || (response.state == "loading")) && <Box position="absolute" width="100%" height="100vh">
         <FullScreenMessage messageType="loading">Mohon Tunggu</FullScreenMessage>
       </Box>}
       <Box minH="100vh" bgColor="gray.50" px={["1rem", "3rem", "5rem"]} py="2rem">
@@ -64,10 +62,16 @@ export default function() {
         <SimpleGrid columns={{base: 2, lg: 4}} gap="2rem">
           {(response.state == "success") && (status != "loading") && response.data?.map((val) => (
             <Card shadow="0" key={val.id}>
-              <CardBody>
-                <Flex rounded="lg" overflow="clip" height={["100px", "120px", "150px", "180px"]}>
+              <CardBody overflow="clip">
+                {val.thumb && <Flex rounded="lg" overflow="clip" height={["100px", "120px", "150px", "180px"]}>
                   <Image style={{objectFit: "cover"}} alt="image" src={val.thumb ?? "/dummy/main.jpg"} width={400} height={400} />
-                </Flex>
+                </Flex>}
+
+                {!val.thumb && <Box width="100%" height={["100px", "120px", "150px", "180px"]}>
+                  <Center>
+                    <Text transform="rotate(30deg)" fontSize="10rem" color="gray.200" fontWeight="bold">{(val.name ?? "").slice(0, 3)}</Text>
+                  </Center>
+                  </Box>}
                 <Heading size="md">{val.name}</Heading>
                 {((status == "unauthenticated") || (data?.role == "consumer")) && <Box>
                   <Text fontSize="x-small" color="gray" textDecoration="line-through">{money(110000)}</Text>
@@ -75,7 +79,7 @@ export default function() {
                 </Box>}
                 <Stack align="stretch" direction={["column", "column", "row"]} gap="5px" mt="1rem">
                   <Button leftIcon={<BiSolidEnvelope />} onClick={() => onCreate(val.id)} colorScheme="teal">Buat</Button>
-                  <Link style={{width: "100%"}} href={val.demo ?? "/"}><Button width="100%" leftIcon={<MdVisibility />} colorScheme="gray">Contoh</Button></Link>
+                  {/* <Link style={{width: "100%"}} href={val.demo ?? "/"}><Button width="100%" leftIcon={<MdVisibility />} colorScheme="gray">Contoh</Button></Link> */}
                 </Stack>
               </CardBody>
             </Card>
