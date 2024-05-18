@@ -1,11 +1,20 @@
 "use client";
-
 import {InvitationGetterByCreator} from "@/app/api/invitation/by-creator/get";
 import {ArrayElement} from "@/helpers/utils";
-import {Card, CardBody, Text, Flex, Heading, Stack, Button, Menu, MenuButton, MenuList, MenuItem, HStack, Badge, IconButton} from "@chakra-ui/react";
+import {
+  Card,
+  CardBody,
+  Text,
+  Flex,
+  Heading,
+  Stack,
+  Button,
+  HStack,
+  Badge,
+  IconButton,
+} from "@chakra-ui/react";
 import Link from "next/link";
-import {useRouter} from "next/navigation";
-import {BiComment, BiEdit, BiGridAlt, BiTrash} from "react-icons/bi";
+import { BiCart, BiCheckCircle, BiEdit, BiTrash } from "react-icons/bi";
 
 type Props = {
   onDelete?: (id: number) => void,
@@ -16,7 +25,6 @@ type Props = {
 export function InvitationCard(props: ArrayElement<InvitationGetterByCreator> & Props): JSX.Element {
   const onTrash = props.status >= 30 && props.status < 40;
   const notPaid = props.status < 20;
-  const router = useRouter();
 
   return (
     <Card size="sm">
@@ -40,22 +48,11 @@ export function InvitationCard(props: ArrayElement<InvitationGetterByCreator> & 
               Pulihkan
             </Button>}
             <Flex gap="5px">
-              {!onTrash && <Link href="/in/checkout">
-                <Button fontSize="small" flex="1" colorScheme={notPaid ? "red" : "green"} variant="ghost">
-                  {notPaid ? "Belum Bayar" : "Lunas"}
-                </Button>
+              {!onTrash && notPaid && <Link href="/in/checkout">
+                <IconButton aria-label="bayar" colorScheme="red" variant="outline" icon={<BiCart />} />
               </Link>}
-              {!onTrash && <Menu autoSelect={false}>
-                <MenuButton icon={<BiGridAlt />} aria-label="menu" as={IconButton} />
-                <MenuList>
-                  <MenuItem onClick={() => router.push(`/in/comment/${props.id}`)} icon={<BiComment />}>
-                    Komentar
-                  </MenuItem>
-                  {!notPaid && <MenuItem onClick={() => props.onDelete?.(props.id)} textColor="red" icon={<BiTrash color="red" />}>
-                    Buang
-                  </MenuItem>}
-                </MenuList>
-              </Menu>}
+              {!onTrash && !notPaid && <IconButton aria-label="lunas" colorScheme="green" variant="outline" icon={<BiCheckCircle />} />}
+              {!onTrash && <IconButton onClick={() => props.onDelete?.(props.id)} aria-label="hapus" icon={<BiTrash />} />}
               {!onTrash && <Link href={`/in/modify/${props.id}`}>
                 <IconButton aria-label="edit" icon={<BiEdit />} />
               </Link>}
