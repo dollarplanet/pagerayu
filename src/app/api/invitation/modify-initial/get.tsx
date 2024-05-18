@@ -52,7 +52,7 @@ export async function GET(req: NextRequest) {
         woman: temp.woman,
         url: temp.url,
       },
-      ...temp.invitationDetail[0],
+      ...temp.invitationDetail,
     };
     const gift = temp.invitationGift;
     const story = temp.invitationStory;
