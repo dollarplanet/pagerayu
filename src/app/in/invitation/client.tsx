@@ -159,8 +159,9 @@ export default function InvitationPage() {
         <Flex paddingY="40px" width="100%" justify="center">
 
           {!done.current && (response.state != "loading") && <Button
-            colorScheme="blue"
-            onClick={() => getData()}>
+            colorScheme="teal"
+            onClick={() => getData()}
+            variant="outline">
             Tampilkan Lagi
           </Button>}
         </Flex>

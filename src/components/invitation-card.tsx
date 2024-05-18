@@ -2,7 +2,7 @@
 
 import {InvitationGetterByCreator} from "@/app/api/invitation/by-creator/get";
 import {ArrayElement} from "@/helpers/utils";
-import {Card, CardBody, Text, Flex, Heading, Stack, Button, Menu, MenuButton, MenuList, MenuItem, HStack, Badge} from "@chakra-ui/react";
+import {Card, CardBody, Text, Flex, Heading, Stack, Button, Menu, MenuButton, MenuList, MenuItem, HStack, Badge, IconButton} from "@chakra-ui/react";
 import Link from "next/link";
 import {useRouter} from "next/navigation";
 import {BiComment, BiEdit, BiGridAlt, BiTrash} from "react-icons/bi";
@@ -41,18 +41,13 @@ export function InvitationCard(props: ArrayElement<InvitationGetterByCreator> & 
             </Button>}
             <Flex gap="5px">
               {!onTrash && <Link href="/in/checkout">
-                <Button flex="1" colorScheme={notPaid ? "red" : "green"} variant={notPaid ? "solid" : "outline"}>
+                <Button fontSize="small" flex="1" colorScheme={notPaid ? "red" : "green"} variant="ghost">
                   {notPaid ? "Belum Bayar" : "Lunas"}
                 </Button>
               </Link>}
               {!onTrash && <Menu autoSelect={false}>
-                <MenuButton as={Button} colorScheme="purple">
-                  <BiGridAlt />
-                </MenuButton>
+                <MenuButton icon={<BiGridAlt />} aria-label="menu" as={IconButton} />
                 <MenuList>
-                  <MenuItem onClick={() => router.push(`/in/modify/${props.id}`)} icon={<BiEdit />}>
-                    Edit
-                  </MenuItem>
                   <MenuItem onClick={() => router.push(`/in/comment/${props.id}`)} icon={<BiComment />}>
                     Komentar
                   </MenuItem>
@@ -61,6 +56,9 @@ export function InvitationCard(props: ArrayElement<InvitationGetterByCreator> & 
                   </MenuItem>}
                 </MenuList>
               </Menu>}
+              {!onTrash && <Link href={`/in/modify/${props.id}`}>
+                <IconButton aria-label="edit" icon={<BiEdit />} />
+              </Link>}
             </Flex>
           </Flex>
         </Flex>
