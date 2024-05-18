@@ -77,7 +77,7 @@ model invitation {
   expiredAt          DateTime             @default(now()) @db.Timestamptz(6)
   trashedAt          DateTime?            @db.Timestamptz(6)
   updatedAt          DateTime             @default(now()) @db.Timestamptz(6)
-  invitationDetail   invitationDetail[]
+  invitationDetail   invitationDetail?
   invitationGreeting invitationGreeting[]
   invitationGift     invitationGift[]
   invitationStory    invitationStory[]
@@ -127,7 +127,7 @@ model invitationDetail {
   decor5             String?
   divider            String?
   frame              String?
-  invitation         invitation @relation(fields: [invId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  invitation         invitation @relation(fields: [invId], references: [id])
 }
 
 model invitationGift {
