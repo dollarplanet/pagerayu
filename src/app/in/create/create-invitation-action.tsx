@@ -20,7 +20,7 @@ type ReturnType = {
  * @property {string} [error] - The error message, if any.
  * @property {boolean} [done] - Indicates if the operation is done.
  */
-export async function createInvitation(raw: FieldValues): Promise<ReturnType> {
+export default async function(raw: FieldValues): Promise<ReturnType> {
   try {
     console.log(raw);
     // check body

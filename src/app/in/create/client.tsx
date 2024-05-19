@@ -21,9 +21,9 @@ import {zodCreateInvitationForm} from "@/zods/zod-create-invitation";
 import Image from "next/image";
 import getKatalog from "@/repositories/theme/get-katalog";
 import {ArrayElement} from "@/helpers/utils";
-import {createInvitation} from "./action";
 import {useRouter} from "next/navigation";
 import {FormButton} from "@/components/form-button";
+import createInvitationAction from "./create-invitation-action";
 
 type Props = {
   theme: ArrayElement<Awaited<ReturnType<typeof getKatalog>>>
@@ -39,7 +39,7 @@ export default function({theme}: Props) {
   const handleAction = async () => {
     if(!isValid) return;
 
-    const res = await createInvitation({
+    const res = await createInvitationAction({
       ...getValues(),
       theme: theme.id,
     });
