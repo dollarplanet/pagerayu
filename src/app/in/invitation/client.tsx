@@ -1,9 +1,6 @@
 "use client";
-
 import {BiSearch} from "react-icons/bi";
-import {InvitationCard} from "@/components/invitation-card";
-import {useEffect, useRef} from "react";
-import {FullScreenMessage} from "@/components/full-screen-message";
+import { useRef } from "react";
 import {
   Box,
   Button,
@@ -15,9 +12,6 @@ import {
   Input,
   InputGroup,
   InputRightElement,
-  Modal,
-  ModalContent,
-  ModalOverlay,
   useDisclosure,
   AlertDialog,
   AlertDialogOverlay,
@@ -30,51 +24,41 @@ import {
   VStack,
 } from "@chakra-ui/react";
 import {useForm} from "react-hook-form";
-import useGetData from "./use-get-data";
 import Image from "next/image";
 import Link from "next/link";
+import { GetByCreatorAction } from "./get-by-creator-action";
+import { useRouter } from "next/navigation";
+import DataView from "./data-view";
 
-export default function InvitationPage() {
+type Props = {
+  query?: string;
+}
+
+export default function InvitationPage(props: GetByCreatorAction & Props) {
   const deleteDisclosure = useDisclosure();
-  const searchForm = useForm();
+  const searchForm = useForm({
+    defaultValues: {query: props.query},
+  });
   const cancelRef: any = useRef();
   const deleteCandidate = useRef(0);
-  const {invitations, getData, response, done} = useGetData();
-  const loader = useDisclosure({
-    defaultIsOpen: true,
-  });
+  const router = useRouter();
 
-  useEffect(() => {
-    if(response.state === "loading") {
-      loader.onOpen();
+  const onSearch = ({query}: {query?: string}) => {
+    if(query) {
+      router.push(`/in/invitation?query=${query}`);
     } else {
-      loader.onClose();
+      router.push("/in/invitation");
     }
-  }, [response]);
-
-  async function search(data: any) {
-    const query = (data.query ?? "").trim();
-
-    if(!query || (query == "")) {
-      getData();
-    } else {
-      getData(query);
-    }
-  }
+  };
 
   function deleteConfirmation(id: number) {
     deleteCandidate.current = id;
     deleteDisclosure.onOpen();
   }
 
-  // render status screen
-  if(response.state === "fail") {
-    return <FullScreenMessage messageType="warning">Terjadi kesalahan</FullScreenMessage>;
-  }
-
   // render actual screen
   return (
-    <Box>
+    <Box key={Math.random()}>
       {/* Delete Confirmation Dialog */}
       <AlertDialog
         onClose={deleteDisclosure.onClose}
@@ -100,17 +84,9 @@ export default function InvitationPage() {
         </AlertDialogOverlay>
       </AlertDialog>
 
-      {/* Loading dialog */}
-      <Modal isOpen={loader.isOpen} onClose={() => {}}>
-        <ModalOverlay />
-        <ModalContent background="transparent" shadow="none">
-          <FullScreenMessage messageType="loading">Mohon tunggu ...</FullScreenMessage>
-        </ModalContent>
-      </Modal>
-
       <Heading mb="2rem">Undangan Anda</Heading>
 
-      <form style={{flex: 1}} onSubmit={searchForm.handleSubmit(search)}>
+      <form style={{flex: 1}} onSubmit={searchForm.handleSubmit(onSearch)}>
         <Flex gap="1rem">
           <Button type="submit" colorScheme="teal">
             Cari
@@ -130,7 +106,7 @@ export default function InvitationPage() {
         </Flex>
       </form>
 
-      {(invitations.length === 0) && (response.state != "loading") &&
+      {(props.data?.length === 0) &&
         <Center pt="1rem" height="100%" flex="1">
           <Stack
             gap="3rem"
@@ -151,21 +127,9 @@ export default function InvitationPage() {
           </Stack>
         </Center>}
 
-      <Flex mt="1rem" gap="5px" direction="column" paddingBottom="100px">
-        {invitations.map(function(value: any, index) {
-          return <InvitationCard key={value.url} {...value} index={index + 1} onDelete={deleteConfirmation} />;
-        })}
-
-        <Flex paddingY="40px" width="100%" justify="center">
-
-          {!done.current && (response.state != "loading") && <Button
-            colorScheme="teal"
-            onClick={() => getData()}
-            variant="outline">
-            Tampilkan Lagi
-          </Button>}
-        </Flex>
-      </Flex>
+        <Box key={Math.random()}>
+          <DataView {...props} onDelete={deleteConfirmation} />
+        </Box>
     </Box>
   );
 }
