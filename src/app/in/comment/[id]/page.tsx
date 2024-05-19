@@ -1,7 +1,7 @@
 import dynamic from 'next/dynamic';
 
-const Component = dynamic(() => import("./client"));
+const Client = dynamic(() => import("./client"));
 
 export default async function({params}: {params: any}) {
-  return <Component id={params.id} />;
+  return <Client id={params.id} />;
 }

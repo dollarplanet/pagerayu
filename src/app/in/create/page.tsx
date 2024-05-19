@@ -1,5 +1,7 @@
 import getKatalog from "@/repositories/theme/get-katalog";
-import Client from "./client";
+import dynamic from "next/dynamic";
+
+const Client = dynamic(() => import("./client"));
 
 type Props = {
   searchParams: any;

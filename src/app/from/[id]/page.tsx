@@ -1,6 +1,8 @@
 import {prismaServer} from "@/helpers/db";
-import Client from "./client";
 import {redirect} from "next/navigation";
+import dynamic from "next/dynamic";
+
+const Client = dynamic(() => import("./client"));
 
 async function getFullInvitation(url: string) {
   return await prismaServer.invitation.findFirst({
