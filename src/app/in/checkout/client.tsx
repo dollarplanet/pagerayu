@@ -74,7 +74,7 @@ export default function({data}: {data: GetUnpaid}) {
     <Box>
       <Heading mb="2rem">Bayar Undangan</Heading>
 
-      {(totalPrice() > 0) && <Box ml="-1rem" zIndex={200} w={["100%", "100%", "calc(100% - 250px)"]} h="75px" bgColor="teal.600" pos="fixed" bottom="0">
+      <Box transition="all 0.5s ease" ml="-1rem" mb={(totalPrice() > 0) ? 0 : "-100px"} zIndex={200} w={["100%", "100%", "calc(100% - 250px)"]} h="75px" bgColor="teal.600" pos="fixed" bottom="0">
         <Flex align="center" h="100%" px="20px">
           <VStack flex="1" h="100%" align="stretch" color="white" justify="center">
             <Text fontSize="0.5rem">
@@ -88,7 +88,7 @@ export default function({data}: {data: GetUnpaid}) {
             Bayar
           </Button>
         </Flex>
-      </Box>}
+      </Box>
 
       <VStack align="stretch" pb="75px">
         {data.map((val, index) => {
