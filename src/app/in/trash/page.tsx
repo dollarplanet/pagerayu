@@ -3,10 +3,10 @@
 
 import {redirect} from "next/navigation";
 
-// const Component = dynamic(() => import("./client"));
+// const Client = dynamic(() => import("./client"));
 
 // export default async function() {
-//   return await ServerAuthValidate(<Component />);
+//   return await ServerAuthValidate(<Client />);
 // }
 
 export default function() {

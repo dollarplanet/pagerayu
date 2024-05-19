@@ -4,7 +4,7 @@ import getStatusCreator from "@/repositories/invitation/get-status-creator";
 import dynamic from 'next/dynamic';
 import {redirect} from "next/navigation";
 
-const Component = dynamic(() => import("./client"));
+const Client = dynamic(() => import("./client"));
 
 export default async function({params}: any) {
   const session = await auth();
@@ -23,5 +23,5 @@ export default async function({params}: any) {
     return redirect("/raise/forbidden");
   }
 
-  return <Component params={params} />;
+  return <Client params={params} />;
 }
