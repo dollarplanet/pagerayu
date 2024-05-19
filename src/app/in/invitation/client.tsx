@@ -1,6 +1,6 @@
 "use client";
 import {BiSearch} from "react-icons/bi";
-import { useRef } from "react";
+import { useEffect, useRef } from "react";
 import {
   Box,
   Button,
@@ -50,6 +50,10 @@ export default function InvitationPage(props: GetByCreatorAction & Props) {
       router.push("/in/invitation");
     }
   };
+
+  useEffect(() => {
+    searchForm.reset({query: props.query});
+  }, [props.query]);
 
   function deleteConfirmation(id: number) {
     deleteCandidate.current = id;
