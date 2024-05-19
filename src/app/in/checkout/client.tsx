@@ -1,5 +1,4 @@
 "use client";
-
 import {
   Badge,
   Text,
@@ -10,48 +9,32 @@ import {
   Flex,
   HStack,
   Heading,
-  Modal,
-  ModalContent,
-  ModalOverlay,
   Stack,
   VStack,
-  useDisclosure,
   useToast,
+  useBoolean,
 } from "@chakra-ui/react";
-import {FullScreenMessage} from "@/components/full-screen-message";
-import {useCallback, useEffect} from "react";
+import {useCallback, useState} from "react";
 import {BiSolidCheckCircle, BiCircle} from "react-icons/bi";
 import {money} from "@/helpers/utils";
-import useCheckout from "./use-checkout";
+import {GetUnpaid} from "./get-unpaid-action";
+import checkoutAction from "./checkout-action";
 import {useRouter} from "next/navigation";
 
-export default function() {
-  const {checkout, checkoutNow, unpaid, selected, setSelected} = useCheckout();
-  const loader = useDisclosure({
-    defaultIsOpen: true,
-  });
+export default function({data}: {data: GetUnpaid}) {
   const toast = useToast();
+  const [selected, setSelected] = useState<(number)[]>([]);
   const router = useRouter();
+  const [isLoading, {on, off}] = useBoolean(false);
 
   const totalPrice = useCallback(() => {
     let price = 0;
-    const all = unpaid.data?.filter((val) => selected.includes(val.id));
+    const all = data.filter((val) => selected.includes(val.id));
     for(const item of(all ?? [])) {
       price += item.tag;
     }
     return price;
   }, [selected]);
-
-  useEffect(() => {
-    if((checkout.state === "success") && (checkout.data)) {
-      router.push(checkout.data);
-    }
-    if((unpaid.state === "loading") || (checkout.state === "loading")) {
-      loader.onOpen();
-    } else {
-      loader.onClose();
-    }
-  }, [unpaid, checkout]);
 
   const select = useCallback((id: number) => {
     setSelected((prev) => {
@@ -72,16 +55,23 @@ export default function() {
     });
   }, []);
 
+  const onCheckout = async () => {
+    on();
+    const res = await checkoutAction({invitations: selected});
+
+    if(res.error) {
+      toast({
+        description: res.error,
+        status: "error",
+      });
+      off();
+    } else if(res.url) {
+      router.replace(res.url);
+    }
+  };
+
   return (
     <Box>
-      {/* Loading dialog */}
-      <Modal isOpen={loader.isOpen} onClose={() => {}}>
-        <ModalOverlay />
-        <ModalContent background="transparent" shadow="none">
-          <FullScreenMessage messageType="loading">Mohon tunggu ...</FullScreenMessage>
-        </ModalContent>
-      </Modal>
-
       <Heading>Bayar Undangan</Heading>
 
       <Text my="1rem">
@@ -98,20 +88,20 @@ export default function() {
               {money(totalPrice())}
             </Text>
           </VStack>
-          <Button onClick={() => checkoutNow(selected)} rightIcon={<Badge p="5px" colorScheme="red" variant="solid" rounded="md">{selected.length}</Badge>}>
+          <Button isLoading={isLoading} onClick={onCheckout} rightIcon={<Badge p="5px" colorScheme="red" variant="solid" rounded="md">{selected.length}</Badge>}>
             Bayar
           </Button>
         </Flex>
       </Box>}
 
       <VStack align="stretch" pb="75px">
-        {unpaid.data?.map((val, index) => {
+        {data.map((val, index) => {
           const checkVisible = (val.status < 15) && ((selected.length < 10) || selected.includes(val.id));
           return (
             <Card
               key={val.id.toString()}
               bgColor={val.status >= 15 ? "gray.300" : undefined}
-              onClick={() => (val.status < 15) && select(val.id)}
+              onClick={isLoading ? undefined : (() => (val.status < 15) && select(val.id))}
               cursor={val.status < 15 ? "pointer" : undefined}
               _hover={val.status < 15 ? {
                 bgColor: "teal.50",
