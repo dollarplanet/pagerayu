@@ -1,0 +1,8 @@
+export const STATUS = {
+  UNPAID: 1,
+  UNPAIDEXPIRED: 10,
+  WAITPAYMENT: 15,
+  PAID: 20,
+  TRASH: 30,
+  PAIDEXPIRED: 40,
+};

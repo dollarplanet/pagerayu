@@ -70,7 +70,7 @@ model invitation {
   expiredChecked     Boolean              @default(false)
   man                String?
   woman              String?
-  status             Int                  @default(1) @db.SmallInt
+  status             Int                  @db.SmallInt
   themeId            Int
   url                String               @unique
   tag                Int

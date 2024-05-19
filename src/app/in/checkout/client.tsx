@@ -15,7 +15,7 @@ import {
   useBoolean,
 } from "@chakra-ui/react";
 import {useCallback, useState} from "react";
-import { BiSolidCheckCircle, BiCircle, BiSolidPurchaseTag } from "react-icons/bi";
+import {BiSolidCheckCircle, BiCircle, BiSolidPurchaseTag} from "react-icons/bi";
 import {money} from "@/helpers/utils";
 import {GetUnpaid} from "./get-unpaid-action";
 import checkoutAction from "./checkout-action";
@@ -92,20 +92,18 @@ export default function({data}: {data: GetUnpaid}) {
 
       <VStack align="stretch" pb="75px">
         {data.map((val, index) => {
-          const checkVisible = (val.status < 15) && ((selected.length < 10) || selected.includes(val.id));
           return (
             <Card
               size="sm"
               key={val.id.toString()}
-              bgColor={val.status >= 15 ? "gray.300" : undefined}
               onClick={isLoading ? undefined : (() => (val.status < 15) && select(val.id))}
-              cursor={val.status < 15 ? "pointer" : undefined}
-              _hover={val.status < 15 ? {
+              cursor="pointer"
+              _hover={{
                 bgColor: "teal.50",
-              } : undefined}>
+              }}>
               <CardBody>
                 <Flex align="center" gap="1rem">
-                  {checkVisible && (selected.includes(val.id) ? <BiSolidCheckCircle color="green" size="2rem" /> : <BiCircle color="grey" size="2rem" />)}
+                  {(selected.includes(val.id) ? <BiSolidCheckCircle color="green" size="2rem" /> : <BiCircle color="grey" size="2rem" />)}
                   <Flex direction={{base: "column", sm: "row"}} justify="space-between" flex="1">
                     <Stack gap="0">
                       <HStack>
@@ -121,9 +119,9 @@ export default function({data}: {data: GetUnpaid}) {
                       </Text>
                     </Stack>
                     <HStack>
-                    {(val.status < 15) && <BiSolidPurchaseTag color="orange"/>}
+                      && <BiSolidPurchaseTag color="orange" />
                       <Text fontWeight="semibold" fontSize="0.8rem">
-                        {val.status >= 15 ? "Menunggu pembayaran" : money(val.tag)}
+                        {money(val.tag)}
                       </Text>
                     </HStack>
                   </Flex>

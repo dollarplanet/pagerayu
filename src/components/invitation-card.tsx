@@ -1,5 +1,6 @@
 "use client";
 import {InvitationGetterByCreator} from "@/app/api/invitation/by-creator/get";
+import {STATUS} from "@/helpers/status";
 import {ArrayElement} from "@/helpers/utils";
 import {
   Card,
@@ -14,7 +15,7 @@ import {
   IconButton,
 } from "@chakra-ui/react";
 import Link from "next/link";
-import { BiCart, BiCheckCircle, BiEdit, BiTrash } from "react-icons/bi";
+import {BiCart, BiCheckCircle, BiEdit, BiMoneyWithdraw, BiTrash} from "react-icons/bi";
 
 type Props = {
   onDelete?: (id: number) => void,
@@ -23,9 +24,6 @@ type Props = {
 };
 
 export function InvitationCard(props: ArrayElement<InvitationGetterByCreator> & Props): JSX.Element {
-  const onTrash = props.status >= 30 && props.status < 40;
-  const notPaid = props.status < 20;
-
   return (
     <Card size="sm">
       <CardBody>
@@ -44,16 +42,19 @@ export function InvitationCard(props: ArrayElement<InvitationGetterByCreator> & 
             </Text>
           </Stack>
           <Flex marginTop={["10px", "10px", "0px"]} gap="5px" direction={["column", "column", "row"]}>
-            {onTrash && <Button colorScheme="red" onClick={() => props.onRecover?.(props.id)}>
+            {(props.status == STATUS.TRASH) && <Button colorScheme="red" onClick={() => props.onRecover?.(props.id)}>
               Pulihkan
             </Button>}
             <Flex gap="5px">
-              {!onTrash && notPaid && <Link href="/in/checkout">
+              {(props.status == STATUS.UNPAID) && <Link href="/in/checkout">
                 <IconButton aria-label="bayar" colorScheme="red" variant="outline" icon={<BiCart />} />
               </Link>}
-              {!onTrash && !notPaid && <IconButton aria-label="lunas" colorScheme="green" variant="outline" icon={<BiCheckCircle />} />}
-              {!onTrash && <IconButton onClick={() => props.onDelete?.(props.id)} aria-label="hapus" icon={<BiTrash />} />}
-              {!onTrash && <Link href={`/in/modify/${props.id}`}>
+              {(props.status == STATUS.WAITPAYMENT) && <Link href="/in/transaction">
+                <IconButton aria-label="bayar" colorScheme="orange" variant="outline" icon={<BiMoneyWithdraw />} />
+              </Link>}
+              {(props.status == STATUS.PAID) && <IconButton aria-label="lunas" colorScheme="green" variant="outline" icon={<BiCheckCircle />} />}
+              {(props.status == STATUS.PAID) && <IconButton onClick={() => props.onDelete?.(props.id)} aria-label="hapus" icon={<BiTrash />} />}
+              {!(props.status == STATUS.TRASH) && <Link href={`/in/modify/${props.id}`}>
                 <IconButton aria-label="edit" icon={<BiEdit />} />
               </Link>}
             </Flex>

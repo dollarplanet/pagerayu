@@ -2,6 +2,7 @@
 
 import {auth} from "@/auth-config";
 import {prismaServer} from "@/helpers/db";
+import {STATUS} from "@/helpers/status";
 import {prices} from "@/helpers/utils";
 import {zodCreateInvitation} from "@/zods/zod-create-invitation";
 import {redirect} from "next/navigation";
@@ -62,6 +63,7 @@ export default async function(raw: FieldValues): Promise<ReturnType> {
 
     await prismaServer.invitation.create({
       data: {
+        status: STATUS.UNPAID,
         url: data.url,
         man: data.man,
         woman: data.woman,
