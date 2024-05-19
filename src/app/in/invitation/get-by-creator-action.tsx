@@ -1,6 +1,7 @@
 "use server";
 import {auth} from "@/auth-config";
 import {prismaServer} from "@/helpers/db";
+import {STATUS} from "@/helpers/status";
 
 const pageLimit = 20;
 
@@ -15,7 +16,7 @@ async function getByCreatorDb(props: {creator: string, cursor: number, query?: s
     where: {
       creator: props.creator,
       status: {
-        lt: 30,
+        lte: STATUS.PAID,
       },
       url: {
         search: search,
@@ -66,7 +67,10 @@ export default async function(props: {cursor: number, query?: string}): Promise<
     });
 
     return {
-      data: data,      
+      data: data.sort((a, b) => {
+        if (a.status == STATUS.WAITPAYMENT) return -10;
+        return a.status - b.status;
+      } ),      
       done: (data.length < pageLimit) || (data.length == 0),
       cursor: data.length > 0 ? data[data.length - 1].id : 0,
     };

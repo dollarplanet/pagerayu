@@ -2,6 +2,7 @@
 
 import {auth} from "@/auth-config";
 import {prismaServer} from "@/helpers/db";
+import {STATUS} from "@/helpers/status";
 import {invoiceClient} from "@/helpers/xendit";
 import getIds from "@/repositories/invoice/get-ids";
 import {InvoiceItem} from "xendit-node/invoice/models";
@@ -37,9 +38,9 @@ export default async function(data: z.infer<typeof schema>): Promise<ReturnType>
     });
 
     for(const invData of invDatas) {
-      if(invData.status >= 40) return {error: "Beberapa undangan sudah kadaluarsa"};
-      if(invData.status >= 30) return {error: "Beberapa undangan ada di tempat sampah"};
-      if(invData.status >= 20) return {error: "Beberapa undangan sudah dibayar"};
+      if(invData.status == STATUS.PAIDEXPIRED) return {error: "Beberapa undangan sudah kadaluarsa"};
+      if(invData.status == STATUS.TRASH) return {error: "Beberapa undangan ada di tempat sampah"};
+      if(invData.status == STATUS.PAID) return {error: "Beberapa undangan sudah dibayar"};
     }
 
     // Total price
@@ -114,7 +115,7 @@ export default async function(data: z.infer<typeof schema>): Promise<ReturnType>
     try {
       await prismaServer.invitation.updateMany({
         data: {
-          status: 15,
+          status: STATUS.WAITPAYMENT,
         },
         where: {
           id: {

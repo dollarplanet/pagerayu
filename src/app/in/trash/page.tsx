@@ -1,14 +1,17 @@
-// import {ServerAuthValidate} from "@/components/server-auth-validate";
-// import dynamic from 'next/dynamic';
+import dynamic from 'next/dynamic';
+import getByCreatorAction from './get-by-creator-action';
 
-import {redirect} from "next/navigation";
+const Client = dynamic(() => import("./client"));
 
-// const Client = dynamic(() => import("./client"));
+export default async function({searchParams}: {searchParams: any}) {
+  const data = await getByCreatorAction({
+    cursor: 0,
+    query: searchParams.query,
+  });
 
-// export default async function() {
-//   return await ServerAuthValidate(<Client />);
-// }
+  if (data.error) {
+    throw new Error();
+  }
 
-export default function() {
-  return redirect("/raise/forbidden");
+  return <Client {...data} query={searchParams.query}/>;
 }

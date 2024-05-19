@@ -1,152 +1,139 @@
-// "use client";
+"use client";
+import {BiSearch} from "react-icons/bi";
+import { useEffect, useRef } from "react";
+import {
+  Box,
+  Button,
+  Center,
+  Flex,
+  Text,
+  FormControl,
+  FormErrorMessage,
+  Input,
+  InputGroup,
+  InputRightElement,
+  useDisclosure,
+  AlertDialog,
+  AlertDialogOverlay,
+  AlertDialogContent,
+  AlertDialogHeader,
+  AlertDialogBody,
+  AlertDialogFooter,
+  Heading,
+  Stack,
+  VStack,
+} from "@chakra-ui/react";
+import {useForm} from "react-hook-form";
+import Image from "next/image";
+import Link from "next/link";
+import { GetByCreatorAction } from "./get-by-creator-action";
+import { useRouter } from "next/navigation";
+import DataView from "./data-view";
 
-// import {BiSearch} from "react-icons/bi";
-// import {InvitationCard} from "@/components/invitation-card";
-// import {useEffect, useRef, useState} from "react";
-// import {getTrashedInvitationByCreator, searchTrashedInvitationByCreator} from "@/repositories/client/invitation-repository";
-// import {useUser} from "@/helpers/auth-helper";
-// import {AuthError} from "@supabase/supabase-js";
-// import {FullScreenMessage} from "@/components/full-screen-message";
-// import {Box, Button, Center, Divider, Flex, FormControl, FormErrorMessage, HStack, Input, InputGroup, InputRightElement, useDisclosure, AlertDialog, AlertDialogOverlay, AlertDialogContent, AlertDialogHeader, AlertDialogBody, AlertDialogFooter} from "@chakra-ui/react";
-// import {useForm} from "react-hook-form";
+type Props = {
+  query?: string;
+}
 
-// export default function TrashPage() {
-//   const recoverDisclosure = useDisclosure();
-//   const [invitations, setInvitations] = useState<Awaited<ReturnType<typeof getTrashedInvitationByCreator>>["data"] | null | undefined>(undefined);
-//   const start = useRef(0);
-//   const user = useUser();
-//   const searchForm = useForm();
-//   const cancelRef: any = useRef();
+export default function InvitationPage(props: GetByCreatorAction & Props) {
+  const deleteDisclosure = useDisclosure();
+  const searchForm = useForm({
+    defaultValues: {query: props.query},
+  });
+  const cancelRef: any = useRef();
+  const deleteCandidate = useRef(0);
+  const router = useRouter();
 
-//   // get invitations on user state change
-//   useEffect(() => {
-//     getData();
-//   }, [user]);
+  const onSearch = ({query}: {query?: string}) => {
+    if(query) {
+      router.push(`/in/invitation?query=${query}`);
+    } else {
+      router.push("/in/invitation");
+    }
+  };
 
-//   async function getData() {
-//     setInvitations(undefined);
+  useEffect(() => {
+    searchForm.reset({query: props.query});
+  }, [props.query]);
 
-//     // return if user not exist yet
-//     if(!user || (user instanceof AuthError)) return;
+  function deleteConfirmation(id: number) {
+    deleteCandidate.current = id;
+    deleteDisclosure.onOpen();
+  }
 
-//     // get invitations
-//     const {data, error} = await getTrashedInvitationByCreator({
-//       creator: user.id,
-//       start: start.current,
-//       limit: 20,
-//     });
+  // render actual screen
+  return (
+    <Box key={Math.random()}>
+      {/* Delete Confirmation Dialog */}
+      <AlertDialog
+        onClose={deleteDisclosure.onClose}
+        leastDestructiveRef={cancelRef}
+        isOpen={deleteDisclosure.isOpen}>
+        <AlertDialogOverlay>
+          <AlertDialogContent>
+            <AlertDialogHeader>
+              Buang Undangan
+            </AlertDialogHeader>
+            <AlertDialogBody>
+              Undangan akan dibuang ke tempat sampah dan akan dihapus permanen setelah 7 hari berada di tempat sampah. Anda dapat memulihkan undangan sebelum dihapus permanen oleh sistem.
+            </AlertDialogBody>
+            <AlertDialogFooter gap="5px">
+              <Button onClick={deleteDisclosure.onClose}>
+                Batal
+              </Button>
+              <Button colorScheme="red">
+                Buang
+              </Button>
+            </AlertDialogFooter>
+          </AlertDialogContent>
+        </AlertDialogOverlay>
+      </AlertDialog>
 
-//     if(error) {
-//       setInvitations(null);
-//     } else {
-//       setInvitations(data);
-//     }
-//   }
+      <Heading mb="2rem">Undangan Anda</Heading>
 
-//   async function searchData(data: any) {
-//     if(!user || (user instanceof AuthError)) return;
+      <form style={{flex: 1}} onSubmit={searchForm.handleSubmit(onSearch)}>
+        <Flex gap="1rem">
+          <Button type="submit" colorScheme="teal">
+            Cari
+          </Button>
+          <FormControl>
+            <InputGroup maxWidth="md">
+              <InputRightElement>
+                <BiSearch />
+              </InputRightElement>
+              <Input
+                type="text"
+                placeholder="Cari undangan"
+                {...searchForm.register("query")} />
+            </InputGroup>
+            <FormErrorMessage>{searchForm.formState.errors.query?.message as string | undefined}</FormErrorMessage>
+          </FormControl>
+        </Flex>
+      </form>
 
-//     setInvitations(undefined);
+      {(props.data?.length === 0) &&
+        <Center pt="1rem" height="100%" flex="1">
+          <Stack
+            gap="3rem"
+            align="center"
+            direction={["column", "column", "row"]}>
+            <VStack fontSize="0.5rem" align="start">
+              <Image
+                alt="Image"
+                width={300}
+                height={300}
+                src="/image/empty.png" />
+              <Link href="https://www.freepik.com/free-vector/empty-concept-illustration_18840616.htm">Image by storyset on Freepik</Link>
+            </VStack>
+            <Flex textAlign="center" direction="column" align={["center", "center", "start"]}>
+              <Text color="grey" fontWeight="bold">Kosong</Text>
+              <Text color="grey">data tidak ditemukan</Text>
+            </Flex>
+          </Stack>
+        </Center>}
 
-//     // return if user not exist yet
-
-//     const query = (data.query ?? "").trim();
-
-//     if(!query || (query == "")) {
-//       getData();
-//     } else {
-//       // get invitations
-//       const res = await searchTrashedInvitationByCreator({
-//         creator: user.id,
-//         start: start.current,
-//         limit: 20,
-//         search: query,
-//       });
-
-//       if(res.error) {
-//         setInvitations([]);
-//       } else {
-//         setInvitations(res.data);
-//       }
-//     }
-//   }
-
-//   function recoverConfirmation() {
-//     recoverDisclosure.onOpen();
-//   }
-
-//   // render status screen
-//   if(invitations === undefined) {
-//     return <FullScreenMessage messageType="loading">Tunggu sebentar</FullScreenMessage>;
-//   } else if(invitations === null) {
-//     return <FullScreenMessage messageType="warning">Terjadi kesalahan</FullScreenMessage>;
-//   }
-
-//   // render actual screen
-//   return (
-//     <Box marginTop={["52px", "52px", "0px"]} height="100%">
-
-//       {/* Delete Confirmation Dialog */}
-//       <AlertDialog
-//         onClose={recoverDisclosure.onClose}
-//         leastDestructiveRef={cancelRef}
-//         isOpen={recoverDisclosure.isOpen}>
-//         <AlertDialogOverlay>
-//           <AlertDialogContent>
-//             <AlertDialogHeader>
-//               Pulihkan Undangan
-//             </AlertDialogHeader>
-//             <AlertDialogBody>
-//               Undangan akan dikembalikan ke daftar undangan anda.
-//             </AlertDialogBody>
-//             <AlertDialogFooter gap="5px">
-//               <Button onClick={recoverDisclosure.onClose}>
-//                 Batal
-//               </Button>
-//               <Button colorScheme="red" onClick={recoverDisclosure.onClose}>
-//                 Pulihkan
-//               </Button>
-//             </AlertDialogFooter>
-//           </AlertDialogContent>
-//         </AlertDialogOverlay>
-//       </AlertDialog>
-
-//       {/* Content Body */}
-//       <Flex gap="16px">
-//         <form style={{flex: 1}} onSubmit={searchForm.handleSubmit(searchData)}>
-//           <HStack>
-//             <FormControl>
-//               <InputGroup maxWidth="md">
-//                 <InputRightElement>
-//                   <BiSearch />
-//                 </InputRightElement>
-//                 <Input
-//                   type="text"
-//                   placeholder="Cari undangan"
-//                   {...searchForm.register("query")} />
-//               </InputGroup>
-//               <FormErrorMessage>{searchForm.formState.errors.query?.message as string | undefined}</FormErrorMessage>
-//             </FormControl>
-
-//             <Button type="submit" colorScheme="teal">
-//               Cari
-//             </Button>
-//           </HStack>
-//         </form>
-//       </Flex>
-
-//       <Divider marginTop="16px" marginBottom="16px" width="100%" />
-
-//       {(invitations.length === 0) &&
-//         <Center height="100%" flex="1">
-//           <FullScreenMessage messageType="warning">Data tidak ditemukan</FullScreenMessage>
-//         </Center>}
-
-//       <Flex gap="5px" direction="column">
-//         {invitations && invitations.map(function(value) {
-//           return <InvitationCard key={value.url} {...value} onRecover={recoverConfirmation} />;
-//         })}
-//       </Flex>
-//     </Box>
-//   );
-// }
+        <Box key={Math.random()}>
+          <DataView {...props} onDelete={deleteConfirmation} />
+        </Box>
+    </Box>
+  );
+}
