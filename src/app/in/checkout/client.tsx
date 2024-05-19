@@ -15,7 +15,7 @@ import {
   useBoolean,
 } from "@chakra-ui/react";
 import {useCallback, useState} from "react";
-import {BiSolidCheckCircle, BiCircle} from "react-icons/bi";
+import { BiSolidCheckCircle, BiCircle, BiSolidPurchaseTag } from "react-icons/bi";
 import {money} from "@/helpers/utils";
 import {GetUnpaid} from "./get-unpaid-action";
 import checkoutAction from "./checkout-action";
@@ -72,11 +72,7 @@ export default function({data}: {data: GetUnpaid}) {
 
   return (
     <Box>
-      <Heading>Bayar Undangan</Heading>
-
-      <Text my="1rem">
-        Centang undangan yang akan dibayar, maksimal 10 undangan per transaksi. Mohon jangan sampai salah pilih.
-      </Text>
+      <Heading mb="2rem">Bayar Undangan</Heading>
 
       {(totalPrice() > 0) && <Box ml="-1rem" zIndex={200} w={["100%", "100%", "calc(100% - 250px)"]} h="75px" bgColor="teal.600" pos="fixed" bottom="0">
         <Flex align="center" h="100%" px="20px">
@@ -99,6 +95,7 @@ export default function({data}: {data: GetUnpaid}) {
           const checkVisible = (val.status < 15) && ((selected.length < 10) || selected.includes(val.id));
           return (
             <Card
+              size="sm"
               key={val.id.toString()}
               bgColor={val.status >= 15 ? "gray.300" : undefined}
               onClick={isLoading ? undefined : (() => (val.status < 15) && select(val.id))}
@@ -109,22 +106,27 @@ export default function({data}: {data: GetUnpaid}) {
               <CardBody>
                 <Flex align="center" gap="1rem">
                   {checkVisible && (selected.includes(val.id) ? <BiSolidCheckCircle color="green" size="2rem" /> : <BiCircle color="grey" size="2rem" />)}
-                  <Stack flex="1" gap="0">
+                  <Flex direction={{base: "column", sm: "row"}} justify="space-between" flex="1">
+                    <Stack gap="0">
+                      <HStack>
+                        <Badge>
+                          {index + 1}
+                        </Badge>
+                        <Heading size="sm">
+                          {val.man} & {val.woman}
+                        </Heading>
+                      </HStack>
+                      <Text>
+                        pagerayu.com/from/<span style={{fontWeight: "bold", color: "teal"}}>{val.url}</span>
+                      </Text>
+                    </Stack>
                     <HStack>
-                      <Badge>
-                        {index + 1}
-                      </Badge>
-                      <Heading size="sm">
-                        {val.man} & {val.woman}
-                      </Heading>
+                    {(val.status < 15) && <BiSolidPurchaseTag color="orange"/>}
+                      <Text fontWeight="semibold" fontSize="0.8rem">
+                        {val.status >= 15 ? "Menunggu pembayaran" : money(val.tag)}
+                      </Text>
                     </HStack>
-                    <Text>
-                      pagerayu.com/from/<span style={{fontWeight: "bold", color: "teal"}}>{val.url}</span>
-                    </Text>
-                    <Text fontWeight="bold" textColor="orange.500" fontSize="0.7rem">
-                      {val.status >= 15 ? "Menunggu pembayaran" : money(val.tag)}
-                    </Text>
-                  </Stack>
+                  </Flex>
                 </Flex>
               </CardBody>
             </Card>
