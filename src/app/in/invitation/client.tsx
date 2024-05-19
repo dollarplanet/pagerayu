@@ -22,6 +22,7 @@ import {
   Heading,
   Stack,
   VStack,
+  useBoolean,
 } from "@chakra-ui/react";
 import {useForm} from "react-hook-form";
 import Image from "next/image";
@@ -42,8 +43,10 @@ export default function InvitationPage(props: GetByCreatorAction & Props) {
   const cancelRef: any = useRef();
   const deleteCandidate = useRef(0);
   const router = useRouter();
+  const [isLoading, {on, off}] = useBoolean(false);
 
   const onSearch = ({query}: {query?: string}) => {
+    on();
     if(query) {
       router.push(`/in/invitation?query=${query}`);
     } else {
@@ -52,6 +55,7 @@ export default function InvitationPage(props: GetByCreatorAction & Props) {
   };
 
   useEffect(() => {
+    off();
     searchForm.reset({query: props.query});
   }, [props.query]);
 
@@ -92,7 +96,7 @@ export default function InvitationPage(props: GetByCreatorAction & Props) {
 
       <form style={{flex: 1}} onSubmit={searchForm.handleSubmit(onSearch)}>
         <Flex gap="1rem">
-          <Button type="submit" colorScheme="teal">
+          <Button isLoading={isLoading} type="submit" colorScheme="teal">
             Cari
           </Button>
           <FormControl>
