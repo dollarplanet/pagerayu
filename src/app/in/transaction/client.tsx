@@ -27,6 +27,7 @@ import DataView from "./data-view";
 import {GetTransactionAction} from "./get-transaction-data-action";
 import {useRouter} from "next/navigation";
 import {useEffect} from "react";
+import {EmptyData} from "@/components/empty-data";
 
 type Props = {
   query?: string;
@@ -125,6 +126,9 @@ export default function(props: GetTransactionAction & Props) {
               </FormControl>
             </Flex>
           </form>
+
+          {(props.success?.length === 0) && <EmptyData />}
+
           <Box key={Math.random()}>
             <DataView cursor={props.cursor} query={props.query} data={props.success} done={props.done} />
           </Box>
