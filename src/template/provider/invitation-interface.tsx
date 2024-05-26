@@ -1,8 +1,7 @@
-export type EditableType = {
-  onEdit: () => void,
-}
+import {FullInvitation} from "@/app/from/[id]/get-full-invitation";
+import {UseFormReturn} from "react-hook-form";
 
 export interface InvitationProps {
-  content: any,
-  editable: EditableType,
+  content: FullInvitation,
+  forms?: UseFormReturn,
 }
