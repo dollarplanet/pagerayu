@@ -2,10 +2,9 @@
 
 import {Box, Button, Flex, IconButton, Spacer, Text, useBoolean} from "@chakra-ui/react";
 import {BiBook} from "react-icons/bi";
-import {InvitationProps} from "./invitation-interface";
 
 type Props = {
-  children: React.ReactElement<InvitationProps>;
+  children: React.ReactNode;
 }
 
 export default function({children}: Props) {
@@ -21,7 +20,7 @@ export default function({children}: Props) {
         </Flex>
       </Box>
 
-      <Box bgColor="blue" h="100%" w={{base: "100%", md: "500px"}} overflowX="clip" overflowY="scroll">
+      <Box p="2rem" bgColor="white" h="100%" w={{base: "100%", md: "500px"}} overflowX="clip" overflowY="scroll">
         <Flex align="center" direction={{base: "row", md: "column"}} pos="fixed" bottom={{base: 0, md: undefined}} right={{base: 0, md: "500px"}} p="10px" w={{base: "100%", md: "65px"}} h={{base: "65px", md: "100vh"}}>
           <Box rounded="1000px" bgColor="chocolate" p="5px">
             <IconButton variant="ghost" rounded="1000px" size="sm" aria-label="books" icon={<BiBook />} />

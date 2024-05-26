@@ -1,6 +1,7 @@
 import { Inter } from "next/font/google";
 import { Metadata } from "next";
 import { Providers } from "@/app/provider";
+import "./global.css";
 
 const inter = Inter( { subsets: [ "latin" ] } );
 
