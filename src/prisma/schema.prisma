@@ -4,13 +4,12 @@ generator client {
 }
 
 datasource db {
-  provider  = "postgresql"
-  url       = env("POSTGRES_PRISMA_URL")
-  directUrl = env("POSTGRES_URL_NON_POOLING")
+  provider  = "mysql"
+  url       = env("DATABASE_URL")
 }
 
 model user {
-  id             Int              @default(autoincrement())
+  id             Int              @unique @default(autoincrement())
   name           String?
   nickname       String?
   birthdate      String?
@@ -34,16 +33,16 @@ model user {
 
 model accessGroup {
   id        Int      @id @default(autoincrement())
-  createdAt DateTime @default(now()) @db.Timestamptz(6)
+  createdAt DateTime @default(now()) @db.Timestamp
   access    String
-  groups    String[]
+  groups    String
 }
 
 model eventActive {
   id              Int       @id @default(autoincrement())
-  createdAt       DateTime  @default(now()) @db.Timestamptz(6)
-  updatedAt       DateTime  @default(now()) @db.Timestamptz(6)
-  expiredAt       DateTime? @db.Timestamptz(6)
+  createdAt       DateTime  @default(now()) @db.Timestamp
+  updatedAt       DateTime  @default(now()) @db.Timestamp
+  expiredAt       DateTime? @db.Timestamp
   seller          String    @unique
   challenge       Int       @db.SmallInt
   challengeRemain Int       @db.SmallInt
@@ -52,12 +51,12 @@ model eventActive {
 
 model eventDisable {
   id             Int              @id @default(autoincrement())
-  createdAt      DateTime         @default(now()) @db.Timestamptz(6)
-  updatedAt      DateTime         @default(now()) @db.Timestamptz(6)
-  expiredAt      DateTime?        @db.Timestamptz(6)
+  createdAt      DateTime         @default(now()) @db.Timestamp
+  updatedAt      DateTime         @default(now()) @db.Timestamp
+  expiredAt      DateTime?        @db.Timestamp
   seller         String?
   challenge      Int              @db.SmallInt
-  finishedAt     DateTime         @default(now()) @db.Timestamptz(6)
+  finishedAt     DateTime         @default(now()) @db.Timestamp
   isSuccess      Boolean?
   voucherActive  voucherActive[]
   voucherDisable voucherDisable[]
@@ -65,8 +64,8 @@ model eventDisable {
 }
 
 model invitation {
-  id                 Int                  @id(map: "invDetailPkey") @default(autoincrement())
-  createdAt          DateTime             @default(now()) @db.Timestamptz(6)
+  id                 Int                  @unique @id() @default(autoincrement())
+  createdAt          DateTime             @default(now()) @db.Timestamp
   expiredChecked     Boolean              @default(false)
   man                String?
   woman              String?
@@ -74,20 +73,20 @@ model invitation {
   themeId            Int
   url                String               @unique
   tag                Int
-  expiredAt          DateTime             @default(now()) @db.Timestamptz(6)
-  trashedAt          DateTime?            @db.Timestamptz(6)
-  updatedAt          DateTime             @default(now()) @db.Timestamptz(6)
+  expiredAt          DateTime             @default(now()) @db.Timestamp
+  trashedAt          DateTime?            @db.Timestamp
+  updatedAt          DateTime             @default(now()) @db.Timestamp
   invitationDetail   invitationDetail?
   invitationGreeting invitationGreeting[]
   invitationGift     invitationGift[]
   invitationStory    invitationStory[]
-  user               user?                @relation(fields: [creator], references: [email], onDelete: SetDefault)
-  creator            String?              @default("6d0d373d-1c60-40a4-b72c-a4e027913620")
+  user               user?                @relation(fields: [creator], references: [email], onDelete: NoAction)
+  creator            String?              @default("agusriyanto.artist@gmail.com")
 }
 
 model invitationDetail {
   id                 Int        @id @default(autoincrement())
-  createdAt          DateTime   @default(now()) @db.Timestamptz(6)
+  createdAt          DateTime   @default(now()) @db.Timestamp
   contractAddress    String     @default("")
   receptionAddress   String     @default("")
   invId              Int        @unique
@@ -116,9 +115,9 @@ model invitationDetail {
   receptionTitle     String     @default("")
   storyTitle         String     @default("")
   closingSentence    String     @default("")
-  contractAt         DateTime   @default(now()) @db.Timestamptz(6)
-  receptionAt        DateTime   @default(now()) @db.Timestamptz(6)
-  updatedAt          DateTime   @default(now()) @db.Timestamptz(6)
+  contractAt         DateTime   @default(now()) @db.Timestamp
+  receptionAt        DateTime   @default(now()) @db.Timestamp
+  updatedAt          DateTime   @default(now()) @db.Timestamp
   bg                 String?
   decor1             String?
   decor2             String?
@@ -132,45 +131,45 @@ model invitationDetail {
 
 model invitationGift {
   id            Int        @id @default(autoincrement())
-  createdAt     DateTime   @default(now()) @db.Timestamptz(6)
+  createdAt     DateTime   @default(now()) @db.Timestamp
   invId         Int
   accountName   String?
   accountNumber String?
   paymentId     Int
-  updatedAt     DateTime   @default(now()) @db.Timestamptz(6)
+  updatedAt     DateTime   @default(now()) @db.Timestamp
   invitation    invitation @relation(fields: [invId], references: [id], onDelete: Cascade, onUpdate: NoAction)
   payment       payment    @relation(fields: [paymentId], references: [id], onDelete: NoAction, onUpdate: NoAction)
 }
 
 model invitationGreeting {
   id          Int        @id @default(autoincrement())
-  createdAt   DateTime   @default(now()) @db.Timestamptz(6)
+  createdAt   DateTime   @default(now()) @db.Timestamp
   writer      String?
   description String?
   present     Boolean    @default(true)
   invId       Int
-  updatedAt   DateTime   @default(now()) @db.Timestamptz(6)
+  updatedAt   DateTime   @default(now()) @db.Timestamp
   invitation  invitation @relation(fields: [invId], references: [id], onDelete: Cascade, onUpdate: NoAction)
 }
 
 model invitationStory {
   id          Int        @id @default(autoincrement())
-  createdAt   DateTime   @default(now()) @db.Timestamptz(6)
+  createdAt   DateTime   @default(now()) @db.Timestamp
   invId       Int
   description String?
   title       String?
-  updatedAt   DateTime   @default(now()) @db.Timestamptz(6)
+  updatedAt   DateTime   @default(now()) @db.Timestamp
   invitation  invitation @relation(fields: [invId], references: [id], onDelete: Cascade, onUpdate: NoAction)
 }
 
 model invoiceFail {
   id         Int       @id @default(autoincrement())
-  createdAt  DateTime  @default(now()) @db.Timestamptz(6)
-  updatedAt  DateTime  @default(now()) @db.Timestamptz(6)
+  createdAt  DateTime  @default(now()) @db.Timestamp
+  updatedAt  DateTime  @default(now()) @db.Timestamp
   items      Json?     @db.Json
   price      Int?
   method     String?
-  expiredAt  DateTime? @db.Timestamptz(6)
+  expiredAt  DateTime? @db.Timestamp
   reason     String?
   creator    String?
   externalId String?
@@ -182,11 +181,11 @@ model invoiceFail {
 
 model invoicePending {
   id         Int       @id @default(autoincrement())
-  createdAt  DateTime  @default(now()) @db.Timestamptz(6)
-  updatedAt  DateTime  @default(now()) @db.Timestamptz(6)
+  createdAt  DateTime  @default(now()) @db.Timestamp
+  updatedAt  DateTime  @default(now()) @db.Timestamp
   items      Json?     @db.Json
   price      Int?
-  expiredAt  DateTime? @db.Timestamptz(6)
+  expiredAt  DateTime? @db.Timestamp
   creator    String    @unique
   externalId String    @unique
   url        String?
@@ -197,14 +196,14 @@ model invoicePending {
 
 model invoiceSuccess {
   id             Int             @id @default(autoincrement())
-  createdAt      DateTime        @default(now()) @db.Timestamptz(6)
-  updatedAt      DateTime        @default(now()) @db.Timestamptz(6)
+  createdAt      DateTime        @default(now()) @db.Timestamp
+  updatedAt      DateTime        @default(now()) @db.Timestamp
   items          Json?           @db.Json
   price          Int?
   method         String?
   invSearch      String?
-  expiredAt      DateTime?       @db.Timestamptz(6)
-  paidAt         DateTime        @default(now()) @db.Timestamptz(6)
+  expiredAt      DateTime?       @db.Timestamp
+  paidAt         DateTime        @default(now()) @db.Timestamp
   creator        String?
   voucherId      Int?
   externalId     String?
@@ -219,17 +218,17 @@ model invoiceSuccess {
 
 model log {
   id        Int      @id @default(autoincrement())
-  createdAt DateTime @default(now()) @db.Timestamptz(6)
+  createdAt DateTime @default(now()) @db.Timestamp
   message   String?
 }
 
 model message {
   id          Int       @id @default(autoincrement())
-  createdAt   DateTime  @default(now()) @db.Timestamptz(6)
-  updatedAt   DateTime  @default(now()) @db.Timestamptz(6)
+  createdAt   DateTime  @default(now()) @db.Timestamp
+  updatedAt   DateTime  @default(now()) @db.Timestamp
   title       String?
   description String?
-  expiredAt   DateTime? @db.Timestamptz(6)
+  expiredAt   DateTime? @db.Timestamp
   target      String
   read        Boolean   @default(false)
   user        user?     @relation(fields: [target], references: [email], onDelete: Cascade)
@@ -237,17 +236,17 @@ model message {
 
 model payment {
   id             Int              @id @default(autoincrement())
-  createdAt      DateTime         @default(now()) @db.Timestamptz(6)
+  createdAt      DateTime         @default(now()) @db.Timestamp
   name           String?
   logo           String?
-  updatedAt      DateTime         @default(now()) @db.Timestamptz(6)
+  updatedAt      DateTime         @default(now()) @db.Timestamp
   invitationGift invitationGift[]
 }
 
 model theme {
   id              Int      @id @default(autoincrement())
-  createdAt       DateTime @default(now()) @db.Timestamptz(6)
-  updatedAt       DateTime @default(now()) @db.Timestamptz(6)
+  createdAt       DateTime @default(now()) @db.Timestamp
+  updatedAt       DateTime @default(now()) @db.Timestamp
   name            String?
   demo            String?
   thumb           String?
@@ -275,8 +274,8 @@ model theme {
 
 model voucherActive {
   id           Int           @id @default(autoincrement())
-  createdAt    DateTime      @default(now()) @db.Timestamptz(6)
-  updatedAt    DateTime      @default(now()) @db.Timestamptz(6)
+  createdAt    DateTime      @default(now()) @db.Timestamp
+  updatedAt    DateTime      @default(now()) @db.Timestamp
   seller       String        @unique
   eventId      Int?
   eventDisable eventDisable? @relation(fields: [eventId], references: [id], onDelete: NoAction, onUpdate: NoAction)
@@ -285,8 +284,8 @@ model voucherActive {
 
 model voucherDisable {
   id             Int              @id @default(autoincrement())
-  createdAt      DateTime         @default(now()) @db.Timestamptz(6)
-  updatedAt      DateTime         @default(now()) @db.Timestamptz(6)
+  createdAt      DateTime         @default(now()) @db.Timestamp
+  updatedAt      DateTime         @default(now()) @db.Timestamp
   seller         String?
   reason         String?
   eventId        Int?

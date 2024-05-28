@@ -1,7 +1,7 @@
 import dynamic from 'next/dynamic';
 import getTransactionDataAction from './get-transaction-data-action';
 
-const Client = dynamic(() => import("./client"), {ssr: false});
+const Client = dynamic(() => import("./client"));
 
 export default async function({searchParams}: {searchParams: any}) {
   const data = await getTransactionDataAction({

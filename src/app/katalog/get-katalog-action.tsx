@@ -1,10 +1,8 @@
+"use server";
+
 import {prismaServer} from "@/helpers/db";
 
-
-/**
- * Ambil katalog tema
- */
-export default async function(id?: number) {
+export default async function() {
   const res = await prismaServer.theme.findMany({
     select: {
       name: true,
@@ -12,9 +10,9 @@ export default async function(id?: number) {
       id: true,
       demo: true,
     },
-    where: {
-      id: id
-    },
   });
+
+  console.log(res);
+
   return res;
 }

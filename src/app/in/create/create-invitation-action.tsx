@@ -1,6 +1,6 @@
 "use server";
 
-import {auth} from "@/auth-config";
+import currentSession from "@/current-session";
 import {prismaServer} from "@/helpers/db";
 import {STATUS} from "@/helpers/status";
 import {prices} from "@/helpers/utils";
@@ -36,7 +36,7 @@ export default async function(raw: FieldValues): Promise<ReturnType> {
     data.url = data.url.toLowerCase();
 
     // check caller access
-    const session = await auth();
+    const session = await currentSession();
     if(!session || !["consumer", "seller"].includes(session.role)) {
       redirect("/raise/forbidden");
     }

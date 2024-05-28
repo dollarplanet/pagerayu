@@ -1,7 +1,6 @@
 import Auth from "next-auth";
 import Google from "next-auth/providers/google";
 import {prismaServer} from "./helpers/db";
-import {sql} from "@vercel/postgres";
 
 export const {auth, handlers, signIn, signOut} = Auth({
   providers: [
@@ -53,16 +52,5 @@ export const {auth, handlers, signIn, signOut} = Auth({
       }
       return (user.email != null) && (user.email != undefined);
     },
-    async session({session}) {
-      const {rows} = await sql`select role, sponsor, voucher from public.user where email = ${session.user.email}`;
-
-      session.role = rows[0].role;
-      session.user.sponsor = rows[0].sponsor;
-      session.user.hasVoucher = rows[0].voucher;
-
-      return session;
-    },
-
   },
-
 });

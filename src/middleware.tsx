@@ -1,5 +1,5 @@
-import {auth} from "@/auth-config";
 import {NextRequest, NextResponse} from "next/server";
+import currentSession from "./current-session";
 
 /**
  * Middleware function to handle authentication for pages under '/in/'.
@@ -13,10 +13,9 @@ import {NextRequest, NextResponse} from "next/server";
  * a forbidden page, depending on the case.
  *
  * @param {NextRequest} request The request object from Next.js
- * @returns {Promise<NextResponse>} A promise that resolves to a response object
  */
 export async function middleware(request: NextRequest) {
-  const session = await auth();
+  const session = await currentSession();
 
   if(!session) {
     // User is not logged in, redirect to login page
@@ -54,5 +53,5 @@ export async function middleware(request: NextRequest) {
 
 
 export const config = {
-  matcher: '/in/:path*',
+  matcher: '/lolo/in/:path*',
 };

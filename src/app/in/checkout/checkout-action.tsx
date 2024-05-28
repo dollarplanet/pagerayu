@@ -1,10 +1,9 @@
 "use server";
 
-import {auth} from "@/auth-config";
+import currentSession from "@/current-session";
 import {prismaServer} from "@/helpers/db";
 import {STATUS} from "@/helpers/status";
 import {invoiceClient} from "@/helpers/xendit";
-import getIds from "@/repositories/invoice/get-ids";
 import {InvoiceItem} from "xendit-node/invoice/models";
 import {z} from "zod";
 
@@ -23,7 +22,7 @@ export default async function(data: z.infer<typeof schema>): Promise<ReturnType>
     schema.parse(data);
 
     // check caller access
-    const session = await auth();
+    const session = await currentSession();
     if(!session || !["seller", "consumer"].includes(session.role)) {
       return {error: "Akses ditolak"};
     }
@@ -47,7 +46,15 @@ export default async function(data: z.infer<typeof schema>): Promise<ReturnType>
     const totalPrice = invDatas.reduce((prev, curr) => prev + curr.tag, 0);
 
     // expire other invoice
-    const pendings = await getIds(session.user.email!);
+    const pendings = await prismaServer.invoicePending.findMany({
+      select: {
+        invoiceId: true
+      },
+      where: {
+        creator: session!.user.email!,
+      }
+    });
+
     for(const pending of pendings) {
       try {
         await invoiceClient.expireInvoice({
