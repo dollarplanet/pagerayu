@@ -1,8 +1,8 @@
 "use client";
 
-import {api} from "@/helpers/api";
 import {usePathname} from "next/navigation";
 import {useEffect, useState} from "react";
+import {getBadge} from "./get-badge-action";
 
 export default function() {
   const [unpaid, setUnpaid] = useState(0);
@@ -11,12 +11,12 @@ export default function() {
   const [all, setAll] = useState(0);
 
   useEffect(() => {
-    api.get("/api/info/badges")
-      .json<any>()
+    getBadge()
       .then((res) => {
-        setUnpaid(res.data.unpaid);
-        setInvoice(res.data.invoice);
-        setAll(res.data.unpaid + res.data.invoice + 0);
+        if (!res) return;
+        setUnpaid(res.unpaid);
+        setInvoice(res.invoice);
+        setAll(res.unpaid + res.invoice + 0);
       });
   }, [pathname]);
 

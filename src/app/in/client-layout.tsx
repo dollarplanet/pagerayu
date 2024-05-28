@@ -6,24 +6,24 @@ import {Pagerayu} from "@/components/pagerayu";
 import {BiMenu} from "react-icons/bi";
 import {VerticalLine} from "@/components/line";
 import {SessionProvider} from "next-auth/react";
-import {Session} from "next-auth";
+import currentSession from "@/current-session";
 import useBadges from "./use-badges";
 
 type Props = {
-  children: any;
-  session: Session | null;
+  children: any,
+  session: Awaited<ReturnType<typeof currentSession>>,
 }
 
 export function ManagementClientLayout({children, session}: Props) {
   const {isOpen, onOpen, onClose} = useDisclosure();
-  const badges = useBadges();
   const mobile = useBreakpointValue({
     base: true,
     md: false,
   });
+  const badges = useBadges();
 
   return (
-    <SessionProvider session={session}>
+    <SessionProvider>
       <Flex
         overflow="clip"
         height="100vh"

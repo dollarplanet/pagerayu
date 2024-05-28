@@ -1,5 +1,5 @@
 "use client";
-import {InvitationGetterByCreator} from "@/app/api/invitation/by-creator/get";
+import {GetByCreator} from "@/app/in/invitation/get-by-creator-action";
 import {STATUS} from "@/helpers/status";
 import {ArrayElement} from "@/helpers/utils";
 import {
@@ -15,7 +15,7 @@ import {
   IconButton,
 } from "@chakra-ui/react";
 import Link from "next/link";
-import {BiCart, BiCheckCircle, BiEdit, BiMoneyWithdraw, BiTrash} from "react-icons/bi";
+import { BiEdit, BiSolidCart, BiSolidCheckCircle, BiSolidDiscount, BiTrash } from "react-icons/bi";
 
 type Props = {
   onDelete?: (id: number) => void,
@@ -23,7 +23,7 @@ type Props = {
   index: number,
 };
 
-export function InvitationCard(props: ArrayElement<InvitationGetterByCreator> & Props): JSX.Element {
+export function InvitationCard(props: ArrayElement<GetByCreator> & Props): JSX.Element {
   return (
     <Card size="sm">
       <CardBody>
@@ -42,17 +42,17 @@ export function InvitationCard(props: ArrayElement<InvitationGetterByCreator> & 
             </Text>
           </Stack>
           <Flex marginTop={["10px", "10px", "0px"]} gap="5px" direction={["column", "column", "row"]}>
-            {(props.status == STATUS.TRASH) && <Button colorScheme="red" onClick={() => props.onRecover?.(props.id)}>
+            {(props.status == STATUS.TRASH) && <Button colorScheme="red" variant="outline" onClick={() => props.onRecover?.(props.id)}>
               Pulihkan
             </Button>}
             <Flex gap="5px">
               {(props.status == STATUS.UNPAID) && <Link href="/in/checkout">
-                <IconButton aria-label="bayar" colorScheme="red" variant="outline" icon={<BiCart />} />
+                <IconButton aria-label="bayar" colorScheme="red" variant="outline" icon={<BiSolidCart />} />
               </Link>}
               {(props.status == STATUS.WAITPAYMENT) && <Link href="/in/transaction">
-                <IconButton aria-label="bayar" colorScheme="orange" variant="outline" icon={<BiMoneyWithdraw />} />
+                <IconButton aria-label="bayar" colorScheme="orange" variant="outline" icon={<BiSolidDiscount />} />
               </Link>}
-              {(props.status == STATUS.PAID) && <IconButton aria-label="lunas" colorScheme="green" variant="outline" icon={<BiCheckCircle />} />}
+              {(props.status == STATUS.PAID) && <IconButton aria-label="lunas" colorScheme="green" variant="outline" icon={<BiSolidCheckCircle />} />}
               {(props.status == STATUS.PAID) && <IconButton onClick={() => props.onDelete?.(props.id)} aria-label="hapus" icon={<BiTrash />} />}
               {!(props.status == STATUS.TRASH) && <Link href={`/in/modify/${props.id}`}>
                 <IconButton aria-label="edit" icon={<BiEdit />} />

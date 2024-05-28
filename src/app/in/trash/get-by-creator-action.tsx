@@ -1,5 +1,5 @@
 "use server";
-import {auth} from "@/auth-config";
+import currentSession from "@/current-session";
 import {prismaServer} from "@/helpers/db";
 
 const pageLimit = 20;
@@ -55,7 +55,7 @@ export type GetByCreatorAction = {
 export default async function(props: {cursor: number, query?: string}): Promise<GetByCreatorAction> {
   try {
     // check caller access  
-    const session = await auth();
+    const session = await currentSession();
     if(!session || !["seller", "consumer"].includes(session.role)) {
       return {error: "Akses ditolak"};
     }

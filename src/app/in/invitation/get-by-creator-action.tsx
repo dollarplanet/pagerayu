@@ -1,5 +1,5 @@
 "use server";
-import {auth} from "@/auth-config";
+import currentSession from "@/current-session";
 import {prismaServer} from "@/helpers/db";
 import {STATUS} from "@/helpers/status";
 
@@ -44,7 +44,7 @@ async function getByCreatorDb(props: {creator: string, cursor: number, query?: s
   return data;
 }
 
-type GetByCreator = Awaited<ReturnType<typeof getByCreatorDb>>;
+export type GetByCreator = Awaited<ReturnType<typeof getByCreatorDb>>;
 
 export type GetByCreatorAction = {
   error?: string,
@@ -56,7 +56,7 @@ export type GetByCreatorAction = {
 export default async function(props: {cursor: number, query?: string}): Promise<GetByCreatorAction> {
   try {
     // check caller access  
-    const session = await auth();
+    const session = await currentSession();
     if(!session || !["seller", "consumer"].includes(session.role)) {
       return {error: "Akses ditolak"};
     }

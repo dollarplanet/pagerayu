@@ -19,14 +19,14 @@ import {useForm} from "react-hook-form";
 import {zodResolver} from "@hookform/resolvers/zod";
 import {zodCreateInvitationForm} from "@/zods/zod-create-invitation";
 import Image from "next/image";
-import getKatalog from "@/repositories/theme/get-katalog";
 import {ArrayElement} from "@/helpers/utils";
 import {useRouter} from "next/navigation";
 import {FormButton} from "@/components/form-button";
 import createInvitationAction from "./create-invitation-action";
+import getKatalogAction from "@/app/katalog/get-katalog-action";
 
 type Props = {
-  theme: ArrayElement<Awaited<ReturnType<typeof getKatalog>>>
+  theme: ArrayElement<Awaited<ReturnType<typeof getKatalogAction>>>
 }
 
 export default function({theme}: Props) {

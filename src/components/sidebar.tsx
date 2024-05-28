@@ -1,20 +1,20 @@
 "use client";
 
-import {Avatar, Box, Flex, Text, VStack} from "@chakra-ui/react";
+import {Avatar, Box, Flex, HStack, Text, VStack} from "@chakra-ui/react";
 import {SidebarMenu} from "@/components/sidebar-menu";
 import {BiBookHeart, BiBookOpen, BiCart, BiCheese, BiCog, BiFlag, BiShieldQuarter, BiSolidDashboard, BiTransfer, BiTrash} from "react-icons/bi";
 import {Pagerayu} from "@/components/pagerayu";
 import Link from "next/link";
 import {HorizontalLine} from "@/components/line";
 import {Session} from "next-auth";
-import useBadges from "@/app/in/use-badges";
+import {getBadge} from "@/app/in/get-badge-action";
 
 type Props = {
   onClose?: () => void,
   isMobile?: boolean,
   role?: string,
   user?: Pick<Session, "user">["user"]
-  badges: ReturnType<typeof useBadges>,
+  badges: Awaited<ReturnType<typeof getBadge>>,
 };
 
 export function Sidebar(props: Props) {
@@ -54,16 +54,29 @@ export function Sidebar(props: Props) {
         <SidebarMenu onClick={props.onClose} icon={BiBookHeart} path="/in/invitation" role={props.role} >
           Undangan
         </SidebarMenu>
+        
+        <Link href="../katalog" style={{width: "100%"}}>
+          <HStack
+            onClick={props.onClose}
+            padding="8px"
+            fontWeight="semibold"
+            textColor="gray.600"
+            width="100%"
+            _hover={{
+              bgColor: "gray.100",
+            }}>
+            <BiBookOpen size="18px" />
+            <Text>
+              Katalog
+            </Text>
+          </HStack>
+        </Link>
 
-        <SidebarMenu onClick={props.onClose} icon={BiBookOpen} path="/katalog" role={props.role} >
-          Katalog
-        </SidebarMenu>
-
-        <SidebarMenu badge={props.badges.unpaid} onClick={props.onClose} icon={BiCart} path="/in/checkout" role={props.role} >
+        <SidebarMenu badge={props.badges?.unpaid} onClick={props.onClose} icon={BiCart} path="/in/checkout" role={props.role} >
           Checkout
         </SidebarMenu>
 
-        <SidebarMenu badge={props.badges.invoice} onClick={props.onClose} icon={BiTransfer} path="/in/transaction" role={props.role} >
+        <SidebarMenu badge={props.badges?.invoice} onClick={props.onClose} icon={BiTransfer} path="/in/transaction" role={props.role} >
           Transaksi
         </SidebarMenu>
 
