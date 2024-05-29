@@ -23,6 +23,20 @@ export default function({content, forms}: InvitationProps) {
           {forms && <EditableControl />}
         </Box>
       </Editable>
+
+      <Box h="100vh" bg="orange">
+        LOL
+      </Box>
+
+      <Box bg="teal" p="2rem">
+        <Box h="100vh" bg="purple">
+
+        </Box>
+        <Box h="100vh" bg="green">
+
+        </Box>
+
+      </Box>
     </>
   );
 }

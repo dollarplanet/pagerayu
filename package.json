@@ -31,6 +31,7 @@
     "autosize": "^6.0.1",
     "dotenv": "^16.3.1",
     "framer-motion": "^10.16.16",
+    "fs": "^0.0.1-security",
     "next": "^14.2.3",
     "next-auth": "^5.0.0-beta.17",
     "or": "^0.2.0",
