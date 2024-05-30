@@ -1,18 +1,18 @@
 generator client {
   provider        = "prisma-client-js"
-  previewFeatures = ["fullTextSearch"]
+  previewFeatures = ["fullTextSearch", "fullTextIndex"]
 }
 
 datasource db {
-  provider  = "mysql"
-  url       = env("DATABASE_URL")
+  provider = "mysql"
+  url      = env("DATABASE_URL")
 }
 
 model user {
   id             Int              @unique @default(autoincrement())
   name           String?
   nickname       String?
-  birthdate      String?
+  birthdate      String?          @db.Text
   address        String?
   phoneNumber    String?
   email          String           @id @unique
@@ -29,13 +29,6 @@ model user {
   message        message[]
   voucherActive  voucherActive?
   voucherDisable voucherDisable[]
-}
-
-model accessGroup {
-  id        Int      @id @default(autoincrement())
-  createdAt DateTime @default(now()) @db.Timestamp
-  access    String
-  groups    String
 }
 
 model eventActive {
@@ -64,7 +57,7 @@ model eventDisable {
 }
 
 model invitation {
-  id                 Int                  @unique @id() @default(autoincrement())
+  id                 Int                  @id() @unique @default(autoincrement())
   createdAt          DateTime             @default(now()) @db.Timestamp
   expiredChecked     Boolean              @default(false)
   man                String?
@@ -82,39 +75,41 @@ model invitation {
   invitationStory    invitationStory[]
   user               user?                @relation(fields: [creator], references: [email], onDelete: NoAction)
   creator            String?              @default("agusriyanto.artist@gmail.com")
+
+  @@fulltext([url, man, woman])
 }
 
 model invitationDetail {
   id                 Int        @id @default(autoincrement())
   createdAt          DateTime   @default(now()) @db.Timestamp
-  contractAddress    String     @default("")
-  receptionAddress   String     @default("")
+  contractAddress    String     @default("Jalan pelaminan raya")
+  receptionAddress   String     @default("Hotel permata indah")
   invId              Int        @unique
   contractLatitude   Float      @default(0)
   contractLongitude  Float      @default(0)
   receptionLatitude  Float      @default(0)
   receptionLongitude Float      @default(0)
-  music              String     @default("")
-  video              String     @default("")
-  manNickname        String     @default("")
-  manMother          String     @default("")
-  manFather          String     @default("")
-  womanNickname      String     @default("")
-  womanMother        String     @default("")
-  womanFather        String     @default("")
-  ladiesFirst        Boolean    @default(false)
-  giftSentence       String     @default("")
-  openingSentence    String     @default("")
-  greetingWarning    String     @default("")
-  quote              String     @default("")
-  contractTitle      String     @default("")
-  envelopeTitle      String     @default("")
-  upperTitle         String     @default("")
-  giftTitle          String     @default("")
-  greetingTitle      String     @default("")
-  receptionTitle     String     @default("")
-  storyTitle         String     @default("")
-  closingSentence    String     @default("")
+  music              String     @default("https://www.youtube.com/watch?v=3JXCj6RK2B4")
+  video              String?
+  manNickname        String     @default("Pria")
+  manMother          String     @default("Ibu Pria")
+  manFather          String     @default("Ayah Pria")
+  womanNickname      String     @default("Wanita")
+  womanMother        String     @default("Ibu Wanita")
+  womanFather        String     @default("Ayah Wanita")
+  ladiesFirst        Boolean    @default(true)
+  giftSentence       String     @db.Text
+  openingSentence    String     @db.Text
+  greetingWarning    String     @db.Text
+  quote              String     @db.Text
+  contractTitle      String
+  envelopeTitle      String
+  upperTitle         String
+  giftTitle          String
+  greetingTitle      String
+  receptionTitle     String
+  storyTitle         String
+  closingSentence    String     @db.Text
   contractAt         DateTime   @default(now()) @db.Timestamp
   receptionAt        DateTime   @default(now()) @db.Timestamp
   updatedAt          DateTime   @default(now()) @db.Timestamp
@@ -126,7 +121,7 @@ model invitationDetail {
   decor5             String?
   divider            String?
   frame              String?
-  invitation         invitation @relation(fields: [invId], references: [id])
+  invitation         invitation @relation(fields: [invId], references: [id], onDelete: Cascade)
 }
 
 model invitationGift {
@@ -145,7 +140,7 @@ model invitationGreeting {
   id          Int        @id @default(autoincrement())
   createdAt   DateTime   @default(now()) @db.Timestamp
   writer      String?
-  description String?
+  description String?    @db.Text
   present     Boolean    @default(true)
   invId       Int
   updatedAt   DateTime   @default(now()) @db.Timestamp
@@ -156,7 +151,7 @@ model invitationStory {
   id          Int        @id @default(autoincrement())
   createdAt   DateTime   @default(now()) @db.Timestamp
   invId       Int
-  description String?
+  description String?    @db.Text
   title       String?
   updatedAt   DateTime   @default(now()) @db.Timestamp
   invitation  invitation @relation(fields: [invId], references: [id], onDelete: Cascade, onUpdate: NoAction)
@@ -201,7 +196,7 @@ model invoiceSuccess {
   items          Json?           @db.Json
   price          Int?
   method         String?
-  invSearch      String?
+  invSearch      String?         @db.Text
   expiredAt      DateTime?       @db.Timestamp
   paidAt         DateTime        @default(now()) @db.Timestamp
   creator        String?
@@ -214,12 +209,8 @@ model invoiceSuccess {
   channel        String?
   voucherDisable voucherDisable? @relation(fields: [voucherId], references: [id], onDelete: NoAction, onUpdate: NoAction)
   user           user?           @relation(fields: [creator], references: [email], onDelete: SetNull)
-}
 
-model log {
-  id        Int      @id @default(autoincrement())
-  createdAt DateTime @default(now()) @db.Timestamp
-  message   String?
+  @@fulltext([externalId, invSearch])
 }
 
 model message {
@@ -227,7 +218,7 @@ model message {
   createdAt   DateTime  @default(now()) @db.Timestamp
   updatedAt   DateTime  @default(now()) @db.Timestamp
   title       String?
-  description String?
+  description String?   @db.Text
   expiredAt   DateTime? @db.Timestamp
   target      String
   read        Boolean   @default(false)
@@ -258,18 +249,18 @@ model theme {
   decor5          String?
   divider         String?
   frame           String?
-  giftSentence    String   @default("")
-  openingSentence String   @default("")
-  greetingWarning String   @default("")
-  quote           String   @default("")
-  contractTitle   String   @default("")
-  envelopeTitle   String   @default("")
-  upperTitle      String   @default("")
-  giftTitle       String   @default("")
-  greetingTitle   String   @default("")
-  receptionTitle  String   @default("")
-  storyTitle      String   @default("")
-  closingSentence String   @default("")
+  giftSentence    String   @default("Doa restu anda merupakan karunia yang sangat berarti bagi kami dan jika memberi adalah ungkapan tanda terimakasih anda, anda dapat memberi kado secara cashless.") @db.Text
+  openingSentence String   @default("Assalamualaikum Wr.Wb Dengan Memohon Rahmat Dan Ridho Allah SWT Yang Telah Menciptakan Makhluk-Nya Secara Berpasang-Pasangan, Kami Bermaksud Menyelenggarakan Pernikahan Kami.") @db.Text
+  greetingWarning String   @default("Kartu ucapan ini dapat dilihat oleh semua orang. Harap menjaga privasi dan tidak menulis informasi sensitif.") @db.Text
+  quote           String   @default("Dan di antara tanda-tanda (kebesaran)-Nya ialah Dia menciptakan pasangan-pasangan untukmu dari jenismu sendiri, agar kamu cenderung dan merasa tenteram kepadanya, dan Dia menjadikan di antaramu rasa kasih dan sayang.  - QS. Ar Rum :21 -") @db.Text
+  contractTitle   String   @default("Akad Nikah")
+  envelopeTitle   String   @default("Undangan Pernikahan")
+  upperTitle      String   @default("We invite you to celebrate our wedding")
+  giftTitle       String   @default("Wedding Gift")
+  greetingTitle   String   @default("Kartu Ucapan")
+  receptionTitle  String   @default("Resepsi Pernikahan")
+  storyTitle      String   @default("Kisah Cinta")
+  closingSentence String   @default("Atas kehadiran dan doa restunya, kami ucapkan terimakasih.") @db.Text
 }
 
 model voucherActive {

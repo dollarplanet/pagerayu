@@ -73,16 +73,6 @@ export default async function(raw: FieldValues): Promise<ReturnType> {
         expiredAt: expiredDate,
         invitationDetail: {
           create: {
-            contractAddress: "Jalan pelaminan raya",
-            receptionAddress: "Hotel permata indah",
-            music: "https://www.youtube.com/watch?v=3JXCj6RK2B4",
-            manNickname: "Pria",
-            manMother: "Ibu Pria",
-            manFather: "Ayah Pria",
-            womanNickname: "Wanita",
-            womanMother: "Ibu Wanita",
-            womanFather: "Ayah Wanita",
-            ladiesFirst: true,
             contractAt: new Date((new Date()).setSeconds(0)),
             receptionAt: new Date((new Date()).setSeconds(0)),
             giftSentence: theme.giftSentence,

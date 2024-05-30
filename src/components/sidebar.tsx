@@ -8,6 +8,7 @@ import Link from "next/link";
 import {HorizontalLine} from "@/components/line";
 import {Session} from "next-auth";
 import {getBadge} from "@/app/in/get-badge-action";
+import {usePathname} from "next/navigation";
 
 type Props = {
   onClose?: () => void,
@@ -18,6 +19,8 @@ type Props = {
 };
 
 export function Sidebar(props: Props) {
+  const pathname = usePathname();
+
   if(!props.role) {
     return <Box />;
   }
@@ -54,8 +57,8 @@ export function Sidebar(props: Props) {
         <SidebarMenu onClick={props.onClose} icon={BiBookHeart} path="/in/invitation" role={props.role} >
           Undangan
         </SidebarMenu>
-        
-        <Link href="../katalog" style={{width: "100%"}}>
+
+        <Link replace={pathname == "/in/invitation"} href="/katalog" style={{width: "100%"}}>
           <HStack
             onClick={props.onClose}
             padding="8px"

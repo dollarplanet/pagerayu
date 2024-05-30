@@ -1,4 +1,3 @@
-import {prismaServer} from "@/helpers/db";
 import {ZodError} from "zod";
 
 
@@ -34,12 +33,6 @@ export async function errorDecode(err: any): Promise<Response> {
         },
       );
     } else {
-      await prismaServer.log.create({
-        data: {
-          message: err.message,
-        },
-      });
-
       return new Response(
         "Error tidak diketahui. Hubungi admin atau lakukan pengaduan.",
         {
