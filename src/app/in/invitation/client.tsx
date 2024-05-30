@@ -43,9 +43,9 @@ export default function InvitationPage(props: GetByCreatorAction & Props) {
   const onSearch = ({query}: {query?: string}) => {
     on();
     if(query) {
-      router.push(`/in/invitation?query=${query}`);
+      router.replace(`/in/invitation?query=${query}`);
     } else {
-      router.push("/in/invitation");
+      router.replace("/in/invitation");
     }
   };
 

@@ -73,7 +73,7 @@ export default function({session, data}: Props) {
                   </Center>
                   </Box>}
                 <Heading size="md">{val.name}</Heading>
-                {((status == "unauthenticated") || (session.role == "consumer")) && <Box>
+                {<Box>
                   <Text fontSize="x-small" color="gray" textDecoration="line-through">{money(110000)}</Text>
                   <Text>{money(70000)}</Text>
                 </Box>}

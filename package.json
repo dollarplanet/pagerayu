@@ -16,7 +16,8 @@
     "build-storybook": "storybook build",
     "prisma-pull": "dotenv -e .env.local -- npx prisma db pull",
     "prisma-push": "dotenv -e .env.local -- npx prisma db push",
-    "prisma-generate": "dotenv -e .env.local -- npx prisma generate"
+    "prisma-generate": "dotenv -e .env.local -- npx prisma generate",
+    "prisma-studio": "dotenv -e .env.local -- npx prisma studio"
   },
   "dependencies": {
     "@chakra-ui/next-js": "^2.2.0",
