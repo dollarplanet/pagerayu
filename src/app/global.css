@@ -1,21 +1,23 @@
 /* width */
-::-webkit-scrollbar {
-  width: 5px;
-  height: 5px;
-}
+@media only screen and (min-width: 48em) {
+  ::-webkit-scrollbar {
+    width: 5px;
+    height: 5px;
+  }
 
-/* Track */
-::-webkit-scrollbar-track {
-  background: #ddd;
-}
+  /* Track */
+  ::-webkit-scrollbar-track {
+    background: #ddd;
+  }
 
-/* Handle */
-::-webkit-scrollbar-thumb {
-  background: #999;
-  cursor: pointer;
-}
+  /* Handle */
+  ::-webkit-scrollbar-thumb {
+    background: #999;
+    cursor: pointer;
+  }
 
-/* Handle on hover */
-::-webkit-scrollbar-thumb:hover {
-  background: #777;
+  /* Handle on hover */
+  ::-webkit-scrollbar-thumb:hover {
+    background: #777;
+  }
 }
