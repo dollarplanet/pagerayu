@@ -7,7 +7,7 @@
   },
   "scripts": {
     "test": "jest",
-    "dev": "cross-env NODE_OPTIONS='--inspect' next dev",
+    "dev": "cross-env NODE_OPTIONS='--inspect' next dev -p 4000",
     "build": "next build",
     "postinstall": "prisma generate",
     "start": "next start",
