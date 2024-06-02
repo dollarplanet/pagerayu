@@ -1,5 +1,6 @@
 import {Box, Flex, Spacer, Text, VStack} from "@chakra-ui/react";
 import {Inknut_Antiqua, Irish_Grover} from "next/font/google";
+import {BiMouse} from "react-icons/bi";
 
 const inknut = Inknut_Antiqua({weight: "400", subsets: ["latin"]});
 const irish = Irish_Grover({weight: "400", subsets: ["latin"]});
@@ -21,6 +22,11 @@ export default function() {
           <Text>Kepada Yth.</Text>
           <Text fontSize="1.2rem" fontWeight="bold">Budi Rahmatuloh 12A1</Text>
         </VStack>
+
+        <Flex mb="2rem" zIndex={10} color="black" h="100px" align="center" gap="0.5rem">
+          <BiMouse size="1.5rem"/>
+          <Text>Scroll</Text>
+        </Flex>
       </Flex>
     </Box>
   );
