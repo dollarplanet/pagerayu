@@ -14,7 +14,7 @@ export default function(props: InvitationProps) {
         <Image style={{objectFit: "contain"}} alt="decoration" width={300} height={300} src="/templates/aurora/asset-1.png" />
       </Flex>
 
-      <TextEdit {...props} inputHeight="10rem" defaultValue={props.data?.invitationDetail?.openingSentence} tag="place_of_birth" as={EditableTextarea} />
+      <TextEdit {...props} inputHeight="20rem" defaultValue={props.data?.invitationDetail?.openingSentence} tag="place_of_birth" as={EditableTextarea} />
 
       <Flex m="2rem" alignSelf="center" justify="center" w="60px">
         <Image style={{objectFit: "contain"}} alt="decoration" width={300} height={300} src="/templates/aurora/asset-3.png" />
