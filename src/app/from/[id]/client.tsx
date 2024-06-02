@@ -23,7 +23,7 @@ export default function({url, data}: {url: string, data: FullInvitation}) {
           {(data?.themeId == 1) && <AuroraCover />}
         </>;
       }}>
-        {(data?.themeId == 1) && <Aurora content={data} forms={forms}/>}
+        {(data?.themeId == 1) && <Aurora data={data} forms={forms}/>}
       </InvitationProvider>
 
       {forms.formState.isDirty && <FloatingActionButton>

@@ -19,7 +19,7 @@ export default function({children, Cover}: Props) {
 
   return (
     <Flex h="100vh">
-      <Box display={{base: "none", md: "block"}} w={{base: "100%", md: undefined}} bgColor="red" h="100%" flex="1">
+      <Box display={{base: "none", md: "block"}} w={{base: "100%", md: undefined}} h="100%" flex="1">
         <Cover />
       </Box>
 
@@ -40,7 +40,7 @@ export default function({children, Cover}: Props) {
           </Flex>
         </Flex>
 
-        <Box overflow="clip" display={{base: "block", md: "none"}} ref={coverRef as any} scrollSnapAlign="start" bgColor="red" h="100%" flex="1">
+        <Box overflow="clip" display={{base: "block", md: "none"}} ref={coverRef as any} scrollSnapAlign="start" h="100%" flex="1">
           <Cover />
         </Box>
 
