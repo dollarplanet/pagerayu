@@ -28,7 +28,7 @@ type Props = {
 export function TextEdit(props: Props & InvitationProps & ComponentProps<typeof Editable>) {
 
   return (
-    <Editable {...props} as={undefined} px="2rem" isPreviewFocusable={false}>
+    <Editable {...props} as={undefined} isPreviewFocusable={false}>
       <Box pos="relative">
         <EditablePreview />
         {props.forms && <FormControl isInvalid={props.forms.formState.errors[props.tag] != undefined}>
