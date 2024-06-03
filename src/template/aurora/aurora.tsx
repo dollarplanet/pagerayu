@@ -120,7 +120,7 @@ export default function(props: InvitationProps) {
 
       <Decor2 />
 
-      <VStack align="stretch" m="2rem" gap="2rem">
+      <VStack align="stretch" m="2rem" mb="0" gap="2rem">
         <TextEdit className={irish.className} {...props} fontSize="2rem" defaultValue="Hadiah On The Go" tag="sentence1" />
 
         <Box h="50px" bgColor="gray.200" rounded="lg" />
