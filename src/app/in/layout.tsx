@@ -1,16 +1,16 @@
 import {ReactNode} from "react";
 import {ManagementClientLayout} from "@/app/in/client-layout";
-import currentSession from "@/current-session";
+import {getUserDataAction} from "./get-user-data-action";
 
 type Props = {
   children: ReactNode,
 };
 
 export default async function({children}: Props) {
-  const session = await currentSession();
+  const userData = await getUserDataAction();
 
   return (
-    <ManagementClientLayout session={session}>
+    <ManagementClientLayout userData={userData}>
       {children}
     </ManagementClientLayout>
   );

@@ -67,7 +67,7 @@ export default async function({cursor, query}: Props): Promise<GetTransactionAct
     }
 
     const res = await getTransaction({
-      creator: (await prismaServer.user.findUniqueOrThrow({where: {email: session.user.email!}, select: {id: true}})).id,
+      creator: (await prismaServer.user.findUniqueOrThrow({where: {email: session.email}, select: {id: true}})).id,
       cursor: cursor,
       query: query,
     });

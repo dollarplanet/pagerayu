@@ -69,7 +69,7 @@ export default async function(raw: FieldValues): Promise<ReturnType> {
         woman: data.woman,
         creator: (await prismaServer.user.findUniqueOrThrow({
           where: {
-            email: session.user.email!,
+            email: session.email,
           },
           select: {
             id: true,

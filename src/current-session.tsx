@@ -5,17 +5,15 @@ import {prismaServer} from "./helpers/db";
 
 export default async function() {
   const session = await auth();
-  const user = await prismaServer.user.findFirstOrThrow({
+  const serverUser = await prismaServer.user.findUnique({
     select: {
       role: true,
+      email: true,
     },
     where: {
       email: session?.user?.email ?? "",
     },
   });
 
-  return {
-    role: user.role,
-    user: session?.user ?? {},
-  };
+  return serverUser;
 }

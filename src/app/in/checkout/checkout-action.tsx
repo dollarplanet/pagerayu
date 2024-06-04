@@ -48,7 +48,7 @@ export default async function(data: z.infer<typeof schema>): Promise<ReturnType>
     // Get User
     const user = await prismaServer.user.findUniqueOrThrow({
       where: {
-        email: session.user.email!,
+        email: session.email,
       },
       select: {
         id: true,

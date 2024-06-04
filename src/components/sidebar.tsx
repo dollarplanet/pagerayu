@@ -1,5 +1,4 @@
 "use client";
-
 import {Avatar, Box, Flex, HStack, Text, VStack} from "@chakra-ui/react";
 import {SidebarMenu} from "@/components/sidebar-menu";
 import {
@@ -16,22 +15,21 @@ import {
 import {Pagerayu} from "@/components/pagerayu";
 import Link from "next/link";
 import {HorizontalLine} from "@/components/line";
-import {Session} from "next-auth";
 import {getBadge} from "@/app/in/get-badge-action";
 import {usePathname} from "next/navigation";
+import {GetUserDataAction} from "@/app/in/get-user-data-action";
 
 type Props = {
   onClose?: () => void,
   isMobile?: boolean,
-  role?: string,
-  user?: Pick<Session, "user">["user"]
+  user: GetUserDataAction,
   badges: Awaited<ReturnType<typeof getBadge>>,
 };
 
 export function Sidebar(props: Props) {
   const pathname = usePathname();
 
-  if(!props.role) {
+  if(!props.user.role) {
     return <Box />;
   }
 
@@ -60,7 +58,7 @@ export function Sidebar(props: Props) {
         flex="1"
         gap="0">
 
-        <SidebarMenu onClick={props.onClose} icon={BiBookHeart} path="/in/invitation" role={props.role} >
+        <SidebarMenu onClick={props.onClose} icon={BiBookHeart} path="/in/invitation" role={props.user.role} >
           Undangan
         </SidebarMenu>
 
@@ -81,31 +79,31 @@ export function Sidebar(props: Props) {
           </HStack>
         </Link>
 
-        <SidebarMenu badge={props.badges?.unpaid} onClick={props.onClose} icon={BiCart} path="/in/checkout" role={props.role} >
+        <SidebarMenu badge={props.badges?.unpaid} onClick={props.onClose} icon={BiCart} path="/in/checkout" role={props.user.role} >
           Checkout
         </SidebarMenu>
 
-        <SidebarMenu badge={props.badges?.invoice} onClick={props.onClose} icon={BiTransfer} path="/in/transaction" role={props.role} >
+        <SidebarMenu badge={props.badges?.invoice} onClick={props.onClose} icon={BiTransfer} path="/in/transaction" role={props.user.role} >
           Transaksi
         </SidebarMenu>
 
-        <SidebarMenu onClick={props.onClose} icon={BiFlag} path="/in/report" role={props.role} >
+        <SidebarMenu onClick={props.onClose} icon={BiFlag} path="/in/report" role={props.user.role} >
           Pengaduan
         </SidebarMenu>
 
-        <SidebarMenu onClick={props.onClose} icon={BiTrash} path="/in/trash" role={props.role} >
+        <SidebarMenu onClick={props.onClose} icon={BiTrash} path="/in/trash" role={props.user.role} >
           Tempat Sampah
         </SidebarMenu>
 
-        <SidebarMenu onClick={props.onClose} icon={BiShieldQuarter} path="/in/admin" role={props.role} >
+        <SidebarMenu onClick={props.onClose} icon={BiShieldQuarter} path="/in/admin" role={props.user.role} >
           Admin
         </SidebarMenu>
 
-        <SidebarMenu onClick={props.onClose} icon={BiCheese} path="/in/owner" role={props.role} >
+        <SidebarMenu onClick={props.onClose} icon={BiCheese} path="/in/owner" role={props.user.role} >
           Owner
         </SidebarMenu>
 
-        <SidebarMenu onClick={props.onClose} icon={BiCog} path="/in/setting" role={props.role} >
+        <SidebarMenu onClick={props.onClose} icon={BiCog} path="/in/setting" role={props.user.role} >
           Pengaturan
         </SidebarMenu>
 
@@ -119,15 +117,15 @@ export function Sidebar(props: Props) {
           textAlign="center"
           gap="0px"
           margin="24px">
-          <Avatar />
+          <Avatar src={props.user.image ?? undefined} name={props.user.name ?? undefined}/>
           <Text
             fontSize="0.8rem"
-            fontWeight="bold">Intra Warna Maju Persada</Text>
+            fontWeight="bold">{props.user.name}</Text>
           <Text
             fontSize="0.6rem"
             fontWeight="semibold">{props.user.email}</Text>
           <Text
-            fontSize="0.6rem">Kompleks percetakan Kanggrasan</Text>
+            fontSize="0.6rem">{props.user.address ?? "Alamat tidak tersedia"}</Text>
         </VStack>
       </Link>}
 

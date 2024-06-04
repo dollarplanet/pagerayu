@@ -12,7 +12,6 @@ model user {
   id             Int              @id @unique @default(autoincrement())
   name           String?
   nickname       String?
-  birthdate      String?          @db.Text
   address        String?
   phoneNumber    String?
   email          String           @unique

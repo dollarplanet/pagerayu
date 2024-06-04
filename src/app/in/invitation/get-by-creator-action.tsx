@@ -62,7 +62,7 @@ export default async function(props: {cursor: number, query?: string}): Promise<
     }
 
     const data = await getByCreatorDb({
-      creator:  (await prismaServer.user.findUniqueOrThrow({where: {email: session.user.email!}, select: {id: true}})).id,
+      creator:  (await prismaServer.user.findUniqueOrThrow({where: {email: session.email}, select: {id: true}})).id,
       ...props,
     });
 

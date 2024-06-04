@@ -21,7 +21,7 @@ import {money} from "@/helpers/utils";
 import {useRouter} from "next/navigation";
 import currentSession from "@/current-session";
 import getKatalogAction from "./get-katalog-action";
-import {signIn} from "@/auth-config";
+import {signIn} from "next-auth/react";
 
 type Props = {
   session: Awaited<ReturnType<typeof currentSession>>,
@@ -32,7 +32,7 @@ export default function({session, data}: Props) {
   const router = useRouter();
 
   const onCreate = (id: number) => {
-    if(session.role) {
+    if(session?.role) {
       router.push("/in/create?id=" + id);
     } else {
       signIn("google", {callbackUrl: "/in/create?id=" + id});
@@ -49,7 +49,7 @@ export default function({session, data}: Props) {
               <BiHelpCircle />
               <Text fontSize="small">Klik tombol "Contoh" untuk melihat contoh.</Text>
             </HStack>
-            {!session.role &&  <Button
+            {!session?.role &&  <Button
               mt="1rem"
               onClick={() => signIn("google", {callbackUrl: "/in/invitation"})}
               leftIcon={<GoogleLogo />}
@@ -73,7 +73,7 @@ export default function({session, data}: Props) {
                   </Center>
                   </Box>}
                 <Heading size="md">{val.name}</Heading>
-                {(session.role == "consumer") && <Box>
+                {(session?.role != "seller") && <Box>
                   <Text fontSize="x-small" color="gray" textDecoration="line-through">{money(110000)}</Text>
                   <Text>{money(70000)}</Text>
                 </Box>}
