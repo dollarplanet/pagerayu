@@ -51,7 +51,7 @@ export default function({session, data}: Props) {
             </HStack>
             {!session.role &&  <Button
               mt="1rem"
-              onClick={() => signIn("google", {callbackUrl: "/in/dashboard"})}
+              onClick={() => signIn("google", {callbackUrl: "/in/invitation"})}
               leftIcon={<GoogleLogo />}
               variant="outline">
               Masuk dengan Google
