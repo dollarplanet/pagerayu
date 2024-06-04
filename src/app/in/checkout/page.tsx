@@ -12,7 +12,7 @@ export default async function() {
   }
 
   // get data
-  const res = await getUnpaid(session.user.email!);
+  const res = await getUnpaid(session.email);
 
   return <Client data={res} />;
 }

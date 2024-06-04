@@ -11,7 +11,7 @@ export async function getBadge() {
   // Get User
   const user = await prismaServer.user.findUniqueOrThrow({
     where: {
-      email: session.user.email!,
+      email: session.email,
     },
     select: {
       id: true,

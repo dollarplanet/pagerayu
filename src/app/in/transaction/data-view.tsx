@@ -63,7 +63,7 @@ export default function(props: Props) {
     <>
       <Accordion mt="1rem">
         {data.map(val => (
-          <AccordionItem>
+          <AccordionItem key={val.id}>
             <AccordionButton>
               <Flex w="100%">
                 <VStack align="start" gap="0" flex="1">
@@ -93,8 +93,8 @@ export default function(props: Props) {
               <VStack mt="1rem" gap="0" textAlign="start" align="start">
                 <Text fontWeight="bold" fontSize="x-small">Undangan :</Text>
                 <VStack mt="10px" fontSize="x-small" w="100%" align="stretch">
-                  {(val.items as any[])?.map(item => (
-                    <Flex justify="space-between">
+                  {(val.items as any[])?.map((item, indx) => (
+                    <Flex key={indx} justify="space-between">
                       <Text flex="1">{item.name}</Text>
                       <Text>{money(item.price ?? 0)}</Text>
                     </Flex>
