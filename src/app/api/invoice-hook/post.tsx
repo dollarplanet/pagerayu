@@ -1,4 +1,5 @@
 import {prismaServer} from "@/helpers/db";
+import {STATUS} from "@/helpers/status";
 import {PermissionDeniedError, errorDecode} from "@/models/error-model";
 import {NextRequest} from "next/server";
 
@@ -43,7 +44,7 @@ export async function POST(req: NextRequest) {
 
         await prismaServer.invitation.update({
           data: {
-            status: (expiredAt.getTime() < (new Date).getTime()) ? 10 : 1,
+            status: (expiredAt.getTime() < (new Date).getTime()) ? STATUS.UNPAIDEXPIRED : STATUS.UNPAID,
           },
           where: {
             url: url,
@@ -92,7 +93,7 @@ export async function POST(req: NextRequest) {
           for(const item of(invDB.items as any)) {
             await tr.invitation.update({
               data: {
-                status: 20,
+                status: STATUS.PAID,
               },
               where: {
                 url: item.referenceId,

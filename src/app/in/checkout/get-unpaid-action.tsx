@@ -16,7 +16,7 @@ export async function getUnpaid(email: string) {
     where: {
       creator: (await prismaServer.user.findUniqueOrThrow({where: {email: email}, select: {id: true}})).id,
       status: {
-        lt: STATUS.WAITPAYMENT,
+        lte: STATUS.UNPAIDEXPIRED,
       }
     },
     orderBy: [

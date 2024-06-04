@@ -1,11 +1,14 @@
+"use server";
+
 import {prismaServer} from "@/helpers/db";
+import {STATUS} from "@/helpers/status";
 
 export async function getFullInvitation(url: string) {
   return await prismaServer.invitation.findFirst({
     where: {
       url: url,
       status: {
-        lt: 30,
+        lte: STATUS.PAID,
       }
     },
     select: {

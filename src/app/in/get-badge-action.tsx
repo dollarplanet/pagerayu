@@ -2,6 +2,7 @@
 
 import currentSession from "@/current-session";
 import {prismaServer} from "@/helpers/db";
+import {STATUS} from "@/helpers/status";
 
 export async function getBadge() {
   const session = await currentSession();
@@ -22,7 +23,7 @@ export async function getBadge() {
     where: {
       creator: user.id,
       status: {
-        lt: 15,
+        lte: STATUS.UNPAIDEXPIRED,
       }
     },
   });
