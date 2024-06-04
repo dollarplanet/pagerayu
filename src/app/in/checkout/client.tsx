@@ -20,6 +20,7 @@ import {money} from "@/helpers/utils";
 import {GetUnpaid} from "./get-unpaid-action";
 import checkoutAction from "./checkout-action";
 import {useRouter} from "next/navigation";
+import {EmptyData} from "@/components/empty-data";
 
 export default function({data}: {data: GetUnpaid}) {
   const toast = useToast();
@@ -89,6 +90,8 @@ export default function({data}: {data: GetUnpaid}) {
           </Button>
         </Flex>
       </Box>
+
+      {(data.length === 0) && <EmptyData />}
 
       <VStack align="stretch" pb="75px">
         {data.map((val, index) => {
