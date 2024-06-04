@@ -3,7 +3,7 @@
 import {prismaServer} from "@/helpers/db";
 import {STATUS} from "@/helpers/status";
 
-export async function getUnpaid(creator: string) {
+export async function getUnpaid(email: string) {
   const data = await prismaServer.invitation.findMany({
     select: {
       man: true,
@@ -14,7 +14,7 @@ export async function getUnpaid(creator: string) {
       status: true,
     },
     where: {
-      creator: creator,
+      creator: (await prismaServer.user.findUniqueOrThrow({where: {email: email}, select: {id: true}})).id,
       status: {
         lt: STATUS.WAITPAYMENT,
       }

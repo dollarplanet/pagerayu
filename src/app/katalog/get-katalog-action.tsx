@@ -8,7 +8,6 @@ export default async function() {
       name: true,
       thumb: true,
       id: true,
-      demo: true,
     },
   });
 

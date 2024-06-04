@@ -5,7 +5,7 @@ import {prismaServer} from "@/helpers/db";
 
 const pageLimit = 20;
 
-async function getTransaction(props: {creator: string, cursor: number, query?: string}) {
+async function getTransaction(props: {creator: number, cursor: number, query?: string}) {
   const search = props.query ? props.query.replace(/\s+/g, ' | ') : undefined;
   const suc = await prismaServer.invoiceSuccess.findMany({
     take: pageLimit,
@@ -67,7 +67,7 @@ export default async function({cursor, query}: Props): Promise<GetTransactionAct
     }
 
     const res = await getTransaction({
-      creator: session.user.email!,
+      creator: (await prismaServer.user.findUniqueOrThrow({where: {email: session.user.email!}, select: {id: true}})).id,
       cursor: cursor,
       query: query,
     });

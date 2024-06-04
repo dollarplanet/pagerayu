@@ -45,13 +45,25 @@ export default async function(data: z.infer<typeof schema>): Promise<ReturnType>
     // Total price
     const totalPrice = invDatas.reduce((prev, curr) => prev + curr.tag, 0);
 
+    // Get User
+    const user = await prismaServer.user.findUniqueOrThrow({
+      where: {
+        email: session.user.email!,
+      },
+      select: {
+        id: true,
+        name: true,
+        email: true,
+      }
+    });
+
     // expire other invoice
     const pendings = await prismaServer.invoicePending.findMany({
       select: {
         invoiceId: true
       },
       where: {
-        creator: session!.user.email!,
+        creator: user.id,
       }
     });
 
@@ -69,7 +81,7 @@ export default async function(data: z.infer<typeof schema>): Promise<ReturnType>
       await prismaServer.$transaction(async (tr) => {
         const res = await tr.invoicePending.delete({
           where: {
-            creator: session.user.email!,
+            creator: user.id,
           },
         });
 
@@ -109,12 +121,12 @@ export default async function(data: z.infer<typeof schema>): Promise<ReturnType>
         amount: totalPrice,
         currency: "IDR",
         customer: {
-          id: session.user.email!,
-          email: session.user.email,
-          givenNames: session.user.name,
+          id: user.email!,
+          email: user.email,
+          givenNames: user.name,
         },
         items: items,
-        payerEmail: session.user.email ?? "",
+        payerEmail: user.email ?? "",
         shouldSendEmail: true,
       }
     });
@@ -134,8 +146,8 @@ export default async function(data: z.infer<typeof schema>): Promise<ReturnType>
       // save to pending
       await prismaServer.invoicePending.create({
         data: {
-          creator: session.user.email!,
-          customer: session.user.name ?? "",
+          creator: user.id,
+          customer: user.name ?? "",
           externalId: transaction.externalId,
           invoiceId: transaction.id,
           items: items as any,

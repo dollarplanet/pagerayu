@@ -4,7 +4,7 @@ import {prismaServer} from "@/helpers/db";
 
 const pageLimit = 20;
 
-async function getByCreatorDb(props: {creator: string, cursor: number, query?: string}) {
+async function getByCreatorDb(props: {creator: number, cursor: number, query?: string}) {
   const search = props.query ? props.query.replace(/[^A-Za-z0-9 ]+/g, '').replace(/\s+/g, ' | ') : undefined;
   const data = await prismaServer.invitation.findMany({
     take: pageLimit,
@@ -61,7 +61,7 @@ export default async function(props: {cursor: number, query?: string}): Promise<
     }
 
     const data = await getByCreatorDb({
-      creator: session.user.email!,
+      creator:  (await prismaServer.user.findUniqueOrThrow({where: {email: session.user.email!}, select: {id: true}})).id,
       ...props,
     });
 

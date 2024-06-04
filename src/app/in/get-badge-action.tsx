@@ -6,11 +6,21 @@ import {prismaServer} from "@/helpers/db";
 export async function getBadge() {
   const session = await currentSession();
 
-  if (!session) return undefined;
+  if(!session) return undefined;
+
+  // Get User
+  const user = await prismaServer.user.findUniqueOrThrow({
+    where: {
+      email: session.user.email!,
+    },
+    select: {
+      id: true,
+    }
+  });
 
   const unpaid = await prismaServer.invitation.count({
     where: {
-      creator: session.user.email,
+      creator: user.id,
       status: {
         lt: 15,
       }
@@ -18,7 +28,7 @@ export async function getBadge() {
   });
   const pendingInvoice = await prismaServer.invoicePending.count({
     where: {
-      creator: session.user.email!,
+      creator: user.id,
     }
   });
 
