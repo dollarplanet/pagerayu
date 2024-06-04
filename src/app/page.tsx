@@ -40,7 +40,7 @@ export default function() {
           </Flex>
           <Stack width="100%" align="center" direction={["column", "column", "row"]}>
             <Button
-              onClick={() => signIn("google", {callbackUrl: "/in/dashboard"})}
+              onClick={() => signIn("google", {callbackUrl: "/in/invitation"})}
               leftIcon={<GoogleLogo />}
               variant="outline">
               Masuk dengan Google
