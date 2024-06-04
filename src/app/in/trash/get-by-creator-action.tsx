@@ -1,6 +1,7 @@
 "use server";
 import currentSession from "@/current-session";
 import {prismaServer} from "@/helpers/db";
+import {STATUS} from "@/helpers/status";
 
 const pageLimit = 20;
 
@@ -15,7 +16,7 @@ async function getByCreatorDb(props: {creator: number, cursor: number, query?: s
     where: {
       creator: props.creator,
       status: {
-        lt: 30,
+        lte: STATUS.PAID,
       },
       url: {
         search: search,
