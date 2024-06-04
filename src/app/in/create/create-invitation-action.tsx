@@ -26,7 +26,7 @@ export default async function(raw: FieldValues): Promise<ReturnType> {
     console.log(raw);
     // check body
     const {success} = zodCreateInvitation.safeParse(raw);
-    if (!success) {
+    if(!success) {
       return {error: "Data tidak valid"};
     }
 
@@ -67,35 +67,36 @@ export default async function(raw: FieldValues): Promise<ReturnType> {
         url: data.url,
         man: data.man,
         woman: data.woman,
-        creator: session.user.email,
+        creator: (await prismaServer.user.findUniqueOrThrow({
+          where: {
+            email: session.user.email!,
+          },
+          select: {
+            id: true,
+          }
+        })).id,
         themeId: data.theme,
         tag: prices(session.role),
         expiredAt: expiredDate,
         invitationDetail: {
           create: {
-            contractAt: new Date((new Date()).setSeconds(0)),
-            receptionAt: new Date((new Date()).setSeconds(0)),
-            giftSentence: theme.giftSentence,
-            openingSentence: theme.openingSentence,
-            greetingWarning: theme.greetingWarning,
-            quote: theme.quote,
-            contractTitle: theme.contractTitle,
-            envelopeTitle: theme.envelopeTitle,
-            upperTitle: theme.upperTitle,
-            giftTitle: theme.giftTitle,
-            greetingTitle: theme.greetingTitle,
-            receptionTitle: theme.receptionTitle,
-            storyTitle: theme.storyTitle,
-            closingSentence: theme.closingSentence,
-            bg: theme.bg,
-            decor1: theme.decor1,
-            decor2: theme.decor2,
-            decor3: theme.decor3,
-            decor4: theme.decor4,
-            decor5: theme.decor5,
-            divider: theme.divider,
-            frame: theme.frame,
-          },
+            sentence1: theme.sentence1,
+            sentence2: theme.sentence2,
+            sentence3: theme.sentence3,
+            sentence4: theme.sentence4,
+            sentence5: theme.sentence5,
+            sentence6: theme.sentence6,
+            sentence7: theme.sentence7,
+            title1: theme.title1,
+            title2: theme.title2,
+            title3: theme.title3,
+            title4: theme.title4,
+            title5: theme.title5,
+            title6: theme.title6,
+            title7: theme.title7,
+            title8: theme.title8,
+            title9: theme.title9,
+          }
         },
       },
     });

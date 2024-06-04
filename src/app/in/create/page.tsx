@@ -13,7 +13,6 @@ export default async function({searchParams}: Props) {
       name: true,
       thumb: true,
       id: true,
-      demo: true,
     },
     where: {
       id: parseInt(searchParams.id),

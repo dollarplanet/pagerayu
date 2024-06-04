@@ -135,7 +135,7 @@ export async function POST(req: NextRequest) {
               role: true,
             },
             where: {
-              email: deleted.creator,
+              id: deleted.creator,
             }
           })).role;
 

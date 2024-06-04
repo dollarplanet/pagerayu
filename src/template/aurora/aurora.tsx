@@ -10,6 +10,8 @@ const inknut = Inknut_Antiqua({weight: "400", subsets: ["latin"]});
 const irish = Irish_Grover({weight: "400", subsets: ["latin"]});
 
 export default function(props: InvitationProps) {
+  const detail = props.data?.invitationDetail;
+
   const Decor1 = () => {
     return (
       <Flex transform="rotate(90deg)" alignSelf="center" justify="center" w="50px">
@@ -38,7 +40,7 @@ export default function(props: InvitationProps) {
     <VStack lineHeight="2rem" w="100%" align="stretch" textAlign="center" className={inknut.className}>
       <Decor1 />
 
-      <TextEdit {...props} p="2rem" inputHeight="20rem" defaultValue={props.data?.invitationDetail?.openingSentence} tag="place_of_birth" as={EditableTextarea} />
+      <TextEdit {...props} p="2rem" inputHeight="20rem" defaultValue={detail?.sentence1} tag="sentence1" as={EditableTextarea} />
 
       <Decor2 />
 
@@ -58,9 +60,9 @@ export default function(props: InvitationProps) {
         </Center>
         <VStack fontWeight="bold" gap="0" align="center">
           <Text fontSize="2rem" className={irish.className}>{props.data?.woman}</Text>
-          <TextEdit className={irish.className} {...props} fontWeight="normal" fontSize="1rem" defaultValue="Putri Pertama Dari" tag="woman_from" />
-          <TextEdit {...props} defaultValue={props.data?.invitationDetail?.womanFather} tag="woman_father" />
-          <TextEdit {...props} defaultValue={props.data?.invitationDetail?.womanMother} tag="woman_mother" />
+          <TextEdit className={irish.className} {...props} fontWeight="normal" fontSize="1rem" defaultValue={detail?.title8} tag="title9" />
+          <TextEdit {...props} defaultValue={detail?.womanFather} tag="womanFather" />
+          <TextEdit {...props} defaultValue={detail?.womanMother} tag="womanFather" />
         </VStack>
         <Text className={irish.className} fontWeight="bold" py="3rem" fontSize="4rem">&</Text>
         <Center alignSelf={"center"} pos="relative" m="2rem">
@@ -71,23 +73,23 @@ export default function(props: InvitationProps) {
         </Center>
         <VStack fontWeight="bold" gap="0" align="center">
           <Text fontSize="2rem" className={irish.className}>{props.data?.man}</Text>
-          <TextEdit className={irish.className} {...props} fontWeight="normal" fontSize="1rem" defaultValue="Putra Bungsu Dari" tag="man_from" />
-          <TextEdit {...props} defaultValue={props.data?.invitationDetail?.manFather} tag="man_father" />
-          <TextEdit {...props} defaultValue={props.data?.invitationDetail?.manMother} tag="man_mother" />
+          <TextEdit className={irish.className} {...props} fontWeight="normal" fontSize="1rem" defaultValue={detail?.title9} tag="title9" />
+          <TextEdit {...props} defaultValue={detail?.manFather} tag="manFather" />
+          <TextEdit {...props} defaultValue={detail?.manMother} tag="manMother" />
         </VStack>
       </VStack>
 
       <Decor1 />
 
       <VStack align="stretch" m="2rem" gap="2rem">
-        <TextEdit className={irish.className} {...props} fontSize="2rem" defaultValue="Love Story" tag="sentence1" />
+        <TextEdit className={irish.className} {...props} fontSize="2rem" defaultValue={detail?.title3} tag="title3" />
         <Box pos="relative" h="300px" bgColor="gray.200" rounded="lg">
           <VStack gap="0" w="100%" pos="absolute" bottom="10px" align="center">
             <Text className={irish.className}>Persekolahan</Text>
             <Text>Awal pertemuan bersemi cinta</Text>
           </VStack>
         </Box>
-        <TextEdit my="2rem" {...props} inputHeight="20rem" defaultValue={props.data?.invitationDetail?.quote} tag="place_of_birth" as={EditableTextarea} />
+        <TextEdit my="2rem" {...props} inputHeight="20rem" defaultValue={detail?.sentence2} tag="sentence2" as={EditableTextarea} />
         <Box h="300px" bgColor="gray.200" rounded="lg" />
       </VStack>
 
@@ -97,17 +99,17 @@ export default function(props: InvitationProps) {
         <TextEdit className={irish.className} {...props} fontSize="2rem" defaultValue="Save The Date" tag="sentence1" />
         <Box pos="relative" w="100%" border="1px solid gray" py="2rem" px="1rem" lineHeight="1.2rem" rounded="lg">
           <VStack gap="0" align="start" textAlign="start" fontSize="1rem">
-            <TextEdit p="0" className={irish.className} {...props} defaultValue="Resepsi Pernikahan" tag="sentence1" />
-            <TextEdit {...props} defaultValue="20 Juli 2024" tag="place_of_birth" />
-            <TextEdit {...props} defaultValue="10:00 s/d Selesai" tag="place_of_birth" />
-            <TextEdit {...props} defaultValue="Di kediaman mempelai perempuan" tag="place_of_birth" />
+            <TextEdit p="0" className={irish.className} {...props} defaultValue={detail?.title4} tag="title4" />
+            <TextEdit {...props} defaultValue={detail?.receptionDate} tag="receptionDate" />
+            <TextEdit {...props} defaultValue={detail?.receptionTime} tag="receptionTime" />
+            <TextEdit {...props} defaultValue={detail?.receptionAddress} tag="receptionAddress" />
           </VStack>
 
           <VStack pt="2rem" gap="0" align="end" textAlign="end" fontSize="1rem">
-            <TextEdit className={irish.className} {...props} defaultValue="Akad Nikah" tag="sentence1" />
-            <TextEdit {...props} defaultValue="20 Juli 2024" tag="place_of_birth" />
-            <TextEdit {...props} defaultValue="10:00 s/d Selesai" tag="place_of_birth" />
-            <TextEdit {...props} defaultValue="KUA Karang Nunggal" tag="place_of_birth" />
+            <TextEdit p="0" className={irish.className} {...props} defaultValue={detail?.title5} tag="title5" />
+            <TextEdit {...props} defaultValue={detail?.contractDate} tag="contractDate" />
+            <TextEdit {...props} defaultValue={detail?.contractTime} tag="contractTime" />
+            <TextEdit {...props} defaultValue={detail?.contractAddress} tag="contractAddress" />
           </VStack>
 
           <Flex top="-60px" right="-30px" pos="absolute" align="center" justify="center" w="100px">
@@ -121,19 +123,19 @@ export default function(props: InvitationProps) {
       <Decor2 />
 
       <VStack align="stretch" m="2rem" mb="0" gap="2rem">
-        <TextEdit className={irish.className} {...props} fontSize="2rem" defaultValue="Hadiah On The Go" tag="sentence1" />
+        <TextEdit className={irish.className} {...props} fontSize="2rem" defaultValue={detail?.title6} tag="title6" />
 
         <Box h="50px" bgColor="gray.200" rounded="lg" />
         <Box h="50px" bgColor="gray.200" rounded="lg" />
 
-        <TextEdit {...props} p="2rem" inputHeight="20rem" defaultValue={props.data?.invitationDetail?.giftSentence} tag="place_of_birth" as={EditableTextarea} />
-        <TextEdit {...props} p="2rem" inputHeight="20rem" defaultValue={props.data?.invitationDetail?.closingSentence} tag="place_of_birth" as={EditableTextarea} />
+        <TextEdit {...props} p="2rem" inputHeight="20rem" defaultValue={detail?.sentence3} tag="sentence3" as={EditableTextarea} />
+        <TextEdit {...props} p="2rem" inputHeight="20rem" defaultValue={detail?.sentence5} tag="sentence5" as={EditableTextarea} />
       </VStack>
 
       <Decor1 />
 
       <VStack align="stretch" m="2rem">
-        <TextEdit className={irish.className} {...props} fontSize="2rem" defaultValue="Sepatah Kata" tag="sentence1" />
+        <TextEdit className={irish.className} {...props} fontSize="2rem" defaultValue={detail?.title7} tag="title7" />
 
         <VStack mt="2rem" align="start">
           <Text>Nama</Text>
