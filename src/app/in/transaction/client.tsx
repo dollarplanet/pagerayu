@@ -4,7 +4,6 @@ import {
   Button,
   Card,
   CardBody,
-  CardFooter,
   Flex,
   FormControl,
   FormErrorMessage,
@@ -82,8 +81,9 @@ export default function(props: GetTransactionAction & Props) {
           <Heading size="md">
             Transaksi tertunda
           </Heading>
-          <Card as={Link} href={props.pending?.url ?? "/"} maxW="md" mt="1rem" variant="outline" border="1px solid blue" bgColor="blue.100">
+          <Card as={Link} href={props.pending?.url ?? "/"} maxW="md" mt="1rem" variant="outline">
             <CardBody>
+              <Box rounded="2rem" h="5px" w="100%" mb="2rem" bgImage="linear-gradient(to right, teal, #87CEEB, teal)" bgPos="bottom" bgSize="30px 5px" bgRepeat="repeat-x" />
               <Heading size="md">
                 {props.pending?.externalId}
               </Heading>
@@ -92,13 +92,11 @@ export default function(props: GetTransactionAction & Props) {
               <Text>{indonesianFormatShort(props.pending?.expiredAt as any)}</Text>
               <Text mt="1rem" fontWeight="medium" fontSize="x-small">Waktu Tersisa</Text>
               <Countdown expiryTimestamp={new Date((props.pending?.expiredAt ?? 0))} />
-            </CardBody>
-            <CardFooter>
-              <HStack fontSize="small" color="blue.600">
+              <HStack mt="1rem" fontSize="small" color="blue.600">
                 <BiHelpCircle />
                 <Text>Klik kartu ini untuk membayar</Text>
               </HStack>
-            </CardFooter>
+            </CardBody>
           </Card>
         </Box>}
 

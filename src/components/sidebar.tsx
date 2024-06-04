@@ -2,7 +2,17 @@
 
 import {Avatar, Box, Flex, HStack, Text, VStack} from "@chakra-ui/react";
 import {SidebarMenu} from "@/components/sidebar-menu";
-import {BiBookHeart, BiBookOpen, BiCart, BiCheese, BiCog, BiFlag, BiShieldQuarter, BiSolidDashboard, BiTransfer, BiTrash} from "react-icons/bi";
+import {
+  BiBookHeart,
+  BiBookOpen,
+  BiCart,
+  BiCheese,
+  BiCog,
+  BiFlag,
+  BiShieldQuarter,
+  BiTransfer,
+  BiTrash,
+} from "react-icons/bi";
 import {Pagerayu} from "@/components/pagerayu";
 import Link from "next/link";
 import {HorizontalLine} from "@/components/line";
@@ -49,10 +59,6 @@ export function Sidebar(props: Props) {
         overflowY="scroll"
         flex="1"
         gap="0">
-
-        <SidebarMenu onClick={props.onClose} icon={BiSolidDashboard} path="/in/dashboard" role={props.role} >
-          Dashboard
-        </SidebarMenu>
 
         <SidebarMenu onClick={props.onClose} icon={BiBookHeart} path="/in/invitation" role={props.role} >
           Undangan
