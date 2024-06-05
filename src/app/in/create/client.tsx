@@ -45,7 +45,8 @@ export default function({theme}: Props) {
     });
 
     if(res.done) {
-      router.replace("/in/invitation");
+      router.push("/in/invitation");
+      router.refresh();
       return;
     }
 

@@ -11,7 +11,5 @@ export default async function() {
     },
   });
 
-  console.log(res);
-
   return res;
 }

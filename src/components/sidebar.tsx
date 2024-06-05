@@ -1,5 +1,5 @@
 "use client";
-import {Avatar, Box, Flex, HStack, Text, VStack} from "@chakra-ui/react";
+import { Avatar, Box, Flex, HStack, Text, VStack } from "@chakra-ui/react";
 import {SidebarMenu} from "@/components/sidebar-menu";
 import {
   BiBookHeart,
@@ -16,7 +16,6 @@ import {Pagerayu} from "@/components/pagerayu";
 import Link from "next/link";
 import {HorizontalLine} from "@/components/line";
 import {getBadge} from "@/app/in/get-badge-action";
-import {usePathname} from "next/navigation";
 import {GetUserDataAction} from "@/app/in/get-user-data-action";
 
 type Props = {
@@ -27,7 +26,6 @@ type Props = {
 };
 
 export function Sidebar(props: Props) {
-  const pathname = usePathname();
 
   if(!props.user.role) {
     return <Box />;
@@ -62,7 +60,7 @@ export function Sidebar(props: Props) {
           Undangan
         </SidebarMenu>
 
-        <Link replace={pathname == "/in/invitation"} href="/katalog" style={{width: "100%"}}>
+        <Link href="/katalog" style={{width: "100%"}}>
           <HStack
             onClick={props.onClose}
             padding="8px"

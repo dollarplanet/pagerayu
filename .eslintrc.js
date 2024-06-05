@@ -56,6 +56,7 @@ module.exports = {
     "spaced-comment": ["off"],
     "valid-jsdoc": ["off"],
     "guard-for-in": ["off"],
-    "@typescript-eslint/ban-types": ["off"]
+    "@typescript-eslint/ban-types": ["off"],
+    "no-console": ["warn"],
   },
 };
