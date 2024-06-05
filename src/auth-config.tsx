@@ -27,13 +27,17 @@ export const {auth, handlers, signIn, signOut} = Auth({
   callbacks: {
     async signIn({user, profile}) {
       if(user.email) {
-        await prismaServer.user.create({
-          data: {
+        await prismaServer.user.upsert({
+          create: {
             email: user.email,
             name: user.name,
             image: user.image,
             nickname: profile?.nickname,
-          }
+          },
+          where: {
+            email: user.email,
+          },
+          update: {},
         });
       }
       return (user.email != null) && (user.email != undefined);

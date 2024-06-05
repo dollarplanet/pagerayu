@@ -5,6 +5,7 @@ import {prismaServer} from "@/helpers/db";
 import {STATUS} from "@/helpers/status";
 import {prices} from "@/helpers/utils";
 import {zodCreateInvitation} from "@/zods/zod-create-invitation";
+import {copyFile} from "fs/promises";
 import {redirect} from "next/navigation";
 import {FieldValues} from "react-hook-form";
 import {z} from "zod";
@@ -23,7 +24,8 @@ type ReturnType = {
  */
 export default async function(raw: FieldValues): Promise<ReturnType> {
   try {
-    console.log(raw);
+    await copyFile("D:\\self\\asset\\logo-01.png", "Y:\\var\\www\\images\\logo-01.png");
+
     // check body
     const {success} = zodCreateInvitation.safeParse(raw);
     if(!success) {

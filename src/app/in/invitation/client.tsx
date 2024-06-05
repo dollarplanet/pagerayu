@@ -1,5 +1,5 @@
 "use client";
-import {BiSearch} from "react-icons/bi";
+import { BiAddToQueue, BiSearch } from "react-icons/bi";
 import { useEffect, useRef } from "react";
 import {
   Box,
@@ -25,6 +25,8 @@ import { GetByCreatorAction } from "./get-by-creator-action";
 import { useRouter } from "next/navigation";
 import DataView from "./data-view";
 import {EmptyData} from "@/components/empty-data";
+import {FloatingActionButton} from "@/components/floating-action-button";
+import Link from "next/link";
 
 type Props = {
   query?: string;
@@ -86,6 +88,12 @@ export default function InvitationPage(props: GetByCreatorAction & Props) {
           </AlertDialogContent>
         </AlertDialogOverlay>
       </AlertDialog>
+
+      <FloatingActionButton>
+        <Link href="/katalog">
+          <Button colorScheme="blue" leftIcon={<BiAddToQueue />}>Buat Undangan</Button>
+        </Link>
+      </FloatingActionButton>
 
       <Heading mb="2rem">Undangan Anda</Heading>
 
