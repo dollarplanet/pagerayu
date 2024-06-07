@@ -1,17 +1,35 @@
-import dynamic from 'next/dynamic';
-import getByCreatorAction from './get-by-creator-action';
-
-const Client = dynamic(() => import("./client"));
+import Input from '@/components/input';
+import Button from '@/components/button';
+import {Suspense} from 'react';
+import DataLoad from './data-load';
+import Fallback from './fallback';
+import {FloatingActionButton} from '@/components/floating-action-button';
+import Link from 'next/link';
+import {BiAddToQueue} from 'react-icons/bi';
 
 export default async function({searchParams}: {searchParams: any}) {
-  const data = await getByCreatorAction({
-    cursor: 0,
-    query: searchParams.query,
-  });
+  return (
+    <>
+      <Link href="/katalog">
+        <FloatingActionButton>
+          <Button className='flex gap-2 items-center'>
+            <BiAddToQueue />
+            Buat Undangan
+          </Button>
+        </FloatingActionButton>
+      </Link>
 
-  if (data.error) {
-    throw new Error();
-  }
+      <div className='text-3xl font-bold mb-4'>Undangan Anda</div>
+      <form action={'/in/invitation2'} className='flex gap-4 max-w-md'>
+        <Input outClass='flex-1' type='text' name='query' placeholder={searchParams.query ? searchParams.query : 'Cari Undangan'} />
+        <Button type="submit">
+          Cari
+        </Button>
+      </form>
 
-  return <Client {...data} query={searchParams.query}/>;
+      <Suspense fallback={<Fallback />}>
+        <DataLoad query={searchParams.query} />
+      </Suspense>
+    </>
+  );
 }

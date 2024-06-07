@@ -1,6 +1,5 @@
 "use client";
 
-import {Box} from "@chakra-ui/react";
 import {ReactNode} from "react";
 
 type Props = {
@@ -9,12 +8,8 @@ type Props = {
 
 export function FloatingActionButton(props: Props) {
   return (
-    <Box
-      zIndex="100"
-      position="fixed"
-      bottom="16px"
-      right={["16px", "16px", "28px"]}>
+    <div className="fixed z-50 bottom-4 right-4">
       {props.children}
-    </Box>
+    </div>
   );
 }
