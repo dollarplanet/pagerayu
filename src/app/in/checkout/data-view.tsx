@@ -24,7 +24,7 @@ export default function({data}: {data: GetUnpaid}) {
 
   const select = useCallback((id: number) => {
     setSelected((prev) => {
-      if((prev.length > 9) && !prev.includes(id)) {
+      if((prev.length > 19) && !prev.includes(id)) {
         return prev;
       }
 
@@ -52,10 +52,13 @@ export default function({data}: {data: GetUnpaid}) {
             <p className="text-[0.5rem]">Total harga :</p>
             <p className='font-bold'>{money(totalPrice())}</p>
           </div>
-          <Button onClick={onCheckout} className="flex items-center z-50 md:mr-64 bg-gray-100/20 ">
-            Bayar
-            <Badge className="ml-2">{selected.length}</Badge>
-          </Button>
+          <div className="md:mr-64">
+            <p className="text-[0.5rem] text-end mb-1 text-white">Maksimal 20</p>
+            <Button onClick={onCheckout} className="flex items-center bg-gray-100/20 ">
+              Bayar
+              <Badge className="ml-2">{selected.length}</Badge>
+            </Button>
+          </div>
         </div>
       </div>
 
