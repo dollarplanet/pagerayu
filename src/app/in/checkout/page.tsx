@@ -1,9 +1,9 @@
-import dynamic from 'next/dynamic';
-import {getUnpaid} from './get-unpaid-action';
 import {redirect} from 'next/navigation';
 import currentSession from '@/current-session';
-
-const Client = dynamic(() => import("./client"));
+import PageTitle from '@/components/page-title';
+import {Suspense} from 'react';
+import Fallback from './fallback';
+import DataLoad from './data-load';
 
 export default async function() {
   const session = await currentSession();
@@ -11,8 +11,13 @@ export default async function() {
     redirect("/raise/forbidden");
   }
 
-  // get data
-  const res = await getUnpaid(session.email);
+  return (
+    <>
+      <PageTitle>Bayar Undangan</PageTitle>
 
-  return <Client data={res} />;
+      <Suspense fallback={<Fallback />}>
+        <DataLoad email={session.email}/>
+      </Suspense>
+    </>
+  );
 }

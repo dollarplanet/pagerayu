@@ -1,0 +1,88 @@
+"use client";
+import {useCallback, useState} from "react";
+import {BiSolidCheckCircle, BiCircle, BiSolidPurchaseTag} from "react-icons/bi";
+import {money} from "@/helpers/utils";
+import {GetUnpaid} from "./get-unpaid-action";
+import checkoutAction from "./checkout-action";
+import {useRouter} from "next/navigation";
+import {EmptyData} from "@/components/empty-data";
+import Button from "@/components/button";
+import Badge from "@/components/badge";
+
+export default function({data}: {data: GetUnpaid}) {
+  const [selected, setSelected] = useState<(number)[]>([]);
+  const router = useRouter();
+
+  const totalPrice = useCallback(() => {
+    let price = 0;
+    const all = data.filter((val) => selected.includes(val.id));
+    for(const item of(all ?? [])) {
+      price += item.tag;
+    }
+    return price;
+  }, [selected]);
+
+  const select = useCallback((id: number) => {
+    setSelected((prev) => {
+      if((prev.length > 9) && !prev.includes(id)) {
+        return prev;
+      }
+
+      if(prev.includes(id)) {
+        return prev.filter((cur) => cur !== id);
+      } else {
+        return [...prev, id];
+      }
+    });
+  }, []);
+
+  const onCheckout = async () => {
+    const res = await checkoutAction({invitations: selected});
+
+    if(res) {
+      router.replace(res);
+    }
+  };
+
+  return (
+    <>
+      <div className={`transition-all duration-700 ease-in-out ${(totalPrice() > 0) ? "mb-0" : "-mb-40"} z-50 w-full left-0 md:left-64 h-[75px] bg-teal-600 fixed bottom-0`}>
+        <div className="flex items-center h-full px-8">
+          <div className="flex flex-col items-stretch justify-center flex-1 h-full text-white">
+            <p className="text-[0.5rem]">Total harga :</p>
+            <p className='font-bold'>{money(totalPrice())}</p>
+          </div>
+          <Button onClick={onCheckout} className="flex items-center z-50 md:mr-64 bg-gray-100/20 ">
+            Bayar
+            <Badge className="ml-2">{selected.length}</Badge>
+          </Button>
+        </div>
+      </div>
+
+      {(data.length === 0) && <EmptyData />}
+
+      <div className="flex flex-col items-stretch pb-16 gap-2">
+        {data.map((val, index) => {
+          return (
+            <div key={val.url} onClick={() => (val.status < 15) && select(val.id)} className="cursor-pointer rounded overflow-hidden shadow flex flex-col items-start md:items-center gap-2 md:flex-row py-3 px-4">
+              <div className="flex flex-1 gap-2 items-center">
+                {(selected.includes(val.id) ? <BiSolidCheckCircle color="green" size="2rem" /> : <BiCircle color="grey" size="2rem" />)}
+                <div>
+                  <div className='flex gap-2 items-center'>
+                    <Badge>{index + 1}</Badge>
+                    <span className='flex-1 font-bold'>{val.man} & {val.woman}</span>
+                  </div>
+                  <text className="text-sm">pagerayu.com/from/<span className='font-bold text-teal-600'>{val.url}</span></text>
+                </div>
+              </div>
+              <div className="ml-10 md:ml-0 flex justify-start">
+                <BiSolidPurchaseTag color="orange" />
+                <p className="font-semibold text-[0.8rem]">{money(val.tag)}</p>
+              </div>
+            </div>
+          );
+        })}
+      </div>
+    </>
+  );
+}

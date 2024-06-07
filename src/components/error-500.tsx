@@ -10,7 +10,7 @@ export default function() {
           width={300}
           height={300}
           src="/image/500.png" />
-        <Link className="text-[0.5em]" href="https://www.freepik.com/free-vector/500-internal-server-error-concept-illustration_13416109.htm">Image by storyset on Freepik</Link>
+        <Link className="text-[0.5rem]" href="https://www.freepik.com/free-vector/500-internal-server-error-concept-illustration_13416109.htm">Image by storyset on Freepik</Link>
       </div>
       <div className="flex flex-col items-center md:items-start text-gray-600">
         <p className="font-bold">Mohon maaf</p>
