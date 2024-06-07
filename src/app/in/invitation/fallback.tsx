@@ -6,7 +6,7 @@ export default function(props: ComponentProps<'div'>) {
     <div {...props} className={`flex flex-col gap-2 mt-4 ${props.className}`}>
       {[1, 2, 3, 4, 5].map(val => {
         return (
-          <SkeletonRect key={val} className='h-[7em] md:h-[4em]' />
+          <SkeletonRect key={val} className='h-[7em] md:h-[4.5em]' />
         );
       })}
     </div>

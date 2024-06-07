@@ -9,7 +9,7 @@ import {BiAddToQueue} from 'react-icons/bi';
 
 export default async function({searchParams}: {searchParams: any}) {
   return (
-    <>
+    <div className='pb-16'>
       <Link href="/katalog">
         <FloatingActionButton>
           <Button className='flex gap-2 items-center'>
@@ -20,7 +20,7 @@ export default async function({searchParams}: {searchParams: any}) {
       </Link>
 
       <div className='text-3xl font-bold mb-4'>Undangan Anda</div>
-      <form action={'/in/invitation2'} className='flex gap-4 max-w-md'>
+      <form action={'/in/invitation'} className='flex gap-4 max-w-md'>
         <Input outClass='flex-1' type='text' name='query' placeholder={searchParams.query ? searchParams.query : 'Cari Undangan'} />
         <Button type="submit">
           Cari
@@ -30,6 +30,6 @@ export default async function({searchParams}: {searchParams: any}) {
       <Suspense fallback={<Fallback />}>
         <DataLoad query={searchParams.query} />
       </Suspense>
-    </>
+    </div>
   );
 }
