@@ -1,5 +1,5 @@
 "use client";
-import { Avatar, Box, Flex, HStack, Text, VStack } from "@chakra-ui/react";
+import { Avatar, Box, HStack, Text, VStack } from "@chakra-ui/react";
 import {SidebarMenu} from "@/components/sidebar-menu";
 import {
   BiBookHeart,
@@ -32,11 +32,7 @@ export function Sidebar(props: Props) {
   }
 
   return (
-    <Flex
-      direction="column"
-      overflowX="clip"
-      height="100vh"
-      width={props.isMobile ? "100%" : "250px"}>
+    <div className="flex flex-col overflow-x-clip h-screen w-full md:w-64">
 
       {!props.isMobile && <Box
         paddingLeft="12px"
@@ -115,7 +111,7 @@ export function Sidebar(props: Props) {
           textAlign="center"
           gap="0px"
           margin="24px">
-          <Avatar src={props.user.image ?? undefined} name={props.user.name ?? undefined}/>
+          <Avatar src={props.user.image ?? undefined} name={props.user.name ?? undefined} />
           <Text
             fontSize="0.8rem"
             fontWeight="bold">{props.user.name}</Text>
@@ -127,6 +123,6 @@ export function Sidebar(props: Props) {
         </VStack>
       </Link>}
 
-    </Flex>
+    </div>
   );
 }

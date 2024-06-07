@@ -6,10 +6,11 @@ import Fallback from './fallback';
 import {FloatingActionButton} from '@/components/floating-action-button';
 import Link from 'next/link';
 import {BiAddToQueue} from 'react-icons/bi';
+import PageTitle from '@/components/page-title';
 
 export default async function({searchParams}: {searchParams: any}) {
   return (
-    <div className='pb-16'>
+    <>
       <Link href="/katalog">
         <FloatingActionButton>
           <Button className='flex gap-2 items-center'>
@@ -19,7 +20,7 @@ export default async function({searchParams}: {searchParams: any}) {
         </FloatingActionButton>
       </Link>
 
-      <div className='text-3xl font-bold mb-4'>Undangan Anda</div>
+      <PageTitle>Undangan Anda</PageTitle>
       <form action={'/in/invitation'} className='flex gap-4 max-w-md'>
         <Input outClass='flex-1' type='text' name='query' placeholder={searchParams.query ? searchParams.query : 'Cari Undangan'} />
         <Button type="submit">
@@ -30,6 +31,6 @@ export default async function({searchParams}: {searchParams: any}) {
       <Suspense fallback={<Fallback />}>
         <DataLoad query={searchParams.query} />
       </Suspense>
-    </div>
+    </>
   );
 }

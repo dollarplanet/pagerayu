@@ -5,9 +5,10 @@ import {useInView} from "framer-motion";
 import {useState, useRef, useEffect} from "react";
 import Fallback from "./fallback";
 import IconButton from "@/components/icon-button";
-import { BiCart, BiCheckCircle, BiEdit, BiSolidDiscount, BiTrash } from "react-icons/bi";
+import {BiCart, BiCheckCircle, BiEdit, BiSolidDiscount, BiTrash} from "react-icons/bi";
 import {STATUS} from "@/helpers/status";
 import Link from "next/link";
+import Badge from "@/components/badge";
 
 type Props = {
   query?: string,
@@ -39,13 +40,13 @@ export default function(props: GetByCreatorAction & Props) {
   }, [loaderShowed]);
 
   return (
-    <div className='flex flex-col w-full mt-4 gap-2'>
+    <div className='flex flex-col w-full mt-4 gap-2 pb-16'>
       {data.map(function(value, index) {
         return (
           <div key={value.url} className="rounded overflow-hidden shadow flex flex-col items-start md:items-center gap-2 md:flex-row py-3 px-4">
             <div className='flex-1'>
               <div className='flex gap-2 items-center'>
-                <span className='text-xs'>{index + 1}</span>
+                <Badge>{index + 1}</Badge>
                 <span className='flex-1 font-bold'>{value.man} & {value.woman}</span>
               </div>
               <text className="text-sm">pagerayu.com/from/<span className='font-bold text-teal-600'>{value.url}</span></text>
@@ -77,7 +78,6 @@ export default function(props: GetByCreatorAction & Props) {
                 </IconButton>
               </Link>}
             </div>
-            
           </div>
         );
       })}
