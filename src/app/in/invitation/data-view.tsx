@@ -44,8 +44,8 @@ export default function(props: GetByCreatorAction & Props) {
         return (
           <div key={value.url} className="rounded overflow-hidden shadow flex flex-col items-start md:items-center gap-2 md:flex-row py-3 px-4">
             <div className='flex-1'>
-              <div className='flex gap-4 items-center'>
-                <span className='text-sm'>{index + 1}</span>
+              <div className='flex gap-2 items-center'>
+                <span className='text-xs'>{index + 1}</span>
                 <span className='flex-1 font-bold'>{value.man} & {value.woman}</span>
               </div>
               <text className="text-sm">pagerayu.com/from/<span className='font-bold text-teal-600'>{value.url}</span></text>
