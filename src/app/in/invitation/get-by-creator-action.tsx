@@ -6,7 +6,7 @@ import {STATUS} from "@/helpers/status";
 const pageLimit = 20;
 
 async function getByCreatorDb(props: {creator: number, cursor: number, query?: string}) {
-  const search = props.query ? props.query.replace(/[^A-Za-z0-9 ]+/g, '').replace(/\s+/g, ' | ') : undefined;
+  const search = props.query ? props.query.replace(/\s+/g, ' | ') : undefined;
   const data = await prismaServer.invitation.findMany({
     take: pageLimit,
     cursor: props.cursor > 0 ? {
@@ -16,15 +16,9 @@ async function getByCreatorDb(props: {creator: number, cursor: number, query?: s
     where: {
       creator: props.creator,
       status: {
-        lte: STATUS.PAID,
+        lt: STATUS.PAIDEXPIRED,
       },
-      url: {
-        search: search,
-      },
-      man: {
-        search: search,
-      },
-      woman: {
+      query: {
         search: search,
       },
     },
@@ -62,15 +56,15 @@ export default async function(props: {cursor: number, query?: string}): Promise<
     }
 
     const data = await getByCreatorDb({
-      creator:  (await prismaServer.user.findUniqueOrThrow({where: {email: session.email}, select: {id: true}})).id,
+      creator: (await prismaServer.user.findUniqueOrThrow({where: {email: session.email}, select: {id: true}})).id,
       ...props,
     });
 
     return {
       data: data.sort((a, b) => {
-        if (a.status == STATUS.WAITPAYMENT) return -10;
+        if(a.status == STATUS.WAITPAYMENT) return -10;
         return a.status - b.status;
-      } ),      
+      }),
       done: (data.length < pageLimit) || (data.length == 0),
       cursor: data.length > 0 ? data[data.length - 1].id : 0,
     };

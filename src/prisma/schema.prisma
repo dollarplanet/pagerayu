@@ -65,17 +65,18 @@ model invitation {
   themeId            Int
   url                String               @unique
   tag                Int
+  query              String?              @db.Text
   expiredAt          DateTime             @default(now()) @db.Timestamp
   trashedAt          DateTime?            @db.Timestamp
   updatedAt          DateTime             @default(now()) @db.Timestamp
+  creator            Int?                 @default(1)
   invitationDetail   invitationDetail?
   invitationGreeting invitationGreeting[]
   invitationGift     invitationGift[]
   invitationStory    invitationStory[]
   user               user?                @relation(fields: [creator], references: [id], onDelete: NoAction)
-  creator            Int?                 @default(1)
 
-  @@fulltext([url, man, woman])
+  @@fulltext(query)
 }
 
 model invitationDetail {
@@ -193,7 +194,7 @@ model invoiceSuccess {
   items          Json?           @db.Json
   price          Int?
   method         String?
-  invSearch      String?         @db.Text
+  query          String?         @db.Text
   expiredAt      DateTime?       @db.Timestamp
   paidAt         DateTime        @default(now()) @db.Timestamp
   creator        Int?
@@ -207,7 +208,7 @@ model invoiceSuccess {
   voucherDisable voucherDisable? @relation(fields: [voucherId], references: [id], onDelete: NoAction, onUpdate: NoAction)
   user           user?           @relation(fields: [creator], references: [id], onDelete: SetNull)
 
-  @@fulltext([externalId, invSearch])
+  @@fulltext(query)
 }
 
 model message {

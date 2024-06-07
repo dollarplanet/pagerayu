@@ -1,19 +1,20 @@
 "use client";
 
-import {InvitationCard} from "@/components/invitation-card";
-import {Flex, Center, Spinner, useToast} from "@chakra-ui/react";
 import getByCreatorAction, {GetByCreatorAction} from "./get-by-creator-action";
 import {useInView} from "framer-motion";
 import {useState, useRef, useEffect} from "react";
+import Fallback from "./fallback";
+import IconButton from "@/components/icon-button";
+import { BiCart, BiCheckCircle, BiEdit, BiSolidDiscount, BiTrash } from "react-icons/bi";
+import {STATUS} from "@/helpers/status";
+import Link from "next/link";
 
 type Props = {
-  onDelete: (id: number) => void,
   query?: string,
 }
 
 export default function(props: GetByCreatorAction & Props) {
   const [data, setData] = useState(props.data ?? []);
-  const toast = useToast();
   const [isDone, setIsDone] = useState(props.done ?? true);
 
   const ref = useRef(null);
@@ -24,13 +25,6 @@ export default function(props: GetByCreatorAction & Props) {
       cursor: props.cursor ?? 0,
       query: props.query,
     });
-
-    if(res.error) {
-      toast({
-        description: res.error,
-        status: "error",
-      });
-    }
 
     setIsDone(res.done ?? true);
     setData(prev => {
@@ -43,17 +37,56 @@ export default function(props: GetByCreatorAction & Props) {
       getData();
     }
   }, [loaderShowed]);
+
   return (
-    <Flex mt="1rem" gap="5px" direction="column" paddingBottom="100px">
-      {data.map(function(value: any, index) {
-        return <InvitationCard key={value.url} {...value} index={index + 1} onDelete={props.onDelete} />;
+    <div className='flex flex-col w-full mt-4 gap-2'>
+      {data.map(function(value, index) {
+        return (
+          <div key={value.url} className="rounded overflow-hidden shadow flex flex-col items-start md:items-center gap-2 md:flex-row py-3 px-4">
+            <div className='flex-1'>
+              <div className='flex gap-4 items-center'>
+                <span className='text-sm'>{index + 1}</span>
+                <span className='flex-1 font-bold'>{value.man} & {value.woman}</span>
+              </div>
+              <text className="text-sm">pagerayu.com/from/<span className='font-bold text-teal-600'>{value.url}</span></text>
+            </div>
+
+
+            <div className="flex gap-1 items-stretch">
+              {(value.status == STATUS.UNPAID) && <Link href="/in/checkout">
+                <IconButton className="text-red-600">
+                  <BiCart />
+                </IconButton>
+              </Link>}
+              {(value.status == STATUS.WAITPAYMENT) && <Link href="/in/transaction">
+                <IconButton className="text-orange-600">
+                  <BiSolidDiscount />
+                </IconButton>
+              </Link>}
+              {(value.status == STATUS.PAID) && <IconButton className="text-green-600">
+                <BiCheckCircle />
+              </IconButton>}
+              {(value.status == STATUS.PAID) && <Link href="/in/transaction">
+                <IconButton>
+                  <BiTrash />
+                </IconButton>
+              </Link>}
+              {!(value.status == STATUS.TRASH) && <Link href={`/in/modify/${value.id}`}>
+                <IconButton>
+                  <BiEdit />
+                </IconButton>
+              </Link>}
+            </div>
+            
+          </div>
+        );
       })}
 
-      <Flex paddingY="40px" width="100%" justify="center">
-        {!isDone && <Center ref={ref}>
-          <Spinner />
-        </Center>}
-      </Flex>
-    </Flex>
+      <div className='w-full justify-center flex'>
+        {!isDone && <div ref={ref}>
+          <Fallback className="w-full mt-0" />
+        </div>}
+      </div>
+    </div>
   );
 }

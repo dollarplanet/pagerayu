@@ -69,6 +69,7 @@ export default async function(raw: FieldValues): Promise<ReturnType> {
         url: data.url,
         man: data.man,
         woman: data.woman,
+        query: `${data.man} ${data.woman} ${data.url}`,
         creator: (await prismaServer.user.findUniqueOrThrow({
           where: {
             email: session.email,
