@@ -1,5 +1,5 @@
 "use client";
-import {useCallback, useState} from "react";
+import {useCallback, useRef, useState} from "react";
 import {BiSolidCheckCircle, BiCircle, BiSolidPurchaseTag} from "react-icons/bi";
 import {money} from "@/helpers/utils";
 import {GetUnpaid} from "./get-unpaid-action";
@@ -12,6 +12,7 @@ import Badge from "@/components/badge";
 export default function({data}: {data: GetUnpaid}) {
   const [selected, setSelected] = useState<(number)[]>([]);
   const router = useRouter();
+  const loading = useRef(false);
 
   const totalPrice = useCallback(() => {
     let price = 0;
@@ -37,10 +38,13 @@ export default function({data}: {data: GetUnpaid}) {
   }, []);
 
   const onCheckout = async () => {
+    if(loading.current) return;
+    loading.current = true;
     const res = await checkoutAction({invitations: selected});
 
     if(res) {
-      router.replace(res);
+      router.push(res);
+      router.refresh();
     }
   };
 
