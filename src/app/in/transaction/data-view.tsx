@@ -102,7 +102,7 @@ export default function(props: GetTransactionAction & {query?: string}) {
 
         {(props.success?.length === 0) && <EmptyData />}
 
-        <Box key={Math.random()}>
+        <Box>
           <Accordion mt="1rem">
             {data.map(val => (
               <AccordionItem key={val.id}>
