@@ -1,9 +1,17 @@
 "use server";
-
+import currentSession from "@/current-session";
 import {prismaServer} from "@/helpers/db";
 import {STATUS} from "@/helpers/status";
 
-export async function getUnpaid(email: string) {
+export async function getUnpaid(session: Awaited<ReturnType<typeof currentSession>>) {
+  // check caller access  
+  if(!session) {
+    session = await currentSession();
+  }
+  if(!session || !["seller", "consumer"].includes(session.role)) {
+    throw new Error();
+  }
+
   const data = await prismaServer.invitation.findMany({
     select: {
       man: true,
@@ -14,7 +22,7 @@ export async function getUnpaid(email: string) {
       status: true,
     },
     where: {
-      creator: (await prismaServer.user.findUniqueOrThrow({where: {email: email}, select: {id: true}})).id,
+      creator: (await prismaServer.user.findUniqueOrThrow({where: {email: session.email}, select: {id: true}})).id,
       status: {
         lte: STATUS.UNPAIDEXPIRED,
       }

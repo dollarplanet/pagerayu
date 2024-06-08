@@ -25,7 +25,7 @@ export default function() {
       <Flex
         padding={["36px", "36px", "100px"]}
         direction={["column", "column", "row"]}>
-        <VStack gap="32px" align="start" flex="1">
+        <VStack gap="36px" align="start" flex="1">
           <Pagerayu />
           <Heading fontWeight="900">Undangan Pernikahan Online</Heading>
           <Flex gap="12px">
@@ -60,7 +60,7 @@ export default function() {
       <Divider />
 
       <Box
-        marginTop="32px"
+        marginTop="36px"
         marginBottom="64px"
         paddingX={["36px", "36px", "100px"]}
         paddingY="36px"

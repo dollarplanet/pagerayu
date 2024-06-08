@@ -1,17 +1,23 @@
-import dynamic from 'next/dynamic';
-import getTransactionDataAction from './get-transaction-data-action';
-
-const Client = dynamic(() => import("./client"), {ssr: false});
+import PageTitle from "@/components/page-title";
+import {Suspense} from "react";
+import DataLoad from "./data-load";
+import currentSession from "@/current-session";
+import {redirect} from "next/navigation";
+import Fallback from "./fallback";
 
 export default async function({searchParams}: {searchParams: any}) {
-  const data = await getTransactionDataAction({
-    cursor: 0,
-    query: searchParams.query,
-  });
-
-  if (data.error) {
-    throw new Error();
+  const session = await currentSession();
+  if(!session || !["seller", "consumer"].includes(session.role)) {
+    redirect("/raise/forbidden");
   }
 
-  return <Client {...data} query={searchParams.query}/>;
+  return (
+    <>
+      <PageTitle>Transaksi</PageTitle>
+
+      <Suspense fallback={<Fallback />}>
+        <DataLoad query={searchParams.query} session={session}/>
+      </Suspense>
+    </>
+  );
 }
