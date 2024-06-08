@@ -27,7 +27,7 @@ async function getByCreatorDb(props: {creator: number, cursor: number, query?: s
         status: "asc",
       },
       {
-        createdAt: "desc",
+        updatedAt: "desc",
       },
     ],
   });
