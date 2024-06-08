@@ -45,6 +45,7 @@ export async function POST(req: NextRequest) {
         await prismaServer.invitation.update({
           data: {
             status: (expiredAt.getTime() < (new Date).getTime()) ? STATUS.UNPAIDEXPIRED : STATUS.UNPAID,
+            updatedAt: new Date(),
           },
           where: {
             url: url,
@@ -94,6 +95,7 @@ export async function POST(req: NextRequest) {
             await tr.invitation.update({
               data: {
                 status: STATUS.PAID,
+                updatedAt: new Date(),
               },
               where: {
                 url: item.referenceId,
@@ -191,6 +193,7 @@ export async function POST(req: NextRequest) {
                 await tr.eventActive.update({
                   data: {
                     challengeRemain: remain,
+                    updatedAt: new Date(),
                   },
                   where: {
                     seller: deleted.creator,
