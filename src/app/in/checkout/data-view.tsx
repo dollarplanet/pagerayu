@@ -58,7 +58,7 @@ export default function({data}: {data: GetUnpaid}) {
           </div>
           <div className="md:mr-64">
             <p className="text-[0.5rem] text-end mb-1 text-white">Maksimal 10</p>
-            <Button onClick={onCheckout} className="flex items-center bg-gray-100/20 ">
+            <Button onClick={onCheckout} className="flex items-center bg-gray-100/30 ">
               Bayar
               <Badge className="ml-2">{selected.length}</Badge>
             </Button>
