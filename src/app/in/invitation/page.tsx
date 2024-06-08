@@ -7,8 +7,15 @@ import {FloatingActionButton} from '@/components/floating-action-button';
 import Link from 'next/link';
 import {BiAddToQueue} from 'react-icons/bi';
 import PageTitle from '@/components/page-title';
+import currentSession from '@/current-session';
+import {redirect} from 'next/navigation';
 
 export default async function({searchParams}: {searchParams: any}) {
+  const session = await currentSession();
+  if(!session || !["seller", "consumer"].includes(session.role)) {
+    redirect("/raise/forbidden");
+  }
+
   return (
     <>
       <Link href="/katalog">
@@ -21,7 +28,7 @@ export default async function({searchParams}: {searchParams: any}) {
       </Link>
 
       <PageTitle>Undangan Anda</PageTitle>
-      <form action={'/in/invitation'} className='flex gap-4 max-w-md'>
+      <form action={'/in/invitation'} className='flex gap-4 max-w-md mb-4'>
         <Input outClass='flex-1' type='text' name='query' placeholder={searchParams.query ? searchParams.query : 'Cari Undangan'} />
         <Button type="submit">
           Cari
@@ -29,7 +36,7 @@ export default async function({searchParams}: {searchParams: any}) {
       </form>
 
       <Suspense fallback={<Fallback />}>
-        <DataLoad query={searchParams.query} />
+        <DataLoad query={searchParams.query} session={session}/>
       </Suspense>
     </>
   );

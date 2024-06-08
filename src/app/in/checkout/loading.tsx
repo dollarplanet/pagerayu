@@ -4,7 +4,7 @@ import Fallback from "./fallback";
 export default function(): JSX.Element {
   return (
     <div>
-      <SkeletonRect className="h-[2.3rem] w-[15rem]" />
+      <SkeletonRect className="h-[36px] w-[250px]" />
       <Fallback />
     </div>
   );

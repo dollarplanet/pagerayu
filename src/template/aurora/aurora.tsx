@@ -174,7 +174,7 @@ export default function(props: InvitationProps) {
 
       <Decor2 />
 
-      <Box fontSize="0.7rem" lineHeight="1rem" bgColor="gray.200" w="100%" p="1rem" pb={{base: "5rem", md: "1rem"}}>
+      <Box fontSize="0.150px" lineHeight="1rem" bgColor="gray.200" w="100%" p="1rem" pb={{base: "5rem", md: "1rem"}}>
         <Link href="/seller/adfsd">
           <Text>Dibuat Oleh</Text>
           <Flex justify="center" align="center" gap="0.2rem">

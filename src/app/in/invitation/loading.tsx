@@ -4,16 +4,16 @@ import Fallback from "./fallback";
 
 export default function(): JSX.Element {
   return (
-    <>
-      <SkeletonRect className="h-[2.3rem] w-[15rem]" />
-      <div className="flex gap-4 mt-4">
-        <SkeletonRect className="h-[2.3rem] w-[23rem]" />
-        <SkeletonRect className="h-[2.3rem] w-[4rem]" />
+    <div className="w-full">
+      <SkeletonRect className="h-[36px] w-[240px]" />
+      <div className="flex gap-4 mt-4 mb-4">
+        <SkeletonRect className="h-[36px] w-[320px]" />
+        <SkeletonRect className="h-[36px] w-[64px]" />
       </div>
       <Fallback />
       <FloatingActionButton>
-        <SkeletonRect className="h-[2.3rem] w-[10rem]" />
+        <SkeletonRect className="h-[36px] w-[180px]" />
       </FloatingActionButton>
-    </>
+    </div>
   );
 }

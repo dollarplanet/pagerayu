@@ -17,30 +17,36 @@ type Props = {
 export default function(props: GetByCreatorAction & Props) {
   const [data, setData] = useState(props.data ?? []);
   const [isDone, setIsDone] = useState(props.done ?? true);
+  const cursor = useRef(props.cursor ?? 0);
+  const loading = useRef(false);
 
   const ref = useRef(null);
   const loaderShowed = useInView(ref);
 
   async function getData() {
+    if(loading.current) return;
+    loading.current = true;
     const res = await getByCreatorAction({
-      cursor: props.cursor ?? 0,
+      cursor: cursor.current,
       query: props.query,
     });
 
+    cursor.current = res.cursor ?? 0;
     setIsDone(res.done ?? true);
     setData(prev => {
       return [...prev, ...(res.data ?? [])];
     });
+    loading.current = false;
   }
 
   useEffect(() => {
-    if(loaderShowed) {
+    if(loaderShowed && !loading.current) {
       getData();
     }
   }, [loaderShowed]);
 
   return (
-    <div className='flex flex-col w-full mt-4 gap-2 pb-16'>
+    <div className='flex flex-col w-full gap-2 pb-16'>
       {data.map(function(value, index) {
         return (
           <div key={value.url} className="rounded overflow-hidden shadow flex flex-col items-start md:items-center gap-2 md:flex-row py-3 px-4">
@@ -49,7 +55,7 @@ export default function(props: GetByCreatorAction & Props) {
                 <Badge>{index + 1}</Badge>
                 <span className='flex-1 font-bold'>{value.man} & {value.woman}</span>
               </div>
-              <text className="text-sm">pagerayu.com/from/<span className='font-bold text-teal-600'>{value.url}</span></text>
+              <p className="text-sm">pagerayu.com/from/<span className='font-bold text-teal-600'>{value.url}</span></p>
             </div>
 
 
@@ -82,9 +88,9 @@ export default function(props: GetByCreatorAction & Props) {
         );
       })}
 
-      <div className='w-full justify-center flex'>
-        {!isDone && <div ref={ref}>
-          <Fallback className="w-full mt-0" />
+      <div className='w-full'>
+        {!isDone && <div ref={ref} className="w-full">
+          <Fallback />
         </div>}
       </div>
     </div>

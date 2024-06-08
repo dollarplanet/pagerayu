@@ -8,7 +8,7 @@ import {InvoiceItem} from "xendit-node/invoice/models";
 import {z} from "zod";
 
 const schema = z.object({
-  invitations: z.number().array().min(1).max(20),
+  invitations: z.number().array().min(1).max(10),
 });
 
 export default async function(data: z.infer<typeof schema>) {

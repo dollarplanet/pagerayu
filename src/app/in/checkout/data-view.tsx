@@ -24,7 +24,7 @@ export default function({data}: {data: GetUnpaid}) {
 
   const select = useCallback((id: number) => {
     setSelected((prev) => {
-      if((prev.length > 19) && !prev.includes(id)) {
+      if((prev.length > 9) && !prev.includes(id)) {
         return prev;
       }
 
@@ -53,7 +53,7 @@ export default function({data}: {data: GetUnpaid}) {
             <p className='font-bold'>{money(totalPrice())}</p>
           </div>
           <div className="md:mr-64">
-            <p className="text-[0.5rem] text-end mb-1 text-white">Maksimal 20</p>
+            <p className="text-[0.5rem] text-end mb-1 text-white">Maksimal 10</p>
             <Button onClick={onCheckout} className="flex items-center bg-gray-100/20 ">
               Bayar
               <Badge className="ml-2">{selected.length}</Badge>
@@ -75,7 +75,7 @@ export default function({data}: {data: GetUnpaid}) {
                     <Badge>{index + 1}</Badge>
                     <span className='flex-1 font-bold'>{val.man} & {val.woman}</span>
                   </div>
-                  <text className="text-sm">pagerayu.com/from/<span className='font-bold text-teal-600'>{val.url}</span></text>
+                  <p className="text-sm">pagerayu.com/from/<span className='font-bold text-teal-600'>{val.url}</span></p>
                 </div>
               </div>
               <div className="ml-10 md:ml-0 flex justify-start">

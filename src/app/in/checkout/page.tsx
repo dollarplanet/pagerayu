@@ -16,7 +16,7 @@ export default async function() {
       <PageTitle>Bayar Undangan</PageTitle>
 
       <Suspense fallback={<Fallback />}>
-        <DataLoad email={session.email}/>
+        <DataLoad session={session}/>
       </Suspense>
     </>
   );
