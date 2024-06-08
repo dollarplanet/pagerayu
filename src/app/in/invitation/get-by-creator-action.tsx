@@ -29,9 +29,6 @@ async function getByCreatorDb(props: {creator: number, cursor: number, query?: s
       {
         createdAt: "desc",
       },
-      {
-        id: "asc",
-      }
     ],
   });
 
@@ -67,10 +64,7 @@ export default async function(props: Props): Promise<GetByCreatorAction> {
   });
 
   return {
-    data: data.sort((a, b) => {
-      if(a.status == STATUS.WAITPAYMENT) return -10;
-      return a.status - b.status;
-    }),
+    data: data,
     done: (data.length < pageLimit) || (data.length == 0),
     cursor: data.length > 0 ? data[data.length - 1].id : 0,
   };
