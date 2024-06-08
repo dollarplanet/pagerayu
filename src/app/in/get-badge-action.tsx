@@ -24,6 +24,7 @@ export async function getBadge() {
       creator: user.id,
       status: {
         lte: STATUS.UNPAIDEXPIRED,
+        gte: STATUS.UNPAID,
       }
     },
   });

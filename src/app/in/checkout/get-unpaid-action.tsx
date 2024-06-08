@@ -25,6 +25,7 @@ export async function getUnpaid(session: Awaited<ReturnType<typeof currentSessio
       creator: (await prismaServer.user.findUniqueOrThrow({where: {email: session.email}, select: {id: true}})).id,
       status: {
         lte: STATUS.UNPAIDEXPIRED,
+        gte: STATUS.UNPAID,
       }
     },
     orderBy: [
