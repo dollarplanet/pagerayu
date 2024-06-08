@@ -1,5 +1,5 @@
 "use client";
-import {doubleNumber, indonesianFormatShort} from "@/helpers/date-formatter";
+import { indonesianFormatShort } from "@/helpers/date-formatter";
 import {money} from "@/helpers/utils";
 import {
   Accordion,
@@ -22,10 +22,12 @@ import {useInView} from "framer-motion";
 import {useState, useRef, useEffect} from "react";
 import {EmptyData} from "@/components/empty-data";
 import {BiHelpCircle} from "react-icons/bi";
-import {useTimer} from "react-timer-hook";
 import {DataFallback} from "./fallback";
 import Input from "@/components/input";
 import Button from "@/components/button";
+import dynamic from "next/dynamic";
+
+const HourCountdown = dynamic(() => import("@/components/hour-countdown"));
 
 export default function(props: GetTransactionAction & {query?: string}) {
   const [data, setData] = useState(props.success ?? []);
@@ -58,24 +60,6 @@ export default function(props: GetTransactionAction & {query?: string}) {
     }
   }, [loaderShowed]);
 
-  const Countdown = (props: {expiryTimestamp: Date}) => {
-    const {hours, minutes, seconds} = useTimer({
-      expiryTimestamp: props.expiryTimestamp,
-    });
-
-    return (
-      <Box>
-        <HStack color="gray" fontSize="x-large" fontWeight="bold">
-          <Text>{doubleNumber(hours)}</Text>
-          <Text>:</Text>
-          <Text>{doubleNumber(minutes)}</Text>
-          <Text>:</Text>
-          <Text color="gray.600">{doubleNumber(seconds)}</Text>
-        </HStack>
-      </Box>
-    );
-  };
-
   return (
     <VStack gap="2rem" align="stretch" mt="1rem">
       {props.pending && <Box>
@@ -95,7 +79,7 @@ export default function(props: GetTransactionAction & {query?: string}) {
             <Text color="blue.600" mt="1rem" fontWeight="medium" fontSize="x-small">Bayar Sebelum</Text>
             <Text>{indonesianFormatShort(props.pending?.expiredAt as any)}</Text>
             <Text mt="1rem" fontWeight="medium" fontSize="x-small">Waktu Tersisa</Text>
-            <Countdown expiryTimestamp={new Date((props.pending?.expiredAt ?? 0))} />
+            <HourCountdown expiryTimestamp={new Date((props.pending?.expiredAt ?? 0))} />
             <HStack mt="1rem" fontSize="small" color="blue.600">
               <BiHelpCircle />
               <Text>Klik kartu ini untuk membayar</Text>
