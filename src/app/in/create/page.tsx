@@ -4,7 +4,7 @@ import PageTitle from "@/components/page-title";
 import {prismaServer} from "@/helpers/db";
 import Image from "next/image";
 import createInvitationAction from "./create-invitation-action";
-import {redirect} from "next/navigation";
+import {permanentRedirect} from "next/navigation";
 import { BiSolidErrorAlt } from "react-icons/bi";
 
 type Props = {
@@ -34,7 +34,7 @@ export default async function({searchParams}: Props) {
     });
 
     if(res.done) {
-      redirect('/in/invitation');
+      permanentRedirect('/in/invitation');
     } else if(res.error) {
       errorMessage = res.error;
     }
