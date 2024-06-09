@@ -31,11 +31,11 @@ type Props = {
 export default function({session, data}: Props) {
   const router = useRouter();
 
-  const onCreate = (id: number) => {
+  const onCreate = (using: number) => {
     if(session?.role) {
-      router.push("/in/create?id=" + id);
+      router.push("/in/create?using=" + using);
     } else {
-      signIn("google", {callbackUrl: "/in/create?id=" + id});
+      signIn("google", {callbackUrl: "/in/create?using=" + using});
     }
   };
 

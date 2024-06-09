@@ -5,9 +5,6 @@ import {prismaServer} from "@/helpers/db";
 import {STATUS} from "@/helpers/status";
 import {prices} from "@/helpers/utils";
 import {zodCreateInvitation} from "@/zods/zod-create-invitation";
-import {copyFile} from "fs/promises";
-import {redirect} from "next/navigation";
-import {FieldValues} from "react-hook-form";
 import {z} from "zod";
 
 type ReturnType = {
@@ -22,17 +19,13 @@ type ReturnType = {
  * @property {string} [error] - The error message, if any.
  * @property {boolean} [done] - Indicates if the operation is done.
  */
-export default async function(raw: FieldValues): Promise<ReturnType> {
+export default async function(data: z.infer<typeof zodCreateInvitation>): Promise<ReturnType> {
   try {
-    await copyFile("D:\\self\\asset\\logo-01.png", "Y:\\var\\www\\images\\logo-01.png");
-
     // check body
-    const {success} = zodCreateInvitation.safeParse(raw);
+    const {success} = zodCreateInvitation.safeParse(data);
     if(!success) {
       return {error: "Data tidak valid"};
     }
-
-    const data = raw as z.infer<typeof zodCreateInvitation>;
 
     // lower case url
     data.url = data.url.toLowerCase();
@@ -40,7 +33,7 @@ export default async function(raw: FieldValues): Promise<ReturnType> {
     // check caller access
     const session = await currentSession();
     if(!session || !["consumer", "seller"].includes(session.role)) {
-      redirect("/raise/forbidden");
+      return {error: "Akses ditolak"};
     }
 
     // check url available
