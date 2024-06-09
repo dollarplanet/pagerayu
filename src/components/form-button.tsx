@@ -1,3 +1,5 @@
+"use client";
+
 import {Button} from "@chakra-ui/react";
 import {ReactNode} from "react";
 import {useFormStatus} from "react-dom";

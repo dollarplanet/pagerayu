@@ -1,29 +1,102 @@
+import Button from "@/components/button";
+import Input from "@/components/input";
+import PageTitle from "@/components/page-title";
+import {delay} from "@/helpers/utils";
 import {prismaServer} from "@/helpers/db";
-import dynamic from "next/dynamic";
-
-const Client = dynamic(() => import("./client"));
+import Image from "next/image";
+import createInvitationAction from "./create-invitation-action";
+import {redirect} from "next/navigation";
+import { BiSolidErrorAlt } from "react-icons/bi";
 
 type Props = {
   searchParams: any;
 }
 
 export default async function({searchParams}: Props) {
-  const theme = await prismaServer.theme.findMany({
+  await delay(3000);
+  let errorMessage: string | undefined = undefined;
+
+  const theme = await prismaServer.theme.findUniqueOrThrow({
     select: {
       name: true,
       thumb: true,
       id: true,
     },
     where: {
-      id: parseInt(searchParams.id),
+      id: parseInt(searchParams.using),
     },
   });
 
-  if(theme.length === 0) {
-    throw new Error();
+  if(searchParams.proceed == "1") {
+    const res = await createInvitationAction({
+      man: searchParams.man,
+      theme: theme.id,
+      url: searchParams.url,
+      woman: searchParams.woman,
+    });
+
+    if(res.done) {
+      redirect('/in/invitation');
+    } else if(res.error) {
+      errorMessage = res.error;
+    }
   }
 
   return (
-    <Client theme={theme[0]} />
+    <>
+      <PageTitle>Buat Undangan</PageTitle>
+
+      {errorMessage && <section className="fixed bottom-4 right-4">
+        <input type="checkbox" id="err" className="hidden peer" />
+        <label htmlFor="err" className="flex items-center gap-2 rounded peer-checked:hidden shadow bg-red-600 text-white text-center py-2 px-4">
+          <BiSolidErrorAlt size={24} />
+          <p>{errorMessage}</p>
+        </label>
+      </section>}
+
+      <div className="mb-8 max-w-sm rounded shadow overflow-clip p-4">
+        {theme.thumb && <div className="flex rounded overflow-clip h-32 md:h-40 lg:h-48 xl:h-56">
+          <Image className="object-cover" alt="image" src={theme.thumb ?? "/dummy/main.jpg"} width={400} height={400} />
+        </div>}
+
+        {!theme.thumb && <div className="flex items-center justify-center w-full h-32 md:h-40 lg:h-48 xl:h-56">
+          <p className="rotate-[30deg] text-[10rem] text-gray-200 font-bold">{(theme.name ?? "").slice(0, 3)}</p>
+        </div>}
+        <h2 className="text-lg font-bold">{theme.name}</h2>
+      </div>
+
+      <form action={`/in/create`}>
+        <input type='hidden' name='using' value={searchParams.using} />
+        <input type='hidden' name='proceed' value={1} />
+        <div className="flex flex-col max-w-md items-stretch gap-4">
+          <div>
+            <label htmlFor="man">Nama Lengkap Pria</label>
+            <Input
+              required
+              defaultValue={searchParams.man}
+              type="text"
+              name="man" />
+          </div>
+          <div>
+            <label htmlFor="woman">Nama Lengkap Wanita</label>
+            <Input
+              required
+              defaultValue={searchParams.woman}
+              type="text"
+              name="woman" />
+          </div>
+          <div>
+            <label htmlFor="url">URL</label>
+            <p className="text-xs font-bold text-gray-600">Hanya boleh mengandung huruf, angka, dan tanda pemisah (-)</p>
+            <Input
+              required
+              defaultValue={searchParams.url}
+              type="text"
+              name="url" />
+          </div>
+          <Button type="submit">Buat Undangan</Button>
+        </div>
+      </form>
+    </>
   );
 }

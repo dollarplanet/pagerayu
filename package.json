@@ -40,6 +40,7 @@
     "react-dom": "^18.3.1",
     "react-dropzone": "^14.2.3",
     "react-hook-form": "^7.45.2",
+    "react-hot-toast": "^2.4.1",
     "react-icons": "^4.10.1",
     "react-timer-hook": "^3.0.7",
     "xendit-node": "^4.1.0",
