@@ -46,7 +46,7 @@ export default async function({searchParams}: Props) {
 
       {errorMessage && <section className="fixed bottom-4 right-4">
         <input type="checkbox" id="err" className="hidden peer" />
-        <label htmlFor="err" className="flex items-center gap-2 rounded peer-checked:hidden shadow bg-red-600 text-white text-center py-2 px-4">
+        <label htmlFor="err" className="animate__animated animate__headShake animate__fast animate__infinite flex items-center gap-2 rounded peer-checked:hidden shadow bg-red-600 text-white text-center py-2 px-4">
           <BiSolidErrorAlt size={24} />
           <p>{errorMessage}</p>
         </label>
