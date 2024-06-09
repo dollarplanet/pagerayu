@@ -1,7 +1,6 @@
 import Button from "@/components/button";
 import Input from "@/components/input";
 import PageTitle from "@/components/page-title";
-import {delay} from "@/helpers/utils";
 import {prismaServer} from "@/helpers/db";
 import Image from "next/image";
 import createInvitationAction from "./create-invitation-action";
@@ -13,7 +12,6 @@ type Props = {
 }
 
 export default async function({searchParams}: Props) {
-  await delay(3000);
   let errorMessage: string | undefined = undefined;
 
   const theme = await prismaServer.theme.findUniqueOrThrow({
