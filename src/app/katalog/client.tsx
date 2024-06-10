@@ -1,27 +1,15 @@
 "use client";
 
-import {GoogleLogo} from "@/components/google-logo";
-import {
-  Box,
-  Button,
-  Card,
-  CardBody,
-  Center,
-  Flex,
-  Heading,
-  HStack,
-  SimpleGrid,
-  Stack,
-  Text,
-  VStack,
-} from "@chakra-ui/react";
 import Image from "next/image";
-import {BiHelpCircle, BiSolidEnvelope} from "react-icons/bi";
+import {BiHelpCircle, BiLogIn, BiSolidEnvelope} from "react-icons/bi";
 import {money} from "@/helpers/utils";
 import {useRouter} from "next/navigation";
 import currentSession from "@/current-session";
 import getKatalogAction from "./get-katalog-action";
 import {signIn} from "next-auth/react";
+import PageTitle from "@/components/page-title";
+import Button from "@/components/button";
+import Link from "next/link";
 
 type Props = {
   session: Awaited<ReturnType<typeof currentSession>>,
@@ -40,52 +28,48 @@ export default function({session, data}: Props) {
   };
 
   return (
-    <Box>
-      <Box minH="100vh" bgColor="gray.50" px={["1rem", "3rem", "5rem"]} py="2rem">
-        <Center>
-          <VStack>
-            <Heading size="sm" textAlign="center">Katalog Undangan Digital</Heading>
-            <HStack>
-              <BiHelpCircle />
-              <Text fontSize="small">Klik tombol "Contoh" untuk melihat contoh.</Text>
-            </HStack>
-            {!session?.role &&  <Button
-              mt="1rem"
-              onClick={() => signIn("google", {callbackUrl: "/in/invitation"})}
-              leftIcon={<GoogleLogo />}
-              variant="outline">
-              Masuk dengan Google
-            </Button>}
-          </VStack>
-        </Center>
-        <Heading mt="3rem" mb="1rem" size="lg">Pilihan Tema</Heading>
-        <SimpleGrid columns={{base: 2, lg: 4}} gap="2rem">
+    <>
+      <div className="min-h-screen bg-gray-50 px-4 md:px-12 lg:px-20 py-8">
+        <div className="flex flex-col justify-center items-center w-full">
+          <PageTitle>Katalog Undangan Digital</PageTitle>
+          <div className="flex mb-4">
+            <BiHelpCircle />
+            <p className="text-sm">Klik tombol "Contoh" untuk melihat contoh.</p>
+          </div>
+          <Link href='/katalog/signin'>
+            <Button className="flex items-center justify-center gap-2">
+              <span>Login</span>
+              <BiLogIn size="1.2rem"/>
+            </Button>
+          </Link>
+        </div>
+        <h2 className="mt-12 mb-4 font-bold text-lg">Pilihan Tema</h2>
+        <div className='grid grid-cols-2 lg:grid-cols-4 gap-8'>
           {data.map((val) => (
-            <Card shadow="0" key={val.id}>
-              <CardBody overflow="clip">
-                {val.thumb && <Flex rounded="lg" overflow="clip" height={["100px", "120px", "150px", "180px"]}>
-                  <Image style={{objectFit: "cover"}} alt="image" src={val.thumb ?? "/dummy/main.jpg"} width={400} height={400} />
-                </Flex>}
+            <div key={val.id} className="mb-8 max-w-sm rounded shadow overflow-clip p-4">
+              {val.thumb && <div className="flex rounded overflow-clip h-32 md:h-40 lg:h-48 xl:h-56">
+                <Image className="object-cover" alt="image" src={val.thumb ?? "/dummy/main.jpg"} width={400} height={400} />
+              </div>}
 
-                {!val.thumb && <Box width="100%" height={["100px", "120px", "150px", "180px"]}>
-                  <Center>
-                    <Text transform="rotate(30deg)" fontSize="10rem" color="gray.200" fontWeight="bold">{(val.name ?? "").slice(0, 3)}</Text>
-                  </Center>
-                  </Box>}
-                <Heading size="md">{val.name}</Heading>
-                {(session?.role != "seller") && <Box>
-                  <Text fontSize="x-small" color="gray" textDecoration="line-through">{money(110000)}</Text>
-                  <Text>{money(70000)}</Text>
-                </Box>}
-                <Stack align="stretch" direction={["column", "column", "row"]} gap="5px" mt="1rem">
-                  <Button leftIcon={<BiSolidEnvelope />} onClick={() => onCreate(val.id)} colorScheme="teal">Buat</Button>
-                  {/* <Link style={{width: "100%"}} href={val.demo ?? "/"}><Button width="100%" leftIcon={<MdVisibility />} colorScheme="gray">Contoh</Button></Link> */}
-                </Stack>
-              </CardBody>
-            </Card>
+              {!val.thumb && <div className="flex items-center justify-center w-full h-32 md:h-40 lg:h-48 xl:h-56">
+                <p className="rotate-[30deg] text-[10rem] text-gray-200 font-bold">{(val.name ?? "").slice(0, 3)}</p>
+              </div>}
+              <h2 className="text-lg font-bold">{val.name}</h2>
+              {(session?.role != "seller") && <div>
+                <p className="text-xs text-gray-600 line-through">{money(110000)}</p>
+                <p>{money(70000)}</p>
+              </div>}
+              <div className='flex flex-col md:flex-row gap-2 mt-4'>
+                <Button className="flex gap-2 items-center" onClick={() => onCreate(val.id)}>
+                  <BiSolidEnvelope />
+                  <span>Buat</span>
+                </Button>
+                {/* <Link style={{width: "100%"}} href={val.demo ?? "/"}><Button width="100%" leftIcon={<MdVisibility />} colorScheme="gray">Contoh</Button></Link> */}
+              </div>
+            </div>
           ))}
-        </SimpleGrid>
-      </Box>
-    </Box>
+        </div>
+      </div>
+    </>
   );
 }
