@@ -20,7 +20,7 @@ export const {auth, handlers, signIn, signOut} = Auth({
     colorScheme: "light",
   },
   pages: {
-    signIn: '/',
+    signIn: '/signin',
     signOut: '/profile',
   },
   session: {strategy: 'jwt'},
