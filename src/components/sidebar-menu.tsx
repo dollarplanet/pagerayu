@@ -30,7 +30,7 @@ export function SidebarMenu(props: Props) {
   if(notPermitted) return null;
 
   return (
-    <Link href={props.path} style={{width: "100%"}}>
+    <Link prefetch={false} href={props.path} style={{width: "100%"}}>
       <HStack
         onClick={props.onClick}
         fontWeight={selected ? "bold" : "semibold"}

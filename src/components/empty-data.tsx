@@ -15,7 +15,7 @@ export function EmptyData() {
             width={300}
             height={300}
             src="/image/empty.png" />
-          <Link href="https://www.freepik.com/free-vector/empty-concept-illustration_18840616.htm">Image by storyset on Freepik</Link>
+          <Link prefetch={false} href="https://www.freepik.com/free-vector/empty-concept-illustration_18840616.htm">Image by storyset on Freepik</Link>
         </VStack>
         <Flex textAlign="center" direction="column" align={["center", "center", "start"]}>
           <Text color="grey" fontWeight="bold">Kosong</Text>

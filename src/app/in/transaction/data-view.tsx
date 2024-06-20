@@ -55,7 +55,7 @@ export default function(props: GetTransactionAction & {query?: string}) {
           Transaksi tertunda
         </h2>
         <div className="border border-gray-600 max-w-md rounded p-8 mt-4">
-          <Link href={props.pending?.url ?? "/"} className="max-w-md">
+          <Link prefetch={false} href={props.pending?.url ?? "/"} className="max-w-md">
             <div className="rounded-full h-2 w-full mb-8 bg-gradient-to-r from-teal-600 via-sky-400 to-teal-600 bg-bottom bg-[length:30px_5px] bg-repeat-x" />
             <h2 className='text-lg font-bold'>
               {props.pending?.externalId}

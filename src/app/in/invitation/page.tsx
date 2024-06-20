@@ -18,7 +18,7 @@ export default async function({searchParams}: {searchParams: any}) {
 
   return (
     <>
-      <Link href="/katalog">
+      <Link prefetch={false} href="/katalog">
         <FloatingActionButton>
           <Button className='flex gap-2 items-center'>
             <BiAddToQueue />

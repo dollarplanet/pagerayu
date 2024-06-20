@@ -36,7 +36,7 @@ export default function({session, data}: Props) {
             <BiHelpCircle />
             <p className="text-sm">Klik tombol "Contoh" untuk melihat contoh.</p>
           </div>
-          <Link href='/katalog/signin'>
+          <Link prefetch={false} href='/katalog/signin'>
             <Button className="flex items-center justify-center gap-2">
               <span>Login</span>
               <BiLogIn size="1.2rem"/>
@@ -64,7 +64,7 @@ export default function({session, data}: Props) {
                   <BiSolidEnvelope />
                   <span>Buat</span>
                 </Button>
-                {/* <Link style={{width: "100%"}} href={val.demo ?? "/"}><Button width="100%" leftIcon={<MdVisibility />} colorScheme="gray">Contoh</Button></Link> */}
+                {/* <Link prefetch={false} style={{width: "100%"}} href={val.demo ?? "/"}><Button width="100%" leftIcon={<MdVisibility />} colorScheme="gray">Contoh</Button></Link> */}
               </div>
             </div>
           ))}
