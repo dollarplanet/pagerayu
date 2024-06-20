@@ -56,7 +56,7 @@ export function Sidebar(props: Props) {
           Undangan
         </SidebarMenu>
 
-        <Link href="/katalog" style={{width: "100%"}}>
+        <Link prefetch={false} href="/katalog" style={{width: "100%"}}>
           <HStack
             onClick={props.onClose}
             padding="8px"
@@ -105,7 +105,7 @@ export function Sidebar(props: Props) {
 
       <HorizontalLine />
 
-      {props.user && <Link
+      {props.user && <Link prefetch={false}
         href="/in/profil">
         <VStack
           textAlign="center"

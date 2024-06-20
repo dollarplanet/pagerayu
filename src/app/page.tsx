@@ -46,7 +46,7 @@ export default function() {
               Masuk dengan Google
             </Button>
 
-            <Link href="/katalog">
+            <Link prefetch={false} href="/katalog">
               <Button
                 leftIcon={<BiCategoryAlt />}>Lihat Katalog</Button>
             </Link>

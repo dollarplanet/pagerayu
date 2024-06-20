@@ -60,12 +60,12 @@ export default function(props: GetByCreatorAction & Props) {
 
 
             <div className="flex gap-1 items-stretch">
-              {(value.status == STATUS.UNPAID) && <Link href="/in/checkout">
+              {(value.status == STATUS.UNPAID) && <Link prefetch={false} href="/in/checkout">
                 <IconButton className="text-red-600">
                   <BiCart />
                 </IconButton>
               </Link>}
-              {(value.status == STATUS.WAITPAYMENT) && <Link href="/in/transaction">
+              {(value.status == STATUS.WAITPAYMENT) && <Link prefetch={false} href="/in/transaction">
                 <IconButton className="text-orange-600">
                   <BiSolidDiscount />
                 </IconButton>
@@ -73,12 +73,12 @@ export default function(props: GetByCreatorAction & Props) {
               {(value.status == STATUS.PAID) && <IconButton className="text-green-600">
                 <BiCheckCircle />
               </IconButton>}
-              {(value.status == STATUS.PAID) && <Link href="/in/transaction">
+              {(value.status == STATUS.PAID) && <Link prefetch={false} href="/in/transaction">
                 <IconButton>
                   <BiTrash />
                 </IconButton>
               </Link>}
-              {!(value.status == STATUS.TRASH) && <Link href={`/in/modify/${value.id}`}>
+              {!(value.status == STATUS.TRASH) && <Link prefetch={false} href={`/in/modify/${value.id}`}>
                 <IconButton>
                   <BiEdit />
                 </IconButton>

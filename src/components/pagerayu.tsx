@@ -7,7 +7,7 @@ import Link from "next/link";
 export function Pagerayu() {
   return (
     <Box>
-      <Link href="/">
+      <Link prefetch={false} href="/">
         <HStack
           gap="0.5rem"
           align="center">

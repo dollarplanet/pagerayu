@@ -20,7 +20,7 @@ export default function() {
               width={300}
               height={300}
               src="/image/500.png" />
-            <Link href="https://www.freepik.com/free-vector/500-internal-server-error-concept-illustration_13416109.htm">Image by storyset on Freepik</Link>
+            <Link prefetch={false} href="https://www.freepik.com/free-vector/500-internal-server-error-concept-illustration_13416109.htm">Image by storyset on Freepik</Link>
           </VStack>
           <Flex direction="column" align={["center", "center", "start"]}>
             <Text color="grey" fontWeight="bold">Mohon maaf</Text>
