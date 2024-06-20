@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import {BiHelpCircle, BiLogIn, BiSolidEnvelope} from "react-icons/bi";
+import { BiHelpCircle, BiSolidEnvelope } from "react-icons/bi";
 import {money} from "@/helpers/utils";
 import {useRouter} from "next/navigation";
 import currentSession from "@/current-session";
@@ -10,6 +10,7 @@ import {signIn} from "next-auth/react";
 import PageTitle from "@/components/page-title";
 import Button from "@/components/button";
 import Link from "next/link";
+import {GoogleLogo} from "@/components/google-logo";
 
 type Props = {
   session: Awaited<ReturnType<typeof currentSession>>,
@@ -37,10 +38,10 @@ export default function({session, data}: Props) {
             <p className="text-sm">Klik tombol "Contoh" untuk melihat contoh.</p>
           </div>
           <Link prefetch={false} href='/katalog/signin'>
-            <Button className="flex items-center justify-center gap-2">
-              <span>Login</span>
-              <BiLogIn size="1.2rem"/>
-            </Button>
+            {!session && <button className="border border-gray-300 flex gap-2 rounded p-2 font-medium" onClick={() => signIn("google", {callbackUrl: "/in/invitation", redirect: false})}>
+              <GoogleLogo />
+              <span>Masuk dengan Google</span>
+            </button>}
           </Link>
         </div>
         <h2 className="mt-12 mb-4 font-bold text-lg">Pilihan Tema</h2>
