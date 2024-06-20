@@ -5,7 +5,7 @@ import getTransactionDataAction, {GetTransactionAction} from "./get-transaction-
 import {useInView} from "framer-motion";
 import {useState, useRef, useEffect} from "react";
 import {EmptyData} from "@/components/empty-data";
-import {BiChevronDown, BiHelpCircle} from "react-icons/bi";
+import {BiChevronDown, BiHelpCircle, BiSolidDiscount} from "react-icons/bi";
 import {DataFallback} from "./fallback";
 import Input from "@/components/input";
 import Button from "@/components/button";
@@ -85,7 +85,15 @@ export default function(props: GetTransactionAction & {query?: string}) {
           </Button>
         </form>
 
-        {(props.success?.length === 0) && <EmptyData />}
+        {(props.success?.length === 0) && <div className="flex flex-col items-center gap-12">
+          <EmptyData />
+          <Link prefetch={false} href="/in/checkout">
+            <Button className='flex gap-2 items-center'>
+              <BiSolidDiscount />
+              Bayar Undangan
+            </Button>
+          </Link>
+        </div>}
 
         <div>
           <section className='mt-4 flex flex-col gap-2'>

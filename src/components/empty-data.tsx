@@ -3,7 +3,7 @@ import Image from "next/image";
 
 export function EmptyData() {
   return (
-    <div className="pt-4 flex flex-col md:flex-row flex-1 gap-12 justify-center items-center">
+    <div className="pt-12 flex flex-col md:flex-row flex-1 gap-12 justify-center items-center">
       <div className="flex flex-col text-[0.5rem] items-start">
         <Image
           alt="Error Image"
