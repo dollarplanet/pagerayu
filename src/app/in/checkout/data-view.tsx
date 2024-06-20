@@ -1,6 +1,6 @@
 "use client";
 import {useCallback, useRef, useState} from "react";
-import {BiSolidCheckCircle, BiCircle, BiSolidPurchaseTag} from "react-icons/bi";
+import {BiSolidCheckCircle, BiCircle, BiSolidPurchaseTag, BiAddToQueue} from "react-icons/bi";
 import {money} from "@/helpers/utils";
 import {GetUnpaid} from "./get-unpaid-action";
 import checkoutAction from "./checkout-action";
@@ -8,6 +8,7 @@ import {useRouter} from "next/navigation";
 import {EmptyData} from "@/components/empty-data";
 import Button from "@/components/button";
 import Badge from "@/components/badge";
+import Link from "next/link";
 
 export default function({data}: {data: GetUnpaid}) {
   const [selected, setSelected] = useState<(number)[]>([]);
@@ -66,7 +67,15 @@ export default function({data}: {data: GetUnpaid}) {
         </div>
       </div>
 
-      {(data.length === 0) && <EmptyData />}
+      {(data.length === 0) && <div className="flex flex-col items-center gap-12">
+        <EmptyData />
+        <Link prefetch={false} href="/katalog">
+          <Button className='flex gap-2 items-center'>
+            <BiAddToQueue />
+            Buat Undangan
+          </Button>
+        </Link>
+      </div>}
 
       <div className="flex flex-col items-stretch pb-16 gap-2">
         {data.map((val, index) => {

@@ -5,10 +5,12 @@ import {useInView} from "framer-motion";
 import {useState, useRef, useEffect} from "react";
 import Fallback from "./fallback";
 import IconButton from "@/components/icon-button";
-import {BiCart, BiCheckCircle, BiEdit, BiSolidDiscount, BiTrash} from "react-icons/bi";
+import {BiAddToQueue, BiCart, BiCheckCircle, BiEdit, BiSolidDiscount, BiTrash} from "react-icons/bi";
 import {STATUS} from "@/helpers/status";
 import Link from "next/link";
 import Badge from "@/components/badge";
+import {EmptyData} from "@/components/empty-data";
+import Button from "@/components/button";
 
 type Props = {
   query?: string,
@@ -47,6 +49,16 @@ export default function(props: GetByCreatorAction & Props) {
 
   return (
     <div className='flex flex-col w-full gap-2 pb-16'>
+      {(data.length === 0) && <div className="flex flex-col items-center gap-12">
+        <EmptyData />
+        <Link prefetch={false} href="/katalog">
+          <Button className='flex gap-2 items-center'>
+            <BiAddToQueue />
+            Buat Undangan
+          </Button>
+        </Link>
+      </div>}
+
       {data.map(function(value, index) {
         return (
           <div key={value.url} className="rounded overflow-hidden shadow flex flex-col items-start md:items-center gap-2 md:flex-row py-3 px-4">
