@@ -1,7 +1,23 @@
-'use client';
+"use client";
 
-import Error500 from "@/components/error-500";
+import Image from "next/image";
+import Link from "next/link";
 
 export default function() {
-  return <Error500 />;
+  return (
+    <div className="flex flex-1 h-full flex-col md:flex-row gap-12 justify-center items-center">
+      <div className="flex flex-col text-[0.5rem] items-start">
+        <Image
+          alt="Error Image"
+          width={300}
+          height={300}
+          src="/image/500.png" />
+        <Link prefetch={false} href="https://www.freepik.com/free-vector/500-internal-server-error-concept-illustration_13416109.htm">Image by storyset on Freepik</Link>
+      </div>
+      <div className="flex flex-col text-center items-center md:text-start md:items-start text-gray-600">
+        <p className="font-bold">Mohon maaf</p>
+        <p>terjadi kesalahan pada server</p>
+      </div>
+    </div>
+  );
 }
