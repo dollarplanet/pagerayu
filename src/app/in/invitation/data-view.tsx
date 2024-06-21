@@ -85,41 +85,22 @@ export default function(props: GetByCreatorAction & Props) {
         }
 
         return (
-          <div key={value.url} className="rounded overflow-hidden shadow flex flex-col items-start md:items-center gap-2 md:flex-row py-3 px-4">
-            <div className="flex-1">
-              <div className='flex gap-2 items-center'>
-                <Badge>{index + 1}</Badge>
-                <span className='font-bold'>{value.man} & {value.woman}</span>
-                {(((value.status == STATUS.WAITPAYMENT) && (dayLeft < 1)) || (value.status == STATUS.UNPAIDEXPIRED)) && <Badge className="bg-red-50 text-red-600 font-semibold">Kadaluarsa</Badge>}
+          <div key={value.url} className="rounded overflow-hidden shadow flex flex-col items-start md:items-center gap-4 md:flex-row py-3 px-4">
+            <div className="flex flex-1 gap-2">
+              <Badge>{index + 1}</Badge>
+              <div>
+                <div className='flex mt-1.5 gap-2 items-center'>
+                  <span className='font-bold'>{value.man} & {value.woman}</span>
+                  {(((value.status == STATUS.WAITPAYMENT) && (dayLeft < 1)) || (value.status == STATUS.UNPAIDEXPIRED)) && <Badge className="bg-red-50 text-red-600 font-semibold">Kadaluarsa</Badge>}
+                </div>
+                <Link target="_blank" href={`/from/${value.url}`}>
+                  <p className="mt-1.5 text-xs">pagerayu.com/from/<span className='text-sm font-bold text-teal-600'>{value.url}</span></p>
+                </Link>
               </div>
-
-
-              {(value.status != STATUS.PAID) && (timeDiff < 0) && (timeDiff >= (86400000 * -28)) && <p className={`mt-2 text-xs ${color}`}>Otomatis dihapus {dayLeft + 30} hari lagi</p>}
-
-              {(value.status != STATUS.PAID) && (!sameDayAdded) && (timeDiff < (86400000 * -28)) && (timeDiff >= (86400000 * -30)) && <p className={`mt-2 text-xs ${color}`}>Otomatis dihapus besok</p>}
-
-              {(value.status != STATUS.PAID) && (timeDiff < (86400000 * -29)) && <p className={`mt-2 text-xs ${color}`}>Otomatis dihapus hari ini</p>}
-
-              {(value.status != STATUS.PAID) && (sameDay) && (timeDiff > 0) && (timeDiff < 86400000) && <p className={`mt-2 text-xs ${color}`}>Akan kadaluarsa hari ini</p>}
-
-              {(value.status != STATUS.PAID) && (!sameDay) && (timeDiff > 0) && (timeDiff < (86400000 * 2)) && <p className={`mt-2 text-xs ${color}`}>Akan kadaluarsa besok</p>}
-
-              {(value.status != STATUS.PAID) && (timeDiff >= (86400000 * 2)) && <p className={`mt-2 text-xs ${color}`}>Kadaluarsa dalam {dayLeft} hari</p>}
-
-              {(value.status == STATUS.PAID) && sameDay && (timeDiff < 86400000) && <p className={`mt-2 text-xs ${color}`}>Aktif sampai hari ini</p>}
-
-              {(value.status == STATUS.PAID) && (!sameDay) && (timeDiff > 0) && (timeDiff < (86400000 * 2)) && <p className={`mt-2 text-xs ${color}`}>Aktif sampai besok</p>}
-
-              {(value.status == STATUS.PAID) && (timeDiff >= (86400000 * 2)) && (timeDiff < (86400000 * 30)) && <p className={`mt-2 text-xs ${color}`}>Aktif sampai {dayLeft} hari kedepan</p>}
-
-              {(value.status == STATUS.PAID) && (timeDiff >= (86400000 * 30)) && <p className={`mt-2 text-xs ${color}`}>Aktif sampai {dateOnlyFormatted(value.expiredAt.getTime())}</p>}
-
             </div>
 
-            <div className="flex justify-between items-center w-full md:w-auto gap-4">
-              <p className='text-sm font-bold text-teal-600'>{value.url}</p>
-
-              <div className="flex gap-1 items-stretch">
+            <div className="flex flex-row md:flex-col justify-between items-center md:justify-center md:items-end w-full md:w-auto">
+              <div className="flex gap-1 max-h-10 items-stretch">
                 {(value.status == STATUS.UNPAID) && <Link prefetch={false} href="/in/checkout">
                   <IconButton className="text-red-600">
                     <BiCart />
@@ -148,6 +129,19 @@ export default function(props: GetByCreatorAction & Props) {
                     <BiEdit />
                   </IconButton>
                 </Link>}
+              </div>
+
+              <div className={`text-xs ${color}`}>
+                {(value.status != STATUS.PAID) && (timeDiff < 0) && (timeDiff >= (86400000 * -28)) && <p>Otomatis dihapus {dayLeft + 30} hari lagi</p>}
+                {(value.status != STATUS.PAID) && (!sameDayAdded) && (timeDiff < (86400000 * -28)) && (timeDiff >= (86400000 * -30)) && <p>Otomatis dihapus besok</p>}
+                {(value.status != STATUS.PAID) && (timeDiff < (86400000 * -29)) && <p>Otomatis dihapus hari ini</p>}
+                {(value.status != STATUS.PAID) && (sameDay) && (timeDiff > 0) && (timeDiff < 86400000) && <p>Akan kadaluarsa hari ini</p>}
+                {(value.status != STATUS.PAID) && (!sameDay) && (timeDiff > 0) && (timeDiff < (86400000 * 2)) && <p>Akan kadaluarsa besok</p>}
+                {(value.status != STATUS.PAID) && (timeDiff >= (86400000 * 2)) && <p>Kadaluarsa dalam {dayLeft} hari</p>}
+                {(value.status == STATUS.PAID) && sameDay && (timeDiff < 86400000) && <p>Aktif sampai hari ini</p>}
+                {(value.status == STATUS.PAID) && (!sameDay) && (timeDiff > 0) && (timeDiff < (86400000 * 2)) && <p>Aktif sampai besok</p>}
+                {(value.status == STATUS.PAID) && (timeDiff >= (86400000 * 2)) && (timeDiff < (86400000 * 30)) && <p>Aktif sampai {dayLeft} hari kedepan</p>}
+                {(value.status == STATUS.PAID) && (timeDiff >= (86400000 * 30)) && <p>Aktif sampai {dateOnlyFormatted(value.expiredAt.getTime())}</p>}
               </div>
             </div>
           </div>
