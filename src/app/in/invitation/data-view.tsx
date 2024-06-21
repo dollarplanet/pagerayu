@@ -106,7 +106,7 @@ export default function(props: GetByCreatorAction & Props) {
 
               {(value.status != STATUS.PAID) && (timeDiff >= (86400000 * 2)) && <p className={`mt-2 text-xs ${color}`}>Kadaluarsa dalam {dayLeft} hari</p>}
 
-              {(value.status == STATUS.PAID) && (((sameDay) && (timeDiff > 0)) || (timeDiff < 86400000)) && <p className={`mt-2 text-xs ${color}`}>Aktif sampai hari ini</p>}
+              {(value.status == STATUS.PAID) && sameDay && (timeDiff < 86400000) && <p className={`mt-2 text-xs ${color}`}>Aktif sampai hari ini</p>}
 
               {(value.status == STATUS.PAID) && (!sameDay) && (timeDiff > 0) && (timeDiff < (86400000 * 2)) && <p className={`mt-2 text-xs ${color}`}>Aktif sampai besok</p>}
 
