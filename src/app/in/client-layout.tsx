@@ -13,11 +13,13 @@ import {
 } from "@chakra-ui/react";
 import {Sidebar} from "@/components/sidebar";
 import {Pagerayu} from "@/components/pagerayu";
-import { BiCategory } from "react-icons/bi";
+import {BiCart, BiCategory} from "react-icons/bi";
 import {VerticalLine} from "@/components/line";
 import {SessionProvider} from "next-auth/react";
 import useBadges from "./use-badges";
-import { GetUserDataAction } from "./get-user-data-action";
+import {GetUserDataAction} from "./get-user-data-action";
+import Link from "next/link";
+import {usePathname} from "next/navigation";
 
 type Props = {
   children: any,
@@ -31,6 +33,7 @@ export function ManagementClientLayout({children, userData}: Props) {
     md: false,
   });
   const badges = useBadges();
+  const pathname = usePathname();
 
   return (
     <SessionProvider>
@@ -62,19 +65,36 @@ export function ManagementClientLayout({children, userData}: Props) {
             width="100%"
             height="50px">
             <Pagerayu />
-            <Box position="relative">
-              <IconButton variant="none" aria-label="menu" icon={<BiCategory size="1.5rem" />} onClick={onOpen} />
+            <div className="flex">
+              <div  className={`relative ${pathname === '/in/checkout' ? 'hidden' : 'block'}`}>
+                <Link href='/in/checkout'>
+                  <IconButton variant="none" aria-label="cart" icon={<BiCart size="1.5rem" />} />
+                </Link>
+                {(badges.unpaid > 0) && <Badge
+                  top="-0.1rem"
+                  right="-0.2rem"
+                  colorScheme="red"
+                  position="absolute"
+                  rounded="1rem"
+                  variant="solid">
+                  {badges.all}
+                </Badge>}
+              </div>
 
-              {(badges.all > 0) && <Badge
-                top="-0.1rem"
-                right="-0.2rem"
-                colorScheme="red"
-                position="absolute"
-                rounded="1rem"
-                variant="solid">
-                {badges.all}
-              </Badge>}
-            </Box>
+              <div className="relative">
+                <IconButton variant="none" aria-label="menu" icon={<BiCategory size="1.5rem" />} onClick={onOpen} />
+                {(badges.all > 0) && <Badge
+                  top="-0.1rem"
+                  right="-0.2rem"
+                  colorScheme="red"
+                  position="absolute"
+                  rounded="1rem"
+                  variant="solid">
+                  {badges.all}
+                </Badge>}
+              </div>
+
+            </div>
           </Flex>
           <Drawer
             onClose={onClose}
