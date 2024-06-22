@@ -29,7 +29,7 @@ export default function({children, Cover}: Props) {
             <IconButton className="bg-transparent hover:bg-transparent max-h-2 text-[1rem]"><BiBook /></IconButton>
           </div>
 
-          <div className="flex-1 w-full" />
+          <div className="flex-1" />
 
           <div className="flex items-center justify-center h-10 w-auto md:h-auto md:w-10 flex-row md:flex-col rounded-full bg-orange-800 px-2 py-0 md:px-0 md:py-2">
             <IconButton className="bg-transparent hover:bg-transparent max-h-2 text-[1rem]"><BiBook /></IconButton>
