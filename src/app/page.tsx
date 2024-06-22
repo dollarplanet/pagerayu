@@ -1,82 +1,42 @@
-"use client";
-import {GoogleLogo} from "@/components/google-logo";
-import {
-  Avatar,
-  AvatarGroup,
-  Box,
-  Button,
-  Divider,
-  Flex,
-  Heading,
-  SimpleGrid,
-  Stack,
-  Text,
-  VStack,
-} from "@chakra-ui/react";
-import {signIn} from "next-auth/react";
-import { BiCategoryAlt } from "react-icons/bi";
+import {BiCategoryAlt} from "react-icons/bi";
 import {FeatureCard} from "@/components/feature-card";
 import {Pagerayu} from "@/components/pagerayu";
 import Link from "next/link";
+import GoogleLogin from "@/components/google-login";
+import Button from "@/components/button";
 
 export default function() {
   return (
-    <Box>
-      <Flex
-        padding={["36px", "36px", "100px"]}
-        direction={["column", "column", "row"]}>
-        <VStack gap="36px" align="start" flex="1">
+    <div>
+      <div className="grid grid-cols-1 md:grid-cols-2 p-10 md:p-32">
+        <div className="flex flex-col gap-10 items-start">
           <Pagerayu />
-          <Heading fontWeight="900">Undangan Pernikahan Online</Heading>
-          <Flex gap="12px">
-            <Box display={["none", "none", "block"]}>
-              <AvatarGroup max={3}>
-                <Avatar bg="red.300" name="P" />
-                <Avatar bg="blue.300" name="G" />
-                <Avatar bg="orange.300" name="R" />
-              </AvatarGroup>
-            </Box>
-            <Text flex="1" color="gray">Sebarkan momen bahagia anda dengan undangan yang istimewa hanya <span style={{fontWeight: "bold"}}>Rp 70k</span> (1 harga untuk semua tema), masuk dan buat sekarang!</Text>
-          </Flex>
-          <Stack width="100%" align="center" direction={["column", "column", "row"]}>
-            <Button
-              onClick={() => signIn("google", {callbackUrl: "/in/invitation"})}
-              leftIcon={<GoogleLogo />}
-              variant="outline">
-              Masuk dengan Google
-            </Button>
-
+          <h1 className="font-black text-3xl">Undangan Pernikahan Online</h1>
+          <p className="text-gray-600">Sebarkan momen bahagia anda dengan undangan yang istimewa hanya <span className="font-bold">Rp 70k</span> (1 harga untuk semua tema), masuk dan buat sekarang!</p>
+          <div className="flex flex-col flex-wrap md:flex-row w-full items-center gap-2">
+            <GoogleLogin />
             <Link prefetch={false} href="/katalog">
-              <Button
-                leftIcon={<BiCategoryAlt />}>Lihat Katalog</Button>
+              <Button className="flex gap-2 items-center h-10"><BiCategoryAlt /> <span>Lihat Katalog</span></Button>
             </Link>
-          </Stack>
-        </VStack>
-        <VStack flex="1">
+          </div>
+        </div>
+        <div>
           {/* Display image */}
-        </VStack>
-      </Flex>
+        </div>
+      </div>
 
-      <Divider />
+      <hr className="border-gray-300" />
 
-      <Box
-        marginTop="36px"
-        marginBottom="64px"
-        paddingX={["36px", "36px", "100px"]}
-        paddingY="36px"
-        bgGradient={[
-          "linear(to-b, white, cyan.200, purple.200)",
-          "linear(to-b, white, white, cyan.200, purple.200)",
-        ]}>
-        <VStack gap="48px">
-          <VStack align="center">
-            <Heading size="lg" fontWeight="900" textAlign="center">Fitur Melimpah</Heading>
-            <Text color="gray" maxWidth="xl" textAlign="center">
+      <div className="mt-10 mb-20 px-10 md:px-32 py-10 bg-gradient-to-b from-white via-cyan-200 to-purple-200">
+        <div className="flex flex-col gap-14 items-center">
+          <div className="flex flex-col items-center gap-4 text-center max-w-xl">
+            <h1 className="font-black text-3xl">Fitur Melimpah</h1>
+            <p className="text-gray-600">
               Fitur - fitur terbaik sudah disediakan untuk menunjang undangan online. Semua fitur tersedia tanpa biaya tambahan!
-            </Text>
-          </VStack>
+            </p>
+          </div>
 
-          <SimpleGrid columns={[1, 2, 3, 4]} gap="24px">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8">
             <FeatureCard title="Domain Bebas">
               Buat subdomain anda sendiri sesuka hati, gratis!
             </FeatureCard>
@@ -101,18 +61,16 @@ export default function() {
             <FeatureCard title="Hitung Mundur">
               Ingatkan tamu anda tanggal dan waktu acaranya
             </FeatureCard>
-          </SimpleGrid>
-        </VStack>
-      </Box>
+          </div>
+        </div>
+      </div>
 
-      <Divider />
+      <hr className="border-gray-300" />
 
-      <Box
-        paddingY="36px"
-        paddingX={["36px", "36px", "100px"]}>
-        <Heading>Q&A</Heading>
+      <div className="py-10 px-10 md:px-32">
+        <h1 className="font-black text-3xl">Q&A</h1>
 
-        <VStack align="stretch" marginTop="24px" gap="24px">
+        <div className="flex flex-col items-stretch mt-8 gap-8">
           <FeatureCard title="Berapa harga 1 undangan">
             Hanya Rp. 70.000 sudah dapat semua fitur dan tema.
           </FeatureCard>
@@ -128,20 +86,16 @@ export default function() {
           <FeatureCard title="Apakah bisa menambahkan foto, musik, dan video">
             Sangat bisa, gratis tanpa biaya tambahan.
           </FeatureCard>
-        </VStack>
-      </Box>
+        </div>
+      </div>
 
-      <Box
-        color="white"
-        background="gray.800"
-        paddingY="36px"
-        paddingX={["36px", "36px", "100px"]}>
+      <div className="text-white bg-gray-800 py-8 px-8 md:px-32">
 
-        <VStack gap="12px">
-          <Heading>Pagerayu.com</Heading>
-          <Text fontSize="0.8rem">Est. 2023</Text>
-        </VStack>
-      </Box>
-    </Box>
+        <div className="flex flex-col items-center gap-4">
+          <h3 className="text-lg font-bold">Pagerayu.com</h3>
+          <p className="text-sm">Est. 2023</p>
+        </div>
+      </div>
+    </div>
   );
 }
