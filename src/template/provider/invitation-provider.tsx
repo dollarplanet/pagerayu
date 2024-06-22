@@ -1,6 +1,6 @@
 "use client";
 
-import {Box, Flex, IconButton, Spacer} from "@chakra-ui/react";
+import IconButton from "@/components/icon-button";
 import {useInView} from "framer-motion";
 import {useEffect, useRef, useState} from "react";
 import {BiBook} from "react-icons/bi";
@@ -18,34 +18,34 @@ export default function({children, Cover}: Props) {
   useEffect(() => setCoverShown(coverInView), [coverInView]);
 
   return (
-    <Flex h="100vh">
-      <Box display={{base: "none", md: "block"}} w={{base: "100%", md: undefined}} h="100%" flex="1">
+    <div className="flex h-screen">
+      <div className="hidden md:block w-full md:w-0 h-full flex-1">
         <Cover />
-      </Box>
+      </div>
 
-      <Box scrollBehavior="auto" bgColor="white" h="100%" w={{base: "100%", md: "500px"}} overflowX="clip" overflowY="scroll" scrollSnapType={coverShown ? "y mandatory" : undefined}>
-        <Flex zIndex={20} align="center" direction={{base: "row", md: "column"}} pos="fixed" bottom={{base: 0, md: undefined}} right={{base: 0, md: "500px"}} p="10px" w={{base: "100%", md: "65px"}} h={{base: "65px", md: "100vh"}}>
-          <Box rounded="1000px" bgColor="chocolate" p="5px">
-            <IconButton variant="ghost" rounded="1000px" size="sm" aria-label="books" icon={<BiBook />} />
-          </Box>
+      <div className={`scroll-auto snap-mandatory bg-white h-full w-full md:w-[500px] overflow-x-clip overflow-y-scroll ${coverShown ? "snap-y" : "snap-none"}`}>
+        <div className="flex flex-row md:flex-col fixed bottom-0 right-0 md:right-[500px] p-4 w-full md:w-20 h-20 md:h-screen z-20 items-center">
+          <div className="flex justify-center items-center rounded-full bg-orange-800 w-10 h-10">
+            <IconButton className="bg-transparent hover:bg-transparent max-h-2 text-[1rem]"><BiBook /></IconButton>
+          </div>
 
-          <Spacer />
+          <div className="flex-1 w-full" />
 
-          <Flex direction={{base: "row", md: "column"}} rounded="1000px" gap="0px" bgColor="chocolate" p="5px">
-            <IconButton variant="ghost" rounded="1000px" size="sm" aria-label="books" icon={<BiBook />} />
-            <IconButton variant="ghost" rounded="1000px" size="sm" aria-label="books" icon={<BiBook />} />
-            <IconButton variant="ghost" rounded="1000px" size="sm" aria-label="books" icon={<BiBook />} />
-            <IconButton variant="ghost" rounded="1000px" size="sm" aria-label="books" icon={<BiBook />} />
-            <IconButton variant="ghost" rounded="1000px" size="sm" aria-label="books" icon={<BiBook />} />
-          </Flex>
-        </Flex>
+          <div className="flex items-center justify-center h-10 w-auto md:h-auto md:w-10 flex-row md:flex-col rounded-full bg-orange-800 px-2 py-0 md:px-0 md:py-2">
+            <IconButton className="bg-transparent hover:bg-transparent max-h-2 text-[1rem]"><BiBook /></IconButton>
+            <IconButton className="bg-transparent hover:bg-transparent max-h-2 text-[1rem]"><BiBook /></IconButton>
+            <IconButton className="bg-transparent hover:bg-transparent max-h-2 text-[1rem]"><BiBook /></IconButton>
+            <IconButton className="bg-transparent hover:bg-transparent max-h-2 text-[1rem]"><BiBook /></IconButton>
+            <IconButton className="bg-transparent hover:bg-transparent max-h-2 text-[1rem]"><BiBook /></IconButton>
+          </div>
+        </div>
 
-        <Box overflow="clip" display={{base: "block", md: "none"}} ref={coverRef as any} scrollSnapAlign="start" h="100%" flex="1">
+        <div className="overflow-clip block md:hidden snap-start h-full flex-1" ref={coverRef as any}>
           <Cover />
-        </Box>
+        </div>
 
-        <Box scrollSnapAlign="start">{children}</Box>
-      </Box>
-    </Flex>
+        <div className="snap-start">{children}</div>
+      </div>
+    </div>
   );
 }
