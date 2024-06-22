@@ -38,7 +38,7 @@ export function Sidebar(props: Props) {
 
       <HorizontalLine className="hidden md:block" />
 
-      <div className="flex flex-col p-0 md:p-4 pt-4 gap-0 h-full items-start flex-1">
+      <div className="flex flex-col p-0 md:p-4 pt-4 gap-0 h-full items-start flex-1overflow-y-auto md:overflow-y-scroll">
 
         <SidebarMenu onClick={props.onClose} icon={BiBookHeart} path="/in/invitation" role={props.user.role} >
           Undangan

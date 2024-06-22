@@ -39,14 +39,14 @@ export function ManagementClientLayout({children, userData}: Props) {
                 <Link href='/in/checkout'>
                   <IconButton><BiCart size="1.5rem" /></IconButton>
                 </Link>
-                {(badges.unpaid > 0) && <Badge className="top-0 right-0 bg-red-600 text-white absolute px-1 py-0">
+                {(badges.unpaid > 0) && <Badge className="top-0 right-0 bg-red-600 text-white absolute h-4">
                   {badges.all}
                 </Badge>}
               </div>
 
               <div className="relative">
                 <IconButton onClick={() => setDrawerOpen(true)}><BiCategory size="1.5rem" /></IconButton>
-                {(badges.all > 0) && <Badge className="top-0 right-0 bg-red-600 text-white absolute px-1 py-0">
+                {(badges.all > 0) && <Badge className="top-0 right-0 bg-red-600 text-white absolute h-4">
                   {badges.all}
                 </Badge>}
               </div>

@@ -1,11 +1,11 @@
 "use client";
 
 import {accessLibrary} from "@/helpers/utils";
-import {Badge, HStack, Text} from "@chakra-ui/react";
 import Link from "next/link";
 import {usePathname} from "next/navigation";
 import {useEffect, useState} from "react";
 import {IconType} from "react-icons";
+import Badge from "./badge";
 
 type Props = {
   icon: IconType,
@@ -30,27 +30,16 @@ export function SidebarMenu(props: Props) {
   if(notPermitted) return null;
 
   return (
-    <Link prefetch={false} href={props.path} style={{width: "100%"}}>
-      <HStack
-        onClick={props.onClick}
-        fontWeight={selected ? "bold" : "semibold"}
-        textColor={selected ? "teal.400" : "gray.600"}
-        padding="8px"
-        width="100%"
-        _hover={{
-          bgColor: "gray.100",
-        }}>
-        <props.icon size="18px" />
-        <Text>
-          {props.children}
-        </Text>
-        {props.badge && (props.badge > 0) && <Badge
-          colorScheme="red"
-          rounded="1rem"
-          variant="solid">
-          {props.badge}
-        </Badge>}
-      </HStack>
-    </Link>
+    <div className="relative w-full">
+      <Badge className={`${(props.badge && (props.badge > 0)) ? "absolute" : "hidden"} h-4 top-0 left-0 bg-red-600 text-white absolute px-1 py-0`}>
+        {props.badge}
+      </Badge>
+      <Link prefetch={false} href={props.path} style={{width: "100%"}}>
+        <div className={`flex p-3 items-center ${selected ? "font-bold" : "font-semibold"} ${selected ? "text-teal-600" : "text-gray-600"} w-full hover:bg-gray-100 gap-2`}>
+          <props.icon size="18px" />
+          <div>{props.children}</div>
+        </div>
+      </Link>
+    </div>
   );
 }
