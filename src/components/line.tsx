@@ -1,11 +1,7 @@
-"use client";
-
-import { Box } from "@chakra-ui/react";
-
 export function VerticalLine() {
-  return <Box width="1px" height="100%" background="gray.100" />;
+  return <div className="w-[1px] h-full bg-gray-100" />;
 }
 
 export function HorizontalLine() {
-  return <Box height="1px" width="100%" background="gray.100" />;
+  return <div className="h-[1px] w-full bg-gray-100" />;
 }

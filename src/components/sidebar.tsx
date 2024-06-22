@@ -32,7 +32,7 @@ export function Sidebar(props: Props) {
   }
 
   return (
-    <div className="flex flex-col overflow-x-clip h-screen w-full md:w-64">
+    <div className="flex flex-col overflow-x-clip h-full w-full md:w-64">
 
       {!props.isMobile && <Box
         paddingLeft="12px"
@@ -48,7 +48,7 @@ export function Sidebar(props: Props) {
       <VStack
         paddingLeft="12px"
         align="start"
-        overflowY="scroll"
+        overflowY="auto"
         flex="1"
         gap="0">
 

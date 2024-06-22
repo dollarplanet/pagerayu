@@ -4,6 +4,7 @@ import {Pagerayu} from "@/components/pagerayu";
 import Link from "next/link";
 import GoogleLogin from "@/components/google-login";
 import Button from "@/components/button";
+import {HorizontalLine} from "@/components/line";
 
 export default function() {
   return (
@@ -25,7 +26,7 @@ export default function() {
         </div>
       </div>
 
-      <hr className="border-gray-300" />
+      <HorizontalLine />
 
       <div className="mt-10 mb-20 px-10 md:px-32 py-10 bg-gradient-to-b from-white via-cyan-200 to-purple-200">
         <div className="flex flex-col gap-14 items-center">
@@ -65,7 +66,7 @@ export default function() {
         </div>
       </div>
 
-      <hr className="border-gray-300" />
+      <HorizontalLine />
 
       <div className="py-10 px-10 md:px-32">
         <h1 className="font-black text-3xl">Q&A</h1>
