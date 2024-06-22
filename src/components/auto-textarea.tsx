@@ -1,10 +1,9 @@
 "use client";
 
-import {Textarea, TextareaProps} from "@chakra-ui/react";
 import autosize from "autosize";
-import {useEffect, useRef} from "react";
+import {ComponentProps, useEffect, useRef} from "react";
 
-export function AutoTextarea(props: TextareaProps & {reg: string, form: any}) {
+export function AutoTextarea(props: ComponentProps<'textarea'> & {reg: string, form: any}) {
   const ref = useRef();
   useEffect(() => {
     autosize(ref.current as any);
@@ -15,7 +14,7 @@ export function AutoTextarea(props: TextareaProps & {reg: string, form: any}) {
   }, []);
 
   return (
-    <Textarea
+    <textarea
       ref={ref}
       {...props.form.register(props.reg)}
       {...props} />

@@ -3,8 +3,8 @@ import InvitationProvider from "@/template/provider/invitation-provider";
 import dynamic from "next/dynamic";
 import {FullInvitation} from "./get-full-invitation";
 import {useForm} from "react-hook-form";
-import {Button} from "@chakra-ui/react";
 import {FloatingActionButton} from "@/components/floating-action-button";
+import Button from "@/components/button";
 
 const Aurora = dynamic(() => import("@/template/aurora/aurora"));
 const AuroraCover = dynamic(() => import("@/template/aurora/aurora-cover"));

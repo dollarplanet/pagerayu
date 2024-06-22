@@ -1,8 +1,8 @@
 "use client";
 
-import {Card, CardBody, Center, HStack, Spinner, Text} from "@chakra-ui/react";
 import {ReactNode} from "react";
 import {BiError} from "react-icons/bi";
+import Spinner from "./spinner";
 
 type Props = {
   children?: ReactNode,
@@ -14,19 +14,15 @@ export function FullScreenMessage(props: Props) {
   let icon = <Spinner />;
 
   if(props.messageType == "warning") {
-    icon = <BiError size={30}/>;
+    icon = <BiError size={30} />;
   }
 
   return (
-    <Center height="100%">
-      <Card bgColor="white">
-        <CardBody>
-          <HStack>
-            {icon}
-            <Text>{props.children}</Text>
-          </HStack>
-        </CardBody>
-      </Card>
-    </Center>
+    <div className="h-full flex justify-center items-center">
+      <div className="p-4 shadow rounded flex gap-2">
+        {icon}
+        <p>{props.children}</p>
+      </div>
+    </div>
   );
 }
