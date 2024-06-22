@@ -7,7 +7,7 @@ const nextConfig = {
     remotePatterns: [
       {
         protocol: "https",
-        hostname: "pznbdae3lvfteuhl.public.blob.vercel-storage.com",
+        hostname: "*.googleusercontent.com",
         port: "",
         pathname: "/**",
       },

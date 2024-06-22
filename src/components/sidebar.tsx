@@ -1,5 +1,3 @@
-"use client";
-import { Avatar, Box, HStack, Text, VStack } from "@chakra-ui/react";
 import {SidebarMenu} from "@/components/sidebar-menu";
 import {
   BiBookHeart,
@@ -17,10 +15,10 @@ import Link from "next/link";
 import {HorizontalLine} from "@/components/line";
 import {getBadge} from "@/app/in/get-badge-action";
 import {GetUserDataAction} from "@/app/in/get-user-data-action";
+import Avatar from "./avatar";
 
 type Props = {
   onClose?: () => void,
-  isMobile?: boolean,
   user: GetUserDataAction,
   badges: Awaited<ReturnType<typeof getBadge>>,
 };
@@ -28,49 +26,31 @@ type Props = {
 export function Sidebar(props: Props) {
 
   if(!props.user.role) {
-    return <Box />;
+    return null;
   }
 
   return (
     <div className="flex flex-col overflow-x-clip h-full w-full md:w-64">
 
-      {!props.isMobile && <Box
-        paddingLeft="12px"
-        paddingBottom="24px"
-        paddingTop="24px">
+      <div className="p-4 hidden md:block">
         <Pagerayu />
-      </Box>}
+      </div>
 
-      {!props.isMobile && <HorizontalLine />}
+      <HorizontalLine className="hidden md:block" />
 
-      {props.isMobile && <Box height="24px" />}
-
-      <VStack
-        paddingLeft="12px"
-        align="start"
-        overflowY="auto"
-        flex="1"
-        gap="0">
+      <div className="flex flex-col p-0 md:p-4 pt-4 gap-0 h-full items-start flex-1">
 
         <SidebarMenu onClick={props.onClose} icon={BiBookHeart} path="/in/invitation" role={props.user.role} >
           Undangan
         </SidebarMenu>
 
         <Link prefetch={false} href="/katalog" style={{width: "100%"}}>
-          <HStack
-            onClick={props.onClose}
-            padding="8px"
-            fontWeight="semibold"
-            textColor="gray.600"
-            width="100%"
-            _hover={{
-              bgColor: "gray.100",
-            }}>
+          <div onClick={props.onClose} className="flex p-3 items-center font-semibold text-gray-600 w-full hover:bg-gray-100 gap-2">
             <BiBookOpen size="18px" />
-            <Text>
+            <span>
               Katalog
-            </Text>
-          </HStack>
+            </span>
+          </div>
         </Link>
 
         <SidebarMenu badge={props.badges?.unpaid} onClick={props.onClose} icon={BiCart} path="/in/checkout" role={props.user.role} >
@@ -101,26 +81,18 @@ export function Sidebar(props: Props) {
           Pengaturan
         </SidebarMenu>
 
-      </VStack>
+      </div>
 
       <HorizontalLine />
 
       {props.user && <Link prefetch={false}
         href="/in/profil">
-        <VStack
-          textAlign="center"
-          gap="0px"
-          margin="24px">
-          <Avatar src={props.user.image ?? undefined} name={props.user.name ?? undefined} />
-          <Text
-            fontSize="0.8rem"
-            fontWeight="bold">{props.user.name}</Text>
-          <Text
-            fontSize="0.6rem"
-            fontWeight="semibold">{props.user.email}</Text>
-          <Text
-            fontSize="0.6rem">{props.user.address ?? "Alamat tidak tersedia"}</Text>
-        </VStack>
+        <div className="flex flex-col gap-0 m-6 items-center text-center">
+          {props.user.image && <Avatar alt="avatar" src={props.user.image} />}
+          <p className="text-sm font-bold">{props.user.name}</p>
+          <p className="text-xs font-bold">{props.user.email}</p>
+          <p className="text-xs">{props.user.address ?? "Alamat tidak tersedia"}</p>
+        </div>
       </Link>}
 
     </div>
