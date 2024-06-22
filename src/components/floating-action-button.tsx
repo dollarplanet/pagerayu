@@ -8,7 +8,7 @@ type Props = {
 
 export function FloatingActionButton(props: Props) {
   return (
-    <div className="fixed z-50 bottom-4 right-4">
+    <div className="fixed z-30 bottom-4 right-4">
       {props.children}
     </div>
   );
