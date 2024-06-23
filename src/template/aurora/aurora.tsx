@@ -5,6 +5,7 @@ import Image from "next/image";
 import {TextEdit} from "../provider/editable-control";
 import {BiExport} from "react-icons/bi";
 import Link from "next/link";
+import EditableText from "@/components/editable";
 
 const inknut = Inknut_Antiqua({weight: "400", subsets: ["latin"]});
 const irish = Irish_Grover({weight: "400", subsets: ["latin"]});
@@ -37,10 +38,12 @@ export default function(props: InvitationProps) {
   };
 
   return (
-    <VStack lineHeight="2rem" w="100%" align="stretch" textAlign="center" className={inknut.className}>
+    <VStack lineHeight="2rem" w="100%" align="center" textAlign="center" className={inknut.className}>
       <Decor1 />
 
-      <TextEdit {...props} p="2rem" inputHeight="20rem" defaultValue={detail?.sentence1} tag="sentence1" as={EditableTextarea} />
+      {/* <TextEdit {...props} p="2rem" inputHeight="20rem" defaultValue={detail?.sentence1} tag="sentence1" as={EditableTextarea} /> */}
+
+      <EditableText textarea defaultValue={detail?.sentence1} />
 
       <Decor2 />
 
@@ -60,7 +63,7 @@ export default function(props: InvitationProps) {
         </Center>
         <VStack fontWeight="bold" gap="0" align="center">
           <Text fontSize="2rem" className={irish.className}>{props.data?.woman}</Text>
-          <TextEdit className={irish.className} {...props} fontWeight="normal" fontSize="1rem" defaultValue={detail?.title8} tag="title9" />
+          <EditableText className={`${irish.className} font-normal text-base`} defaultValue={detail?.title8} />
           <TextEdit {...props} defaultValue={detail?.womanFather} tag="womanFather" />
           <TextEdit {...props} defaultValue={detail?.womanMother} tag="womanFather" />
         </VStack>
