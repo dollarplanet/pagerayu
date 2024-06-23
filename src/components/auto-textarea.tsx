@@ -3,7 +3,7 @@
 import autosize from "autosize";
 import {ComponentProps, useEffect, useRef} from "react";
 
-export function AutoTextarea(props: ComponentProps<'textarea'> & {reg: string, form: any}) {
+export default function(props: ComponentProps<'textarea'>) {
   const ref = useRef();
   useEffect(() => {
     autosize(ref.current as any);
@@ -14,9 +14,6 @@ export function AutoTextarea(props: ComponentProps<'textarea'> & {reg: string, f
   }, []);
 
   return (
-    <textarea
-      ref={ref}
-      {...props.form.register(props.reg)}
-      {...props} />
+    <textarea {...props} ref={ref as any} />
   );
 }
