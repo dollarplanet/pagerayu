@@ -1,10 +1,9 @@
-import { Inter } from "next/font/google";
-import { Metadata } from "next";
-import { Providers } from "@/app/provider";
+import {Inter} from "next/font/google";
+import {Metadata} from "next";
 import "./global.css";
 import 'animate.css';
 
-const inter = Inter( { subsets: [ "latin" ] } );
+const inter = Inter({subsets: ["latin"]});
 
 export const metadata: Metadata = {
   title: "Pagerayu Undangan Digital",
@@ -16,13 +15,11 @@ type Props = {
   children: any,
 }
 
-export default async function RootLayout ( props: Props ) {
+export default async function RootLayout(props: Props) {
   return (
     <html lang="en">
-      <body className={ inter.className }>
-        <Providers>
-          { props.children }
-        </Providers>
+      <body className={inter.className}>
+        {props.children}
       </body>
     </html>
   );
