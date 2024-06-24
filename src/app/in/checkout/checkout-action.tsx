@@ -32,7 +32,7 @@ export default async function(data: z.infer<typeof schema>) {
 
   for(const invData of invDatas) {
     if(invData.status == STATUS.PAIDEXPIRED) throw new Error();
-    if(invData.status == STATUS.TRASH) throw new Error();
+    if(invData.trashedAt) throw new Error();
     if(invData.status == STATUS.PAID) throw new Error();
   }
 
