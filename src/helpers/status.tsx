@@ -3,6 +3,5 @@ export const STATUS = {
   UNPAID: 5,
   UNPAIDEXPIRED: 10,
   PAID: 20,
-  TRASH: 30,
   PAIDEXPIRED: 40,
 };

@@ -103,7 +103,7 @@ export default function(props: GetByCreatorAction & Props) {
                     <BiTrash />
                   </IconButton>
                 </Link>}
-                {!(value.status == STATUS.TRASH) && <Link prefetch={false} href={`/in/modify/${value.id}`}>
+                {<Link prefetch={false} href={`/in/modify/${value.id}`}>
                   <IconButton>
                     <BiEdit />
                   </IconButton>
