@@ -20,6 +20,7 @@ export async function getUnpaid(session: Awaited<ReturnType<typeof currentSessio
       url: true,
       tag: true,
       status: true,
+      expiredAt: true,
     },
     where: {
       creator: (await prismaServer.user.findUniqueOrThrow({where: {email: session.email}, select: {id: true}})).id,
