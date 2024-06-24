@@ -21,6 +21,7 @@ export default async function(url: string) {
     },
     data: {
       trashedAt: null,
+      updatedAt: new Date(),
     },
   });
 
