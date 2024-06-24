@@ -11,7 +11,7 @@ import Badge from "@/components/badge";
 import {EmptyData} from "@/components/empty-data";
 import Button from "@/components/button";
 import DaysRemainText from "@/components/days-remain-text";
-import {usePathname} from "next/navigation";
+import {useRouter, useSearchParams} from "next/navigation";
 
 type Props = {
   query?: string,
@@ -22,8 +22,8 @@ export default function(props: GetByCreatorAction & Props) {
   const [isDone, setIsDone] = useState(props.done ?? true);
   const cursor = useRef(props.cursor ?? 0);
   const loading = useRef(false);
-  const pathname = usePathname();
-  const lastPathname = useRef("");
+  const searchParams = useSearchParams();
+  const router = useRouter();
 
   const ref = useRef(null);
   const loaderShowed = useInView(ref);
@@ -51,14 +51,14 @@ export default function(props: GetByCreatorAction & Props) {
   }, [loaderShowed]);
 
   useEffect(() => {
-    if((pathname === "/in/invitation") && (lastPathname.current === "/in/invitation/remove")) {
+    if(searchParams.get("refresh") === "true") {
       setData([]);
       cursor.current = 0;
       setIsDone(false);
       getData();
+      router.push("/in/invitation");
     }
-    lastPathname.current = pathname;
-  }, [pathname]);
+  }, [searchParams]);
 
   return (
     <div className='flex flex-col w-full gap-2 pb-16'>

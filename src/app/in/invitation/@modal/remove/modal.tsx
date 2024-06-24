@@ -15,7 +15,7 @@ export default function(props: Props) {
 
   const goBack = () => {
     if (!loading) {
-      router.replace("/in/invitation");
+      router.replace("/in/invitation", {scroll: false});
       toast.dismiss();
     }
   };
@@ -27,7 +27,7 @@ export default function(props: Props) {
       toast.loading("Membuang undangan...");
       await removeAction(props.url);
       toast.dismiss();
-      router.push("/in/invitation");
+      router.push("/in/invitation?refresh=true");
       router.refresh();
     } catch(error) {
       toast.dismiss();
