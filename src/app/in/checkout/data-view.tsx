@@ -9,6 +9,8 @@ import {EmptyData} from "@/components/empty-data";
 import Button from "@/components/button";
 import Badge from "@/components/badge";
 import Link from "next/link";
+import {STATUS} from "@/helpers/status";
+import DaysRemainText from "@/components/days-remain-text";
 
 export default function({data}: {data: GetUnpaid}) {
   const [selected, setSelected] = useState<(number)[]>([]);
@@ -79,21 +81,32 @@ export default function({data}: {data: GetUnpaid}) {
 
       <div className="flex flex-col items-stretch pb-16 gap-2">
         {data.map((val, index) => {
+        const timeDiff = val.expiredAt.getTime() - (new Date()).getTime();
+        const dayLeft = Math.ceil(timeDiff / 86400000);
+
           return (
             <div key={val.url} onClick={() => (val.status < 15) && select(val.id)} className="cursor-pointer rounded overflow-hidden shadow flex flex-col items-start md:items-center gap-2 md:flex-row py-3 px-4">
               <div className="flex flex-1 gap-2 items-center">
                 {(selected.includes(val.id) ? <BiSolidCheckCircle color="green" size="2rem" /> : <BiCircle color="grey" size="2rem" />)}
-                <div>
-                  <div className='flex gap-2 items-center'>
-                    <Badge>{index + 1}</Badge>
-                    <span className='flex-1 font-bold'>{val.man} & {val.woman}</span>
+                <div className="flex flex-1 gap-2">
+                  <Badge>{index + 1}</Badge>
+                  <div>
+                    <div className='flex mt-1.5 gap-2 items-center'>
+                      <span className='font-bold'>{val.man} & {val.woman}</span>
+                      {(((val.status == STATUS.WAITPAYMENT) && (dayLeft < 1)) || (val.status == STATUS.UNPAIDEXPIRED)) && <Badge className="bg-red-50 text-red-600 font-semibold">Kadaluarsa</Badge>}
+                    </div>
+                    <Link target="_blank" href={`/from/${val.url}`}>
+                      <p className="mt-1.5 text-xs">pagerayu.com/from/<span className='text-sm font-bold text-teal-600'>{val.url}</span></p>
+                    </Link>
                   </div>
-                  <p className="text-sm">pagerayu.com/from/<span className='font-bold text-teal-600'>{val.url}</span></p>
                 </div>
               </div>
-              <div className="ml-10 md:ml-0 flex justify-start">
-                <BiSolidPurchaseTag color="orange" />
-                <p className="font-semibold text-[0.8rem]">{money(val.tag)}</p>
+              <div className="flex flex-row md:flex-col justify-between items-center md:justify-center md:items-end w-full md:w-auto">
+                <div className="ml-10 md:ml-0 flex justify-start">
+                  <BiSolidPurchaseTag color="orange" />
+                  <p className="font-semibold text-[0.8rem]">{money(val.tag)}</p>
+                </div>
+                <DaysRemainText status={val.status} expiredAt={val.expiredAt}/>
               </div>
             </div>
           );

@@ -1,5 +1,4 @@
 "use client";
-
 import getByCreatorAction, {GetByCreatorAction} from "./get-by-creator-action";
 import {useInView} from "framer-motion";
 import {useState, useRef, useEffect} from "react";
@@ -11,7 +10,7 @@ import Link from "next/link";
 import Badge from "@/components/badge";
 import {EmptyData} from "@/components/empty-data";
 import Button from "@/components/button";
-import {dateOnlyFormatted} from "@/helpers/date-formatter";
+import DaysRemainText from "@/components/days-remain-text";
 
 type Props = {
   query?: string,
@@ -63,27 +62,7 @@ export default function(props: GetByCreatorAction & Props) {
       {data.map(function(value, index) {
         const timeDiff = value.expiredAt.getTime() - (new Date()).getTime();
         const dayLeft = Math.ceil(timeDiff / 86400000);
-        const sameDay = value.expiredAt.getDate() == ((new Date()).getDate());
-
-        const sameDayAdded = (new Date(value.expiredAt.getTime() + (86400000 * 30))).getDate() == (new Date()).getDate();
-
-        let color = "text-orange-600";
-
-        switch(value.status) {
-          case STATUS.WAITPAYMENT:
-            color = "text-orange-600";
-            break;
-          case STATUS.UNPAID:
-            color = "text-red-600";
-            break;
-          case STATUS.UNPAIDEXPIRED:
-            color = "text-red-600";
-            break;
-          case STATUS.PAID:
-            color = "text-green-600";
-            break;
-        }
-
+        
         return (
           <div key={value.url} className="rounded overflow-hidden shadow flex flex-col items-start md:items-center gap-4 md:flex-row py-3 px-4">
             <div className="flex flex-1 gap-2">
@@ -131,18 +110,7 @@ export default function(props: GetByCreatorAction & Props) {
                 </Link>}
               </div>
 
-              <div className={`text-xs ${color}`}>
-                {(value.status != STATUS.PAID) && (timeDiff < 0) && (timeDiff >= (86400000 * -28)) && <p>Otomatis dihapus {dayLeft + 30} hari lagi</p>}
-                {(value.status != STATUS.PAID) && (!sameDayAdded) && (timeDiff < (86400000 * -28)) && (timeDiff >= (86400000 * -30)) && <p>Otomatis dihapus besok</p>}
-                {(value.status != STATUS.PAID) && (timeDiff < (86400000 * -29)) && <p>Otomatis dihapus hari ini</p>}
-                {(value.status != STATUS.PAID) && (sameDay) && (timeDiff > 0) && (timeDiff < 86400000) && <p>Akan kadaluarsa hari ini</p>}
-                {(value.status != STATUS.PAID) && (!sameDay) && (timeDiff > 0) && (timeDiff < (86400000 * 2)) && <p>Akan kadaluarsa besok</p>}
-                {(value.status != STATUS.PAID) && (timeDiff >= (86400000 * 2)) && <p>Kadaluarsa dalam {dayLeft} hari</p>}
-                {(value.status == STATUS.PAID) && sameDay && (timeDiff < 86400000) && <p>Aktif sampai hari ini</p>}
-                {(value.status == STATUS.PAID) && (!sameDay) && (timeDiff > 0) && (timeDiff < (86400000 * 2)) && <p>Aktif sampai besok</p>}
-                {(value.status == STATUS.PAID) && (timeDiff >= (86400000 * 2)) && (timeDiff < (86400000 * 30)) && <p>Aktif sampai {dayLeft} hari kedepan</p>}
-                {(value.status == STATUS.PAID) && (timeDiff >= (86400000 * 30)) && <p>Aktif sampai {dateOnlyFormatted(value.expiredAt.getTime())}</p>}
-              </div>
+              <DaysRemainText status={value.status} expiredAt={value.expiredAt}/>
             </div>
           </div>
         );
