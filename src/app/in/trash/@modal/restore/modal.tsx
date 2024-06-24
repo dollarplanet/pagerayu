@@ -3,7 +3,7 @@ import Button from "@/components/button";
 import {useRouter} from "next/navigation";
 import restoreAction from "./restore-action";
 import {toast, Toaster} from "react-hot-toast";
-import {useState} from "react";
+import { useState } from "react";
 
 type Props = {
   url: string
@@ -26,6 +26,7 @@ export default function(props: Props) {
       setLoading(true);
       toast.loading("Memulihkan undangan...");
       await restoreAction(props.url);
+      toast.dismiss();
       router.replace("/in/trash");
     } catch(error) {
       toast.dismiss();
@@ -36,8 +37,8 @@ export default function(props: Props) {
   };
 
   return (
-    <div onClick={goBack} className="z-10 fixed top-0 left-0 flex items-center justify-center w-full h-screen bg-black/30">    
-      <div onClick={e => e.stopPropagation()} className="bg-white p-8 rounded flex flex-col items-center gap-1">
+    <div onClick={goBack} className="z-10 fixed top-0 left-0 flex items-center justify-center w-full h-screen bg-black/30 p-4">    
+      <div onClick={e => e.stopPropagation()} className="bg-white p-8 rounded flex flex-col items-center text-center gap-1">
         <h3 className="font-bold text-lg">Konfirmasi</h3>
         <p>Pulihkan undangan <span className="font-bold text-teal-600">{props.url}</span> dari tempat sampah?</p>
         <div className="flex gap-2 self-end mt-4">

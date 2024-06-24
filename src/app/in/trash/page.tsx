@@ -9,7 +9,6 @@ import {EmptyData} from '@/components/empty-data';
 import Button from '@/components/button';
 import getTrashedAction from './get-trashed-action';
 import {STATUS} from '@/helpers/status';
-import {delay} from '@/helpers/utils';
 
 export default async function() {
   const session = await currentSession();
@@ -18,8 +17,6 @@ export default async function() {
   }
 
   const data = await getTrashedAction(session);
-
-  await delay(1000);
 
   return (
     <>
