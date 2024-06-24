@@ -72,7 +72,7 @@ export default function(props: GetByCreatorAction & Props) {
                   <span className='font-bold'>{value.man} & {value.woman}</span>
                   {(((value.status == STATUS.WAITPAYMENT) && (dayLeft < 1)) || (value.status == STATUS.UNPAIDEXPIRED)) && <Badge className="bg-red-50 text-red-600 font-semibold">Kadaluarsa</Badge>}
                 </div>
-                <Link target="_blank" href={`/from/${value.url}`}>
+                <Link prefetch={false} target="_blank" href={`/from/${value.url}`}>
                   <p className="mt-1.5 text-xs">pagerayu.com/from/<span className='text-sm font-bold text-teal-600'>{value.url}</span></p>
                 </Link>
               </div>

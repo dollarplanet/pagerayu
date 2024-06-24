@@ -50,7 +50,7 @@ export default async function() {
                       <span className='font-bold'>{val.man} & {val.woman}</span>
                       {(((val.status == STATUS.WAITPAYMENT) && (dayLeft < 1)) || (val.status == STATUS.UNPAIDEXPIRED)) && <Badge className="bg-red-50 text-red-600 font-semibold">Kadaluarsa</Badge>}
                     </div>
-                    <Link target="_blank" href={`/from/${val.url}`}>
+                    <Link prefetch={false} target="_blank" href={`/from/${val.url}`}>
                       <p className="mt-1.5 text-xs">pagerayu.com/from/<span className='text-sm font-bold text-teal-600'>{val.url}</span></p>
                     </Link>
                   </div>
@@ -63,7 +63,7 @@ export default async function() {
                       <BiTrashAlt />
                     </IconButton>
                   </Link>
-                  <Link prefetch={false} href="/in/checkout">
+                  <Link prefetch={false} href={`/in/trash/restore?url=${val.url}`}>
                     <IconButton className="text-blue-600">
                       <BiCloudUpload />
                     </IconButton>
