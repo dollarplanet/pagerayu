@@ -18,7 +18,10 @@ export default async function(url: string) {
       status: {
         lt: STATUS.PAIDEXPIRED,
         not: STATUS.WAITPAYMENT,
-      }
+      },
+      expiredAt: {
+        gt: new Date((new Date()).getTime() - (86400000 * 23)),
+      },
     },
     data: {
       trashedAt: new Date(),
