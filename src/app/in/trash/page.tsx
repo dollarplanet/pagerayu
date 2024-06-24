@@ -60,7 +60,7 @@ export default async function() {
                       <BiTrashAlt />
                     </IconButton>
                   </Link>
-                  <Link prefetch={false} href={`/in/trash/restore?url=${val.url}`}>
+                  <Link scroll={false} prefetch={false} href={`/in/trash/restore?url=${val.url}`}>
                     <IconButton className="text-blue-600">
                       <BiCloudUpload />
                     </IconButton>
