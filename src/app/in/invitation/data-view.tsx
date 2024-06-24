@@ -111,7 +111,7 @@ export default function(props: GetByCreatorAction & Props) {
                 {(value.status == STATUS.PAID) && <IconButton className="text-green-600">
                   <BiCheckCircle />
                 </IconButton>}
-                <Link prefetch={false} href={`/in/invitation/remove?url=${value.url}`}>
+                <Link scroll={false} prefetch={false} href={`/in/invitation/remove?url=${value.url}`}>
                   <IconButton>
                     <BiTrash />
                   </IconButton>
