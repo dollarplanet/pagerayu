@@ -1,0 +1,37 @@
+"use server";
+import currentSession from "@/current-session";
+import {prismaServer} from "@/helpers/db";
+import {STATUS} from "@/helpers/status";
+
+export default async function(session: Awaited<ReturnType<typeof currentSession>>) {
+  // check caller access  
+  if(!session) {
+    session = await currentSession();
+  }
+  if(!session || !["seller", "consumer"].includes(session.role)) {
+    throw new Error();
+  }
+
+  const data = await prismaServer.invitation.findMany({
+    select: {
+      man: true,
+      woman: true,
+      id: true,
+      url: true,
+      status: true,
+      trashedAt: true,
+    },
+    where: {
+      creator: (await prismaServer.user.findUniqueOrThrow({where: {email: session.email}, select: {id: true}})).id,
+      trashedAt: {not: null},
+      status: {lt: STATUS.PAIDEXPIRED},
+    },
+    orderBy: [
+      {
+        trashedAt: "desc",
+      },
+    ],
+  });
+
+  return data;
+}
