@@ -58,7 +58,7 @@ export function ManagementClientLayout({children, userData}: Props) {
             <div onClick={() => setDrawerOpen(false)} className={`transition-all ease-in-out duration-1000 bg-gray-600 w-full h-screen ${drawerOpen ? 'opacity-50' : 'opacity-0'}`} />
           </div>
           <div className={`md:hidden transition-all ease-in-out duration-300 w-full max-w-72 fixed ${drawerOpen ? 'right-0' : '-right-full'} overflow-x-hidden h-screen top-0 bg-white z-40 p-4`}>
-            <div className="relative">
+            <div className="relative h-full">
               <IconButton onClick={() => setDrawerOpen(false)} className={`transition-all ease-in-out duration-300 fixed ${drawerOpen ? 'right-4' : '-right-full'} top-1`}><BiExitFullscreen /></IconButton>
               <Sidebar badges={badges} onClose={() => setDrawerOpen(false)} user={userData} />
             </div>
