@@ -1,0 +1,29 @@
+"use server";
+
+import currentSession from "@/current-session";
+import {prismaServer} from "@/helpers/db";
+import {STATUS} from "@/helpers/status";
+import {revalidatePath} from "next/cache";
+import {redirect} from "next/navigation";
+
+export default async function(url: string) {
+  const session = await currentSession();
+  if(!session || !["seller", "consumer"].includes(session.role)) {
+    redirect("/raise/forbidden");
+  }
+
+  await prismaServer.invitation.update({
+    where: {
+      url: url,
+      status: {
+        lt: STATUS.PAIDEXPIRED,
+      }
+    },
+    data: {
+      trashedAt: null,
+      updatedAt: new Date(),
+    },
+  });
+
+  revalidatePath("/in/trash");
+}

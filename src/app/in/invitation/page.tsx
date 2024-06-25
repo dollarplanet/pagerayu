@@ -10,7 +10,7 @@ import PageTitle from '@/components/page-title';
 import currentSession from '@/current-session';
 import {redirect} from 'next/navigation';
 
-export default async function({searchParams}: {searchParams: any}) {
+export default async function({searchParams}: any) {
   const session = await currentSession();
   if(!session || !["seller", "consumer"].includes(session.role)) {
     redirect("/raise/forbidden");

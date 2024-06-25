@@ -7,11 +7,7 @@ import createInvitationAction from "./create-invitation-action";
 import {permanentRedirect} from "next/navigation";
 import { BiSolidErrorAlt } from "react-icons/bi";
 
-type Props = {
-  searchParams: any;
-}
-
-export default async function({searchParams}: Props) {
+export default async function({searchParams}: any) {
   let errorMessage: string | undefined = undefined;
 
   const theme = await prismaServer.theme.findUniqueOrThrow({

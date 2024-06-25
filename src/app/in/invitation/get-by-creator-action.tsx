@@ -15,6 +15,7 @@ async function getByCreatorDb(props: {creator: number, cursor: number, query?: s
     skip: props.cursor === 0 ? 0 : 1,
     where: {
       creator: props.creator,
+      trashedAt: null,
       status: {
         lt: STATUS.PAIDEXPIRED,
       },

@@ -11,6 +11,7 @@ import Badge from "@/components/badge";
 import {EmptyData} from "@/components/empty-data";
 import Button from "@/components/button";
 import DaysRemainText from "@/components/days-remain-text";
+import {useRouter, useSearchParams} from "next/navigation";
 
 type Props = {
   query?: string,
@@ -21,6 +22,8 @@ export default function(props: GetByCreatorAction & Props) {
   const [isDone, setIsDone] = useState(props.done ?? true);
   const cursor = useRef(props.cursor ?? 0);
   const loading = useRef(false);
+  const searchParams = useSearchParams();
+  const router = useRouter();
 
   const ref = useRef(null);
   const loaderShowed = useInView(ref);
@@ -47,6 +50,16 @@ export default function(props: GetByCreatorAction & Props) {
     }
   }, [loaderShowed]);
 
+  useEffect(() => {
+    if(searchParams.get("refresh") === "true") {
+      setData([]);
+      cursor.current = 0;
+      setIsDone(false);
+      getData();
+      router.push("/in/invitation");
+    }
+  }, [searchParams]);
+
   return (
     <div className='flex flex-col w-full gap-2 pb-16'>
       {(data.length === 0) && <div className="flex flex-col items-center gap-12">
@@ -62,7 +75,7 @@ export default function(props: GetByCreatorAction & Props) {
       {data.map(function(value, index) {
         const timeDiff = value.expiredAt.getTime() - (new Date()).getTime();
         const dayLeft = Math.ceil(timeDiff / 86400000);
-        
+
         return (
           <div key={value.url} className="rounded overflow-hidden shadow flex flex-col items-start md:items-center gap-4 md:flex-row py-3 px-4">
             <div className="flex flex-1 gap-2">
@@ -72,7 +85,7 @@ export default function(props: GetByCreatorAction & Props) {
                   <span className='font-bold'>{value.man} & {value.woman}</span>
                   {(((value.status == STATUS.WAITPAYMENT) && (dayLeft < 1)) || (value.status == STATUS.UNPAIDEXPIRED)) && <Badge className="bg-red-50 text-red-600 font-semibold">Kadaluarsa</Badge>}
                 </div>
-                <Link target="_blank" href={`/from/${value.url}`}>
+                <Link prefetch={false} target="_blank" href={`/from/${value.url}`}>
                   <p className="mt-1.5 text-xs">pagerayu.com/from/<span className='text-sm font-bold text-teal-600'>{value.url}</span></p>
                 </Link>
               </div>
@@ -98,19 +111,19 @@ export default function(props: GetByCreatorAction & Props) {
                 {(value.status == STATUS.PAID) && <IconButton className="text-green-600">
                   <BiCheckCircle />
                 </IconButton>}
-                {(value.status == STATUS.PAID) && <Link prefetch={false} href="/in/transaction">
+                <Link scroll={false} prefetch={false} href={`/in/invitation/remove?url=${value.url}`}>
                   <IconButton>
                     <BiTrash />
                   </IconButton>
-                </Link>}
-                {<Link prefetch={false} href={`/in/modify/${value.id}`}>
+                </Link>
+                {<Link prefetch={false} href={`/in/modify/${value.url}`}>
                   <IconButton>
                     <BiEdit />
                   </IconButton>
                 </Link>}
               </div>
 
-              <DaysRemainText status={value.status} expiredAt={value.expiredAt}/>
+              <DaysRemainText status={value.status} expiredAt={value.expiredAt} />
             </div>
           </div>
         );
