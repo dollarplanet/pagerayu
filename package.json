@@ -6,18 +6,16 @@
     "schema": "src/prisma/schema.prisma"
   },
   "scripts": {
-    "test": "jest",
     "dev": "cross-env NODE_OPTIONS='--inspect' next dev -p 4000",
     "build": "next build",
     "postinstall": "prisma generate",
     "start": "next start",
     "lint": "next lint",
-    "storybook": "storybook dev -p 6006",
-    "build-storybook": "storybook build",
     "prisma-pull": "dotenv -e .env.local -- npx prisma db pull",
     "prisma-push": "dotenv -e .env.local -- npx prisma db push",
     "prisma-generate": "dotenv -e .env.local -- npx prisma generate",
-    "prisma-studio": "dotenv -e .env.local -- npx prisma studio"
+    "prisma-studio": "dotenv -e .env.local -- npx prisma studio",
+    "cron": "dotenv -e .env.local -- npx tsx ./src/cron/runner.ts"
   },
   "dependencies": {
     "@hookform/resolvers": "^3.3.4",
@@ -26,6 +24,7 @@
     "@types/react-dom": "^18.3.0",
     "animate.css": "^4.1.1",
     "autosize": "^6.0.1",
+    "cron": "^3.1.7",
     "dotenv": "^16.3.1",
     "framer-motion": "^10.16.16",
     "fs": "^0.0.1-security",
@@ -58,6 +57,7 @@
     "prisma": "^5.7.1",
     "react-docgen-typescript-plugin": "^1.0.5",
     "tailwindcss": "^3.4.4",
+    "tsx": "^4.15.7",
     "typescript": "^5.2.2"
   }
 }
