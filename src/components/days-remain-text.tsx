@@ -11,8 +11,6 @@ export default function({status, expiredAt}: Props) {
   const dayLeft = Math.ceil(timeDiff / 86400000);
   const sameDay = expiredAt.getDate() == ((new Date()).getDate());
 
-  const sameDayAdded = (new Date(expiredAt.getTime() + (86400000 * 30))).getDate() == (new Date()).getDate();
-
   let color = "text-orange-600";
 
   switch(status) {
@@ -32,28 +30,28 @@ export default function({status, expiredAt}: Props) {
 
   const TheText = () => {
     if(status == STATUS.PAID) {
-      if(sameDay && (timeDiff < 86400000)) {
-        return <p>Aktif sampai hari ini</p>;
-      } else if(!sameDay && (timeDiff > 0) && (timeDiff < (86400000 * 2))) {
-        return <p>Aktif sampai besok</p>;
-      } else if((timeDiff >= (86400000 * 2)) && (timeDiff < (86400000 * 30))) {
-        return <p>Aktif sampai {dayLeft} hari kedepan</p>;
-      } else {
+      if(dayLeft > 7) {
         return <p>Aktif sampai {dateOnlyFormatted(expiredAt.getTime())}</p>;
+      } else if((dayLeft > 1) && (dayLeft <= 7)) {
+        return <p>Aktif sampai {dayLeft} hari kedepan</p>;
+      } else if((dayLeft == 1) && (!sameDay)) {
+        return <p>Aktif sampai besok</p>;
+      } else {
+        return <p>Masa aktif berakhir hari ini</p>;
       }
     } else {
-      if((timeDiff < 0) && (timeDiff >= (86400000 * -28))) {
-        return <p>Otomatis dihapus {dayLeft + 30} hari lagi</p>;
-      } else if(!sameDayAdded && (timeDiff < (86400000 * -28)) && (timeDiff >= (86400000 * -30))) {
+      if(dayLeft > 1) {
+        return <p>Kadaluarsa {dayLeft} hari lagi</p>;
+      } else if((dayLeft == 1) && (!sameDay)) {
+        return <p>Kadaluarsa besok</p>;
+      } else if((dayLeft == 1) && sameDay) {
+        return <p>Kadaluarsa hari ini</p>;
+      } else if((dayLeft < 1) && (dayLeft >= -5)) {
+        return <p>Otomatis dihapus dalam {dayLeft + 7} hari</p>;
+      } else if(dayLeft == -6) {
         return <p>Otomatis dihapus besok</p>;
-      } else if(timeDiff < (86400000 * -29)) {
-        return <p>Otomatis dihapus hari ini</p>;
-      } else if(sameDay && (timeDiff > 0) && (timeDiff < 86400000)) {
-        return <p>Akan kadaluarsa hari ini</p>;
-      } else if(!sameDay && (timeDiff > 0) && (timeDiff < (86400000 * 2))) {
-        return <p>Akan kadaluarsa besok</p>;
       } else {
-        return <p>Kadaluarsa dalam {dayLeft} hari</p>;
+        return <p>Otomatis dihapus hari ini</p>;
       }
     }
   };

@@ -36,6 +36,7 @@ export default async function() {
         {data.map((val) => {
           const timeDiff = val.trashedAt!.getTime() + (86400000 * 7) - (new Date()).getTime();
           const dayLeft = Math.ceil(timeDiff / 86400000);
+          const sameDay = val.trashedAt!.getDate() == ((new Date()).getDate());
 
           const Action = () => {
             return (
@@ -52,6 +53,16 @@ export default async function() {
                 </Link>
               </div>
             );
+          };
+
+          const DayRemains = () => {
+            if(dayLeft > 1) {
+              return <p>Otomatis dihapus {dayLeft} hari lagi</p>;
+            } else if((dayLeft == 1) && (!sameDay)) {
+              return <p>Otomatis dihapus besok</p>;
+            } else {
+              return <p>Otomatis dihapus hari ini</p>;
+            }
           };
 
           return (
@@ -80,7 +91,9 @@ export default async function() {
                   <div className="flex flex-col md:flex-row items-start md:items-end gap-1 justify-between">
                     <p className="text-xs">pagerayu.com/from/<span className='text-sm font-bold text-teal-600'>{val.url}</span></p>
 
-                    <p className='text-xs text-blue-600'>Otomatis dihapus {dayLeft} hari lagi</p>
+                    <div className="text-xs text-blue-600">
+                      <DayRemains />
+                    </div>
                   </div>
                 </div>
               </label>
