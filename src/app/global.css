@@ -32,6 +32,7 @@
   max-height: 0px;
   overflow: clip;
   padding: 0px;
+  transition: padding 300ms;
 }
 
 .accordion-input {
