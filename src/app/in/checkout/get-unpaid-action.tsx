@@ -27,7 +27,8 @@ export async function getUnpaid(session: Awaited<ReturnType<typeof currentSessio
       status: {
         lte: STATUS.UNPAIDEXPIRED,
         gte: STATUS.UNPAID,
-      }
+      },
+      trashedAt: null,
     },
     orderBy: [
       {

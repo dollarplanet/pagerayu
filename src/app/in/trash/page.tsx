@@ -33,41 +33,74 @@ export default async function() {
       </div>}
 
       <div className="flex flex-col items-stretch pb-16 gap-2">
-        {data.map((val, index) => {
+        {data.map((val) => {
           const timeDiff = val.trashedAt!.getTime() + (86400000 * 7) - (new Date()).getTime();
           const dayLeft = Math.ceil(timeDiff / 86400000);
+          const sameDay = val.trashedAt!.getDate() == ((new Date()).getDate());
+
+          const Action = () => {
+            return (
+              <div className="flex gap-1 items-stretch max-h-6">
+                <Link prefetch={false} href="/in/checkout">
+                  <IconButton className="!max-h-6 !min-h-6 text-red-600">
+                    <BiTrashAlt />
+                  </IconButton>
+                </Link>
+                <Link scroll={false} prefetch={false} href={`/in/trash/restore?url=${val.url}`}>
+                  <IconButton className="!max-h-6 !min-h-6 text-blue-600">
+                    <BiCloudUpload />
+                  </IconButton>
+                </Link>
+              </div>
+            );
+          };
+
+          const DayRemains = () => {
+            if(dayLeft > 1) {
+              return <p>Otomatis dihapus {dayLeft} hari lagi</p>;
+            } else if((dayLeft == 1) && (!sameDay)) {
+              return <p>Otomatis dihapus besok</p>;
+            } else {
+              return <p>Otomatis dihapus hari ini</p>;
+            }
+          };
 
           return (
-            <div key={val.url} className="rounded overflow-hidden shadow flex flex-col items-start md:items-center gap-2 md:flex-row py-3 px-4">
-              <div className="flex flex-1 gap-2 items-center">
-                <div className="flex flex-1 gap-2">
-                  <Badge>{index + 1}</Badge>
-                  <div>
-                    <div className='flex mt-1.5 gap-2 items-center'>
+            <div key={val.url} className="w-full">
+              <input className="accordion-input" type="radio" name="accordion-1" id={`tab-${val.url}`} />
+              <label htmlFor={`tab-${val.url}`} className="rounded overflow-hidden shadow flex py-3 px-4 gap-2">
+                {/* INDEX */}
+                {/* <Badge className={badgeBg}>{index + 1}</Badge> */}
+                <div className={`w-[1px] md:w-0.5 h-auto rounded bg-blue-400`} />
+                {/* CONTENT */}
+                <div className="flex flex-col gap-1 flex-1">
+                  {/* UPPER */}
+                  <div className="flex flex-1 gap-2 justify-between items-center">
+                    {/* UPPER LEFT */}
+                    <div className='flex flex-1 gap-2 items-center'>
                       <span className='font-bold'>{val.man} & {val.woman}</span>
                       {(((val.status == STATUS.WAITPAYMENT) && (dayLeft < 1)) || (val.status == STATUS.UNPAIDEXPIRED)) && <Badge className="bg-red-50 text-red-600 font-semibold">Kadaluarsa</Badge>}
                     </div>
-                    <Link prefetch={false} target="_blank" href={`/from/${val.url}`}>
-                      <p className="mt-1.5 text-xs">pagerayu.com/from/<span className='text-sm font-bold text-teal-600'>{val.url}</span></p>
-                    </Link>
+                    {/* UPPER RIGHT */}
+                    <div className="hidden md:block">
+                      {/* ACTION */}
+                      <Action />
+                    </div>
+                  </div>
+                  {/* FOOTER */}
+                  <div className="flex flex-col md:flex-row items-start md:items-end gap-1 justify-between">
+                    <p className="text-xs">pagerayu.com/from/<span className='text-sm font-bold text-teal-600'>{val.url}</span></p>
+
+                    <div className="text-xs text-blue-600">
+                      <DayRemains />
+                    </div>
                   </div>
                 </div>
-              </div>
-              <div className="flex flex-row md:flex-col justify-between items-center md:justify-center md:items-end w-full md:w-auto">
-                <div className="flex gap-1 max-h-10 items-stretch">
-                  <Link prefetch={false} href="/in/checkout">
-                    <IconButton className="text-red-600">
-                      <BiTrashAlt />
-                    </IconButton>
-                  </Link>
-                  <Link scroll={false} prefetch={false} href={`/in/trash/restore?url=${val.url}`}>
-                    <IconButton className="text-blue-600">
-                      <BiCloudUpload />
-                    </IconButton>
-                  </Link>
-                </div>
+              </label>
 
-                <p className='text-xs text-red-600'>Otomatis dihapus {dayLeft} hari lagi</p>
+              {/* ACTION */}
+              <div className={`accordion-panel w-full shadow rounded-b block md:hidden bg-blue-100`}>
+                <Action />
               </div>
             </div>
           );

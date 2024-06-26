@@ -30,7 +30,7 @@ export function SidebarMenu(props: Props) {
   if(notPermitted) return null;
 
   return (
-    <div className="relative w-full">
+    <div onClick={props.onClick} className="relative w-full">
       <Badge className={`${(props.badge && (props.badge > 0)) ? "absolute" : "hidden"} h-4 top-0 left-0 bg-red-600 text-white absolute px-1 py-0`}>
         {props.badge}
       </Badge>
