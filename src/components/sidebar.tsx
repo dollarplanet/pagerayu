@@ -1,15 +1,5 @@
 import {SidebarMenu} from "@/components/sidebar-menu";
-import {
-  BiBookHeart,
-  BiBookOpen,
-  BiCart,
-  BiCheese,
-  BiCog,
-  BiFlag,
-  BiShieldQuarter,
-  BiTransfer,
-  BiTrash,
-} from "react-icons/bi";
+import { BiBookHeart, BiBookOpen, BiCart, BiTransfer, BiTrash } from "react-icons/bi";
 import {Pagerayu} from "@/components/pagerayu";
 import Link from "next/link";
 import {HorizontalLine} from "@/components/line";
@@ -61,15 +51,15 @@ export function Sidebar(props: Props) {
           Transaksi
         </SidebarMenu>
 
-        <SidebarMenu onClick={props.onClose} icon={BiFlag} path="/in/report" role={props.user.role} >
+        {/* <SidebarMenu onClick={props.onClose} icon={BiFlag} path="/in/report" role={props.user.role} >
           Pengaduan
-        </SidebarMenu>
+        </SidebarMenu> */}
 
         <SidebarMenu onClick={props.onClose} icon={BiTrash} path="/in/trash" role={props.user.role} >
           Tempat Sampah
         </SidebarMenu>
 
-        <SidebarMenu onClick={props.onClose} icon={BiShieldQuarter} path="/in/admin" role={props.user.role} >
+        {/* <SidebarMenu onClick={props.onClose} icon={BiShieldQuarter} path="/in/admin" role={props.user.role} >
           Admin
         </SidebarMenu>
 
@@ -79,7 +69,7 @@ export function Sidebar(props: Props) {
 
         <SidebarMenu onClick={props.onClose} icon={BiCog} path="/in/setting" role={props.user.role} >
           Pengaturan
-        </SidebarMenu>
+        </SidebarMenu> */}
 
       </div>
 
