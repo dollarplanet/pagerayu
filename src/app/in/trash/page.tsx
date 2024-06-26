@@ -9,7 +9,6 @@ import {EmptyData} from '@/components/empty-data';
 import Button from '@/components/button';
 import getTrashedAction from './get-trashed-action';
 import {STATUS} from '@/helpers/status';
-import {invitationCardDecoration} from "@/helpers/utils";
 
 export default async function() {
   const session = await currentSession();
@@ -55,15 +54,13 @@ export default async function() {
             );
           };
 
-          const {badgeBg, decorationBg} = invitationCardDecoration(val.status);
-
           return (
             <div key={val.url} className="w-full">
               <input className="accordion-input" type="radio" name="accordion-1" id={`tab-${val.url}`} />
               <label htmlFor={`tab-${val.url}`} className="rounded overflow-hidden shadow flex py-3 px-4 gap-2">
                 {/* INDEX */}
                 {/* <Badge className={badgeBg}>{index + 1}</Badge> */}
-                <div className={`w-[1px] md:w-0.5 h-auto rounded ${decorationBg}`} />
+                <div className={`w-[1px] md:w-0.5 h-auto rounded bg-blue-400`} />
                 {/* CONTENT */}
                 <div className="flex flex-col gap-1 flex-1">
                   {/* UPPER */}
@@ -83,13 +80,13 @@ export default async function() {
                   <div className="flex flex-col md:flex-row items-start md:items-end gap-1 justify-between">
                     <p className="text-xs">pagerayu.com/from/<span className='text-sm font-bold text-teal-600'>{val.url}</span></p>
 
-                    <p className='text-xs text-red-600'>Otomatis dihapus {dayLeft} hari lagi</p>
+                    <p className='text-xs text-blue-600'>Otomatis dihapus {dayLeft} hari lagi</p>
                   </div>
                 </div>
               </label>
 
               {/* ACTION */}
-              <div className={`accordion-panel w-full shadow rounded-b block md:hidden ${badgeBg}`}>
+              <div className={`accordion-panel w-full shadow rounded-b block md:hidden bg-blue-100`}>
                 <Action />
               </div>
             </div>
