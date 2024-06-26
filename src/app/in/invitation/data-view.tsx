@@ -76,65 +76,75 @@ export default function(props: GetByCreatorAction & Props) {
         const timeDiff = value.expiredAt.getTime() - (new Date()).getTime();
         const dayLeft = Math.ceil(timeDiff / 86400000);
 
+        const Action = () => {
+          return (
+            <div className="flex gap-1 items-stretch max-h-6">
+              {(value.status == STATUS.UNPAID) && <Link prefetch={false} href="/in/checkout">
+                <IconButton className="!max-h-6 !min-h-6 !text-red-600">
+                  <BiCart />
+                </IconButton>
+              </Link>}
+              {(value.status == STATUS.UNPAIDEXPIRED) && <Link prefetch={false} href="/in/checkout">
+                <IconButton className="!max-h-6 !min-h-6 !text-red-600">
+                  <BiCart />
+                </IconButton>
+              </Link>}
+              {(value.status == STATUS.WAITPAYMENT) && <Link prefetch={false} href="/in/transaction">
+                <IconButton className="!max-h-6 !min-h-6 !text-orange-600">
+                  <BiSolidDiscount />
+                </IconButton>
+              </Link>}
+              {(value.status == STATUS.PAID) && <IconButton className="!max-h-6 !min-h-6 !text-green-600">
+                <BiCheckCircle />
+              </IconButton>}
+              <Link scroll={false} prefetch={false} href={`/in/invitation/remove?url=${value.url}`}>
+                <IconButton className="!max-h-6 !min-h-6">
+                  <BiTrash />
+                </IconButton>
+              </Link>
+              {<Link prefetch={false} href={`/in/modify/${value.url}`}>
+                <IconButton className="!max-h-6 !min-h-6">
+                  <BiEdit />
+                </IconButton>
+              </Link>}
+            </div>
+          );
+        };
+
         return (
-          <div key={value.url} className="rounded overflow-hidden shadow flex py-3 px-4 gap-2">
-            {/* INDEX */}
-            <Badge>{index + 1}</Badge>
-
-            {/* CONTENT */}
-            <div className="flex flex-col gap-1 flex-1">
-              {/* UPPER */}
-              <div className="flex flex-1 gap-2 justify-between items-center">
-                {/* UPPER LEFT */}
-                <div className='flex flex-1 gap-2 items-center'>
-                  <span className='font-bold'>{value.man} & {value.woman}</span>
-                  {(((value.status == STATUS.WAITPAYMENT) && (dayLeft < 1)) || (value.status == STATUS.UNPAIDEXPIRED)) && <Badge className="bg-red-50 text-red-600 font-semibold">Kadaluarsa</Badge>}
-                </div>
-
-                {/* UPPER RIGHT */}
-                <div className="hidden md:block">
-                  {/* ACTION */}
-                  <div className="flex gap-1 items-stretch max-h-6">
-                    {(value.status == STATUS.UNPAID) && <Link prefetch={false} href="/in/checkout">
-                      <IconButton className="!max-h-6 !min-h-6 !text-red-600">
-                        <BiCart />
-                      </IconButton>
-                    </Link>}
-                    {(value.status == STATUS.UNPAIDEXPIRED) && <Link prefetch={false} href="/in/checkout">
-                      <IconButton className="!max-h-6 !min-h-6 !text-red-600">
-                        <BiCart />
-                      </IconButton>
-                    </Link>}
-                    {(value.status == STATUS.WAITPAYMENT) && <Link prefetch={false} href="/in/transaction">
-                      <IconButton className="!max-h-6 !min-h-6 !text-orange-600">
-                        <BiSolidDiscount />
-                      </IconButton>
-                    </Link>}
-                    {(value.status == STATUS.PAID) && <IconButton className="!max-h-6 !min-h-6 !text-green-600">
-                      <BiCheckCircle />
-                    </IconButton>}
-                    <Link scroll={false} prefetch={false} href={`/in/invitation/remove?url=${value.url}`}>
-                      <IconButton className="!max-h-6 !min-h-6">
-                        <BiTrash />
-                      </IconButton>
-                    </Link>
-                    {<Link prefetch={false} href={`/in/modify/${value.url}`}>
-                      <IconButton className="!max-h-6 !min-h-6">
-                        <BiEdit />
-                      </IconButton>
-                    </Link>}
+          <div key={value.url} className="w-full">
+            <input className="accordion-input" type="radio" name="accordion-1" id={`tab-${value.url}`} />
+            <label htmlFor={`tab-${value.url}`} className="rounded overflow-hidden shadow flex py-3 px-4 gap-2">
+              {/* INDEX */}
+              <Badge>{index + 1}</Badge>
+              {/* CONTENT */}
+              <div className="flex flex-col gap-1 flex-1">
+                {/* UPPER */}
+                <div className="flex flex-1 gap-2 justify-between items-center">
+                  {/* UPPER LEFT */}
+                  <div className='flex flex-1 gap-2 items-center'>
+                    <span className='font-bold'>{value.man} & {value.woman}</span>
+                    {(((value.status == STATUS.WAITPAYMENT) && (dayLeft < 1)) || (value.status == STATUS.UNPAIDEXPIRED)) && <Badge className="bg-red-50 text-red-600 font-semibold">Kadaluarsa</Badge>}
+                  </div>
+                  {/* UPPER RIGHT */}
+                  <div className="hidden md:block">
+                    {/* ACTION */}
+                    <Action />
                   </div>
                 </div>
+                {/* FOOTER */}
+                <div className="flex flex-col md:flex-row items-start md:items-end gap-1 justify-between">
+                  <Link prefetch={false} target="_blank" href={`/from/${value.url}`}>
+                    <p className="text-xs">pagerayu.com/from/<span className='text-sm font-bold text-teal-600'>{value.url}</span></p>
+                  </Link>
+                  <DaysRemainText status={value.status} expiredAt={value.expiredAt} />
+                </div>
               </div>
+            </label>
 
-              {/* FOOTER */}
-              <div className="flex gap-2 justify-between items-end">
-                <Link prefetch={false} target="_blank" href={`/from/${value.url}`}>
-                  <p className="text-xs">pagerayu.com/from/<span className='text-sm font-bold text-teal-600'>{value.url}</span></p>
-                </Link>
-
-                <DaysRemainText status={value.status} expiredAt={value.expiredAt} />
-              </div>
+            {/* ACTION */}
+            <div className="accordion-panel w-full shadow rounded-b block md:hidden bg-teal-50">
+              <Action />
             </div>
           </div>
         );
