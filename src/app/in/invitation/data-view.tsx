@@ -98,11 +98,11 @@ export default function(props: GetByCreatorAction & Props) {
               {(value.status == STATUS.PAID) && <IconButton className="!max-h-6 !min-h-6 !text-green-600">
                 <BiCheckCircle />
               </IconButton>}
-              <Link scroll={false} prefetch={false} href={`/in/invitation/remove?url=${value.url}`}>
+              {(value.status != STATUS.WAITPAYMENT) && <Link scroll={false} prefetch={false} href={`/in/invitation/remove?url=${value.url}`}>
                 <IconButton className="!max-h-6 !min-h-6">
                   <BiTrash />
                 </IconButton>
-              </Link>
+              </Link>}
               {<Link prefetch={false} href={`/in/modify/${value.url}`}>
                 <IconButton className="!max-h-6 !min-h-6">
                   <BiEdit />
