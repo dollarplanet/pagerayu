@@ -43,7 +43,7 @@ export default function(props: Props) {
         <h3 className="font-bold text-lg">Konfirmasi</h3>
         <p>Buang undangan <span className="font-bold text-teal-600">{props.url}</span> ke tempat sampah?</p>
         <p>Undangan akan dihapus otomatis setelah 7 hari</p>
-        <div className="flex gap-2 self-end mt-4">
+        <div className="flex gap-2 md:self-end mt-4">
           <Button disabled={loading} onClick={goBack} className="!bg-gray-300 !hover:bg-gray-200 !text-black disabled:bg-gray-300">Batal</Button>
           <Button className="disabled:bg-gray-300" disabled={loading} onClick={onRemove}>Oke</Button>
         </div>
