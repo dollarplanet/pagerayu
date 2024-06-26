@@ -111,12 +111,28 @@ export default function(props: GetByCreatorAction & Props) {
           );
         };
 
+        let badgeBg = "bg-white";
+        switch(value.status) {
+          case STATUS.WAITPAYMENT:
+            badgeBg = "bg-orange-100";
+            break;
+          case STATUS.UNPAID:
+            badgeBg = "bg-red-100";
+            break;
+          case STATUS.UNPAIDEXPIRED:
+            badgeBg = "bg-red-100";
+            break;
+          case STATUS.PAID:
+            badgeBg = "bg-green-100";
+            break;
+        }
+
         return (
           <div key={value.url} className="w-full">
             <input className="accordion-input" type="radio" name="accordion-1" id={`tab-${value.url}`} />
             <label htmlFor={`tab-${value.url}`} className="rounded overflow-hidden shadow flex py-3 px-4 gap-2">
               {/* INDEX */}
-              <Badge>{index + 1}</Badge>
+              <Badge className={badgeBg}>{index + 1}</Badge>
               {/* CONTENT */}
               <div className="flex flex-col gap-1 flex-1">
                 {/* UPPER */}
@@ -134,16 +150,14 @@ export default function(props: GetByCreatorAction & Props) {
                 </div>
                 {/* FOOTER */}
                 <div className="flex flex-col md:flex-row items-start md:items-end gap-1 justify-between">
-                  <Link prefetch={false} target="_blank" href={`/from/${value.url}`}>
-                    <p className="text-xs">pagerayu.com/from/<span className='text-sm font-bold text-teal-600'>{value.url}</span></p>
-                  </Link>
+                  <p className="text-xs">pagerayu.com/from/<span className='text-sm font-bold text-teal-600'>{value.url}</span></p>
                   <DaysRemainText status={value.status} expiredAt={value.expiredAt} />
                 </div>
               </div>
             </label>
 
             {/* ACTION */}
-            <div className="accordion-panel w-full shadow rounded-b block md:hidden bg-teal-50">
+            <div className={`accordion-panel w-full shadow rounded-b block md:hidden ${badgeBg}`}>
               <Action />
             </div>
           </div>
