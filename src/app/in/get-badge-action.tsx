@@ -25,7 +25,8 @@ export async function getBadge() {
       status: {
         lte: STATUS.UNPAIDEXPIRED,
         gte: STATUS.UNPAID,
-      }
+      },
+      trashedAt: null,
     },
   });
   const pendingInvoice = await prismaServer.invoicePending.count({
