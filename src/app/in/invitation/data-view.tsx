@@ -127,12 +127,29 @@ export default function(props: GetByCreatorAction & Props) {
             break;
         }
 
+        let decorationBg = "bg-white";
+        switch(value.status) {
+          case STATUS.WAITPAYMENT:
+            decorationBg = "bg-orange-400";
+            break;
+          case STATUS.UNPAID:
+            decorationBg = "bg-red-400";
+            break;
+          case STATUS.UNPAIDEXPIRED:
+            decorationBg = "bg-red-400";
+            break;
+          case STATUS.PAID:
+            decorationBg = "bg-green-400";
+            break;
+        }
+
         return (
           <div key={value.url} className="w-full">
             <input className="accordion-input" type="radio" name="accordion-1" id={`tab-${value.url}`} />
             <label htmlFor={`tab-${value.url}`} className="rounded overflow-hidden shadow flex py-3 px-4 gap-2">
               {/* INDEX */}
-              <Badge className={badgeBg}>{index + 1}</Badge>
+              {/* <Badge className={badgeBg}>{index + 1}</Badge> */}
+              <div className={`w-[1px] md:w-0.5 h-auto rounded ${decorationBg}`}/>
               {/* CONTENT */}
               <div className="flex flex-col gap-1 flex-1">
                 {/* UPPER */}
