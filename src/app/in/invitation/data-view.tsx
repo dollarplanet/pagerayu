@@ -72,7 +72,7 @@ export default function(props: GetByCreatorAction & Props) {
         </Link>
       </div>}
 
-      {data.map(function(value, index) {
+      {data.map(function(value) {
         const timeDiff = value.expiredAt.getTime() - (new Date()).getTime();
         const dayLeft = Math.ceil(timeDiff / 86400000);
 
