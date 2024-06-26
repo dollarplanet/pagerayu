@@ -31,6 +31,7 @@
 .accordion-panel {
   max-height: 0px;
   overflow: clip;
+  padding: 0px;
 }
 
 .accordion-input {
@@ -44,6 +45,7 @@
 .accordion-input:checked {
   ~ .accordion-panel{
     max-height: 10000px;
+    padding: 0.5rem;
   }
 
   ~ .accordion-icon {
