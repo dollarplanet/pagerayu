@@ -12,6 +12,7 @@ import {EmptyData} from "@/components/empty-data";
 import Button from "@/components/button";
 import DaysRemainText from "@/components/days-remain-text";
 import {useRouter, useSearchParams} from "next/navigation";
+import {invitationCardDecoration} from "@/helpers/utils";
 
 type Props = {
   query?: string,
@@ -111,37 +112,7 @@ export default function(props: GetByCreatorAction & Props) {
           );
         };
 
-        let badgeBg = "bg-white";
-        switch(value.status) {
-          case STATUS.WAITPAYMENT:
-            badgeBg = "bg-orange-100";
-            break;
-          case STATUS.UNPAID:
-            badgeBg = "bg-red-100";
-            break;
-          case STATUS.UNPAIDEXPIRED:
-            badgeBg = "bg-red-100";
-            break;
-          case STATUS.PAID:
-            badgeBg = "bg-green-100";
-            break;
-        }
-
-        let decorationBg = "bg-white";
-        switch(value.status) {
-          case STATUS.WAITPAYMENT:
-            decorationBg = "bg-orange-400";
-            break;
-          case STATUS.UNPAID:
-            decorationBg = "bg-red-400";
-            break;
-          case STATUS.UNPAIDEXPIRED:
-            decorationBg = "bg-red-400";
-            break;
-          case STATUS.PAID:
-            decorationBg = "bg-green-400";
-            break;
-        }
+        const {badgeBg, decorationBg} = invitationCardDecoration(value.status);
 
         return (
           <div key={value.url} className="w-full">

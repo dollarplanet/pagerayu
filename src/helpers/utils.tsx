@@ -1,4 +1,5 @@
 import {toViewFormat, toViewFromDate} from "@/helpers/date-formatter";
+import {STATUS} from "@/helpers/status";
 
 export type ArrayElement<ArrayType extends readonly unknown[] | null> =
   ArrayType extends readonly (infer ElementType)[] ? ElementType : never;
@@ -92,7 +93,7 @@ export function money(value: number): string {
   let holder = "";
   let final = "";
   let index = 1;
-  
+
   for(const char of value.toString()) {
     reversed = char + reversed;
   }
@@ -101,17 +102,17 @@ export function money(value: number): string {
     holder += (index % 3 === 0) ? (char + ".") : char;
     index += 1;
   }
-  
+
   for(const char of holder) {
     final = char + final;
   }
 
-  
-  if (final[0] === ".") {
-    return "Rp "+ final.slice(1, final.length);
+
+  if(final[0] === ".") {
+    return "Rp " + final.slice(1, final.length);
   }
 
-  return "Rp "+ final;
+  return "Rp " + final;
 }
 
 /**
@@ -122,7 +123,7 @@ export function money(value: number): string {
 export function prices(role: string): number {
   let temp = 70000;
 
-  if (role === "seller") {
+  if(role === "seller") {
     temp = 35000;
   }
 
@@ -130,5 +131,44 @@ export function prices(role: string): number {
 }
 
 export function delay(ms: number) {
-  return new Promise( resolve => setTimeout(resolve, ms) );
+  return new Promise(resolve => setTimeout(resolve, ms));
+}
+
+export function invitationCardDecoration(status: number) {
+  let badgeBg = "bg-white";
+  switch(status) {
+    case STATUS.WAITPAYMENT:
+      badgeBg = "bg-orange-100";
+      break;
+    case STATUS.UNPAID:
+      badgeBg = "bg-red-100";
+      break;
+    case STATUS.UNPAIDEXPIRED:
+      badgeBg = "bg-red-100";
+      break;
+    case STATUS.PAID:
+      badgeBg = "bg-green-100";
+      break;
+  }
+
+  let decorationBg = "bg-white";
+  switch(status) {
+    case STATUS.WAITPAYMENT:
+      decorationBg = "bg-orange-400";
+      break;
+    case STATUS.UNPAID:
+      decorationBg = "bg-red-400";
+      break;
+    case STATUS.UNPAIDEXPIRED:
+      decorationBg = "bg-red-400";
+      break;
+    case STATUS.PAID:
+      decorationBg = "bg-green-400";
+      break;
+  }
+
+  return {
+    badgeBg,
+    decorationBg
+  };
 }
