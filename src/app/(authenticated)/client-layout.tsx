@@ -1,7 +1,7 @@
 "use client";
 import {Sidebar} from "@/components/sidebar";
 import {Pagerayu} from "@/components/pagerayu";
-import { BiCart, BiCategory, BiExitFullscreen } from "react-icons/bi";
+import {BiCart, BiCategory, BiExitFullscreen} from "react-icons/bi";
 import {VerticalLine} from "@/components/line";
 import {SessionProvider} from "next-auth/react";
 import useBadges from "./use-badges";
@@ -32,7 +32,7 @@ export function ManagementClientLayout({children, userData}: Props) {
         <VerticalLine />
         {/* Body */}
         <div className="w-full flex flex-col">
-          <div className="flex z-20 bg-white fixed md:hidden items-center justify-between px-4 py-1 shadow-md w-full">
+          <div className="flex max-h-12 z-20 bg-white fixed md:hidden items-center justify-between px-4 py-1 shadow-md w-full">
             <Pagerayu />
             <div className="flex gap-2">
               <div className={`relative ${pathname === '/checkout' ? 'hidden' : 'block'}`}>
@@ -54,6 +54,10 @@ export function ManagementClientLayout({children, userData}: Props) {
             </div>
           </div>
 
+          {(pathname != "/checkout") && <Link href="/checkout?voucher=on" className="w-full shadow-md font-medium mt-12 md:mt-0 px-4 py-1 text-sm bg-gradient-to-l from-orange-500 via-yellow-300 to-yellow-400">
+            Anda memiliki voucher gratis 1 undangan 🎉
+          </Link>}
+
           <div className={`md:hidden transition-all delay-300 duration-0 w-full h-screen z-30 fixed ${drawerOpen ? 'right-0' : '-right-full'}`}>
             <div onClick={() => setDrawerOpen(false)} className={`transition-all ease-in-out duration-1000 bg-gray-600 w-full h-screen ${drawerOpen ? 'opacity-50' : 'opacity-0'}`} />
           </div>
@@ -63,7 +67,7 @@ export function ManagementClientLayout({children, userData}: Props) {
               <Sidebar badges={badges} onClose={() => setDrawerOpen(false)} user={userData} />
             </div>
           </div>
-          <div className="overflow-y-scroll px-4 py-16 md:py-8 h-full w-full flex-1">
+          <div className="overflow-y-scroll px-4 py-8 h-full w-full flex-1">
             {children}
           </div>
         </div>

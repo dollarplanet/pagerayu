@@ -18,7 +18,6 @@ model user {
   image          String?
   role           String           @default("consumer")
   sponsor        String?
-  voucher        Boolean          @default(true)
   eventActive    eventActive?
   eventDisable   eventDisable[]
   invitation     invitation[]
