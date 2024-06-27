@@ -1,11 +1,16 @@
 import {SkeletonRect} from "@/components/skeleton-rect";
-import Fallback from "./fallback";
 
 export default function(): JSX.Element {
   return (
     <div>
-      <SkeletonRect className="h-11 w-72" />
-      <Fallback />
+      <SkeletonRect className="h-11 max-w-72" />
+      <div className="flex flex-col gap-2 mt-4">
+        {[1, 2, 3, 4, 5].map(val => {
+          return (
+            <SkeletonRect key={val} className='h-28 md:h-16' />
+          );
+        })}
+      </div>
     </div>
   );
 }

@@ -1,18 +1,18 @@
 "use server";
-
 import currentSession from "@/current-session";
 import {prismaServer} from "@/helpers/db";
 import {STATUS} from "@/helpers/status";
 import {invoiceClient} from "@/helpers/xendit";
+import {revalidatePath} from "next/cache";
+import {redirect} from "next/navigation";
 import {InvoiceItem} from "xendit-node/invoice/models";
 import {z} from "zod";
 
-const schema = z.object({
-  invitations: z.number().array().min(1).max(10),
-});
+const schema = z.string().array().min(1).max(10);
 
-export default async function(data: z.infer<typeof schema>) {
+export default async function(formData: FormData) {
   // check body
+  const data = [...formData.keys()];
   schema.parse(data);
 
   // check caller access
@@ -24,8 +24,8 @@ export default async function(data: z.infer<typeof schema>) {
   // check invitation valid
   const invDatas = await prismaServer.invitation.findMany({
     where: {
-      id: {
-        in: data.invitations,
+      url: {
+        in: data,
       }
     }
   });
@@ -106,7 +106,7 @@ export default async function(data: z.infer<typeof schema>) {
     url: `https://www.pagerayu.com/from/${inv.url}`,
   }));
 
-  const transactionId = "INV/" + data.invitations[0] + "/" + Date.now();
+  const transactionId = "INV/" + data[0] + "/" + Date.now();
   const transaction = await invoiceClient.createInvoice({
     data: {
       externalId: transactionId,
@@ -131,8 +131,8 @@ export default async function(data: z.infer<typeof schema>) {
         status: STATUS.WAITPAYMENT,
       },
       where: {
-        id: {
-          in: data.invitations,
+        url: {
+          in: data,
         }
       }
     });
@@ -158,5 +158,6 @@ export default async function(data: z.infer<typeof schema>) {
     throw new Error();
   }
 
-  return transaction.invoiceUrl;
+  revalidatePath("/in/checkout");
+  return redirect(transaction.invoiceUrl);
 }
