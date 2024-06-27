@@ -30,7 +30,7 @@ export default async function({searchParams}: any) {
     });
 
     if(res.done) {
-      permanentRedirect('/in/invitation');
+      permanentRedirect('/invitation');
     } else if(res.error) {
       errorMessage = res.error;
     }
@@ -59,7 +59,7 @@ export default async function({searchParams}: any) {
         <h2 className="text-lg font-bold">{theme.name}</h2>
       </div>
 
-      <form action={`/in/create`}>
+      <form action={`/create`}>
         <input type='hidden' name='using' value={searchParams.using} />
         <input type='hidden' name='proceed' value={1} />
         <div className="flex flex-col max-w-md items-stretch gap-4">

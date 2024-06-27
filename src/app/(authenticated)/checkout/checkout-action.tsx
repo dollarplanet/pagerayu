@@ -164,6 +164,6 @@ export default async function(formData: FormData) {
     throw new Error();
   }
 
-  revalidatePath("/in/checkout");
+  revalidatePath("/checkout");
   return redirect(transaction.invoiceUrl);
 }

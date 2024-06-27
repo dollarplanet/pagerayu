@@ -28,7 +28,7 @@ export default async function({searchParams}: any) {
       </Link>
 
       <PageTitle>Undangan Anda</PageTitle>
-      <form action={'/in/invitation'} className='flex gap-4 max-w-md mb-4'>
+      <form action={'/invitation'} className='flex gap-4 max-w-md mb-4'>
         <Input outClass='flex-1' type='text' name='query' placeholder={searchParams.query ? searchParams.query : 'Cari Undangan'} />
         <Button type="submit">
           Cari
