@@ -50,12 +50,12 @@ export function ManagementClientLayout({children, userData}: Props) {
                   {badges.all}
                 </Badge>}
               </div>
-
             </div>
           </div>
 
-          {(pathname != "/checkout") && <Link href="/checkout?voucher=on" className="w-full shadow-md font-medium mt-12 md:mt-0 px-4 py-1 text-sm bg-gradient-to-l from-orange-500 via-yellow-300 to-yellow-400">
-            Anda memiliki voucher gratis 1 undangan 🎉
+          {(pathname != "/checkout") && <Link href="/checkout?voucher=on" className="w-full shadow-md font-medium mt-12 md:mt-0 px-4 py-1 text-sm bg-gradient-to-l from-orange-500 via-yellow-300 to-yellow-400 flex gap-2">
+            <p>Anda memiliki voucher gratis 1 undangan</p>
+            <div className="animate__animated animate__tada animate__slow animate__infinite">🎉</div>
           </Link>}
 
           <div className={`md:hidden transition-all delay-300 duration-0 w-full h-screen z-30 fixed ${drawerOpen ? 'right-0' : '-right-full'}`}>
@@ -67,7 +67,7 @@ export function ManagementClientLayout({children, userData}: Props) {
               <Sidebar badges={badges} onClose={() => setDrawerOpen(false)} user={userData} />
             </div>
           </div>
-          <div className="overflow-y-scroll px-4 py-8 h-full w-full flex-1">
+          <div className="overflow-y-scroll px-4 py-4 h-full w-full flex-1">
             {children}
           </div>
         </div>
