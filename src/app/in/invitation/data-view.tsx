@@ -4,7 +4,7 @@ import {useInView} from "framer-motion";
 import {useState, useRef, useEffect} from "react";
 import Fallback from "./fallback";
 import IconButton from "@/components/icon-button";
-import {BiAddToQueue, BiCart, BiCheckCircle, BiEdit, BiSolidDiscount, BiTrash} from "react-icons/bi";
+import {BiAddToQueue, BiCart, BiCheckCircle, BiEdit, BiSolidCreditCardAlt, BiTrash} from "react-icons/bi";
 import {STATUS} from "@/helpers/status";
 import Link from "next/link";
 import Badge from "@/components/badge";
@@ -92,7 +92,7 @@ export default function(props: GetByCreatorAction & Props) {
               </Link>}
               {(value.status == STATUS.WAITPAYMENT) && <Link prefetch={false} href="/in/transaction">
                 <IconButton className="!max-h-6 !min-h-6 !text-orange-600">
-                  <BiSolidDiscount />
+                  <BiSolidCreditCardAlt />
                 </IconButton>
               </Link>}
               {(value.status == STATUS.PAID) && <IconButton className="!max-h-6 !min-h-6 !text-green-600">
