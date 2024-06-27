@@ -25,5 +25,5 @@ export default async function(url: string) {
     },
   });
 
-  revalidatePath("/in/trash");
+  revalidatePath("/trash");
 }
