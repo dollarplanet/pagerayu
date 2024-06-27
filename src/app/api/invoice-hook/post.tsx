@@ -91,17 +91,18 @@ export async function POST(req: NextRequest) {
       if(invDB) {
         await prismaServer.$transaction(async (tr) => {
           // update invitation status
-          for(const item of(invDB.items as any)) {
-            await tr.invitation.update({
-              data: {
-                status: STATUS.PAID,
-                updatedAt: new Date(),
+          await tr.invitation.updateMany({
+            data: {
+              status: STATUS.PAID,
+              updatedAt: new Date(),
+              expiredAt: new Date((new Date).getTime() + (86400000 * 365)),
+            },
+            where: {
+              url: {
+                in: (invDB.items as any[]).map((val: any) => val?.referenceId),
               },
-              where: {
-                url: item.referenceId,
-              }
-            });
-          }
+            }
+          });
 
           // delete invoice from pending table
           const deleted = await tr.invoicePending.delete({

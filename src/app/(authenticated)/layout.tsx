@@ -1,5 +1,5 @@
 import {ReactNode} from "react";
-import {ManagementClientLayout} from "@/app/in/client-layout";
+import {ManagementClientLayout} from "@/app/(authenticated)/client-layout";
 import {getUserDataAction} from "./get-user-data-action";
 
 type Props = {

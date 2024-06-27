@@ -78,7 +78,7 @@ export default function(props: GetTransactionAction & {query?: string}) {
           Riwayat Transaksi
         </h2>
 
-        <form action='/in/transaction' className='flex gap-4 max-w-md mb-4 mt-4'>
+        <form action='/transaction' className='flex gap-4 max-w-md mb-4 mt-4'>
           <Input outClass='flex-1' type='text' name='query' placeholder={props.query ? props.query : 'Cari Transaksi'} />
           <Button type="submit">
             Cari
@@ -87,7 +87,7 @@ export default function(props: GetTransactionAction & {query?: string}) {
 
         {(props.success?.length === 0) && <div className="flex flex-col items-center gap-12">
           <EmptyData />
-          <Link prefetch={false} href="/in/checkout">
+          <Link prefetch={false} href="/checkout">
             <Button className='flex gap-2 items-center'>
               <BiSolidCreditCardAlt />
               Bayar Undangan

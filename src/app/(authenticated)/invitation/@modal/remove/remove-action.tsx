@@ -17,13 +17,17 @@ export default async function(url: string) {
       url: url,
       status: {
         lt: STATUS.PAIDEXPIRED,
-      }
+        not: STATUS.WAITPAYMENT,
+      },
+      expiredAt: {
+        gt: new Date((new Date()).getTime() - (86400000 * 23)),
+      },
     },
     data: {
-      trashedAt: null,
+      trashedAt: new Date(),
       updatedAt: new Date(),
     },
   });
 
-  revalidatePath("/in/trash");
+  revalidatePath("/invitation");
 }
