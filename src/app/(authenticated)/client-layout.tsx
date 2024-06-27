@@ -53,7 +53,7 @@ export function ManagementClientLayout({children, userData}: Props) {
             </div>
           </div>
 
-          {(pathname != "/checkout") && <Link href="/checkout?voucher=on" className="w-full shadow-md font-medium mt-12 md:mt-0 px-4 py-1 text-sm bg-gradient-to-l from-orange-500 via-yellow-300 to-yellow-400 flex gap-2">
+          {(pathname != "/checkout") && userData.voucherActive && <Link href="/checkout?voucher=on" className="w-full shadow-md font-medium mt-12 md:mt-0 px-4 py-1 text-sm bg-gradient-to-l from-orange-500 via-yellow-300 to-yellow-400 flex gap-2">
             <p>Anda memiliki voucher gratis 1 undangan</p>
             <div className="animate__animated animate__tada animate__slow animate__infinite">🎉</div>
           </Link>}
@@ -67,7 +67,7 @@ export function ManagementClientLayout({children, userData}: Props) {
               <Sidebar badges={badges} onClose={() => setDrawerOpen(false)} user={userData} />
             </div>
           </div>
-          <div className="overflow-y-scroll px-4 py-4 h-full w-full flex-1">
+          <div className="overflow-y-scroll overflow-x-clip h-full w-full flex-1">
             {children}
           </div>
         </div>

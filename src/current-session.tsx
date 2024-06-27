@@ -9,6 +9,7 @@ export default async function() {
     select: {
       role: true,
       email: true,
+      id: true,
     },
     where: {
       email: session?.user?.email ?? "",
