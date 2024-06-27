@@ -6,7 +6,7 @@ import {STATUS} from "@/helpers/status";
 import Badge from "@/components/badge";
 import {BiSend, BiSolidCheckCircle, BiSolidPurchaseTag} from "react-icons/bi";
 import FormButton from "@/components/form-button";
-import checkoutAction from "@/app/in/checkout/checkout-action";
+import checkoutAction from "@/app/(authenticated)/checkout/checkout-action";
 import {prismaServer} from "@/helpers/db";
 import {FloatingActionButton} from "@/components/floating-action-button";
 

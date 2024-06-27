@@ -57,7 +57,7 @@ export default function(props: GetByCreatorAction & Props) {
       cursor.current = 0;
       setIsDone(false);
       getData();
-      router.push("/in/invitation");
+      router.push("/invitation");
     }
   }, [searchParams]);
 
@@ -80,17 +80,17 @@ export default function(props: GetByCreatorAction & Props) {
         const Action = () => {
           return (
             <div className="flex gap-1 items-stretch max-h-6">
-              {(value.status == STATUS.UNPAID) && <Link prefetch={false} href="/in/checkout">
+              {(value.status == STATUS.UNPAID) && <Link prefetch={false} href="/checkout">
                 <IconButton className="!max-h-6 !min-h-6 !text-red-600">
                   <BiCart />
                 </IconButton>
               </Link>}
-              {(value.status == STATUS.UNPAIDEXPIRED) && <Link prefetch={false} href="/in/checkout">
+              {(value.status == STATUS.UNPAIDEXPIRED) && <Link prefetch={false} href="/checkout">
                 <IconButton className="!max-h-6 !min-h-6 !text-red-600">
                   <BiCart />
                 </IconButton>
               </Link>}
-              {(value.status == STATUS.WAITPAYMENT) && <Link prefetch={false} href="/in/transaction">
+              {(value.status == STATUS.WAITPAYMENT) && <Link prefetch={false} href="/transaction">
                 <IconButton className="!max-h-6 !min-h-6 !text-orange-600">
                   <BiSolidCreditCardAlt />
                 </IconButton>
@@ -98,12 +98,12 @@ export default function(props: GetByCreatorAction & Props) {
               {(value.status == STATUS.PAID) && <IconButton className="!max-h-6 !min-h-6 !text-green-600">
                 <BiCheckCircle />
               </IconButton>}
-              {(value.status != STATUS.WAITPAYMENT) && <Link scroll={false} prefetch={false} href={`/in/invitation/remove?url=${value.url}`}>
+              {(value.status != STATUS.WAITPAYMENT) && <Link scroll={false} prefetch={false} href={`/invitation/remove?url=${value.url}`}>
                 <IconButton className="!max-h-6 !min-h-6">
                   <BiTrash />
                 </IconButton>
               </Link>}
-              {<Link prefetch={false} href={`/in/modify/${value.url}`}>
+              {<Link prefetch={false} href={`/modify/${value.url}`}>
                 <IconButton className="!max-h-6 !min-h-6">
                   <BiEdit />
                 </IconButton>

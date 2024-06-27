@@ -3,8 +3,8 @@ import { BiBookHeart, BiBookOpen, BiCart, BiTransfer, BiTrash } from "react-icon
 import {Pagerayu} from "@/components/pagerayu";
 import Link from "next/link";
 import {HorizontalLine} from "@/components/line";
-import {getBadge} from "@/app/in/get-badge-action";
-import {GetUserDataAction} from "@/app/in/get-user-data-action";
+import {getBadge} from "@/app/(authenticated)/get-badge-action";
+import {GetUserDataAction} from "@/app/(authenticated)/get-user-data-action";
 import Avatar from "./avatar";
 
 type Props = {
@@ -30,7 +30,7 @@ export function Sidebar(props: Props) {
 
       <div className="flex flex-col p-0 md:p-4 pt-4 gap-0 h-full items-start flex-1overflow-y-auto md:overflow-y-scroll">
 
-        <SidebarMenu onClick={props.onClose} icon={BiBookHeart} path="/in/invitation" role={props.user.role} >
+        <SidebarMenu onClick={props.onClose} icon={BiBookHeart} path="/invitation" role={props.user.role} >
           Undangan
         </SidebarMenu>
 
@@ -43,31 +43,31 @@ export function Sidebar(props: Props) {
           </div>
         </Link>
 
-        <SidebarMenu badge={props.badges?.unpaid} onClick={props.onClose} icon={BiCart} path="/in/checkout" role={props.user.role} >
+        <SidebarMenu badge={props.badges?.unpaid} onClick={props.onClose} icon={BiCart} path="/checkout" role={props.user.role} >
           Checkout
         </SidebarMenu>
 
-        <SidebarMenu badge={props.badges?.invoice} onClick={props.onClose} icon={BiTransfer} path="/in/transaction" role={props.user.role} >
+        <SidebarMenu badge={props.badges?.invoice} onClick={props.onClose} icon={BiTransfer} path="/transaction" role={props.user.role} >
           Transaksi
         </SidebarMenu>
 
-        {/* <SidebarMenu onClick={props.onClose} icon={BiFlag} path="/in/report" role={props.user.role} >
+        {/* <SidebarMenu onClick={props.onClose} icon={BiFlag} path="/report" role={props.user.role} >
           Pengaduan
         </SidebarMenu> */}
 
-        <SidebarMenu onClick={props.onClose} icon={BiTrash} path="/in/trash" role={props.user.role} >
+        <SidebarMenu onClick={props.onClose} icon={BiTrash} path="/trash" role={props.user.role} >
           Tempat Sampah
         </SidebarMenu>
 
-        {/* <SidebarMenu onClick={props.onClose} icon={BiShieldQuarter} path="/in/admin" role={props.user.role} >
+        {/* <SidebarMenu onClick={props.onClose} icon={BiShieldQuarter} path="/admin" role={props.user.role} >
           Admin
         </SidebarMenu>
 
-        <SidebarMenu onClick={props.onClose} icon={BiCheese} path="/in/owner" role={props.user.role} >
+        <SidebarMenu onClick={props.onClose} icon={BiCheese} path="/owner" role={props.user.role} >
           Owner
         </SidebarMenu>
 
-        <SidebarMenu onClick={props.onClose} icon={BiCog} path="/in/setting" role={props.user.role} >
+        <SidebarMenu onClick={props.onClose} icon={BiCog} path="/setting" role={props.user.role} >
           Pengaturan
         </SidebarMenu> */}
 
@@ -76,7 +76,7 @@ export function Sidebar(props: Props) {
       <HorizontalLine />
 
       {props.user && <Link prefetch={false}
-        href="/in/profil">
+        href="/profil">
         <div className="flex flex-col gap-0 m-6 items-center text-center">
           {props.user.image && <Avatar alt="avatar" src={props.user.image} />}
           <p className="text-sm font-bold">{props.user.name}</p>

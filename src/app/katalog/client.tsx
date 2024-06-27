@@ -20,9 +20,9 @@ export default function({session, data}: Props) {
 
   const onCreate = (using: number) => {
     if(session?.role) {
-      router.push("/in/create?using=" + using);
+      router.push("/create?using=" + using);
     } else {
-      signIn("google", {callbackUrl: "/in/create?using=" + using});
+      signIn("google", {callbackUrl: "/create?using=" + using});
     }
   };
 

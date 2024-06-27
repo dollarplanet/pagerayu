@@ -13,13 +13,22 @@ const schema = z.string().array().min(1).max(10);
 export default async function(formData: FormData) {
   // check body
   const datas = [...formData.keys()];
-  const data = datas.slice(1, datas.length);
+  let data = [] as string[];
+
+  if((datas.length > 0)) {
+    if(datas[0].includes("$ACTION_ID_")) {
+      data = datas.slice(1, datas.length);
+    } else {
+      data = datas;
+    }
+  }
 
   try {
     schema.parse(data);
   } catch {
     return;
   }
+
 
   // check caller access
   const session = await currentSession();
@@ -164,6 +173,6 @@ export default async function(formData: FormData) {
     throw new Error();
   }
 
-  revalidatePath("/in/checkout");
+  revalidatePath("/checkout");
   return redirect(transaction.invoiceUrl);
 }

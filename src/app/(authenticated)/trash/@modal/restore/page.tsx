@@ -2,7 +2,7 @@ import currentSession from "@/current-session";
 import dynamic from "next/dynamic";
 import {redirect} from "next/navigation";
 
-const Modal = dynamic(() => import("@/app/in/invitation/@modal/remove/modal"));
+const Modal = dynamic(() => import("@/app/(authenticated)/trash/@modal/restore/modal"));
 
 export default async function({searchParams}: any) {
   const session = await currentSession();

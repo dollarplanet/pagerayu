@@ -24,7 +24,7 @@ export default async function() {
 
       {(data.length === 0) && <div className="flex flex-col items-center gap-12">
         <EmptyData />
-        <Link prefetch={false} href="/in/invitation">
+        <Link prefetch={false} href="/invitation">
           <Button className='flex gap-2 items-center'>
             <BiEnvelope />
             Lihat Undangan
@@ -41,12 +41,12 @@ export default async function() {
           const Action = () => {
             return (
               <div className="flex gap-1 items-stretch max-h-6">
-                <Link prefetch={false} href="/in/checkout">
+                <Link prefetch={false} href="/checkout">
                   <IconButton className="!max-h-6 !min-h-6 text-red-600">
                     <BiTrashAlt />
                   </IconButton>
                 </Link>
-                <Link scroll={false} prefetch={false} href={`/in/trash/restore?url=${val.url}`}>
+                <Link scroll={false} prefetch={false} href={`/trash/restore?url=${val.url}`}>
                   <IconButton className="!max-h-6 !min-h-6 text-blue-600">
                     <BiCloudUpload />
                   </IconButton>
