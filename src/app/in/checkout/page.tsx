@@ -1,9 +1,14 @@
 import {redirect} from 'next/navigation';
 import currentSession from '@/current-session';
 import PageTitle from '@/components/page-title';
-import {Suspense} from 'react';
-import Fallback from './fallback';
-import DataLoad from './data-load';
+import {invitationCardDecoration, money} from "@/helpers/utils";
+import {STATUS} from "@/helpers/status";
+import Badge from "@/components/badge";
+import {BiSend, BiSolidCheckCircle, BiSolidPurchaseTag} from "react-icons/bi";
+import FormButton from "@/components/form-button";
+import checkoutAction from "@/app/in/checkout/checkout-action";
+import {prismaServer} from "@/helpers/db";
+import {FloatingActionButton} from "@/components/floating-action-button";
 
 export default async function() {
   const session = await currentSession();
@@ -11,13 +16,84 @@ export default async function() {
     redirect("/raise/forbidden");
   }
 
+  if(!session || !["seller", "consumer"].includes(session.role)) {
+    throw new Error();
+  }
+
+  const data = await prismaServer.invitation.findMany({
+    select: {
+      man: true,
+      woman: true,
+      id: true,
+      url: true,
+      tag: true,
+      status: true,
+      expiredAt: true,
+    },
+    where: {
+      creator: (await prismaServer.user.findUniqueOrThrow({where: {email: session.email}, select: {id: true}})).id,
+      status: {
+        lte: STATUS.UNPAIDEXPIRED,
+        gte: STATUS.UNPAID,
+      },
+      trashedAt: null,
+    },
+    orderBy: [
+      {
+        status: "asc",
+      },
+      {
+        createdAt: "desc",
+      }
+    ],
+  });
+
   return (
     <>
       <PageTitle>Bayar Undangan</PageTitle>
 
-      <Suspense fallback={<Fallback />}>
-        <DataLoad session={session}/>
-      </Suspense>
+      <form action={checkoutAction} className="flex flex-col items-stretch pb-16 gap-2">
+        {data.map((val) => {
+          const timeDiff = val.expiredAt.getTime() - (new Date()).getTime();
+          const dayLeft = Math.ceil(timeDiff / 86400000);
+
+          const {decorationBg} = invitationCardDecoration(val.status);
+
+          return (
+            <label htmlFor={`check-${val.url}`} key={val.url} className="rounded overflow-hidden shadow flex py-3 px-4 gap-2">
+              <input type="checkbox" name={val.url} className="peer hidden" id={`check-${val.url}`} />
+              {/* INDEX */}
+              <div className="flex-col hidden peer-checked:flex items-center justify-center">
+                <BiSolidCheckCircle color="green" size="2rem" />
+              </div>
+              <div className={`w-[1px] md:w-0.5 h-auto rounded ${decorationBg}`} />
+              {/* CONTENT */}
+              <div className="flex flex-col gap-1 flex-1">
+                {/* UPPER */}
+                <div className='flex flex-1 gap-2 items-center'>
+                  <span className='font-bold'>{val.man} & {val.woman}</span>
+                  {(((val.status == STATUS.WAITPAYMENT) && (dayLeft < 1)) || (val.status == STATUS.UNPAIDEXPIRED)) && <Badge className="bg-red-50 text-red-600 font-semibold">Kadaluarsa</Badge>}
+                </div>
+                {/* FOOTER */}
+                <div className="flex flex-col md:flex-row items-start md:items-end gap-1 justify-between">
+                  <p className="text-xs">pagerayu.com/from/<span className='text-sm font-bold text-teal-600'>{val.url}</span></p>
+                  <div className="flex justify-start">
+                    <BiSolidPurchaseTag color="orange" />
+                    <p className="font-semibold text-[0.8rem]">{money(val.tag)}</p>
+                  </div>
+                </div>
+              </div>
+            </label>
+
+          );
+        })}
+        <FloatingActionButton>
+          <FormButton>
+            Bayar
+            <BiSend />
+          </FormButton>
+        </FloatingActionButton>
+      </form>
     </>
   );
 }
