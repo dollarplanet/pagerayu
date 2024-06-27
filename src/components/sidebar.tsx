@@ -3,8 +3,8 @@ import { BiBookHeart, BiBookOpen, BiCart, BiTransfer, BiTrash } from "react-icon
 import {Pagerayu} from "@/components/pagerayu";
 import Link from "next/link";
 import {HorizontalLine} from "@/components/line";
-import {getBadge} from "@/app/in/get-badge-action";
-import {GetUserDataAction} from "@/app/in/get-user-data-action";
+import {getBadge} from "@/app/(authenticated)/get-badge-action";
+import {GetUserDataAction} from "@/app/(authenticated)/get-user-data-action";
 import Avatar from "./avatar";
 
 type Props = {
