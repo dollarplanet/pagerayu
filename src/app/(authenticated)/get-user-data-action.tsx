@@ -20,7 +20,8 @@ export async function getUserDataAction() {
       email: true,
       image: true,
       address: true,
-      role: true
+      role: true,
+      voucherActive: true,
     }
   });
 
