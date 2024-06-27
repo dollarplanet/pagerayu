@@ -12,8 +12,14 @@ const schema = z.string().array().min(1).max(10);
 
 export default async function(formData: FormData) {
   // check body
-  const data = [...formData.keys()];
-  schema.parse(data);
+  const datas = [...formData.keys()];
+  const data = datas.slice(1, datas.length);
+
+  try {
+    schema.parse(data);
+  } catch {
+    return;
+  }
 
   // check caller access
   const session = await currentSession();
