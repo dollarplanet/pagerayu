@@ -37,7 +37,7 @@ export default async function({searchParams}: any) {
   }
 
   return (
-    <>
+    <div className="p-4">
       <PageTitle>Buat Undangan</PageTitle>
 
       {errorMessage && <section className="fixed bottom-4 right-4">
@@ -91,6 +91,6 @@ export default async function({searchParams}: any) {
           <Button type="submit">Buat Undangan</Button>
         </div>
       </form>
-    </>
+    </div>
   );
 }

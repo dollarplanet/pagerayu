@@ -17,7 +17,7 @@ export default async function({searchParams}: any) {
   }
 
   return (
-    <>
+    <div className="p-4">
       <Link prefetch={false} href="/katalog">
         <FloatingActionButton>
           <Button className='flex gap-2 items-center'>
@@ -38,6 +38,6 @@ export default async function({searchParams}: any) {
       <Suspense fallback={<Fallback />}>
         <DataLoad query={searchParams.query} session={session}/>
       </Suspense>
-    </>
+    </div>
   );
 }

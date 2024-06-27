@@ -19,7 +19,7 @@ export default async function() {
   const data = await getTrashedAction(session);
 
   return (
-    <>
+    <div className="p-4">
       <PageTitle>Tempat Sampah</PageTitle>
 
       {(data.length === 0) && <div className="flex flex-col items-center gap-12">
@@ -106,6 +106,6 @@ export default async function() {
           );
         })}
       </div>
-    </>
+    </div>
   );
 }
