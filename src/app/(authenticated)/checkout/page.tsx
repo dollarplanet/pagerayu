@@ -4,11 +4,14 @@ import PageTitle from '@/components/page-title';
 import {invitationCardDecoration, money} from "@/helpers/utils";
 import {STATUS} from "@/helpers/status";
 import Badge from "@/components/badge";
-import {BiSend, BiSolidCheckCircle, BiSolidPurchaseTag} from "react-icons/bi";
+import {BiAddToQueue, BiSend, BiSolidCheckCircle, BiSolidPurchaseTag} from "react-icons/bi";
 import FormButton from "@/components/form-button";
 import checkoutAction from "@/app/(authenticated)/checkout/checkout-action";
 import {prismaServer} from "@/helpers/db";
 import {FloatingActionButton} from "@/components/floating-action-button";
+import {EmptyData} from "@/components/empty-data";
+import Link from "next/link";
+import Button from "@/components/button";
 
 export default async function() {
   const session = await currentSession();
@@ -51,6 +54,16 @@ export default async function() {
   return (
     <>
       <PageTitle>Bayar Undangan</PageTitle>
+
+      {(data.length === 0) && <div className="flex flex-col items-center gap-12">
+        <EmptyData />
+        <Link prefetch={false} href="/katalog">
+          <Button className='flex gap-2 items-center'>
+            <BiAddToQueue />
+            Buat Undangan
+          </Button>
+        </Link>
+      </div>}
 
       <form action={checkoutAction} className="flex flex-col items-stretch pb-16 gap-2">
         {data.map((val) => {
