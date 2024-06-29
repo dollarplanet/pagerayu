@@ -95,6 +95,7 @@ export default async function(formData: FormData) {
       await trs.invoiceSuccess.create({
         data: {
           method: "VOUCHER",
+          channel: "VOUCHER",
           voucherId: created.id,
           creator: user.id,
           customer: user.name ?? "",
@@ -171,40 +172,18 @@ export default async function(formData: FormData) {
         }
       });
 
-      // get old invoice
-      const oldInvoice = await trs.invoiceSuccess.findFirst({
+      // get old invoices
+      const oldInvoice = await trs.invoicePending.findMany({
         where: {
           creator: user.id,
         }
       });
 
-      // delete old invoice
-      await trs.invoicePending.deleteMany({
-        where: {
-          creator: user.id,
-        },
-      });
-
-      // save invoice to fail
-      if(oldInvoice) {
-        await trs.invoiceFail.create({
-          data: {
-            customer: oldInvoice.customer,
-            creator: oldInvoice.creator,
-            expiredAt: oldInvoice.expiredAt,
-            externalId: oldInvoice.externalId,
-            invoiceId: oldInvoice.invoiceId,
-            items: oldInvoice.items as any,
-            price: oldInvoice.price,
-            url: oldInvoice.url,
-            reason: "Pembuatan invoice baru",
-          }
-        });
-
-        // delete old invoice from xendit
+      // delete old invoice from xendit
+      for(const old of oldInvoice) {
         try {
           await invoiceClient.expireInvoice({
-            invoiceId: oldInvoice.invoiceId ?? '',
+            invoiceId: old.invoiceId ?? '',
           });
         } catch {
           // do nothing
