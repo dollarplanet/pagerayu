@@ -12,23 +12,14 @@ const schema = z.string().array().min(1).max(10);
 
 export default async function(formData: FormData) {
   // check body
-  const datas = [...formData.keys()];
-  let data = [] as string[];
-
-  if((datas.length > 0)) {
-    if(datas[0].includes("$ACTION_ID_")) {
-      data = datas.slice(1, datas.length);
-    } else {
-      data = datas;
-    }
-  }
+  const data = [...formData.keys()].filter(value => (value != "#voucher") && !value.includes("$ACTION_ID_"));
+  const usingVoucher = formData.get("#voucher")?.toString() == "on";
 
   try {
     schema.parse(data);
   } catch {
     return;
   }
-
 
   // check caller access
   const session = await currentSession();
@@ -37,11 +28,14 @@ export default async function(formData: FormData) {
   }
 
   // check invitation valid
-  const invDatas = await prismaServer.invitation.findMany({
+  let invDatas = await prismaServer.invitation.findMany({
     where: {
       url: {
         in: data,
       }
+    },
+    orderBy: {
+      tag: "desc",
     }
   });
 
@@ -50,9 +44,6 @@ export default async function(formData: FormData) {
     if(invData.trashedAt) throw new Error();
     if(invData.status == STATUS.PAID) throw new Error();
   }
-
-  // Total price
-  const totalPrice = invDatas.reduce((prev, curr) => prev + curr.tag, 0);
 
   // Get User
   const user = await prismaServer.user.findUniqueOrThrow({
@@ -112,6 +103,75 @@ export default async function(formData: FormData) {
     if(err.code != "P2025") throw err;
   }
 
+  // voucher process
+  let invUsingVoucher = "";
+  if(usingVoucher) {
+    const freeInv = invDatas[0];
+    const externalId = `VOUCHER/${freeInv.url}/${(new Date()).getTime()}`;
+
+    await prismaServer.$transaction(async (trc) => {
+      // update invitation status
+      await trc.invitation.update({
+        data: {
+          status: STATUS.PAID,
+          updatedAt: new Date(),
+          expiredAt: new Date((new Date).getTime() + (86400000 * 365)),
+        },
+        where: {
+          url: freeInv.url,
+        }
+      });
+
+      // disable voucher
+      const res = await trc.voucherActive.delete({
+        where: {
+          seller: user.id,
+        },
+      });
+
+      const created = await trc.voucherDisable.create({
+        data: {
+          claimed: true,
+          eventId: res.eventId,
+          seller: res.seller,
+        }
+      });
+
+      // create invoice
+      await trc.invoiceSuccess.create({
+        data: {
+          method: "VOUCHER",
+          voucherId: created.id,
+          creator: user.id,
+          customer: user.name ?? "",
+          externalId: externalId,
+          invoiceId: externalId,
+          items: [{
+            name: `${freeInv.url} (${freeInv.man} & ${freeInv.woman})`,
+            price: 0,
+            referenceId: freeInv.url,
+            quantity: 1,
+            url: `https://www.pagerayu.com/from/${freeInv.url}`,
+          }],
+          price: 0,
+          url: "",
+          expiredAt: new Date(),
+        }
+      });
+    });
+
+    invDatas = invDatas.filter((val) => val.url != freeInv.url);
+    if(invDatas.length == 0) {
+      revalidatePath("/checkout");
+      return redirect(`/invitation/success?voucher=${freeInv.url}&invoice=${externalId}`);
+    } else {
+      invUsingVoucher = freeInv.url;
+    }
+  }
+
+  // Total price
+  const totalPrice = invDatas.reduce((prev, curr) => prev + curr.tag, 0);
+
   // create invoice
   const items: InvoiceItem[] = invDatas.map((inv) => ({
     name: `${inv.url} (${inv.man} & ${inv.woman})`,
@@ -125,7 +185,7 @@ export default async function(formData: FormData) {
   const transaction = await invoiceClient.createInvoice({
     data: {
       externalId: transactionId,
-      successRedirectUrl: process.env.XENDIT_SUCCESS_REDIRECT,
+      successRedirectUrl: `${process.env.XENDIT_SUCCESS_REDIRECT}?voucher=${invUsingVoucher}&invoice=${transactionId}`,
       failureRedirectUrl: process.env.XENDIT_FAILURE_REDIRECT,
       amount: totalPrice,
       currency: "IDR",
@@ -144,10 +204,11 @@ export default async function(formData: FormData) {
     await prismaServer.invitation.updateMany({
       data: {
         status: STATUS.WAITPAYMENT,
+        updatedAt: new Date(),
       },
       where: {
         url: {
-          in: data,
+          in: invDatas.map((val) => val.url),
         }
       }
     });
