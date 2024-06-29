@@ -89,6 +89,8 @@ export function isDirtyObject(candidate: any, initial: any): boolean {
  * @returns {string} The formatted money
  */
 export function money(value: number): string {
+  if (value === 0) return "GRATIS";
+
   let reversed = "";
   let holder = "";
   let final = "";
