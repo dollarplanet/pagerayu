@@ -22,7 +22,7 @@ model user {
   eventDisable   eventDisable[]
   invitation     invitation[]
   invoiceFail    invoiceFail[]
-  invoicePending invoicePending?
+  invoicePending invoicePending[]
   invoiceSuccess invoiceSuccess[]
   message        message[]
   voucherActive  voucherActive?
@@ -178,7 +178,7 @@ model invoicePending {
   items      Json?     @db.Json
   price      Int?
   expiredAt  DateTime? @db.Timestamp
-  creator    Int       @unique
+  creator    Int
   externalId String    @unique
   url        String?
   invoiceId  String?   @unique
