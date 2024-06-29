@@ -5,7 +5,7 @@ import {STATUS} from "@/helpers/status";
 import {invoiceClient} from "@/helpers/xendit";
 import {revalidatePath} from "next/cache";
 import {redirect} from "next/navigation";
-import {InvoiceItem} from "xendit-node/invoice/models";
+import {InvoiceItem, Invoice} from "xendit-node/invoice/models";
 import {z} from "zod";
 
 const schema = z.string().array().min(1).max(10);
@@ -57,61 +57,15 @@ export default async function(formData: FormData) {
     }
   });
 
-  // expire other invoice
-  const pendings = await prismaServer.invoicePending.findMany({
-    select: {
-      invoiceId: true
-    },
-    where: {
-      creator: user.id,
-    }
-  });
-
-  for(const pending of pendings) {
-    try {
-      await invoiceClient.expireInvoice({
-        invoiceId: pending.invoiceId ?? "",
-      });
-    } catch {
-      continue;
-    }
-  }
-
-  try {
-    await prismaServer.$transaction(async (tr) => {
-      const res = await tr.invoicePending.delete({
-        where: {
-          creator: user.id,
-        },
-      });
-
-      await tr.invoiceFail.create({
-        data: {
-          customer: res.customer,
-          creator: res.creator,
-          expiredAt: res.expiredAt,
-          externalId: res.externalId,
-          invoiceId: res.invoiceId,
-          items: res.items as any,
-          price: res.price,
-          url: res.url,
-          reason: "Pembuatan invoice baru",
-        }
-      });
-    });
-  } catch(err: any) {
-    if(err.code != "P2025") throw err;
-  }
-
   // voucher process
   let invUsingVoucher = "";
   if(usingVoucher) {
     const freeInv = invDatas[0];
     const externalId = `VOUCHER/${freeInv.url}/${(new Date()).getTime()}`;
 
-    await prismaServer.$transaction(async (trc) => {
+    await prismaServer.$transaction(async (trs) => {
       // update invitation status
-      await trc.invitation.update({
+      await trs.invitation.update({
         data: {
           status: STATUS.PAID,
           updatedAt: new Date(),
@@ -123,13 +77,13 @@ export default async function(formData: FormData) {
       });
 
       // disable voucher
-      const res = await trc.voucherActive.delete({
+      const res = await trs.voucherActive.delete({
         where: {
           seller: user.id,
         },
       });
 
-      const created = await trc.voucherDisable.create({
+      const created = await trs.voucherDisable.create({
         data: {
           claimed: true,
           eventId: res.eventId,
@@ -138,7 +92,7 @@ export default async function(formData: FormData) {
       });
 
       // create invoice
-      await trc.invoiceSuccess.create({
+      await trs.invoiceSuccess.create({
         data: {
           method: "VOUCHER",
           voucherId: created.id,
@@ -162,78 +116,133 @@ export default async function(formData: FormData) {
 
     invDatas = invDatas.filter((val) => val.url != freeInv.url);
     if(invDatas.length == 0) {
-      revalidatePath("/checkout");
       return redirect(`/invitation/success?voucher=${freeInv.url}&invoice=${externalId}`);
     } else {
       invUsingVoucher = freeInv.url;
     }
   }
 
-  // Total price
-  const totalPrice = invDatas.reduce((prev, curr) => prev + curr.tag, 0);
 
-  // create invoice
-  const items: InvoiceItem[] = invDatas.map((inv) => ({
-    name: `${inv.url} (${inv.man} & ${inv.woman})`,
-    price: inv.tag,
-    referenceId: inv.url,
-    quantity: 1,
-    url: `https://www.pagerayu.com/from/${inv.url}`,
-  }));
-
-  const transactionId = "INV/" + data[0] + "/" + Date.now();
-  const transaction = await invoiceClient.createInvoice({
-    data: {
-      externalId: transactionId,
-      successRedirectUrl: `${process.env.XENDIT_SUCCESS_REDIRECT}?voucher=${invUsingVoucher}&invoice=${transactionId}`,
-      failureRedirectUrl: process.env.XENDIT_FAILURE_REDIRECT,
-      amount: totalPrice,
-      currency: "IDR",
-      customer: {
-        id: user.email!,
-        email: user.email,
-        givenNames: user.name,
-      },
-      items: items,
-      payerEmail: user.email ?? "",
-      shouldSendEmail: true,
-    }
-  });
-
+  let xenditInv: Invoice | undefined = undefined;
   try {
-    await prismaServer.invitation.updateMany({
-      data: {
-        status: STATUS.WAITPAYMENT,
-        updatedAt: new Date(),
-      },
-      where: {
-        url: {
-          in: invDatas.map((val) => val.url),
+    await prismaServer.$transaction(async (trs) => {
+      // Total price
+      const totalPrice = invDatas.reduce((prev, curr) => prev + curr.tag, 0);
+
+      // create invoice
+      const items: InvoiceItem[] = invDatas.map((inv) => ({
+        name: `${inv.url} (${inv.man} & ${inv.woman})`,
+        price: inv.tag,
+        referenceId: inv.url,
+        quantity: 1,
+        url: `https://www.pagerayu.com/from/${inv.url}`,
+      }));
+
+      // register invoice to xendit
+      const transactionId = "INV/" + data[0] + "/" + Date.now();
+      xenditInv = await invoiceClient.createInvoice({
+        data: {
+          externalId: transactionId,
+          successRedirectUrl: `${process.env.XENDIT_SUCCESS_REDIRECT}?voucher=${invUsingVoucher}&invoice=${transactionId}`,
+          failureRedirectUrl: process.env.XENDIT_FAILURE_REDIRECT,
+          amount: totalPrice,
+          currency: "IDR",
+          customer: {
+            id: user.email!,
+            email: user.email,
+            givenNames: user.name,
+          },
+          items: items,
+          payerEmail: user.email ?? "",
+          shouldSendEmail: true,
+        }
+      });
+
+      // update invitation status
+      await trs.invitation.updateMany({
+        data: {
+          status: STATUS.WAITPAYMENT,
+          updatedAt: new Date(),
+        },
+        where: {
+          url: {
+            in: invDatas.map((val) => val.url),
+          }
+        }
+      });
+
+      // get old invoice
+      const oldInvoice = await trs.invoiceSuccess.findFirst({
+        where: {
+          creator: user.id,
+        }
+      });
+
+      // delete old invoice
+      await trs.invoicePending.deleteMany({
+        where: {
+          creator: user.id,
+        },
+      });
+
+      // save invoice to fail
+      if(oldInvoice) {
+        await trs.invoiceFail.create({
+          data: {
+            customer: oldInvoice.customer,
+            creator: oldInvoice.creator,
+            expiredAt: oldInvoice.expiredAt,
+            externalId: oldInvoice.externalId,
+            invoiceId: oldInvoice.invoiceId,
+            items: oldInvoice.items as any,
+            price: oldInvoice.price,
+            url: oldInvoice.url,
+            reason: "Pembuatan invoice baru",
+          }
+        });
+
+        // delete old invoice from xendit
+        try {
+          await invoiceClient.expireInvoice({
+            invoiceId: oldInvoice.invoiceId ?? '',
+          });
+        } catch {
+          // do nothing
         }
       }
-    });
 
-    // save to pending
-    await prismaServer.invoicePending.create({
-      data: {
-        creator: user.id,
-        customer: user.name ?? "",
-        externalId: transaction.externalId,
-        invoiceId: transaction.id,
-        items: items as any,
-        price: totalPrice,
-        url: transaction.invoiceUrl,
-        expiredAt: transaction.expiryDate,
-      },
+      // save invoice to pending
+      await trs.invoicePending.create({
+        data: {
+          creator: user.id,
+          customer: user.name ?? "",
+          externalId: xenditInv.externalId,
+          invoiceId: xenditInv.id,
+          items: items as any,
+          price: totalPrice,
+          url: xenditInv.invoiceUrl,
+          expiredAt: xenditInv.expiryDate,
+        },
+      });
     });
-  } catch {
-    invoiceClient.expireInvoice({
-      invoiceId: transaction.id ?? "",
-    });
+  } catch(err: any) {
+    // delete xendit invoice if error
+    if(xenditInv) {
+      try {
+        await invoiceClient.expireInvoice({
+          invoiceId: (xenditInv as Invoice).id ?? "",
+        });
+      } catch {
+        // do nothing
+      }
+    }
 
     throw new Error();
+  } finally {
+    revalidatePath("/checkout");
   }
 
-  revalidatePath("/checkout");
-  return redirect(transaction.invoiceUrl);
+  if(xenditInv) {
+    return redirect((xenditInv as Invoice).invoiceUrl);
+  }
 }
