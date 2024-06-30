@@ -60,7 +60,7 @@ export default async function(data: {url: string, key: string, value: any}) {
   // check creator
   const invitation = await prismaServer.invitation.findUniqueOrThrow({
     where: {
-      url: data.url,
+      url: data.url.split("/")[1],
     },
     select: {
       id: true,
@@ -81,5 +81,5 @@ export default async function(data: {url: string, key: string, value: any}) {
     },
   });
 
-  revalidatePath(`/edit/${data.url}`, "page");
+  revalidatePath(`/inv/${data.url}`);
 }

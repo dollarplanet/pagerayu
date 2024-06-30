@@ -1,13 +1,13 @@
 "use client";
 
-import {InvitationProps} from "./provider/invitation-interface";
+import {FullInvitation} from "../../get-full-invitation";
 import {Inknut_Antiqua, Irish_Grover} from "next/font/google";
 import Image from "next/image";
-import {BiExport, BiMouse} from "react-icons/bi";
+import { BiExport, BiMouse } from "react-icons/bi";
 import Link from "next/link";
 import dynamic from "next/dynamic";
-import InvitationProvider from "./provider/invitation-provider";
 import AvatarText from "@/components/avatar-text";
+import InvitationProvider from "../../invitation-provider";
 
 const inknut = Inknut_Antiqua({weight: "400", subsets: ["latin"]});
 const irish = Irish_Grover({weight: "400", subsets: ["latin"]});
@@ -16,10 +16,17 @@ const EditableText = dynamic(() => import("@/components/editable-text"));
 const EditableTextarea = dynamic(() => import("@/components/editable-textarea"));
 const BasicText = dynamic(() => import("@/components/basic-text"));
 
-export default function(props: InvitationProps) {
-  const detail = props.data?.invitationDetail;
-  const TextEdit = props.editable ? EditableText : BasicText;
-  const TextareaEdit = props.editable ? EditableTextarea : BasicText;
+type Props = {
+  edit?: boolean,
+  data: FullInvitation,
+  url: string,
+}
+
+export default function(props: Props) {
+  const detail = props.data.invitationDetail;
+  const TextEdit = props.edit ? EditableText : BasicText;
+  const TextareaEdit = props.edit ? EditableTextarea : BasicText;
+  const themeUrl = "aurora/" + props.url;
 
   const Decor1 = () => {
     return (
@@ -49,8 +56,8 @@ export default function(props: InvitationProps) {
 
         <div className={`${inknut.className} flex flex-col h-full p-8 items-center`}>
           <div className="flex flex-col items-center text-center text-white z-10">
-            <TextEdit url={props.url} name="title">The Wedding Of</TextEdit>
-            <TextEdit url={props.url} name="title" className={`${irish.className} text-3xl`}>Andini & Fuad</TextEdit>
+            <TextEdit url={themeUrl} name="title">The Wedding Of</TextEdit>
+            <TextEdit url={themeUrl} name="title" className={`${irish.className} text-3xl`}>Andini & Fuad</TextEdit>
             <p>06.10.2024</p>
           </div>
 
@@ -74,7 +81,7 @@ export default function(props: InvitationProps) {
     <InvitationProvider Cover={Cover}>
       <div className={`${inknut.className} flex flex-col items-stretch leading-8 w-full text-center`}>
         <Decor1 />
-        <TextareaEdit url={props.url} name="sentence1" className="px-8">{detail?.sentence1}</TextareaEdit>
+        <TextareaEdit url={themeUrl} name="sentence1" className="px-8">{detail?.sentence1}</TextareaEdit>
         <Decor2 />
         <div className="flex flex-col relative items-stretch w-full">
           <Image className="h-auto absolute -right-9 top-[300px] m-8" alt="decoration" width={70} height={0} src="/templates/aurora/asset-2.png" />
@@ -84,10 +91,10 @@ export default function(props: InvitationProps) {
             <Decor3 />
           </div>
           <div className="flex flex-col font-bold items-center">
-            <p className={`${irish.className} text-3xl`}>{props.data?.woman}</p>
-            <TextEdit url={props.url} name="title8" className={`${irish.className} font-normal text-base`}>{detail?.title8}</TextEdit>
-            <TextEdit url={props.url} name="womanFather" >{detail?.womanFather}</TextEdit>
-            <TextEdit url={props.url} name="womanMother" >{detail?.womanMother}</TextEdit>
+            <p className={`${irish.className} text-3xl`}>{props.data.woman}</p>
+            <TextEdit url={themeUrl} name="title8" className={`${irish.className} font-normal text-base`}>{detail?.title8}</TextEdit>
+            <TextEdit url={themeUrl} name="womanFather" >{detail?.womanFather}</TextEdit>
+            <TextEdit url={themeUrl} name="womanMother" >{detail?.womanMother}</TextEdit>
           </div>
           <p className={`${irish.className} font-bold py-12 text-6xl`}>&</p>
           <div className="flex justify-center items-center self-center realtive m-8">
@@ -95,39 +102,39 @@ export default function(props: InvitationProps) {
             <Decor3 />
           </div>
           <div className="flex flex-col font-bold items-center">
-            <p className={`${irish.className} text-3xl`}>{props.data?.man}</p>
-            <TextEdit url={props.url} name="title9" className={`${irish.className} font-normal text-base`} >{detail?.title9}</TextEdit>
-            <TextEdit url={props.url} name="manFather" >{detail?.manFather}</TextEdit>
-            <TextEdit url={props.url} name="manMother" >{detail?.manMother}</TextEdit>
+            <p className={`${irish.className} text-3xl`}>{props.data.man}</p>
+            <TextEdit url={themeUrl} name="title9" className={`${irish.className} font-normal text-base`} >{detail?.title9}</TextEdit>
+            <TextEdit url={themeUrl} name="manFather" >{detail?.manFather}</TextEdit>
+            <TextEdit url={themeUrl} name="manMother" >{detail?.manMother}</TextEdit>
           </div>
         </div>
         <Decor1 />
         <div className="flex flex-col items-stretch m-8 gap-8">
-          <TextEdit url={props.url} name="title3" className={`${irish.className} text-3xl`}>{detail?.title3}</TextEdit>
+          <TextEdit url={themeUrl} name="title3" className={`${irish.className} text-3xl`}>{detail?.title3}</TextEdit>
           <div className="relative h-[300px] bg-gray-200 rounded-lg">
             <div className="flex flex-col w-full absolute bottom-3 items-center">
               <p className={irish.className}>Persekolahan</p>
               <p>Awal pertemuan bersemi cinta</p>
             </div>
           </div>
-          <TextareaEdit url={props.url} name="sentence2" className="px-8">{detail?.sentence2}</TextareaEdit>
+          <TextareaEdit url={themeUrl} name="sentence2" className="px-8">{detail?.sentence2}</TextareaEdit>
           <div className="h-[300px] bg-gray-200 rounded-lg" />
         </div>
         <Decor2 />
         <div className="flex flex-col items-stretch m-8 gap-8">
-          <TextEdit url={props.url} name="title6" className={`${irish.className} text-3xl`}>"Save The Date"</TextEdit>
+          <TextEdit url={themeUrl} name="title6" className={`${irish.className} text-3xl`}>"Save The Date"</TextEdit>
           <div className="relative w-full border border-solid border-gray-600 py-8 px-4 leading-5 rounded-lg">
             <div className="flex flex-col gap-3 items-start text-start text-base">
-              <TextEdit url={props.url} name="title4" className={irish.className}>{detail?.title4}</TextEdit>
-              <TextEdit url={props.url} name="receptionDate" >{detail?.receptionDate}</TextEdit>
-              <TextEdit url={props.url} name="receptionTime" >{detail?.receptionTime}</TextEdit>
-              <TextEdit url={props.url} name="receptionAddress" >{detail?.receptionAddress}</TextEdit>
+              <TextEdit url={themeUrl} name="title4" className={irish.className}>{detail?.title4}</TextEdit>
+              <TextEdit url={themeUrl} name="receptionDate" >{detail?.receptionDate}</TextEdit>
+              <TextEdit url={themeUrl} name="receptionTime" >{detail?.receptionTime}</TextEdit>
+              <TextEdit url={themeUrl} name="receptionAddress" >{detail?.receptionAddress}</TextEdit>
             </div>
             <div className="flex flex-col gap-3 pt-8 items-end text-end text-base">
-              <TextEdit url={props.url} name="title5" className={irish.className} >{detail?.title5}</TextEdit>
-              <TextEdit url={props.url} name="contractDate" >{detail?.contractDate}</TextEdit>
-              <TextEdit url={props.url} name="contractTime" >{detail?.contractTime}</TextEdit>
-              <TextEdit url={props.url} name="contractAddress" >{detail?.contractAddress}</TextEdit>
+              <TextEdit url={themeUrl} name="title5" className={irish.className} >{detail?.title5}</TextEdit>
+              <TextEdit url={themeUrl} name="contractDate" >{detail?.contractDate}</TextEdit>
+              <TextEdit url={themeUrl} name="contractTime" >{detail?.contractTime}</TextEdit>
+              <TextEdit url={themeUrl} name="contractAddress" >{detail?.contractAddress}</TextEdit>
             </div>
             <Image className="h-auto absolute -top-20 -right-9" alt="decoration" width={100} height={0} src="/templates/aurora/asset-4.png" />
             <Decor3 />
@@ -135,15 +142,15 @@ export default function(props: InvitationProps) {
         </div>
         <Decor2 />
         <div className="flex flex-col items-stretch m-8 gap-8">
-          <TextEdit url={props.url} name="title6" className={`${irish.className} text-3xl`} >{detail?.title6}</TextEdit>
+          <TextEdit url={themeUrl} name="title6" className={`${irish.className} text-3xl`} >{detail?.title6}</TextEdit>
           <div className="h-16 bg-gray-200 rounded-lg" />
           <div className="h-16 bg-gray-200 rounded-lg" />
-          <TextareaEdit url={props.url} name="sentence3" className="px-8">{detail?.sentence3}</TextareaEdit>
-          <TextareaEdit url={props.url} name="sentence5" className="px-8">{detail?.sentence5}</TextareaEdit>
+          <TextareaEdit url={themeUrl} name="sentence3" className="px-8">{detail?.sentence3}</TextareaEdit>
+          <TextareaEdit url={themeUrl} name="sentence5" className="px-8">{detail?.sentence5}</TextareaEdit>
         </div>
         <Decor1 />
         <div className="flex flex-col items-stretchm m-8">
-          <TextEdit url={props.url} name="title7" className={`${irish.className} text-3xl`}>{detail?.title7}</TextEdit>
+          <TextEdit url={themeUrl} name="title7" className={`${irish.className} text-3xl`}>{detail?.title7}</TextEdit>
           <div className="flex flex-col items-start">
             <p>Nama</p>
             <div className="w-full h-16 bg-gray-200 rounded-lg max-w-[200px]" />

@@ -4,7 +4,7 @@ import {FormEvent, useContext, useEffect, useState} from "react";
 import IconButton from "./icon-button";
 import {BiCheck, BiEdit, BiExit} from "react-icons/bi";
 import AutoTextarea from "./auto-textarea";
-import {EditContext, EditContextType} from "@/app/edit/[url]/edit-context";
+import {EditContext, EditContextType} from "@/app/inv/edit-context";
 import Spinner from "./spinner";
 
 export type EditableProps = {
