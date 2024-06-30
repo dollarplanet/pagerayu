@@ -38,7 +38,7 @@ export default async function({searchParams}: any) {
 
   return (
     <div className="p-4">
-      <PageTitle>Buat Undangan</PageTitle>
+      <PageTitle className="!pb-0 !pt-12 md:!pt-0">Buat Undangan</PageTitle>
 
       {errorMessage && <section className="fixed bottom-4 right-4">
         <input type="checkbox" id="err" className="hidden peer" />
