@@ -12,12 +12,12 @@ export default async function({searchParams}: any) {
   }
 
   return (
-    <>
-      <PageTitle>Transaksi</PageTitle>
+    <div className="p-4">
+      <PageTitle className="!pb-0 !pt-12 md:!pt-0">Transaksi</PageTitle>
 
       <Suspense fallback={<Fallback />}>
         <DataLoad query={searchParams.query} session={session}/>
       </Suspense>
-    </>
+    </div>
   );
 }

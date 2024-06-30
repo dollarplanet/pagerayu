@@ -17,7 +17,7 @@ export default async function({searchParams}: any) {
   }
 
   return (
-    <>
+    <div className="p-4">
       <Link prefetch={false} href="/katalog">
         <FloatingActionButton>
           <Button className='flex gap-2 items-center'>
@@ -27,7 +27,7 @@ export default async function({searchParams}: any) {
         </FloatingActionButton>
       </Link>
 
-      <PageTitle>Undangan Anda</PageTitle>
+      <PageTitle className="!pb-0 !pt-12 md:!pt-0">Undangan Anda</PageTitle>
       <form action={'/invitation'} className='flex gap-4 max-w-md mb-4'>
         <Input outClass='flex-1' type='text' name='query' placeholder={searchParams.query ? searchParams.query : 'Cari Undangan'} />
         <Button type="submit">
@@ -38,6 +38,6 @@ export default async function({searchParams}: any) {
       <Suspense fallback={<Fallback />}>
         <DataLoad query={searchParams.query} session={session}/>
       </Suspense>
-    </>
+    </div>
   );
 }

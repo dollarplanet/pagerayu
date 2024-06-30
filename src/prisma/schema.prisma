@@ -11,6 +11,7 @@ datasource db {
 model user {
   id             Int              @id @unique @default(autoincrement())
   name           String?
+  eventRoll      Boolean?
   nickname       String?
   address        String?
   phoneNumber    String?
@@ -18,12 +19,11 @@ model user {
   image          String?
   role           String           @default("consumer")
   sponsor        String?
-  voucher        Boolean          @default(true)
   eventActive    eventActive?
   eventDisable   eventDisable[]
   invitation     invitation[]
   invoiceFail    invoiceFail[]
-  invoicePending invoicePending?
+  invoicePending invoicePending[]
   invoiceSuccess invoiceSuccess[]
   message        message[]
   voucherActive  voucherActive?
@@ -179,7 +179,7 @@ model invoicePending {
   items      Json?     @db.Json
   price      Int?
   expiredAt  DateTime? @db.Timestamp
-  creator    Int       @unique
+  creator    Int
   externalId String    @unique
   url        String?
   invoiceId  String?   @unique
