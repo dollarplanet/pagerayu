@@ -1,7 +1,7 @@
-import {InvitationOnSubmit} from "@/template/provider/invitation-interface";
 import {useState} from "react";
 import updateInvitationAction from "./update-invitation-action";
 
+export type InvitationOnSubmit = (data: {url: string, key: string, value: any}) => void;
 export function useEdit() {
   const [loading, setLoading] = useState([] as string[]);
   const onSubmit: InvitationOnSubmit = async (data) => {
