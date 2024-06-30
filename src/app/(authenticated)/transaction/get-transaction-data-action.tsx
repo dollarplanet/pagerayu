@@ -27,10 +27,13 @@ async function getTransaction(props: {creator: number, cursor: number, query?: s
       }
     ],
   });
-  const pen = await prismaServer.invoicePending.findUnique({
+  const pen = await prismaServer.invoicePending.findFirst({
     where: {
       creator: props.creator,
-    }
+    },
+    orderBy: {
+      createdAt: "desc",
+    },
   });
 
   return {

@@ -1,6 +1,5 @@
 import {prismaServer} from "@/helpers/db";
 import {STATUS} from "@/helpers/status";
-import {PermissionDeniedError, errorDecode} from "@/models/error-model";
 import {NextRequest} from "next/server";
 
 
@@ -18,78 +17,77 @@ import {NextRequest} from "next/server";
 export async function POST(req: NextRequest) {
   try {
     const token = req.headers.get("x-callback-token");
-    if(token !== process.env.XENDIT_WEBHOOK_TOKEN) throw new PermissionDeniedError();
+    if(token !== process.env.XENDIT_WEBHOOK_TOKEN) throw new Error();
 
     const invoice = await req.json();
 
     if(invoice.status === "EXPIRED") {
-      const invDB = await prismaServer.invoiceFail.findFirst({
-        select: {
-          items: true
-        },
-        where: {
-          invoiceId: invoice.id,
-        }
-      });
-
-      for(const url of(invDB?.items as any).map((val: any) => val?.referenceId)) {
-        const expiredAt = (await prismaServer.invitation.findFirstOrThrow({
-          select: {
-            expiredAt: true,
-          },
+      await prismaServer.$transaction(async (tr) => {
+        // get old invoice
+        const oldInvoice = await tr.invoicePending.findFirst({
           where: {
-            url: url,
-          }
-        })).expiredAt;
-
-        await prismaServer.invitation.update({
-          data: {
-            status: (expiredAt.getTime() < (new Date).getTime()) ? STATUS.UNPAIDEXPIRED : STATUS.UNPAID,
-            updatedAt: new Date(),
-          },
-          where: {
-            url: url,
+            invoiceId: invoice.id,
           }
         });
-      }
 
-      try {
-        await prismaServer.$transaction(async (tr) => {
-          const res = await tr.invoicePending.delete({
+        if(oldInvoice) {
+          // update invitation status
+          for(const url of(oldInvoice.items as any[]).map((val: any) => val?.referenceId)) {
+            // get expiredAt
+            const expiredAt = (await tr.invitation.findFirstOrThrow({
+              select: {
+                expiredAt: true,
+              },
+              where: {
+                url: url,
+              }
+            })).expiredAt;
+
+            // update status based on expiredAt
+            await tr.invitation.update({
+              data: {
+                status: (expiredAt.getTime() < (new Date).getTime()) ? STATUS.UNPAIDEXPIRED : STATUS.UNPAID,
+                updatedAt: new Date(),
+              },
+              where: {
+                url: url,
+              }
+            });
+          }
+
+          // delete old invoice
+          await tr.invoicePending.deleteMany({
             where: {
-              invoiceId: invoice.id,
+              id: oldInvoice.id,
             }
           });
 
+          // save invoice to fail
           await tr.invoiceFail.create({
             data: {
-              customer: res.customer,
-              creator: res.creator,
-              expiredAt: res.expiredAt,
-              externalId: res.externalId,
-              invoiceId: res.invoiceId,
-              items: res.items as any,
-              price: res.price,
-              url: res.url,
+              customer: oldInvoice.customer,
+              creator: oldInvoice.creator,
+              expiredAt: oldInvoice.expiredAt,
+              externalId: oldInvoice.externalId,
+              invoiceId: oldInvoice.invoiceId,
+              items: oldInvoice.items as any,
+              price: oldInvoice.price,
+              url: oldInvoice.url,
               reason: "Kadaluarsa",
             }
           });
-        });
-      } catch {
-        // do nothing
-      }
-    } else if(invoice.status === "PAID") {
-      const invDB = await prismaServer.invoicePending.findFirst({
-        select: {
-          items: true
-        },
-        where: {
-          invoiceId: invoice.id,
         }
       });
+    } else if(invoice.status === "PAID") {
+      //get pending invoice
+      await prismaServer.$transaction(async (tr) => {
+        const invDB = await tr.invoicePending.findFirst({
+          where: {
+            invoiceId: invoice.id,
+          }
+        });
 
-      if(invDB) {
-        await prismaServer.$transaction(async (tr) => {
+        if(invDB) {
           // update invitation status
           await tr.invitation.updateMany({
             data: {
@@ -105,7 +103,7 @@ export async function POST(req: NextRequest) {
           });
 
           // delete invoice from pending table
-          const deleted = await tr.invoicePending.delete({
+          await tr.invoicePending.deleteMany({
             where: {
               invoiceId: invoice.id,
             }
@@ -113,23 +111,23 @@ export async function POST(req: NextRequest) {
 
           await tr.invoiceSuccess.create({
             data: {
-              items: deleted.items as any,
-              price: deleted.price,
-              expiredAt: deleted.expiredAt,
+              items: invDB.items as any,
+              price: invDB.price,
+              expiredAt: invDB.expiredAt,
               paidAt: new Date(Date.parse(invoice.paid_at)),
               method: invoice.payment_method,
-              creator: deleted.creator,
-              externalId: deleted.externalId,
-              url: deleted.url,
-              invoiceId: deleted.invoiceId,
-              customer: deleted.customer,
+              creator: invDB.creator,
+              externalId: invDB.externalId,
+              url: invDB.url,
+              invoiceId: invDB.invoiceId,
+              customer: invDB.customer,
               paidAmount: invoice.amount,
               channel: invoice.payment_channel,
-              query: (deleted.items as any)
+              query: (invDB.items as any)
                 .reduce((acc: any, curr: any) => {
                   return acc + " " + curr.name.replace("(", "").replace(")", "").replace("&", "");
                 }, "")
-                .replace(/\s+/g, " ") + " " + deleted.externalId,
+                .replace(/\s+/g, " ") + " " + invDB.externalId,
             }
           });
 
@@ -139,34 +137,34 @@ export async function POST(req: NextRequest) {
               role: true,
             },
             where: {
-              id: deleted.creator,
+              id: invDB.creator,
             }
           })).role;
 
           // if seller
-          if((role.length > 0) && (role === "seller")) {
+          if((role === "seller")) {
             // select current active event 
-            const events = await tr.eventActive.findMany({
+            const event = await tr.eventActive.findFirst({
               select: {
                 id: true,
                 challenge: true,
                 challengeRemain: true,
               },
               where: {
-                seller: deleted.creator,
+                seller: invDB.creator,
               }
             });
 
-            if(events.length > 0) {
+            if(event) {
               // check challenge remain
-              const remain = events[0].challengeRemain - (invDB.items as any).length;
+              const remain = event.challengeRemain - (invDB.items as any).length;
 
               if(remain <= 0) {
                 // save event into disable
                 const disabledEvent = await tr.eventDisable.create({
                   data: {
-                    seller: deleted.creator,
-                    challenge: events[0].challenge,
+                    seller: invDB.creator,
+                    challenge: event.challenge,
                     isSuccess: true,
                   }
                 });
@@ -174,19 +172,19 @@ export async function POST(req: NextRequest) {
                 // create new voucher
                 await tr.voucherActive.upsert({
                   where: {
-                    seller: deleted.creator,
+                    seller: invDB.creator,
                   },
                   create: {
-                    seller: deleted.creator,
+                    seller: invDB.creator,
                     eventId: disabledEvent.id,
                   },
                   update: {}
                 });
 
                 // delete active event
-                await tr.eventActive.delete({
+                await tr.eventActive.deleteMany({
                   where: {
-                    id: events[0].id,
+                    id: event.id,
                   },
                 });
               } else {
@@ -197,26 +195,33 @@ export async function POST(req: NextRequest) {
                     updatedAt: new Date(),
                   },
                   where: {
-                    seller: deleted.creator,
+                    seller: invDB.creator,
                   }
                 });
               }
             }
           }
-        });
-      }
+        }
+      });
     }
 
     return new Response(
-      JSON.stringify({
-        message: "Berhasil",
-      }),
-      {headers: {"Content-Type": "application/json"}},
+      JSON.stringify({message: "Berhasil"}),
+      {
+        headers: {
+          "Content-Type": "application/json"
+        }
+      },
     );
-  } catch(err) {
-    return await errorDecode(err);
+  } catch(err: any) {
+    return new Response(
+      JSON.stringify({error: err.message}),
+      {
+        headers: {
+          "Content-Type": "application/json"
+        },
+        status: 500
+      },
+    );
   }
 }
-
-// PAID
-// EXPIRED
