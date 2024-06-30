@@ -27,7 +27,7 @@ export default async function({searchParams}: any) {
         </FloatingActionButton>
       </Link>
 
-      <PageTitle>Undangan Anda</PageTitle>
+      <PageTitle className="!pb-0 !pt-12 md:!pt-0">Undangan Anda</PageTitle>
       <form action={'/invitation'} className='flex gap-4 max-w-md mb-4'>
         <Input outClass='flex-1' type='text' name='query' placeholder={searchParams.query ? searchParams.query : 'Cari Undangan'} />
         <Button type="submit">

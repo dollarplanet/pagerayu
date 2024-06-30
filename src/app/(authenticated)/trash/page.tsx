@@ -20,7 +20,7 @@ export default async function() {
 
   return (
     <div className="p-4">
-      <PageTitle>Tempat Sampah</PageTitle>
+      <PageTitle className="!pb-0 !pt-12 md:!pt-0">Tempat Sampah</PageTitle>
 
       {(data.length === 0) && <div className="flex flex-col items-center gap-12">
         <EmptyData />
