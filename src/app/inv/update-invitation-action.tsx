@@ -3,12 +3,9 @@
 import currentSession from "@/current-session";
 import {prismaServer} from "@/helpers/db";
 import {redirect} from "next/navigation";
-import {delay} from "@/helpers/utils";
 import {revalidatePath} from "next/cache";
 
 export default async function(data: {url: string, key: string, value: any}) {
-  await delay(3000);
-
   // check session
   const session = await currentSession();
   if(!session || !["seller", "consumer"].includes(session.role)) {
