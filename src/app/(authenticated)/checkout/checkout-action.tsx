@@ -51,15 +51,21 @@ export default async function(formData: FormData) {
       email: session.email,
     },
     select: {
-      id: true,
       name: true,
-      email: true,
+      eventRoll: true,
+    }
+  });
+
+  // check has voucher
+  const activeVoucherCount = await prismaServer.voucherActive.count({
+    where: {
+      seller: session.id,
     }
   });
 
   // voucher process
   let invUsingVoucher = "";
-  if(usingVoucher) {
+  if(usingVoucher && (session.role == "seller") && (activeVoucherCount > 0)) {
     const freeInv = invDatas[0];
     const externalId = `VOUCHER/${freeInv.url}/${(new Date()).getTime()}`;
 
@@ -79,7 +85,7 @@ export default async function(formData: FormData) {
       // disable voucher
       const res = await trs.voucherActive.delete({
         where: {
-          seller: user.id,
+          seller: session.id,
         },
       });
 
@@ -97,7 +103,7 @@ export default async function(formData: FormData) {
           method: "VOUCHER",
           channel: "VOUCHER",
           voucherId: created.id,
-          creator: user.id,
+          creator: session.id,
           customer: user.name ?? "",
           externalId: externalId,
           invoiceId: externalId,
@@ -113,8 +119,20 @@ export default async function(formData: FormData) {
           expiredAt: new Date(),
         }
       });
+
+      // create new event
+      if(user.eventRoll) {
+        await trs.eventActive.create({
+          data: {
+            challenge: process.env.EVENT_CHALLENGE ? parseInt(process.env.EVENT_CHALLENGE) : 10,
+            challengeRemain: process.env.EVENT_CHALLENGE ? parseInt(process.env.EVENT_CHALLENGE) : 10,
+            seller: session.id,
+          }
+        });
+      }
     });
 
+    // remove invitation that used voucher
     invDatas = invDatas.filter((val) => val.url != freeInv.url);
     if(invDatas.length == 0) {
       return redirect(`/invitation/success?voucher=${freeInv.url}&invoice=${externalId}`);
@@ -149,12 +167,12 @@ export default async function(formData: FormData) {
           amount: totalPrice,
           currency: "IDR",
           customer: {
-            id: user.email!,
-            email: user.email,
+            id: session.email!,
+            email: session.email,
             givenNames: user.name,
           },
           items: items,
-          payerEmail: user.email ?? "",
+          payerEmail: session.email ?? "",
           shouldSendEmail: true,
         }
       });
@@ -175,7 +193,7 @@ export default async function(formData: FormData) {
       // get old invoices
       const oldInvoice = await trs.invoicePending.findMany({
         where: {
-          creator: user.id,
+          creator: session.id,
         }
       });
 
@@ -193,7 +211,7 @@ export default async function(formData: FormData) {
       // save invoice to pending
       await trs.invoicePending.create({
         data: {
-          creator: user.id,
+          creator: session.id,
           customer: user.name ?? "",
           externalId: xenditInv.externalId,
           invoiceId: xenditInv.id,
