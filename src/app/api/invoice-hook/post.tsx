@@ -142,9 +142,9 @@ export async function POST(req: NextRequest) {
           })).role;
 
           // if seller
-          if((role.length > 0) && (role === "seller")) {
+          if((role === "seller")) {
             // select current active event 
-            const events = await tr.eventActive.findMany({
+            const event = await tr.eventActive.findFirst({
               select: {
                 id: true,
                 challenge: true,
@@ -155,16 +155,16 @@ export async function POST(req: NextRequest) {
               }
             });
 
-            if(events.length > 0) {
+            if(event) {
               // check challenge remain
-              const remain = events[0].challengeRemain - (invDB.items as any).length;
+              const remain = event.challengeRemain - (invDB.items as any).length;
 
               if(remain <= 0) {
                 // save event into disable
                 const disabledEvent = await tr.eventDisable.create({
                   data: {
                     seller: invDB.creator,
-                    challenge: events[0].challenge,
+                    challenge: event.challenge,
                     isSuccess: true,
                   }
                 });
@@ -184,7 +184,7 @@ export async function POST(req: NextRequest) {
                 // delete active event
                 await tr.eventActive.deleteMany({
                   where: {
-                    id: events[0].id,
+                    id: event.id,
                   },
                 });
               } else {

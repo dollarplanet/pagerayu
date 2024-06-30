@@ -11,6 +11,7 @@ datasource db {
 model user {
   id             Int              @id @unique @default(autoincrement())
   name           String?
+  eventRoll      Boolean?
   nickname       String?
   address        String?
   phoneNumber    String?
