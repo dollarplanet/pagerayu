@@ -7,7 +7,7 @@ const Aurora = dynamic(() => import("@/template/aurora"));
 export default function({url, data}: {url: string, data: FullInvitation}) {
   switch (data?.themeId) {
     case 1:
-      return <Aurora data={data} url={url} editable />;
+      return <Aurora data={data} url={url}/>;
     default:
       return null;
   }
