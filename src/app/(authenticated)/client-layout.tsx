@@ -67,7 +67,7 @@ export function ManagementClientLayout({children, userData}: Props) {
               <Sidebar badges={badges} onClose={() => setDrawerOpen(false)} user={userData} />
             </div>
           </div>
-          <div className="overflow-y-scroll overflow-x-clip h-full w-full flex-1">
+          <div className="overflow-y-auto overflow-x-clip h-full w-full flex-1">
             {children}
           </div>
         </div>
