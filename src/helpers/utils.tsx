@@ -48,7 +48,7 @@ export const accessLibrary = new Map([
   ["/report", ["seller", "consumer"]],
   ["/invitation", ["seller", "consumer"]],
   ["/comment", ["seller", "consumer"]],
-  ["/modify", ["seller", "consumer"]],
+  ["/edit", ["seller", "consumer"]],
   ["/admin", ["admin"]],
   ["/owner", ["owner"]],
   ["/setting", ["owner", "seller", "admin"]],

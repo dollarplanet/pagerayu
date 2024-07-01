@@ -32,7 +32,7 @@ export function ManagementClientLayout({children, userData}: Props) {
         <VerticalLine />
         {/* Body */}
         <div className="w-full flex flex-col">
-          <div className="flex max-h-12 z-20 bg-white fixed md:hidden items-center justify-between px-4 py-1 shadow-md w-full">
+          <div className="flex max-h-12 z-[60] bg-white fixed md:hidden items-center justify-between px-4 py-1 shadow-md w-full">
             <Pagerayu />
             <div className="flex gap-2">
               <div className={`relative ${pathname === '/checkout' ? 'hidden' : 'block'}`}>
