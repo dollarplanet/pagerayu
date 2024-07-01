@@ -3,7 +3,13 @@ module.exports = {
     "./src/**/*.{js,ts,jsx,tsx,mdx}",
   ],
   theme: {
-    extend: {},
+    extend: {
+      fontFamily: {
+        inknut: ['InknutAntiqua', 'sans-serif'],
+        albert: ['AlbertSans', 'sans-serif'],
+        irish: ['IrishGrover', 'sans-serif'],
+      },
+    },
   },
   plugins: [],
 }
