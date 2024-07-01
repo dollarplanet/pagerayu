@@ -1,37 +1,54 @@
 'use client';
 
-import {FormEvent, useState} from "react";
+import {FormEvent, useContext, useEffect, useState} from "react";
 import IconButton from "./icon-button";
 import {BiCheck, BiEdit, BiExit} from "react-icons/bi";
 import AutoTextarea from "./auto-textarea";
+import {EditContext, EditContextType} from "@/app/inv/edit-context";
+import Spinner from "./spinner";
 
 export type EditableProps = {
   children?: string | null,
   containerClassName?: string,
+  name: string,
+  url: string,
   className?: string,
-  onSubmit?: (value?: string) => void,
   textarea?: boolean,
 }
 
 export default function(props: EditableProps) {
   const [onEdit, setOnEdit] = useState(false);
+  const context = useContext(EditContext) as EditContextType;
 
   const onSubmit = (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
+    if(!onEdit) return;
     const data = new FormData(e.currentTarget);
-    props.onSubmit?.(data.get("value") as string);
-    setOnEdit(false);
+    context?.onSubmit?.({
+      url: props.url,
+      key: props.name,
+      value: data.get("value"),
+    });
   };
 
+  useEffect(() => {
+    if (!context?.loading.includes(props.name)) {
+      setOnEdit(false);
+    }
+  }, [context?.loading]);
+
   return (
-    <form id="container" onSubmit={onEdit ? onSubmit : undefined} className={`z-10 relative ${onEdit ? "flex flex-col gap-2 px-4 self-stretch" : ""} ${props.containerClassName}`}>
+    <form id="container" onSubmit={onSubmit} className={`z-10 relative ${onEdit ? "flex flex-col gap-2 px-4 self-stretch" : ""} ${props.containerClassName}`}>
       {onEdit && <div className={`flex gap-2 text-white self-end`}>
-        <IconButton type="submit" className="bg-teal-600 hover:bg-teal-400 opacity-80 z-20">
+        {!context?.loading.includes(props.name) && <IconButton type="submit" className="bg-teal-600 hover:bg-teal-400 opacity-80 z-20">
           <BiCheck />
-        </IconButton>
-        <IconButton onClick={() => setOnEdit(false)} className="bg-red-600 hover:bg-red-400 opacity-80 z-20">
+        </IconButton>}
+        {!context?.loading.includes(props.name) && <IconButton onClick={() => setOnEdit(false)} className="bg-red-600 hover:bg-red-400 opacity-80 z-20">
           <BiExit />
-        </IconButton>
+        </IconButton>}
+        {context?.loading.includes(props.name) && <IconButton type="submit" className="bg-gray-400 opacity-80 z-20">
+          <Spinner className="p-2" />
+        </IconButton>}
       </div>}
 
       {onEdit && !props.textarea && <input className={`bg-white w-full px-4 h-9 rounded border border-gray-400 outline-1 outline-gray-800 ${props.className}`} defaultValue={props.children ?? undefined} required={true} disabled={!onEdit} name="value" />}
