@@ -70,7 +70,7 @@ export default async function({searchParams}: any) {
       </div>}
 
       <form action={checkoutAction} className="flex flex-col items-stretch pb-16 gap-2">
-        {(voucher > 0) && (data.length > 0) && <label htmlFor="#voucher-check" className="cursor-pointer mb-4 sticky z-30 top-0 w-full p-4 bg-gradient-to-r from-yellow-300 via-yellow-200 to-orange-400">
+        {(voucher > 0) && (data.length > 0) && <label htmlFor="#voucher-check" className="cursor-pointer mb-4 sticky z-[25] top-0 w-full p-4 bg-gradient-to-r from-yellow-300 via-yellow-200 to-orange-400">
           {(voucher > 0) && (data.length > 0) && <input id="#voucher-check" type="checkbox" name="#voucher" className="peer hidden" defaultChecked={searchParams.voucher == "on"} />}
 
           <BiSolidCheckCircle className="peer-checked:right-2 -right-8 transition-all absolute top-2 text-yellow-200" size="2rem" />
