@@ -58,6 +58,7 @@ export default async function(data: z.infer<typeof zodCreateInvitation>): Promis
 
     await prismaServer.invitation.create({
       data: {
+        themeUrl: theme.url + "/" + data.url,
         status: STATUS.UNPAID,
         url: data.url,
         man: data.man,
@@ -76,6 +77,7 @@ export default async function(data: z.infer<typeof zodCreateInvitation>): Promis
         expiredAt: expiredDate,
         invitationDetail: {
           create: {
+            countdownDate: new Date((new Date()).getTime() + (86400000 * 30)),
             sentence1: theme.sentence1,
             sentence2: theme.sentence2,
             sentence3: theme.sentence3,
