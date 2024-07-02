@@ -11,6 +11,7 @@ type Props = {
   onClose?: () => void,
   user: GetUserDataAction,
   badges: Awaited<ReturnType<typeof getBadge>>,
+  title: string,
 };
 
 export function Sidebar(props: Props) {
@@ -23,7 +24,7 @@ export function Sidebar(props: Props) {
     <div className="flex flex-col overflow-x-clip h-full w-full md:w-64">
 
       <div className="p-4 hidden md:block">
-        <Pagerayu />
+        <Pagerayu title={props.title} />
       </div>
 
       <HorizontalLine className="hidden md:block" />

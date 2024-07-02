@@ -1,4 +1,3 @@
-import PageTitle from '@/components/page-title';
 import currentSession from '@/current-session';
 import {redirect} from 'next/navigation';
 import Link from 'next/link';
@@ -20,8 +19,6 @@ export default async function() {
 
   return (
     <div className="p-4">
-      <PageTitle className="!pb-0 !pt-12 md:!pt-0">Tempat Sampah</PageTitle>
-
       {(data.length === 0) && <div className="flex flex-col items-center gap-12">
         <EmptyData />
         <Link prefetch={false} href="/invitation">

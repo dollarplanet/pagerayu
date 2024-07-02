@@ -1,6 +1,5 @@
 import {redirect} from 'next/navigation';
 import currentSession from '@/current-session';
-import PageTitle from '@/components/page-title';
 import {invitationCardDecoration, money} from "@/helpers/utils";
 import {STATUS} from "@/helpers/status";
 import Badge from "@/components/badge";
@@ -59,9 +58,7 @@ export default async function({searchParams}: any) {
   });
 
   return (
-    <>
-      <PageTitle className="!p-4 !pb-0 !pt-16 md:!pt-4">Bayar Undangan</PageTitle>
-
+    <div className="pt-4">
       {(data.length === 0) && <div className="p-4 flex flex-col items-center gap-12">
         <EmptyData />
         <Link prefetch={false} href="/katalog">
@@ -127,6 +124,6 @@ export default async function({searchParams}: any) {
           </FormButton>
         </FloatingActionButton>
       </form>
-    </>
+    </div>
   );
 }
