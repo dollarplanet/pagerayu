@@ -103,7 +103,7 @@ export default function(props: GetByCreatorAction & Props) {
                   <BiTrash />
                 </IconButton>
               </Link>}
-              {<Link prefetch={false} href={`/edit/${value.url}`}>
+              {<Link prefetch={false} href={`/inv/${value.themeUrl}?edit=on`}>
                 <IconButton className="!max-h-6 !min-h-6">
                   <BiEdit />
                 </IconButton>
