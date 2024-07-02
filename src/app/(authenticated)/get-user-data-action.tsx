@@ -22,6 +22,11 @@ export async function getUserDataAction() {
       address: true,
       role: true,
       voucherActive: true,
+      eventActive: {
+        select: {
+          challengeRemain: true,
+        }
+      },
     }
   });
 

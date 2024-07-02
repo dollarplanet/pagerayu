@@ -1,7 +1,7 @@
 "use client";
 import {Sidebar} from "@/components/sidebar";
 import {Pagerayu} from "@/components/pagerayu";
-import { BiCart, BiCategory, BiSolidChevronRight } from "react-icons/bi";
+import {BiCart, BiCategory, BiSolidChevronRight} from "react-icons/bi";
 import {VerticalLine} from "@/components/line";
 import {SessionProvider} from "next-auth/react";
 import useBadges from "./use-badges";
@@ -71,11 +71,6 @@ export function ManagementClientLayout({children, userData}: Props) {
             </div>
           </div>
 
-          {(pathname != "/checkout") && userData.voucherActive && <Link href="/checkout?voucher=on" className="w-full shadow-md font-medium mt-12 md:mt-0 px-4 py-1 text-sm bg-gradient-to-l from-orange-500 via-yellow-300 to-yellow-400 flex gap-2">
-            <p>Anda memiliki voucher gratis 1 undangan</p>
-            <div className="animate__animated animate__tada animate__slow animate__infinite">🎉</div>
-          </Link>}
-
           <div className={`md:hidden transition-all delay-300 duration-0 w-full h-screen z-30 fixed ${drawerOpen ? 'right-0' : '-right-full'}`}>
             <div onClick={() => setDrawerOpen(false)} className={`transition-all ease-in-out duration-1000 bg-gray-600 w-full h-screen ${drawerOpen ? 'opacity-50' : 'opacity-0'}`} />
           </div>
@@ -100,6 +95,18 @@ export function ManagementClientLayout({children, userData}: Props) {
                 );
               })}
             </div>
+
+            <div className="w-full shadow-md font-medium text-sm sticky top-0 z-20">
+              {(pathname != "/checkout") && userData.voucherActive && <Link href="/checkout?voucher=on" className="px-4 py-1 bg-gradient-to-r from-yellow-400 via-yellow-300 to-orange-500 flex gap-2">
+                <p className="line-clamp-1">Anda memiliki voucher gratis 1 undangan</p>
+                <div className="animate__animated animate__tada animate__slow animate__infinite">🎉</div>
+              </Link>}
+              {userData.eventActive?.challengeRemain && <div className="px-4 py-1 bg-gradient-to-r from-blue-400 via-cyan-300 to-purple-500 flex gap-2">
+                <p className="line-clamp-1">Beli {userData.eventActive?.challengeRemain} undangan lagi untuk mendapatkan voucher gratis</p>
+                <div className="animate__animated animate__tada animate__slow animate__infinite">👏</div>
+              </div>}
+            </div>
+
             {children}
           </div>
         </div>
