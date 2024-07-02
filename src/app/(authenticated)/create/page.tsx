@@ -1,6 +1,5 @@
 import Button from "@/components/button";
 import Input from "@/components/input";
-import PageTitle from "@/components/page-title";
 import {prismaServer} from "@/helpers/db";
 import Image from "next/image";
 import createInvitationAction from "./create-invitation-action";
@@ -38,8 +37,6 @@ export default async function({searchParams}: any) {
 
   return (
     <div className="p-4">
-      <PageTitle className="!pb-0 !pt-12 md:!pt-0">Buat Undangan</PageTitle>
-
       {errorMessage && <section className="fixed bottom-4 right-4">
         <input type="checkbox" id="err" className="hidden peer" />
         <label htmlFor="err" className="animate__animated animate__headShake animate__fast animate__infinite flex items-center gap-2 rounded peer-checked:hidden shadow bg-red-600 text-white text-center py-2 px-4">
