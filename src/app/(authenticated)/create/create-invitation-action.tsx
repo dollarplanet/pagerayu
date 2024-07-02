@@ -75,7 +75,7 @@ export default async function(data: z.infer<typeof zodCreateInvitation>): Promis
         themeId: data.theme,
         tag: prices(session.role),
         expiredAt: expiredDate,
-        invitationDetail: {
+        detail: {
           create: {
             countdownDate: new Date((new Date()).getTime() + (86400000 * 30)),
             sentence1: theme.sentence1,

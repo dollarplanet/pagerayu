@@ -19,7 +19,7 @@ type Props = {
 }
 
 export default function(props: Props) {
-  const detail = props.data.invitationDetail;
+  const detail = props.data.detail;
   const TextEdit = props.edit ? EditableText : BasicText;
   const TextareaEdit = props.edit ? EditableTextarea : BasicText;
   const themeUrl = "aurora/" + props.url;
