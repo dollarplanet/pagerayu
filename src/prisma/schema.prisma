@@ -64,6 +64,7 @@ model invitation {
   status             Int                  @db.SmallInt
   themeId            Int
   url                String               @unique
+  themeUrl           String               @unique
   tag                Int
   query              String?              @db.Text
   expiredAt          DateTime             @default(now()) @db.Timestamp
@@ -84,6 +85,7 @@ model invitationDetail {
   invId              Int        @unique
   createdAt          DateTime   @default(now()) @db.Timestamp
   updatedAt          DateTime   @default(now()) @db.Timestamp
+  countdownDate      DateTime   
   contractAddress    String     @default("Jalan pelaminan raya")
   contractDate       String     @default("25 Januari 2050")
   contractTime       String     @default("Jam 9 Pagi s/d Selesai")
@@ -237,6 +239,7 @@ model theme {
   createdAt DateTime @default(now()) @db.Timestamp
   updatedAt DateTime @default(now()) @db.Timestamp
   name      String
+  url       String   @default("")
   thumb     String?
   sentence1 String   @default("Assalamualaikum Wr.Wb Dengan Memohon Rahmat Dan Ridho Allah SWT Yang Telah Menciptakan Makhluk-Nya Secara Berpasang-Pasangan, Kami Bermaksud Menyelenggarakan Pernikahan Kami.") @db.Text
   sentence2 String   @default("Dan di antara tanda-tanda (kebesaran)-Nya ialah Dia menciptakan pasangan-pasangan untukmu dari jenismu sendiri, agar kamu cenderung dan merasa tenteram kepadanya, dan Dia menjadikan di antaramu rasa kasih dan sayang.  - QS. Ar Rum :21 -") @db.Text
