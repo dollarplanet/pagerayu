@@ -32,6 +32,7 @@ export default async function({searchParams}: any) {
       tag: true,
       status: true,
       expiredAt: true,
+      themeUrl: true,
     },
     where: {
       creator: (await prismaServer.user.findUniqueOrThrow({where: {email: session.email}, select: {id: true}})).id,
@@ -108,7 +109,7 @@ export default async function({searchParams}: any) {
                 </div>
                 {/* FOOTER */}
                 <div className="flex flex-col md:flex-row items-start md:items-end gap-1 justify-between">
-                  <p className="text-xs">pagerayu.com/from/<span className='text-sm font-bold text-teal-600'>{val.url}</span></p>
+                  <p className="text-xs">pagerayu.com/inv/{val.themeUrl.split("/")[0]}/<span className='text-sm font-bold text-teal-600'>{val.url}</span></p>
                   <div className="flex justify-start">
                     <BiSolidPurchaseTag color="orange" />
                     <p className="font-semibold text-[0.8rem]">{money(val.tag)}</p>

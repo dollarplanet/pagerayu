@@ -138,7 +138,7 @@ export default function(props: GetByCreatorAction & Props) {
                 </div>
                 {/* FOOTER */}
                 <div className="flex flex-col md:flex-row items-start md:items-end gap-1 justify-between">
-                  <p className="text-xs">pagerayu.com/from/<span className='text-sm font-bold text-teal-600'>{value.url}</span></p>
+                  <p className="text-xs">pagerayu.com/inv/{value.themeUrl.split("/")[0]}/<span className='text-sm font-bold text-teal-600'>{value.url}</span></p>
                   <DaysRemainText status={value.status} expiredAt={value.expiredAt} />
                 </div>
               </div>
