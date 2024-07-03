@@ -71,6 +71,8 @@ model invitation {
   trashedAt      DateTime?  @db.Timestamp
   updatedAt      DateTime   @default(now()) @db.Timestamp
   creator        Int?       @default(1)
+  galleryOn      Boolean
+  storyOn        Boolean
   detail         detail?
   greeting       greeting[]
   gallery        gallery[]
@@ -274,6 +276,10 @@ model theme {
   title9    String   @default("Putra Pertama Dari")
   title10   String   @default("")
   title11   String   @default("")
+  seller    Int      @default(35000)
+  consumer  Int      @default(70000)
+  galleryOn Boolean  @default(true)
+  storyOn   Boolean  @default(true)
 }
 
 model voucherActive {

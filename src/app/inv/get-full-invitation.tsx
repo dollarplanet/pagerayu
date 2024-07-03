@@ -20,6 +20,8 @@ export async function getFullInvitation(url: string) {
       gift: true,
       story: true,
       gallery: true,
+      themeUrl: true,
+      url: true,
     },
   });
 }
