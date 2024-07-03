@@ -20,6 +20,12 @@ const nextConfig = {
         port: "5002",
         pathname: "/**",
       },
+      {
+        protocol: "http",
+        hostname: "127.0.0.1",
+        port: "8080",
+        pathname: "/**",
+      },
     ],
   },
 };

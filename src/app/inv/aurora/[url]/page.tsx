@@ -27,6 +27,6 @@ export default async function({params, searchParams}: any) {
   }
 
   return (
-    <Client data={data} edit={searchParams.edit == "on"} url={params.url} />
+    <Client data={data} edit={searchParams.edit == "on"}/>
   );
 }
