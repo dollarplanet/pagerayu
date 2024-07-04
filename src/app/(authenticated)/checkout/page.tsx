@@ -1,6 +1,5 @@
 import {redirect} from 'next/navigation';
 import currentSession from '@/current-session';
-import PageTitle from '@/components/page-title';
 import {invitationCardDecoration, money} from "@/helpers/utils";
 import {STATUS} from "@/helpers/status";
 import Badge from "@/components/badge";
@@ -32,6 +31,7 @@ export default async function({searchParams}: any) {
       tag: true,
       status: true,
       expiredAt: true,
+      themeUrl: true,
     },
     where: {
       creator: (await prismaServer.user.findUniqueOrThrow({where: {email: session.email}, select: {id: true}})).id,
@@ -58,9 +58,7 @@ export default async function({searchParams}: any) {
   });
 
   return (
-    <>
-      <PageTitle className="!p-4 !pb-0 !pt-16 md:!pt-4">Bayar Undangan</PageTitle>
-
+    <div className="pt-4">
       {(data.length === 0) && <div className="p-4 flex flex-col items-center gap-12">
         <EmptyData />
         <Link prefetch={false} href="/katalog">
@@ -72,7 +70,7 @@ export default async function({searchParams}: any) {
       </div>}
 
       <form action={checkoutAction} className="flex flex-col items-stretch pb-16 gap-2">
-        {(voucher > 0) && (data.length > 0) && <label htmlFor="#voucher-check" className="cursor-pointer mb-4 sticky top-12 md:top-0 w-full p-4 bg-gradient-to-l from-orange-500 via-yellow-300 to-yellow-400">
+        {(voucher > 0) && (data.length > 0) && <label htmlFor="#voucher-check" className="cursor-pointer mb-4 sticky z-[25] top-0 w-full p-4 bg-gradient-to-r from-yellow-300 via-yellow-200 to-orange-400">
           {(voucher > 0) && (data.length > 0) && <input id="#voucher-check" type="checkbox" name="#voucher" className="peer hidden" defaultChecked={searchParams.voucher == "on"} />}
 
           <BiSolidCheckCircle className="peer-checked:right-2 -right-8 transition-all absolute top-2 text-yellow-200" size="2rem" />
@@ -108,7 +106,7 @@ export default async function({searchParams}: any) {
                 </div>
                 {/* FOOTER */}
                 <div className="flex flex-col md:flex-row items-start md:items-end gap-1 justify-between">
-                  <p className="text-xs">pagerayu.com/from/<span className='text-sm font-bold text-teal-600'>{val.url}</span></p>
+                  <p className="text-xs">pagerayu.com/inv/{val.themeUrl.split("/")[0]}/<span className='text-sm font-bold text-teal-600'>{val.url}</span></p>
                   <div className="flex justify-start">
                     <BiSolidPurchaseTag color="orange" />
                     <p className="font-semibold text-[0.8rem]">{money(val.tag)}</p>
@@ -126,6 +124,6 @@ export default async function({searchParams}: any) {
           </FormButton>
         </FloatingActionButton>
       </form>
-    </>
+    </div>
   );
 }

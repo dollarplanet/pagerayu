@@ -1,4 +1,3 @@
-import PageTitle from '@/components/page-title';
 import currentSession from '@/current-session';
 import {redirect} from 'next/navigation';
 import Link from 'next/link';
@@ -20,8 +19,6 @@ export default async function() {
 
   return (
     <div className="p-4">
-      <PageTitle className="!pb-0 !pt-12 md:!pt-0">Tempat Sampah</PageTitle>
-
       {(data.length === 0) && <div className="flex flex-col items-center gap-12">
         <EmptyData />
         <Link prefetch={false} href="/invitation">
@@ -89,7 +86,7 @@ export default async function() {
                   </div>
                   {/* FOOTER */}
                   <div className="flex flex-col md:flex-row items-start md:items-end gap-1 justify-between">
-                    <p className="text-xs">pagerayu.com/from/<span className='text-sm font-bold text-teal-600'>{val.url}</span></p>
+                    <p className="text-xs">pagerayu.com/inv/{val.themeUrl.split("/")[0]}/<span className='text-sm font-bold text-teal-600'>{val.url}</span></p>
 
                     <div className="text-xs text-blue-600">
                       <DayRemains />

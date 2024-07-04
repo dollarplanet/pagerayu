@@ -117,21 +117,6 @@ export function money(value: number): string {
   return "Rp " + final;
 }
 
-/**
- * Get prices based on role
- * @param {string} role Role name
- * @returns {number} Price
- */
-export function prices(role: string): number {
-  let temp = 70000;
-
-  if(role === "seller") {
-    temp = 35000;
-  }
-
-  return temp;
-}
-
 export function delay(ms: number) {
   return new Promise(resolve => setTimeout(resolve, ms));
 }

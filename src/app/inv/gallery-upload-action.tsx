@@ -1,0 +1,84 @@
+"use server";
+import {writeFile} from "fs/promises";
+import path from "path";
+import sizeOf from "image-size";
+import currentSession from "@/current-session";
+import {redirect} from "next/navigation";
+import {prismaServer} from "@/helpers/db";
+import {revalidatePath} from "next/cache";
+
+export default async function(formData: FormData, url: string, themeUrl: string) {
+  // check session
+  const session = await currentSession();
+  if(!session || !["seller", "consumer"].includes(session.role)) {
+    redirect("/raise/forbidden");
+  }
+
+  // check creator
+  const invitation = await prismaServer.invitation.findUniqueOrThrow({
+    where: {
+      url: url,
+    },
+    select: {
+      id: true,
+      creator: true,
+    },
+  });
+
+  if(invitation.creator !== session.id) return redirect("/raise/forbidden");
+
+  // file check
+  const file = formData.get("file") as File | null | undefined;
+
+  if(!file) {
+    return "Harap pilih foto";
+  }
+
+  if(file.size > (1 * 1024 * 1024)) {
+    return "Ukuran foto terlalu besar, maksimal 1MB setelah kompresi.";
+  }
+
+  // file save
+  const arrayBuffer = await file.arrayBuffer();
+  const dimension = sizeOf(new Uint8Array(arrayBuffer));
+  const buffer = Buffer.from(arrayBuffer);
+  const filePath = `${url}_-${dimension.width}x${dimension.height}_-${Date.now()}.webp`;
+
+  try {
+    await prismaServer.$transaction(async (trs) => {
+      // count existing
+      const count = await trs.gallery.count({
+        where: {
+          invId: invitation.id,
+        }
+      });
+
+      // max photo 10
+      if(count >= 10) {
+        throw new Error("MAX");
+      }
+
+      await trs.gallery.create({
+        data: {
+          invId: invitation.id,
+          src: `${process.env.PHOTO_BASEURL}/${filePath}`,
+          width: dimension.width!,
+          height: dimension.height!,
+        },
+      });
+
+      await writeFile(
+        path.join(process.env.PHOTO_PATH!, filePath),
+        buffer
+      );
+    });
+  } catch(err: any) {
+    if(err.message === "MAX") {
+      return "Maksimal 10 foto";
+    } else {
+      throw new Error();
+    }
+  }
+
+  revalidatePath("/inv/" + themeUrl);
+}

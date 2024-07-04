@@ -56,34 +56,39 @@ model eventDisable {
 }
 
 model invitation {
-  id                 Int                  @id() @unique @default(autoincrement())
-  createdAt          DateTime             @default(now()) @db.Timestamp
-  expiredChecked     Boolean              @default(false)
-  man                String?
-  woman              String?
-  status             Int                  @db.SmallInt
-  themeId            Int
-  url                String               @unique
-  tag                Int
-  query              String?              @db.Text
-  expiredAt          DateTime             @default(now()) @db.Timestamp
-  trashedAt          DateTime?            @db.Timestamp
-  updatedAt          DateTime             @default(now()) @db.Timestamp
-  creator            Int?                 @default(1)
-  invitationDetail   invitationDetail?
-  invitationGreeting invitationGreeting[]
-  invitationGift     invitationGift[]
-  invitationStory    invitationStory[]
-  user               user?                @relation(fields: [creator], references: [id], onDelete: NoAction)
+  id             Int        @id() @unique @default(autoincrement())
+  createdAt      DateTime   @default(now()) @db.Timestamp
+  expiredChecked Boolean    @default(false)
+  man            String?
+  woman          String?
+  status         Int        @db.SmallInt
+  themeId        Int
+  url            String     @unique
+  themeUrl       String     @unique
+  tag            Int
+  query          String?    @db.Text
+  expiredAt      DateTime   @default(now()) @db.Timestamp
+  trashedAt      DateTime?  @db.Timestamp
+  updatedAt      DateTime   @default(now()) @db.Timestamp
+  creator        Int?       @default(1)
+  galleryOn      Boolean
+  storyOn        Boolean
+  detail         detail?
+  greeting       greeting[]
+  gallery        gallery[]
+  gift           gift[]
+  story          story[]
+  user           user?      @relation(fields: [creator], references: [id], onDelete: NoAction)
 
   @@fulltext(query)
 }
 
-model invitationDetail {
+model detail {
   id                 Int        @id @default(autoincrement())
   invId              Int        @unique
   createdAt          DateTime   @default(now()) @db.Timestamp
   updatedAt          DateTime   @default(now()) @db.Timestamp
+  countdownDate      DateTime
   contractAddress    String     @default("Jalan pelaminan raya")
   contractDate       String     @default("25 Januari 2050")
   contractTime       String     @default("Jam 9 Pagi s/d Selesai")
@@ -97,9 +102,11 @@ model invitationDetail {
   music              String     @default("https://www.youtube.com/watch?v=3JXCj6RK2B4")
   video              String?
   manNickname        String     @default("Pria")
+  manPhoto           String?
   manMother          String     @default("Ibu Pria")
   manFather          String     @default("Ayah Pria")
   womanNickname      String     @default("Wanita")
+  womanPhoto         String?
   womanMother        String     @default("Ibu Wanita")
   womanFather        String     @default("Ayah Wanita")
   ladiesFirst        Boolean    @default(true)
@@ -122,7 +129,7 @@ model invitationDetail {
   invitation         invitation @relation(fields: [invId], references: [id], onDelete: Cascade)
 }
 
-model invitationGift {
+model gift {
   id            Int        @id @default(autoincrement())
   createdAt     DateTime   @default(now()) @db.Timestamp
   invId         Int
@@ -134,7 +141,18 @@ model invitationGift {
   payment       payment    @relation(fields: [paymentId], references: [id], onDelete: NoAction, onUpdate: NoAction)
 }
 
-model invitationGreeting {
+model gallery {
+  id         Int        @id @default(autoincrement())
+  createdAt  DateTime   @default(now()) @db.Timestamp
+  updatedAt  DateTime   @default(now()) @db.Timestamp
+  invId      Int
+  src        String
+  width      Float
+  height     Float
+  invitation invitation @relation(fields: [invId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+}
+
+model greeting {
   id          Int        @id @default(autoincrement())
   createdAt   DateTime   @default(now()) @db.Timestamp
   writer      String?
@@ -145,12 +163,13 @@ model invitationGreeting {
   invitation  invitation @relation(fields: [invId], references: [id], onDelete: Cascade, onUpdate: NoAction)
 }
 
-model invitationStory {
+model story {
   id          Int        @id @default(autoincrement())
   createdAt   DateTime   @default(now()) @db.Timestamp
   invId       Int
   description String?    @db.Text
   title       String?
+  image       String?
   updatedAt   DateTime   @default(now()) @db.Timestamp
   invitation  invitation @relation(fields: [invId], references: [id], onDelete: Cascade, onUpdate: NoAction)
 }
@@ -224,12 +243,12 @@ model message {
 }
 
 model payment {
-  id             Int              @id @default(autoincrement())
-  createdAt      DateTime         @default(now()) @db.Timestamp
-  name           String?
-  logo           String?
-  updatedAt      DateTime         @default(now()) @db.Timestamp
-  invitationGift invitationGift[]
+  id        Int      @id @default(autoincrement())
+  createdAt DateTime @default(now()) @db.Timestamp
+  name      String?
+  logo      String?
+  updatedAt DateTime @default(now()) @db.Timestamp
+  gift      gift[]
 }
 
 model theme {
@@ -237,6 +256,7 @@ model theme {
   createdAt DateTime @default(now()) @db.Timestamp
   updatedAt DateTime @default(now()) @db.Timestamp
   name      String
+  url       String   @default("")
   thumb     String?
   sentence1 String   @default("Assalamualaikum Wr.Wb Dengan Memohon Rahmat Dan Ridho Allah SWT Yang Telah Menciptakan Makhluk-Nya Secara Berpasang-Pasangan, Kami Bermaksud Menyelenggarakan Pernikahan Kami.") @db.Text
   sentence2 String   @default("Dan di antara tanda-tanda (kebesaran)-Nya ialah Dia menciptakan pasangan-pasangan untukmu dari jenismu sendiri, agar kamu cenderung dan merasa tenteram kepadanya, dan Dia menjadikan di antaramu rasa kasih dan sayang.  - QS. Ar Rum :21 -") @db.Text
@@ -256,6 +276,10 @@ model theme {
   title9    String   @default("Putra Pertama Dari")
   title10   String   @default("")
   title11   String   @default("")
+  seller    Int      @default(35000)
+  consumer  Int      @default(70000)
+  galleryOn Boolean  @default(true)
+  storyOn   Boolean  @default(true)
 }
 
 model voucherActive {
