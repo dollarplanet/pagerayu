@@ -28,7 +28,7 @@ const nextConfig = {
       },
       {
         protocol: "https",
-        hostname: "photo.pagerayu.com",
+        hostname: "*.pagerayu.com",
         port: "80",
         pathname: "/**",
       },
