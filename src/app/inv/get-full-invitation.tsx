@@ -15,10 +15,13 @@ export async function getFullInvitation(url: string) {
       man: true,
       themeId: true,
       woman: true,
-      invitationGreeting: true,
-      invitationDetail: true,
-      invitationGift: true,
-      invitationStory: true,
+      greeting: true,
+      detail: true,
+      gift: true,
+      story: true,
+      gallery: true,
+      themeUrl: true,
+      url: true,
     },
   });
 }

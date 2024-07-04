@@ -68,7 +68,7 @@ export default async function(data: {url: string, key: string, value: any}) {
   if(invitation.creator !== session.id) return redirect("/raise/forbidden");
 
   // update invitation
-  await prismaServer.invitationDetail.update({
+  await prismaServer.detail.update({
     where: {
       invId: invitation.id,
     },

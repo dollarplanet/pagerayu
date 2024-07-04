@@ -4,12 +4,11 @@ import {useInView} from "framer-motion";
 import {useState, useRef, useEffect} from "react";
 import Fallback from "./fallback";
 import IconButton from "@/components/icon-button";
-import {BiAddToQueue, BiCart, BiCheckCircle, BiEdit, BiSolidCreditCardAlt, BiTrash} from "react-icons/bi";
+import { BiCart, BiCheckCircle, BiEdit, BiSolidCreditCardAlt, BiTrash } from "react-icons/bi";
 import {STATUS} from "@/helpers/status";
 import Link from "next/link";
 import Badge from "@/components/badge";
 import {EmptyData} from "@/components/empty-data";
-import Button from "@/components/button";
 import DaysRemainText from "@/components/days-remain-text";
 import {useRouter, useSearchParams} from "next/navigation";
 import {invitationCardDecoration} from "@/helpers/utils";
@@ -65,12 +64,6 @@ export default function(props: GetByCreatorAction & Props) {
     <div className='flex flex-col w-full gap-2 pb-16'>
       {(data.length === 0) && <div className="flex flex-col items-center gap-12">
         <EmptyData />
-        <Link prefetch={false} href="/katalog">
-          <Button className='flex gap-2 items-center'>
-            <BiAddToQueue />
-            Buat Undangan
-          </Button>
-        </Link>
       </div>}
 
       {data.map(function(value) {
@@ -103,7 +96,7 @@ export default function(props: GetByCreatorAction & Props) {
                   <BiTrash />
                 </IconButton>
               </Link>}
-              {<Link prefetch={false} href={`/edit/${value.url}`}>
+              {<Link prefetch={false} href={`/inv/${value.themeUrl}?edit=on`}>
                 <IconButton className="!max-h-6 !min-h-6">
                   <BiEdit />
                 </IconButton>
@@ -138,7 +131,7 @@ export default function(props: GetByCreatorAction & Props) {
                 </div>
                 {/* FOOTER */}
                 <div className="flex flex-col md:flex-row items-start md:items-end gap-1 justify-between">
-                  <p className="text-xs">pagerayu.com/from/<span className='text-sm font-bold text-teal-600'>{value.url}</span></p>
+                  <p className="text-xs">pagerayu.com/inv/{value.themeUrl.split("/")[0]}/<span className='text-sm font-bold text-teal-600'>{value.url}</span></p>
                   <DaysRemainText status={value.status} expiredAt={value.expiredAt} />
                 </div>
               </div>

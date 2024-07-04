@@ -46,9 +46,9 @@ export default function(props: GetTransactionAction & {query?: string}) {
   }, [loaderShowed]);
 
   return (
-    <div className="flex flex-col gap-4 items-stretch mt-2">
+    <div className="flex flex-col gap-4 items-stretch">
       {props.pending && <div>
-        <p className="my-4">
+        <p className="mb-4">
           Anda memiliki 1 transaksi tertunda, transaksi akan dibatalkan otomatis jika waktu habis atau anda membuat transaksi lainnya.
         </p>
         <h2 className="text-lg font-bold">

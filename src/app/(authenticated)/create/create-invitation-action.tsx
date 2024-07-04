@@ -1,9 +1,7 @@
 "use server";
-
 import currentSession from "@/current-session";
 import {prismaServer} from "@/helpers/db";
 import {STATUS} from "@/helpers/status";
-import {prices} from "@/helpers/utils";
 import {zodCreateInvitation} from "@/zods/zod-create-invitation";
 import {z} from "zod";
 
@@ -58,6 +56,7 @@ export default async function(data: z.infer<typeof zodCreateInvitation>): Promis
 
     await prismaServer.invitation.create({
       data: {
+        themeUrl: theme.url + "/" + data.url,
         status: STATUS.UNPAID,
         url: data.url,
         man: data.man,
@@ -72,10 +71,13 @@ export default async function(data: z.infer<typeof zodCreateInvitation>): Promis
           }
         })).id,
         themeId: data.theme,
-        tag: prices(session.role),
+        tag: session.role == "seller" ? theme.seller : theme.consumer,
         expiredAt: expiredDate,
-        invitationDetail: {
+        galleryOn: theme.galleryOn,
+        storyOn: theme.storyOn,
+        detail: {
           create: {
+            countdownDate: new Date((new Date()).getTime() + (86400000 * 30)),
             sentence1: theme.sentence1,
             sentence2: theme.sentence2,
             sentence3: theme.sentence3,

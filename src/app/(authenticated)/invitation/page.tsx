@@ -6,7 +6,6 @@ import Fallback from './fallback';
 import {FloatingActionButton} from '@/components/floating-action-button';
 import Link from 'next/link';
 import {BiAddToQueue} from 'react-icons/bi';
-import PageTitle from '@/components/page-title';
 import currentSession from '@/current-session';
 import {redirect} from 'next/navigation';
 
@@ -27,7 +26,6 @@ export default async function({searchParams}: any) {
         </FloatingActionButton>
       </Link>
 
-      <PageTitle className="!pb-0 !pt-12 md:!pt-0">Undangan Anda</PageTitle>
       <form action={'/invitation'} className='flex gap-4 max-w-md mb-4'>
         <Input outClass='flex-1' type='text' name='query' placeholder={searchParams.query ? searchParams.query : 'Cari Undangan'} />
         <Button type="submit">
