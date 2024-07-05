@@ -20,8 +20,8 @@ export const {auth, handlers, signIn, signOut} = Auth({
     colorScheme: "light",
   },
   pages: {
-    signIn: '/signin',
-    signOut: '/profile',
+    signIn: '/',
+    signOut: '/',
   },
   cookies: {
     pkceCodeVerifier: {
