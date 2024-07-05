@@ -23,6 +23,17 @@ export const {auth, handlers, signIn, signOut} = Auth({
     signIn: '/signin',
     signOut: '/profile',
   },
+  cookies: {
+    pkceCodeVerifier: {
+      name: "next-auth.pkce.code_verifier",
+      options: {
+        httpOnly: true,
+        sameSite: "none",
+        path: "/",
+        secure: true,
+      },
+    },
+  },
   session: {strategy: 'jwt'},
   callbacks: {
     async signIn({user, profile}) {
