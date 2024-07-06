@@ -56,15 +56,15 @@ export default function(props: Props) {
 
         <div className="font-inknut flex flex-col h-full p-8 items-center">
           <div className="flex flex-col items-center text-center text-white z-10">
-            <TextEdit url={themeUrl} name="title">The Wedding Of</TextEdit>
-            <TextEdit url={themeUrl} name="title" className="font-irish text-3xl">Andini & Fuad</TextEdit>
-            <p>06.10.2024</p>
+            <TextEdit url={themeUrl} name="title1">{detail?.title1}</TextEdit>
+            <h1 className="font-irish text-3xl">{detail?.manNickname + " & " + detail?.womanNickname}</h1>
+            <TextEdit url={themeUrl} name="title10">{detail?.title10}</TextEdit>
           </div>
 
           <div className="flex-1" />
 
           {props.edit && <div className="w-full z-50 px-12 max-w-lg font-albert" >
-            <p className="bg-white/50 rounded p-1 mb-0.5 text-sm text-left">Ganti Foto Sampul</p>
+            <p className="bg-white/70 rounded p-1 mb-0.5 text-sm text-left">Ganti Foto Sampul</p>
             <CoverForm url={props.data.url}/>
           </div>}
 
@@ -73,7 +73,7 @@ export default function(props: Props) {
             <p className="text-xl font-bold">Budi Rahmatuloh 12A1</p>
           </div>
 
-          <div className="md:hidden flex mb-8 z-10 text-black h-32 items-center gap-2">
+          <div className="md:hidden flex pt-8 z-10 text-black items-center gap-2">
             <BiMouse size="1.5rem" />
             <p>Scroll</p>
           </div>
