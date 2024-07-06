@@ -65,7 +65,7 @@ export default async function(formData: FormData, url: string) {
         data: {
           path: filePath,
           invId: invitation.id,
-          src: `${process.env.PHOTO_BASEURL}/${fileName}`,
+          src: process.env.PHOTO_BASEURL + fileName,
           width: dimension.width!,
           height: dimension.height!,
         },
