@@ -118,7 +118,7 @@ export default function(props: Props) {
           <TextareaEdit url={themeUrl} name="sentence2" className="px-8">{detail?.sentence2}</TextareaEdit>
 
           <div className="p-4">
-            <Gallery data={props.data.gallery} />
+            <Gallery edit={props.edit} data={props.data.gallery} />
 
             {props.edit && <GalleryForm url={props.data.url} />}
           </div>
