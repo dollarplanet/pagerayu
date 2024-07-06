@@ -59,11 +59,8 @@ export default async function(formData: FormData, url: string) {
         throw new Error("MAX");
       }
 
-      const filePath = path.join(process.env.PHOTO_PATH!, fileName);
-
       await trs.gallery.create({
         data: {
-          path: filePath,
           invId: invitation.id,
           src: process.env.PHOTO_BASEURL + fileName,
           width: dimension.width!,
@@ -72,7 +69,7 @@ export default async function(formData: FormData, url: string) {
       });
 
       await writeFile(
-        filePath,
+        path.join(process.env.PHOTO_PATH!, fileName),
         buffer
       );
     });

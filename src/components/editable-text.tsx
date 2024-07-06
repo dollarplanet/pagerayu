@@ -51,9 +51,9 @@ export default function(props: EditableProps) {
         </IconButton>}
       </div>}
 
-      {onEdit && !props.textarea && <input className={`bg-white w-full px-4 h-9 rounded border border-gray-400 outline-1 outline-gray-800 ${props.className}`} defaultValue={props.children ?? undefined} required={true} disabled={!onEdit} name="value" />}
+      {onEdit && !props.textarea && <input className={`bg-white text-black w-full px-4 h-9 rounded border border-gray-400 outline-1 outline-gray-800 ${props.className}`} defaultValue={props.children ?? undefined} required={true} disabled={!onEdit} name="value" />}
 
-      {onEdit && props.textarea && <AutoTextarea className={`bg-white w-full px-4 rounded border border-gray-400 outline-1 outline-gray-800 ${props.className}`} defaultValue={props.children ?? undefined} required={true} disabled={!onEdit} name="value" />}
+      {onEdit && props.textarea && <AutoTextarea className={`bg-white text-black w-full px-4 rounded border border-gray-400 outline-1 outline-gray-800 ${props.className}`} defaultValue={props.children ?? undefined} required={true} disabled={!onEdit} name="value" />}
 
       {!onEdit && <p className={`${props.className}`}>{props.children}</p>}
 

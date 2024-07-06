@@ -49,6 +49,8 @@ export default async function(data: {url: string, key: string, value: any}) {
     "title7",
     "title8",
     "title9",
+    "title10",
+    "title11",
   ];
   if(!allowedKeys.includes(data.key)) {
     redirect("/raise/forbidden");
