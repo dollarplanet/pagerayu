@@ -102,11 +102,11 @@ model detail {
   music              String     @default("https://www.youtube.com/watch?v=3JXCj6RK2B4")
   video              String?
   manNickname        String     @default("Pria")
-  manPhoto           String?
+  manPhoto           String
   manMother          String     @default("Ibu Pria")
   manFather          String     @default("Ayah Pria")
   womanNickname      String     @default("Wanita")
-  womanPhoto         String?
+  womanPhoto         String
   womanMother        String     @default("Ibu Wanita")
   womanFather        String     @default("Ayah Wanita")
   ladiesFirst        Boolean    @default(true)
@@ -253,34 +253,36 @@ model payment {
 }
 
 model theme {
-  id        Int      @id @default(autoincrement())
-  createdAt DateTime @default(now()) @db.Timestamp
-  updatedAt DateTime @default(now()) @db.Timestamp
-  name      String
-  url       String   @default("")
-  thumb     String?
-  sentence1 String   @default("Assalamualaikum Wr.Wb Dengan Memohon Rahmat Dan Ridho Allah SWT Yang Telah Menciptakan Makhluk-Nya Secara Berpasang-Pasangan, Kami Bermaksud Menyelenggarakan Pernikahan Kami.") @db.Text
-  sentence2 String   @default("Dan di antara tanda-tanda (kebesaran)-Nya ialah Dia menciptakan pasangan-pasangan untukmu dari jenismu sendiri, agar kamu cenderung dan merasa tenteram kepadanya, dan Dia menjadikan di antaramu rasa kasih dan sayang.  - QS. Ar Rum :21 -") @db.Text
-  sentence3 String   @default("Doa restu anda merupakan karunia yang sangat berarti bagi kami dan jika memberi adalah ungkapan tanda terimakasih anda, anda dapat memberi kado secara cashless.") @db.Text
-  sentence4 String   @default("Kartu ucapan ini dapat dilihat oleh semua orang. Harap menjaga privasi dan tidak menulis informasi sensitif.") @db.Text
-  sentence5 String   @default("Atas kehadiran dan doa restunya, kami ucapkan terimakasih.") @db.Text
-  sentence6 String   @default("") @db.Text
-  sentence7 String   @default("") @db.Text
-  title1    String   @default("Undangan Pernikahan")
-  title2    String   @default("We invite you to celebrate our wedding")
-  title3    String   @default("Kisah Cinta")
-  title4    String   @default("Resepsi Pernikahan")
-  title5    String   @default("Akad Nikah")
-  title6    String   @default("Wedding Gift")
-  title7    String   @default("Kartu Ucapan")
-  title8    String   @default("Putri Pertama Dari")
-  title9    String   @default("Putra Pertama Dari")
-  title10   String   @default("")
-  title11   String   @default("")
-  seller    Int      @default(35000)
-  consumer  Int      @default(70000)
-  galleryOn Boolean  @default(true)
-  storyOn   Boolean  @default(true)
+  id         Int      @id @default(autoincrement())
+  createdAt  DateTime @default(now()) @db.Timestamp
+  updatedAt  DateTime @default(now()) @db.Timestamp
+  name       String
+  url        String   @default("")
+  thumb      String?
+  sentence1  String   @default("Assalamualaikum Wr.Wb Dengan Memohon Rahmat Dan Ridho Allah SWT Yang Telah Menciptakan Makhluk-Nya Secara Berpasang-Pasangan, Kami Bermaksud Menyelenggarakan Pernikahan Kami.") @db.Text
+  sentence2  String   @default("Dan di antara tanda-tanda (kebesaran)-Nya ialah Dia menciptakan pasangan-pasangan untukmu dari jenismu sendiri, agar kamu cenderung dan merasa tenteram kepadanya, dan Dia menjadikan di antaramu rasa kasih dan sayang.  - QS. Ar Rum :21 -") @db.Text
+  sentence3  String   @default("Doa restu anda merupakan karunia yang sangat berarti bagi kami dan jika memberi adalah ungkapan tanda terimakasih anda, anda dapat memberi kado secara cashless.") @db.Text
+  sentence4  String   @default("Kartu ucapan ini dapat dilihat oleh semua orang. Harap menjaga privasi dan tidak menulis informasi sensitif.") @db.Text
+  sentence5  String   @default("Atas kehadiran dan doa restunya, kami ucapkan terimakasih.") @db.Text
+  sentence6  String   @default("") @db.Text
+  sentence7  String   @default("") @db.Text
+  title1     String   @default("Undangan Pernikahan")
+  title2     String   @default("We invite you to celebrate our wedding")
+  title3     String   @default("Kisah Cinta")
+  title4     String   @default("Resepsi Pernikahan")
+  title5     String   @default("Akad Nikah")
+  title6     String   @default("Wedding Gift")
+  title7     String   @default("Kartu Ucapan")
+  title8     String   @default("Putri Pertama Dari")
+  title9     String   @default("Putra Pertama Dari")
+  title10    String   @default("")
+  title11    String   @default("")
+  manPhoto   String   @default("")
+  womanPhoto String   @default("")
+  seller     Int      @default(35000)
+  consumer   Int      @default(70000)
+  galleryOn  Boolean  @default(true)
+  storyOn    Boolean  @default(true)
 }
 
 model voucherActive {
