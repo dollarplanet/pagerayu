@@ -7,7 +7,7 @@ import {redirect} from "next/navigation";
 import {prismaServer} from "@/helpers/db";
 import {revalidatePath} from "next/cache";
 
-export default async function(formData: FormData, url: string, themeUrl: string) {
+export default async function(formData: FormData, url: string) {
   // check session
   const session = await currentSession();
   if(!session || !["seller", "consumer"].includes(session.role)) {
@@ -22,6 +22,7 @@ export default async function(formData: FormData, url: string, themeUrl: string)
     select: {
       id: true,
       creator: true,
+      themeUrl: true,
     },
   });
 
@@ -42,7 +43,7 @@ export default async function(formData: FormData, url: string, themeUrl: string)
   const arrayBuffer = await file.arrayBuffer();
   const dimension = sizeOf(new Uint8Array(arrayBuffer));
   const buffer = Buffer.from(arrayBuffer);
-  const filePath = `${url}_-${dimension.width}x${dimension.height}_-${Date.now()}.webp`;
+  const fileName = `${url}_-${dimension.width}x${dimension.height}_-${Date.now()}.webp`;
 
   try {
     await prismaServer.$transaction(async (trs) => {
@@ -58,17 +59,20 @@ export default async function(formData: FormData, url: string, themeUrl: string)
         throw new Error("MAX");
       }
 
+      const filePath = path.join(process.env.PHOTO_PATH!, fileName);
+
       await trs.gallery.create({
         data: {
+          path: filePath,
           invId: invitation.id,
-          src: `${process.env.PHOTO_BASEURL}/${filePath}`,
+          src: `${process.env.PHOTO_BASEURL}/${fileName}`,
           width: dimension.width!,
           height: dimension.height!,
         },
       });
 
       await writeFile(
-        path.join(process.env.PHOTO_PATH!, filePath),
+        filePath,
         buffer
       );
     });
@@ -80,5 +84,5 @@ export default async function(formData: FormData, url: string, themeUrl: string)
     }
   }
 
-  revalidatePath("/inv/" + themeUrl);
+  revalidatePath("/inv/" + invitation.themeUrl);
 }
