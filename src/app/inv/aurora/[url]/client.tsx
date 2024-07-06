@@ -1,5 +1,4 @@
 "use client";
-
 import {FullInvitation} from "../../get-full-invitation";
 import Image from "next/image";
 import {BiExport, BiMouse} from "react-icons/bi";
@@ -7,12 +6,9 @@ import Link from "next/link";
 import dynamic from "next/dynamic";
 import AvatarText from "@/components/avatar-text";
 import InvitationProvider from "../../invitation-provider";
-import {useForm} from "react-hook-form";
-import Button from "@/components/button";
-import galleryUploadAction from "../../gallery-upload-action";
-import {toast, Toaster} from "react-hot-toast";
-import PhotoAlbum from "react-photo-album";
-import {NextImage} from "@/components/gallery";
+import { Toaster } from "react-hot-toast";
+import Gallery from "@/components/gallery";
+import GalleryForm from "@/components/gallery-form";
 
 const EditableText = dynamic(() => import("@/components/editable-text"));
 const EditableTextarea = dynamic(() => import("@/components/editable-textarea"));
@@ -27,8 +23,7 @@ export default function(props: Props) {
   const detail = props.data.detail;
   const TextEdit = props.edit ? EditableText : BasicText;
   const TextareaEdit = props.edit ? EditableTextarea : BasicText;
-  const themeUrl = "aurora/" + props.data.url;
-  const galleryForm = useForm();
+  const themeUrl =props.data.themeUrl;
 
   const Decor1 = () => {
     return (
@@ -79,34 +74,14 @@ export default function(props: Props) {
     );
   };
 
-  const uploadImage = async ({file}: any) => {
-    const formData = new FormData();
-    formData.append("file", file[0]);
-    const error = await galleryUploadAction(formData, props.data.url, props.data.themeUrl);
-
-    if(error) {
-      toast.error(error);
-    } else {
-      galleryForm.reset();
-    }
-  };
-
-  let columns = 2;
-  if(props.data.gallery.length == 1) {
-    columns = 1;
-  }
-
   return (
     <InvitationProvider Cover={Cover}>
       <Toaster />
       <div className="font-albert flex flex-col items-stretch leading-8 w-full text-center">
         <div className="p-4">
-          <PhotoAlbum columns={columns} layout="columns" photos={props.data.gallery} renderPhoto={NextImage as any} />
+          <Gallery data={props.data.gallery} />
 
-          <form onSubmit={galleryForm.handleSubmit(uploadImage)}>
-            <input {...galleryForm.register("file")} type="file" accept="image/*" />
-            <Button type="submit">Upload Foto</Button>
-          </form>
+          <GalleryForm url={props.data.url} themeUrl={themeUrl}/>
         </div>
         <Decor1 />
         <TextareaEdit url={themeUrl} name="sentence1" className="px-8">{detail?.sentence1}</TextareaEdit>
