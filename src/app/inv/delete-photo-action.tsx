@@ -6,6 +6,7 @@ import {existsSync} from "fs";
 import {unlink} from "fs/promises";
 import {revalidatePath} from "next/cache";
 import {redirect} from "next/navigation";
+import path from "path";
 
 export default async function(src: string) {
   const session = await currentSession();
@@ -19,7 +20,6 @@ export default async function(src: string) {
       src: src,
     },
     select: {
-      path: true,
       invitation:{
         select: {
           creator: true,
@@ -39,13 +39,15 @@ export default async function(src: string) {
           src: src,
         }
       });
+      
+      const filePath = path.join(process.env.PHOTO_PATH!, src.replace(process.env.PHOTO_BASEURL!, ""));
   
       // check file exist
-      const exist = existsSync(photo.path);
+      const exist = existsSync(filePath);
   
       // delete file if exist
       if (exist) {
-        await unlink(photo.path);
+        await unlink(filePath);
       }
     });
 

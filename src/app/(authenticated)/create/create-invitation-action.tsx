@@ -96,6 +96,7 @@ export default async function(data: z.infer<typeof zodCreateInvitation>): Promis
             title9: theme.title9,
             manPhoto: theme.manPhoto,
             womanPhoto: theme.womanPhoto,
+            cover: theme.cover,
           }
         },
       },
