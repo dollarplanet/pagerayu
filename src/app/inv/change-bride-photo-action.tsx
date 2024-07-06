@@ -7,6 +7,7 @@ import {redirect} from "next/navigation";
 import {prismaServer} from "@/helpers/db";
 import {revalidatePath} from "next/cache";
 import {existsSync} from "fs";
+import {maxPhotoSize} from "@/helpers/utils";
 
 export default async function(formData: FormData, url: string, bride: "man" | "woman") {
   // check session
@@ -42,8 +43,8 @@ export default async function(formData: FormData, url: string, bride: "man" | "w
     return "Harap pilih foto";
   }
 
-  if(file.size > (1 * 1024 * 1024)) {
-    return "Ukuran foto terlalu besar, maksimal 1MB setelah kompresi.";
+  if(file.size > maxPhotoSize) {
+    return "Ukuran foto terlalu besar, maksimal 500KB setelah kompresi.";
   }
 
   // file save
