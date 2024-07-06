@@ -14,6 +14,7 @@ const EditableTextarea = dynamic(() => import("@/components/editable-textarea"))
 const BasicText = dynamic(() => import("@/components/basic-text"));
 const GalleryForm = dynamic(() => import("@/components/gallery-form"));
 const BridePhotoForm = dynamic(() => import("@/components/bride-photo-form"));
+const CoverForm = dynamic(() => import("@/components/cover-form"));
 
 type Props = {
   edit?: boolean,
@@ -48,7 +49,8 @@ export default function(props: Props) {
 
   const Cover = () => {
     return (
-      <div className="z-50 md:z-10 relative bg-[url('/dummy/one.jpg')] h-full bg-cover bg-center">
+      <div className={`z-50 md:z-10 relative h-full`}>
+        <Image layout="fill" alt="cover" src={detail!.cover} objectFit="cover" objectPosition="center"/>
         <div className="absolute top-0 h-[20vh] w-full bg-gradient-to-t from-transparent to-black" />
         <div className="absolute bottom-0 h-[40vh] w-full bg-gradient-to-b from-transparent to-white" />
 
@@ -60,6 +62,11 @@ export default function(props: Props) {
           </div>
 
           <div className="flex-1" />
+
+          {props.edit && <div className="w-full z-50 px-12 max-w-lg font-albert" >
+            <p className="bg-white/50 rounded p-1 mb-0.5 text-sm text-left">Ganti Foto Sampul</p>
+            <CoverForm url={props.data.url}/>
+          </div>}
 
           <div className="flex flex-col items-center text-center text-black z-10">
             <p>Kepada Yth.</p>
