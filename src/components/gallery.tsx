@@ -18,7 +18,7 @@ type Props = {
 
 export default function Gallery(props: Props) {
   let columns = 1;
-  if(props.data.length > 2) {
+  if(props.data.length > 3) {
     columns = 2;
   }
 
@@ -46,7 +46,7 @@ export default function Gallery(props: Props) {
         <Image
           fill
           src={photo}
-          placeholder={"blurDataURL" in photo ? "blur" : undefined}
+          placeholder={"blurDataURL" in photo ? "blur" : "empty"}
           {...{alt, title, sizes, className, onClick}}
         />
       </div>
