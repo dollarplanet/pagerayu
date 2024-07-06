@@ -19,6 +19,7 @@ model user {
   image          String?
   role           String           @default("consumer")
   sponsor        String?
+  status         Int              @default(1)
   eventActive    eventActive?
   eventDisable   eventDisable[]
   invitation     invitation[]
@@ -89,6 +90,7 @@ model detail {
   createdAt          DateTime   @default(now()) @db.Timestamp
   updatedAt          DateTime   @default(now()) @db.Timestamp
   countdownDate      DateTime
+  cover              String
   contractAddress    String     @default("Jalan pelaminan raya")
   contractDate       String     @default("25 Januari 2050")
   contractTime       String     @default("Jam 9 Pagi s/d Selesai")
@@ -126,6 +128,8 @@ model detail {
   title7             String
   title8             String
   title9             String
+  title10            String
+  title11            String
   invitation         invitation @relation(fields: [invId], references: [id], onDelete: Cascade)
 }
 
@@ -146,7 +150,6 @@ model gallery {
   createdAt  DateTime   @default(now()) @db.Timestamp
   updatedAt  DateTime   @default(now()) @db.Timestamp
   invId      Int
-  path       String
   src        String
   width      Float
   height     Float
@@ -275,10 +278,11 @@ model theme {
   title7     String   @default("Kartu Ucapan")
   title8     String   @default("Putri Pertama Dari")
   title9     String   @default("Putra Pertama Dari")
-  title10    String   @default("")
+  title10    String   @default("06.06.26")
   title11    String   @default("")
-  manPhoto   String   @default("")
-  womanPhoto String   @default("")
+  manPhoto   String   @default("/dummy/man.jpg")
+  womanPhoto String   @default("/dummy/woman.jpg")
+  cover      String   @default("/dummy/one.jpg")
   seller     Int      @default(35000)
   consumer   Int      @default(70000)
   galleryOn  Boolean  @default(true)
