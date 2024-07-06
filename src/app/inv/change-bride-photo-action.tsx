@@ -1,0 +1,87 @@
+"use server";
+import {unlink, writeFile} from "fs/promises";
+import path from "path";
+import sizeOf from "image-size";
+import currentSession from "@/current-session";
+import {redirect} from "next/navigation";
+import {prismaServer} from "@/helpers/db";
+import {revalidatePath} from "next/cache";
+import {existsSync} from "fs";
+
+export default async function(formData: FormData, url: string, bride: "man" | "woman") {
+  // check session
+  const session = await currentSession();
+  if(!session || !["seller", "consumer"].includes(session.role)) {
+    redirect("/raise/forbidden");
+  }
+
+  // check creator
+  const invitation = await prismaServer.invitation.findUniqueOrThrow({
+    where: {
+      url: url,
+    },
+    select: {
+      id: true,
+      creator: true,
+      themeUrl: true,
+      detail: {
+        select: {
+          manPhoto: true,
+          womanPhoto: true,
+        },
+      }
+    },
+  });
+
+  if(invitation.creator !== session.id) return redirect("/raise/forbidden");
+
+  // file check
+  const file = formData.get("file") as File | null | undefined;
+
+  if(!file) {
+    return "Harap pilih foto";
+  }
+
+  if(file.size > (1 * 1024 * 1024)) {
+    return "Ukuran foto terlalu besar, maksimal 1MB setelah kompresi.";
+  }
+
+  // file save
+  const arrayBuffer = await file.arrayBuffer();
+  const dimension = sizeOf(new Uint8Array(arrayBuffer));
+  const buffer = Buffer.from(arrayBuffer);
+  const fileName = `${url}_-${dimension.width}x${dimension.height}_-${Date.now()}.webp`;
+
+  const data = bride == "man" ? {
+    manPhoto: process.env.PHOTO_BASEURL + fileName,
+  } : {
+    womanPhoto: process.env.PHOTO_BASEURL + fileName,
+  };
+
+  try {
+    await prismaServer.$transaction(async (trs) => {
+      const filePath = path.join(process.env.PHOTO_PATH!, fileName);
+
+      await trs.detail.update({
+        where: {
+          invId: invitation.id,
+        },
+        data: data,
+      });
+      const oldSource = ((bride == "man" ? invitation.detail?.manPhoto : invitation.detail?.womanPhoto) ?? "").replace(process.env.PHOTO_BASEURL!, "");
+      const oldPath = path.join(process.env.PHOTO_PATH!, oldSource);
+      if(existsSync(oldPath)) {
+        await unlink(oldPath);
+      }
+
+      await writeFile(
+        filePath,
+        buffer
+      );
+    });
+  } catch(err: any) {
+    return "Terjadi kesalahan, silahkan coba lagi.";
+  }
+
+  revalidatePath("/inv/" + invitation.themeUrl);
+}
