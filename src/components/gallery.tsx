@@ -1,13 +1,31 @@
 import Image from "next/image";
 import {PhotoAlbum, type RenderPhotoProps} from "react-photo-album";
+import IconButton from "./icon-button";
+import {BiSolidTrash} from "react-icons/bi";
+import deletePhotoAction from "@/app/inv/delete-photo-action";
+import {toast} from "react-hot-toast";
 
 function NextImage({
   photo,
   imageProps: {alt, title, sizes, className, onClick},
   wrapperStyle,
 }: RenderPhotoProps) {
+
+  const handleDelete = async () => {
+    if (confirm("Apakah Anda yakin ingin menghapus foto ini?")) {
+      const error = await deletePhotoAction(photo.src);
+
+      if(error) {
+        toast.error(error);
+      }
+    }
+  };
+
   return (
     <div style={{...wrapperStyle, position: "relative"}}>
+      <IconButton onClick={handleDelete} className="!text-red-600 !absolute !right-0 !top-0 !w-8 !h-8 !z-10">
+        <BiSolidTrash />
+      </IconButton>
       <Image
         fill
         src={photo}

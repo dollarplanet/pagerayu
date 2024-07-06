@@ -6,13 +6,13 @@ import Link from "next/link";
 import dynamic from "next/dynamic";
 import AvatarText from "@/components/avatar-text";
 import InvitationProvider from "../../invitation-provider";
-import { Toaster } from "react-hot-toast";
+import {Toaster} from "react-hot-toast";
 import Gallery from "@/components/gallery";
-import GalleryForm from "@/components/gallery-form";
 
 const EditableText = dynamic(() => import("@/components/editable-text"));
 const EditableTextarea = dynamic(() => import("@/components/editable-textarea"));
 const BasicText = dynamic(() => import("@/components/basic-text"));
+const GalleryForm = dynamic(() => import("@/components/gallery-form"));
 
 type Props = {
   edit?: boolean,
@@ -23,7 +23,7 @@ export default function(props: Props) {
   const detail = props.data.detail;
   const TextEdit = props.edit ? EditableText : BasicText;
   const TextareaEdit = props.edit ? EditableTextarea : BasicText;
-  const themeUrl =props.data.themeUrl;
+  const themeUrl = props.data.themeUrl;
 
   const Decor1 = () => {
     return (
@@ -78,11 +78,6 @@ export default function(props: Props) {
     <InvitationProvider Cover={Cover}>
       <Toaster />
       <div className="font-albert flex flex-col items-stretch leading-8 w-full text-center">
-        <div className="p-4">
-          <Gallery data={props.data.gallery} />
-
-          <GalleryForm url={props.data.url} themeUrl={themeUrl}/>
-        </div>
         <Decor1 />
         <TextareaEdit url={themeUrl} name="sentence1" className="px-8">{detail?.sentence1}</TextareaEdit>
         <Decor2 />
@@ -121,7 +116,12 @@ export default function(props: Props) {
             </div>
           </div>
           <TextareaEdit url={themeUrl} name="sentence2" className="px-8">{detail?.sentence2}</TextareaEdit>
-          <div className="h-[300px] bg-gray-200 rounded-lg" />
+
+          <div className="p-4">
+            <Gallery data={props.data.gallery} />
+
+            {props.edit && <GalleryForm url={props.data.url} />}
+          </div>
         </div>
         <Decor2 />
         <div className="flex flex-col items-stretch m-8 gap-8">
