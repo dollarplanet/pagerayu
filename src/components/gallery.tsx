@@ -1,19 +1,59 @@
-import Image from "next/image";
-import type { RenderPhotoProps } from "react-photo-album";
+"use client";
 
-export function NextImage({
-  photo,
-  imageProps: { alt, title, sizes, className, onClick },
-  wrapperStyle,
-}: RenderPhotoProps) {
+import Image from "next/image";
+import {PhotoAlbum, type RenderPhotoProps} from "react-photo-album";
+import IconButton from "./icon-button";
+import {BiSolidTrash} from "react-icons/bi";
+import deletePhotoAction from "@/app/inv/delete-photo-action";
+import {toast} from "react-hot-toast";
+
+type Props = {
+  data: {
+    src: string;
+    width: number;
+    height: number;
+  }[],
+  edit?: boolean,
+}
+
+export default function Gallery(props: Props) {
+  let columns = 1;
+  if(props.data.length > 3) {
+    columns = 2;
+  }
+
+  const NextImage = ({
+    photo,
+    imageProps: {alt, title, sizes, className, onClick},
+    wrapperStyle,
+  }: RenderPhotoProps) => {
+
+    const handleDelete = async () => {
+      if(confirm("Apakah Anda yakin ingin menghapus foto ini?")) {
+        const error = await deletePhotoAction(photo.src);
+
+        if(error) {
+          toast.error(error);
+        }
+      }
+    };
+
+    return (
+      <div style={{...wrapperStyle, position: "relative"}}>
+        {props.edit && <IconButton onClick={handleDelete} className="!text-red-600 !absolute !right-0 !top-0 !w-8 !h-8 !z-10">
+          <BiSolidTrash />
+        </IconButton>}
+        <Image
+          fill
+          src={photo}
+          placeholder={"blurDataURL" in photo ? "blur" : "empty"}
+          {...{alt, title, sizes, className, onClick}}
+        />
+      </div>
+    );
+  };
+
   return (
-    <div style={{ ...wrapperStyle, position: "relative" }}>
-      <Image
-        fill
-        src={photo}
-        placeholder={"blurDataURL" in photo ? "blur" : undefined}
-        {...{ alt, title, sizes, className, onClick }}
-      />
-    </div>
+    <PhotoAlbum columns={columns} layout="columns" photos={props.data} renderPhoto={NextImage as any} />
   );
 }
