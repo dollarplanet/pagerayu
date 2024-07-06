@@ -57,7 +57,11 @@ export default function(props: Props) {
         <div className="font-inknut flex flex-col h-full p-8 items-center">
           <div className="flex flex-col items-center text-center text-white z-10">
             <TextEdit url={themeUrl} name="title1">{detail?.title1}</TextEdit>
-            <h1 className="font-irish text-3xl">{detail?.manNickname + " & " + detail?.womanNickname}</h1>
+            <div className="font-irish text-3xl flex items-center justify-center gap-3">
+              <TextEdit url={themeUrl} name="manNickname">{detail?.manNickname}</TextEdit>
+              <span>&</span>
+              <TextEdit url={themeUrl} name="womanNickname">{detail?.womanNickname}</TextEdit>
+            </div>
             <TextEdit url={themeUrl} name="title10">{detail?.title10}</TextEdit>
           </div>
 
