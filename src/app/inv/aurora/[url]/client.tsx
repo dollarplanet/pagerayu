@@ -120,7 +120,10 @@ export default function(props: Props) {
           <div className="p-4">
             <Gallery edit={props.edit} data={props.data.gallery} />
 
-            {props.edit && <GalleryForm url={props.data.url} />}
+            {props.edit && (props.data.gallery.length < 10) && <div className="pt-4">
+              <p className="text-gray-600 text-sm self-start text-left">Tambah Foto Gallery</p>
+              <GalleryForm url={props.data.url} />
+            </div>}
           </div>
         </div>
         <Decor2 />
