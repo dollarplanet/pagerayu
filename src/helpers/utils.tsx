@@ -1,5 +1,6 @@
 import {toViewFormat, toViewFromDate} from "@/helpers/date-formatter";
 import {STATUS} from "@/helpers/status";
+import {Options as CompressOption} from "browser-image-compression";
 
 export type ArrayElement<ArrayType extends readonly unknown[] | null> =
   ArrayType extends readonly (infer ElementType)[] ? ElementType : never;
@@ -159,3 +160,14 @@ export function invitationCardDecoration(status: number) {
     decorationBg
   };
 }
+
+export function compressOption(onProgress: (p: number) => void): CompressOption {
+  return {
+    maxSizeMB: 0.5,
+    maxWidthOrHeight: 1920,
+    useWebWorker: true,
+    onProgress: onProgress,
+  };
+}
+
+export const maxPhotoSize = 500 * 1024;
