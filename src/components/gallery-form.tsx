@@ -5,7 +5,6 @@ import Button from "./button";
 
 type Props = {
   url: string,
-  themeUrl: string,
 }
 
 export default function(props: Props) {
@@ -14,7 +13,7 @@ export default function(props: Props) {
   const uploadImage = async ({file}: any) => {
     const formData = new FormData();
     formData.append("file", file[0]);
-    const error = await galleryUploadAction(formData, props.url, props.themeUrl);
+    const error = await galleryUploadAction(formData, props.url);
 
     if(error) {
       toast.error(error);
