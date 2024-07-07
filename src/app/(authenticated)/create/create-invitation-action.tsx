@@ -56,6 +56,7 @@ export default async function(data: z.infer<typeof zodCreateInvitation>): Promis
 
     await prismaServer.invitation.create({
       data: {
+        password: data.password,
         themeUrl: theme.url + "/" + data.url,
         status: STATUS.UNPAID,
         url: data.url,

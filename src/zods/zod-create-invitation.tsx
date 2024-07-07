@@ -3,6 +3,7 @@ import {z} from "zod";
 const schema = {
   man: z.string().min(1, "Silakan isi nama lengkap pria"),
   woman: z.string().min(1, "Silakan isi nama lengkap wanita"),
+  password: z.string().min(1, "Silakan isi password"),
   url: z
     .string()
     .regex(new RegExp(/^[a-zA-Z0-9-]+$/), "Hanya boleh mengandung huruf, angka, dan tanda pemisah (-)")

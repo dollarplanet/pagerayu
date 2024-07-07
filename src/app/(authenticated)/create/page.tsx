@@ -4,7 +4,7 @@ import {prismaServer} from "@/helpers/db";
 import Image from "next/image";
 import createInvitationAction from "./create-invitation-action";
 import {permanentRedirect} from "next/navigation";
-import { BiSolidErrorAlt } from "react-icons/bi";
+import {BiSolidErrorAlt} from "react-icons/bi";
 
 export default async function({searchParams}: any) {
   let errorMessage: string | undefined = undefined;
@@ -14,6 +14,7 @@ export default async function({searchParams}: any) {
       name: true,
       thumb: true,
       id: true,
+      url: true,
     },
     where: {
       id: parseInt(searchParams.using),
@@ -26,6 +27,7 @@ export default async function({searchParams}: any) {
       theme: theme.id,
       url: searchParams.url,
       woman: searchParams.woman,
+      password: searchParams.password,
     });
 
     if(res.done) {
@@ -84,6 +86,15 @@ export default async function({searchParams}: any) {
               defaultValue={searchParams.url}
               type="text"
               name="url" />
+          </div>
+          <div>
+            <label htmlFor="password">Password</label>
+            <p className="text-xs font-bold text-gray-600">Password ini digunakan untuk menghapus ucapan</p>
+            <Input
+              required
+              defaultValue={searchParams.password ?? Date.now().toString().slice(-6)}
+              type="text"
+              name="password" />
           </div>
           <Button type="submit">Buat Undangan</Button>
         </div>
