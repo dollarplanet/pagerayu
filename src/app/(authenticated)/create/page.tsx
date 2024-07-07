@@ -89,7 +89,7 @@ export default async function({searchParams}: any) {
           </div>
           <div>
             <label htmlFor="password">Password</label>
-            <p className="text-xs font-bold text-gray-600">Password ini digunakan untuk menghapus ucapan</p>
+            <p className="text-xs font-bold text-gray-600">Password ini digunakan untuk menghapus ucapan (Minimal 6 huruf)</p>
             <Input
               required
               defaultValue={searchParams.password ?? Date.now().toString().slice(-6)}
