@@ -4,11 +4,11 @@ import Image from "next/image";
 import {BiExport, BiMouse} from "react-icons/bi";
 import Link from "next/link";
 import dynamic from "next/dynamic";
-import AvatarText from "@/components/avatar-text";
 import InvitationProvider from "../../invitation-provider";
 import {Toaster} from "react-hot-toast";
 import Gallery from "@/components/gallery";
 import GreetingInput from "@/components/greeting-input";
+import GreetingElement from "@/components/greeting-element";
 
 const EditableText = dynamic(() => import("@/components/editable-text"));
 const EditableTextarea = dynamic(() => import("@/components/editable-textarea"));
@@ -186,14 +186,7 @@ export default function(props: Props) {
         </div>
         <div className="flex flex-col gap-8 items-stretch m-8 text-start leading-4">
           {props.data.greeting.map((data, index) => (
-            <div key={index} className="flex gap-4">
-              <AvatarText>{data.writer[0]}</AvatarText>
-              <div className="flex flex-col gap-1 items-start flex-1">
-                <p className="font-bold">{data.writer}</p>
-                <p>{data.description}</p>
-                {data.present && <p className="text-gray-600 text-xs">Akan menghadiri acara</p>}
-              </div>
-            </div>
+            <GreetingElement data={data} key={index} themeUrl={themeUrl} />
           ))}
         </div>
         <Decor2 />
