@@ -8,6 +8,7 @@ import AvatarText from "@/components/avatar-text";
 import InvitationProvider from "../../invitation-provider";
 import {Toaster} from "react-hot-toast";
 import Gallery from "@/components/gallery";
+import GreetingInput from "@/components/greeting-input";
 
 const EditableText = dynamic(() => import("@/components/editable-text"));
 const EditableTextarea = dynamic(() => import("@/components/editable-textarea"));
@@ -50,7 +51,7 @@ export default function(props: Props) {
   const Cover = () => {
     return (
       <div className={`z-50 md:z-10 relative h-full`}>
-        <Image layout="fill" alt="cover" src={detail!.cover} objectFit="cover" objectPosition="center"/>
+        <Image layout="fill" alt="cover" src={detail!.cover} objectFit="cover" objectPosition="center" />
         <div className="absolute top-0 h-[20vh] w-full bg-gradient-to-t from-transparent to-black" />
         <div className="absolute bottom-0 h-[40vh] w-full bg-gradient-to-b from-transparent to-white" />
 
@@ -69,7 +70,7 @@ export default function(props: Props) {
 
           {props.edit && <div className="w-full z-50 px-12 max-w-lg font-albert" >
             <p className="bg-white/70 rounded p-1 mb-0.5 text-sm text-left">Ganti Foto Sampul</p>
-            <CoverForm url={props.data.url}/>
+            <CoverForm url={props.data.url} />
           </div>}
 
           <div className="flex flex-col items-center text-center text-black z-10">
@@ -179,38 +180,21 @@ export default function(props: Props) {
         <Decor1 />
         <div className="flex flex-col items-stretchm m-8">
           <TextEdit url={themeUrl} name="title7" className="font-irish text-3xl">{detail?.title7}</TextEdit>
-          <div className="flex flex-col items-start">
-            <p>Nama</p>
-            <div className="w-full h-16 bg-gray-200 rounded-lg max-w-[200px]" />
-          </div>
-          <div className="flex flex-col items-start">
-            <p>Ucapan</p>
-            <div className="w-full h-[200px] bg-gray-200 rounded-lg" />
-          </div>
-          <div className="mt-4 self-end h-16 w-full bg-gray-200 rounded-lg max-w-[150px]" />
+          <TextareaEdit url={themeUrl} name="sentence4" className="px-8 text-xs text-gray-600 mb-4">{detail?.sentence4}</TextareaEdit>
+
+          <GreetingInput themeUrl={themeUrl} url={props.data.url} />
         </div>
         <div className="flex flex-col gap-8 items-stretch m-8 text-start leading-4">
-          <div className="flex gap-4">
-            <AvatarText>A</AvatarText>
-            <div className="flex flex-col gap-1 items-start flex-1">
-              <p className="font-bold">Ajeng</p>
-              <p>Selamat menempuh hidup baru</p>
+          {props.data.greeting.map((data, index) => (
+            <div key={index} className="flex gap-4">
+              <AvatarText>{data.writer[0]}</AvatarText>
+              <div className="flex flex-col gap-1 items-start flex-1">
+                <p className="font-bold">{data.writer}</p>
+                <p>{data.description}</p>
+                {data.present && <p className="text-gray-600 text-xs">Akan menghadiri acara</p>}
+              </div>
             </div>
-          </div>
-          <div className="flex gap-4">
-            <AvatarText>S</AvatarText>
-            <div className="flex flex-col gap-1 items-start flex-1">
-              <p className="font-bold">Slamet</p>
-              <p>Semoga selamat sampai nanti</p>
-            </div>
-          </div>
-          <div className="flex gap-4">
-            <AvatarText>M</AvatarText>
-            <div className="flex flex-col gap-1 items-start flex-1">
-              <p className="font-bold">Melia</p>
-              <p>Samawa ya...</p>
-            </div>
-          </div>
+          ))}
         </div>
         <Decor2 />
         <div className="text-xs text-white leading-4 bg-gray-800 w-full p-4 pb-20 md:pb-4">
