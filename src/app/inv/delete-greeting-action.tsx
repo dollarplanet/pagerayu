@@ -1,0 +1,38 @@
+"use server";
+
+import {prismaServer} from "@/helpers/db";
+import {revalidatePath} from "next/cache";
+
+export default async function(id: number, password: string, themeUrl: string) {
+  // get greeting
+  const greeting = await prismaServer.greeting.findFirst({
+    where: {
+      id,
+    },
+    select: {
+      invitation: {
+        select: {
+          password: true,
+        },
+      },
+    },
+  });
+
+  if (!greeting) {
+    return "Tidak ditemukan";
+  }
+
+  // check password
+  if(greeting.invitation.password !== password) {
+    return "Password salah";
+  }
+
+  // delete greeting
+  await prismaServer.greeting.delete({
+    where: {
+      id,
+    },
+  });
+
+  revalidatePath("/inv/" + themeUrl);
+}
