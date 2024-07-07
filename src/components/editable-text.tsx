@@ -1,10 +1,10 @@
 'use client';
-import { FormEvent, useEffect, useState } from "react";
+import {FormEvent, useEffect, useState} from "react";
 import IconButton from "./icon-button";
 import {BiCheck, BiEdit, BiExit} from "react-icons/bi";
 import AutoTextarea from "./auto-textarea";
 import Spinner from "./spinner";
-import {useEdit} from "@/app/inv/use-edit";
+import updateInvitationAction from "@/app/inv/update-invitation-action";
 
 export type EditableProps = {
   children?: string | null,
@@ -17,35 +17,41 @@ export type EditableProps = {
 
 export default function(props: EditableProps) {
   const [onEdit, setOnEdit] = useState(false);
-  const {loading, onSubmit} = useEdit();
+  const [loading, setLoading] = useState(false);
 
-  const sendChange = (e: FormEvent<HTMLFormElement>) => {
+  const onSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     if(!onEdit) return;
     const data = new FormData(e.currentTarget);
-    onSubmit?.({
-      url: props.url,
-      key: props.name,
-      value: data.get("value"),
-    });
+
+    try {
+      setLoading(true);
+      await updateInvitationAction({
+        url: props.url,
+        key: props.name,
+        value: data.get("value"),
+      });
+    } finally {
+      setLoading(false);
+    }
   };
 
   useEffect(() => {
-    if (!loading.includes(props.name)) {
+    if(!loading) {
       setOnEdit(false);
     }
   }, [loading]);
 
   return (
-    <form id="container" onSubmit={sendChange} className={`z-10 relative ${onEdit ? "flex flex-col gap-2 px-4 self-stretch" : ""} ${props.containerClassName}`}>
+    <form id="container" onSubmit={onSubmit} className={`z-10 relative ${onEdit ? "flex flex-col gap-2 px-4 self-stretch" : ""} ${props.containerClassName}`}>
       {onEdit && <div className={`flex gap-2 text-white self-end`}>
-        {!loading.includes(props.name) && <IconButton type="submit" className="bg-teal-600 hover:bg-teal-400 opacity-80 z-20">
+        {!loading && <IconButton type="submit" className="bg-teal-600 hover:bg-teal-400 opacity-80 z-20">
           <BiCheck />
         </IconButton>}
-        {!loading.includes(props.name) && <IconButton onClick={() => setOnEdit(false)} className="bg-red-600 hover:bg-red-400 opacity-80 z-20">
+        {!loading && <IconButton onClick={() => setOnEdit(false)} className="bg-red-600 hover:bg-red-400 opacity-80 z-20">
           <BiExit />
         </IconButton>}
-        {loading.includes(props.name) && <IconButton type="submit" className="bg-gray-400 opacity-80 z-20">
+        {loading && <IconButton type="submit" className="bg-gray-400 opacity-80 z-20">
           <Spinner className="p-2" />
         </IconButton>}
       </div>}
