@@ -9,6 +9,8 @@ import {Toaster} from "react-hot-toast";
 import Gallery from "@/components/gallery";
 import GreetingInput from "@/components/greeting-input";
 import GreetingElement from "@/components/greeting-element";
+import {payment} from "@prisma/client";
+import Button from "@/components/button";
 
 const EditableText = dynamic(() => import("@/components/editable-text"));
 const EditableTextarea = dynamic(() => import("@/components/editable-textarea"));
@@ -20,6 +22,7 @@ const CoverForm = dynamic(() => import("@/components/cover-form"));
 type Props = {
   edit?: boolean,
   data: FullInvitation,
+  payments?: payment[],
 }
 
 export default function(props: Props) {
@@ -172,6 +175,30 @@ export default function(props: Props) {
         <Decor2 />
         <div className="flex flex-col items-stretch m-8 gap-8">
           <TextEdit url={themeUrl} name="title6" className="font-irish text-3xl" >{detail?.title6}</TextEdit>
+
+          {props.edit && props.payments && <form>
+            <p className="text-gray-600 text-sm self-start text-left">Tambah Wedding Gift</p>
+            <div className="flex flex-col items-sterch w-full gap-2">
+              <div className="flex items-center rounded border border-gray-400 outline-1 outline-gray-800">
+                <label className="bg-teal-300 rounded-l h-full p-2.5 text-xs font-bold">Metode</label>
+                <select className="bg-white flex-1 text-black w-full px-4 h-9 rounded-r">
+                  {props.payments.map((pay) => (
+                    <option>{pay.name}</option>
+                  ))}
+                </select>
+              </div>
+              <div className="flex items-center rounded border border-gray-400 outline-1 outline-gray-800">
+                <label className="bg-teal-300 rounded-l h-full p-2.5 text-xs font-bold">Atas Nama</label>
+                <input className="bg-white flex-1 text-black w-full px-4 h-9 rounded-r" />
+              </div>
+              <div className="flex items-center rounded border border-gray-400 outline-1 outline-gray-800">
+                <label className="bg-teal-300 rounded-l h-full p-2.5 text-xs font-bold">Nomor Rekening / E-Wallet</label>
+                <input className="bg-white flex-1 text-black w-full px-4 h-9 rounded-r" />
+              </div>
+              <Button>Tambah</Button>
+            </div>
+          </form>}
+
           <div className="h-16 bg-gray-200 rounded-lg" />
           <div className="h-16 bg-gray-200 rounded-lg" />
           <TextareaEdit url={themeUrl} name="sentence3" className="px-8">{detail?.sentence3}</TextareaEdit>
