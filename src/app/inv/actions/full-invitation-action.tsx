@@ -19,7 +19,14 @@ export default async function action(url: string) {
       woman: true,
       greeting: true,
       detail: true,
-      gift: true,
+      gift: {
+        select: {
+          id: true,
+          payment: true,
+          accountName: true,
+          accountNumber: true,
+        }
+      },
       story: true,
       gallery: true,
       themeUrl: true,

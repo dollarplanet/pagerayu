@@ -1,3 +1,5 @@
+"use server";
+
 import currentSession from "@/current-session";
 import {prismaServer} from "@/helpers/db";
 import {STATUS} from "@/helpers/status";

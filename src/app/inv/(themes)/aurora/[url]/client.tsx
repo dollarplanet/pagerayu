@@ -10,6 +10,7 @@ import Gallery from "@/app/inv/components/gallery";
 import GreetingInput from "@/app/inv/components/greeting-input";
 import GreetingElement from "@/app/inv/components/greeting-element";
 import {payment} from "@prisma/client";
+import GiftList from "@/app/inv/components/gift-list";
 
 const EditableText = dynamic(() => import("@/app/inv/components/editable-text"));
 const EditableTextarea = dynamic(() => import("@/app/inv/components/editable-textarea"));
@@ -176,10 +177,10 @@ export default function(props: Props) {
         <div className="flex flex-col items-stretch m-8 gap-8">
           <TextEdit url={themeUrl} name="title6" className="font-irish text-3xl" >{detail?.title6}</TextEdit>
 
-          {props.edit && props.payments && <AddGiftForm payments={props.payments} themeUrl={themeUrl}/>}
+          {props.edit && props.payments && <AddGiftForm payments={props.payments} themeUrl={themeUrl} />}
 
-          <div className="h-16 bg-gray-200 rounded-lg" />
-          <div className="h-16 bg-gray-200 rounded-lg" />
+          <GiftList gift={props.data.gift} themeUrl={themeUrl} edit={props.edit} />
+
           <TextareaEdit url={themeUrl} name="sentence3" className="px-8">{detail?.sentence3}</TextareaEdit>
           <TextareaEdit url={themeUrl} name="sentence5" className="px-8">{detail?.sentence5}</TextareaEdit>
         </div>

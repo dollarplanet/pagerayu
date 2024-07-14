@@ -60,7 +60,7 @@ export default function(props: Props) {
           <input {...register("accountNumber")} className="bg-white flex-1 text-black w-full px-4 h-9 rounded-r" />
         </div>
         <InputError errors={errors} name="accountNumber" />
-        <Button disabled={loading} type="submit" className="disabled:!bg-gray-600">Tambah</Button>
+        <Button disabled={loading} type="submit" className="disabled:!bg-gray-400">Tambah</Button>
       </div>
     </form>
   );
