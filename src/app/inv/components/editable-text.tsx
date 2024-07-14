@@ -1,10 +1,10 @@
 'use client';
 import {FormEvent, useEffect, useState} from "react";
-import IconButton from "./icon-button";
+import IconButton from "@/components/icon-button";
 import {BiCheck, BiEdit, BiExit} from "react-icons/bi";
-import AutoTextarea from "./auto-textarea";
-import Spinner from "./spinner";
-import updateInvitationAction from "@/app/inv/update-invitation-action";
+import AutoTextarea from "@/components/auto-textarea";
+import Spinner from "@/components/spinner";
+import updateInvitationAction from "@/app/inv/actions/update-invitation-action";
 
 export type EditableProps = {
   children?: string | null,

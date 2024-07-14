@@ -1,7 +1,7 @@
-import galleryUploadAction from "@/app/inv/gallery-upload-action";
+import galleryUploadAction from "@/app/inv/actions/gallery-upload-action";
 import {useForm} from "react-hook-form";
 import {toast} from "react-hot-toast";
-import Button from "./button";
+import Button from "@/components/button";
 import {ChangeEvent, useCallback, useState} from "react";
 import imageCompression from "browser-image-compression";
 import {compressOption, maxPhotoSize} from "@/helpers/utils";
