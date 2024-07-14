@@ -39,6 +39,7 @@
     "react-icons": "^4.10.1",
     "react-photo-album": "^2.4.1",
     "react-timer-hook": "^3.0.7",
+    "valibot": "^0.36.0",
     "xendit-node": "^4.1.0",
     "zod": "^3.22.4"
   },
