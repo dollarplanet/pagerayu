@@ -1,7 +1,9 @@
+"use server";
+
 import {prismaServer} from "@/helpers/db";
 import {STATUS} from "@/helpers/status";
 
-export async function getFullInvitation(url: string) {
+export default async function action(url: string) {
   return await prismaServer.invitation.findFirstOrThrow({
     where: {
       url: url,
@@ -26,4 +28,4 @@ export async function getFullInvitation(url: string) {
   });
 }
 
-export type FullInvitation = Awaited<ReturnType<typeof getFullInvitation>>;
+export type FullInvitation = Awaited<ReturnType<typeof action>>;

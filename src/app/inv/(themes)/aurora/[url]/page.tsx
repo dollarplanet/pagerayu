@@ -1,5 +1,5 @@
 import {redirect} from "next/navigation";
-import {getFullInvitation} from "../../get-full-invitation";
+import getFullInvitation from "../../../actions/full-invitation-action";
 import dynamic from "next/dynamic";
 import currentSession from "@/current-session";
 import {payment} from "@prisma/client";
