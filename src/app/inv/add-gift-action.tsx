@@ -1,16 +1,16 @@
 import currentSession from "@/current-session";
 import {prismaServer} from "@/helpers/db";
 import {STATUS} from "@/helpers/status";
-import {zodAddGift} from "@/zods/zod-add-gift";
+import {addGiftSchema} from "@/schemas/add-gift-schema";
 import {revalidatePath} from "next/cache";
 import {redirect} from "next/navigation";
-import {z} from "zod";
+import * as bot from "valibot";
 
-export default async function(data: z.infer<typeof zodAddGift>) {
+export default async function(data: bot.InferInput<typeof addGiftSchema>) {
   // check request
-  const {success} = await zodAddGift.safeParseAsync(data);
-  if(!success) return "Data tidak valid";
+  await bot.parseAsync(addGiftSchema ,data, {message: "Data tidak valid"});
 
+  // extract url
   const url = data.themeUrl.split("/")[1];
 
   // check session
