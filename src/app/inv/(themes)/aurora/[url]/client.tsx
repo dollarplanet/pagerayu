@@ -10,7 +10,6 @@ import Gallery from "@/app/inv/components/gallery";
 import GreetingInput from "@/app/inv/components/greeting-input";
 import GreetingElement from "@/app/inv/components/greeting-element";
 import {payment} from "@prisma/client";
-import Button from "@/components/button";
 
 const EditableText = dynamic(() => import("@/app/inv/components/editable-text"));
 const EditableTextarea = dynamic(() => import("@/app/inv/components/editable-textarea"));
@@ -18,6 +17,7 @@ const BasicText = dynamic(() => import("@/app/inv/components/basic-text"));
 const GalleryForm = dynamic(() => import("@/app/inv/components/gallery-form"));
 const BridePhotoForm = dynamic(() => import("@/app/inv/components/bride-photo-form"));
 const CoverForm = dynamic(() => import("@/app/inv/components/cover-form"));
+const AddGiftForm = dynamic(() => import("@/app/inv/components/add-gift-form"));
 
 type Props = {
   edit?: boolean,
@@ -176,28 +176,7 @@ export default function(props: Props) {
         <div className="flex flex-col items-stretch m-8 gap-8">
           <TextEdit url={themeUrl} name="title6" className="font-irish text-3xl" >{detail?.title6}</TextEdit>
 
-          {props.edit && props.payments && <form>
-            <p className="text-gray-600 text-sm self-start text-left">Tambah Wedding Gift</p>
-            <div className="flex flex-col items-sterch w-full gap-2">
-              <div className="flex items-center rounded border border-gray-400 outline-1 outline-gray-800">
-                <label className="bg-teal-300 rounded-l h-full p-2.5 text-xs font-bold">Metode</label>
-                <select className="bg-white flex-1 text-black w-full px-4 h-9 rounded-r">
-                  {props.payments.map((pay) => (
-                    <option>{pay.name}</option>
-                  ))}
-                </select>
-              </div>
-              <div className="flex items-center rounded border border-gray-400 outline-1 outline-gray-800">
-                <label className="bg-teal-300 rounded-l h-full p-2.5 text-xs font-bold">Atas Nama</label>
-                <input className="bg-white flex-1 text-black w-full px-4 h-9 rounded-r" />
-              </div>
-              <div className="flex items-center rounded border border-gray-400 outline-1 outline-gray-800">
-                <label className="bg-teal-300 rounded-l h-full p-2.5 text-xs font-bold">Nomor Rekening / E-Wallet</label>
-                <input className="bg-white flex-1 text-black w-full px-4 h-9 rounded-r" />
-              </div>
-              <Button>Tambah</Button>
-            </div>
-          </form>}
+          {props.edit && props.payments && <AddGiftForm payments={props.payments} themeUrl={themeUrl}/>}
 
           <div className="h-16 bg-gray-200 rounded-lg" />
           <div className="h-16 bg-gray-200 rounded-lg" />

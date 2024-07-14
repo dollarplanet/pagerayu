@@ -38,7 +38,7 @@ export default async function(id: number) {
   if(invitation.creator !== session.id) return redirect("/raise/forbidden");
 
   // validate status
-  if((invitation.status < STATUS.PAIDEXPIRED) || invitation.trashedAt) return "Undangan tidak aktif";
+  if((invitation.status >= STATUS.PAIDEXPIRED) || invitation.trashedAt) return "Undangan tidak aktif";
 
   await prismaServer.gift.delete({
     where: {
