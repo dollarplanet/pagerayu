@@ -1,3 +1,5 @@
+"use server";
+
 import currentSession from "@/current-session";
 import {prismaServer} from "@/helpers/db";
 import {STATUS} from "@/helpers/status";
@@ -36,7 +38,7 @@ export default async function(data: bot.InferInput<typeof addGiftSchema>) {
   if(invitation.creator !== session.id) return redirect("/raise/forbidden");
 
   // validate status
-  if((invitation.status < STATUS.PAIDEXPIRED) || invitation.trashedAt) return "Undangan tidak aktif";
+  if((invitation.status >= STATUS.PAIDEXPIRED) || invitation.trashedAt) return "Undangan tidak aktif";
 
   await prismaServer.gift.create({
     data: {

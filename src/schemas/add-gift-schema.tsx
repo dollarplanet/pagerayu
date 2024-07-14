@@ -3,7 +3,7 @@ import * as bot from "valibot";
 const schema = {
   accountName: bot.pipe(
     bot.string(),
-    bot.nonEmpty("Harap isi nama anda"),
+    bot.nonEmpty("Harap isi atas nama rekening anda"),
   ),
   accountNumber: bot.pipe(
     bot.string(),
