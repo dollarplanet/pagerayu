@@ -1,25 +1,29 @@
 "use client";
-import {FullInvitation} from "../../get-full-invitation";
+import {FullInvitation} from "../../../actions/full-invitation-action";
 import Image from "next/image";
 import {BiExport, BiMouse} from "react-icons/bi";
 import Link from "next/link";
 import dynamic from "next/dynamic";
-import InvitationProvider from "../../invitation-provider";
+import InvitationProvider from "../../../providers/invitation-provider";
 import {Toaster} from "react-hot-toast";
-import Gallery from "@/components/gallery";
-import GreetingInput from "@/components/greeting-input";
-import GreetingElement from "@/components/greeting-element";
+import Gallery from "@/app/inv/components/gallery";
+import GreetingInput from "@/app/inv/components/greeting-input";
+import GreetingElement from "@/app/inv/components/greeting-element";
+import {payment} from "@prisma/client";
+import GiftList from "@/app/inv/components/gift-list";
 
-const EditableText = dynamic(() => import("@/components/editable-text"));
-const EditableTextarea = dynamic(() => import("@/components/editable-textarea"));
-const BasicText = dynamic(() => import("@/components/basic-text"));
-const GalleryForm = dynamic(() => import("@/components/gallery-form"));
-const BridePhotoForm = dynamic(() => import("@/components/bride-photo-form"));
-const CoverForm = dynamic(() => import("@/components/cover-form"));
+const EditableText = dynamic(() => import("@/app/inv/components/editable-text"));
+const EditableTextarea = dynamic(() => import("@/app/inv/components/editable-textarea"));
+const BasicText = dynamic(() => import("@/app/inv/components/basic-text"));
+const GalleryForm = dynamic(() => import("@/app/inv/components/gallery-form"));
+const BridePhotoForm = dynamic(() => import("@/app/inv/components/bride-photo-form"));
+const CoverForm = dynamic(() => import("@/app/inv/components/cover-form"));
+const AddGiftForm = dynamic(() => import("@/app/inv/components/add-gift-form"));
 
 type Props = {
   edit?: boolean,
   data: FullInvitation,
+  payments?: payment[],
 }
 
 export default function(props: Props) {
@@ -172,8 +176,11 @@ export default function(props: Props) {
         <Decor2 />
         <div className="flex flex-col items-stretch m-8 gap-8">
           <TextEdit url={themeUrl} name="title6" className="font-irish text-3xl" >{detail?.title6}</TextEdit>
-          <div className="h-16 bg-gray-200 rounded-lg" />
-          <div className="h-16 bg-gray-200 rounded-lg" />
+
+          {props.edit && props.payments && <AddGiftForm payments={props.payments} themeUrl={themeUrl} />}
+
+          <GiftList gift={props.data.gift} themeUrl={themeUrl} edit={props.edit} />
+
           <TextareaEdit url={themeUrl} name="sentence3" className="px-8">{detail?.sentence3}</TextareaEdit>
           <TextareaEdit url={themeUrl} name="sentence5" className="px-8">{detail?.sentence5}</TextareaEdit>
         </div>

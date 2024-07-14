@@ -2,9 +2,9 @@
 
 import Image from "next/image";
 import {PhotoAlbum, type RenderPhotoProps} from "react-photo-album";
-import IconButton from "./icon-button";
+import IconButton from "@/components/icon-button";
 import {BiSolidTrash} from "react-icons/bi";
-import deletePhotoAction from "@/app/inv/delete-photo-action";
+import deletePhotoAction from "@/app/inv/actions/delete-photo-action";
 import {toast} from "react-hot-toast";
 
 type Props = {

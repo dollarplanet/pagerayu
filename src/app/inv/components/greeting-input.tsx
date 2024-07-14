@@ -1,9 +1,9 @@
 import {useForm, } from "react-hook-form";
 import {zodResolver} from '@hookform/resolvers/zod';
 import {zodAddGreetingForm} from "@/zods/zod-add-greeting";
-import Button from "./button";
+import Button from "../../../components/button";
 import {BiCheckCircle, BiCircle} from "react-icons/bi";
-import addGreetingAction from "@/app/inv/add-greeting-action";
+import addGreetingAction from "@/app/inv/actions/add-greeting-action";
 import {toast} from "react-hot-toast";
 
 type Props = {

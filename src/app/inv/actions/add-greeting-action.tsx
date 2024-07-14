@@ -14,6 +14,9 @@ export default async function(data: {url: string, themeUrl: string, writer: stri
     where: {
       url: data.url,
     },
+    select: {
+      id: true,
+    }
   });
 
   // add greeting
