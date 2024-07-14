@@ -1,23 +1,23 @@
 "use client";
-import {FullInvitation} from "../../get-full-invitation";
+import {FullInvitation} from "../../../actions/full-invitation-action";
 import Image from "next/image";
 import {BiExport, BiMouse} from "react-icons/bi";
 import Link from "next/link";
 import dynamic from "next/dynamic";
-import InvitationProvider from "../../invitation-provider";
+import InvitationProvider from "../../../providers/invitation-provider";
 import {Toaster} from "react-hot-toast";
-import Gallery from "@/components/gallery";
-import GreetingInput from "@/components/greeting-input";
-import GreetingElement from "@/components/greeting-element";
+import Gallery from "@/app/inv/components/gallery";
+import GreetingInput from "@/app/inv/components/greeting-input";
+import GreetingElement from "@/app/inv/components/greeting-element";
 import {payment} from "@prisma/client";
 import Button from "@/components/button";
 
-const EditableText = dynamic(() => import("@/components/editable-text"));
-const EditableTextarea = dynamic(() => import("@/components/editable-textarea"));
-const BasicText = dynamic(() => import("@/components/basic-text"));
-const GalleryForm = dynamic(() => import("@/components/gallery-form"));
-const BridePhotoForm = dynamic(() => import("@/components/bride-photo-form"));
-const CoverForm = dynamic(() => import("@/components/cover-form"));
+const EditableText = dynamic(() => import("@/app/inv/components/editable-text"));
+const EditableTextarea = dynamic(() => import("@/app/inv/components/editable-textarea"));
+const BasicText = dynamic(() => import("@/app/inv/components/basic-text"));
+const GalleryForm = dynamic(() => import("@/app/inv/components/gallery-form"));
+const BridePhotoForm = dynamic(() => import("@/app/inv/components/bride-photo-form"));
+const CoverForm = dynamic(() => import("@/app/inv/components/cover-form"));
 
 type Props = {
   edit?: boolean,

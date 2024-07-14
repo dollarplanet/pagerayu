@@ -1,13 +1,14 @@
 import {useForm} from "react-hook-form";
 import {toast} from "react-hot-toast";
-import Button from "./button";
+import Button from "@/components/button";
 import {ChangeEvent, useCallback, useState} from "react";
 import imageCompression from "browser-image-compression";
-import changeCoverAction from "@/app/inv/change-cover-action";
+import changeBridePhotoAction from "@/app/inv/actions/change-bride-photo-action";
 import {compressOption, maxPhotoSize} from "@/helpers/utils";
 
 type Props = {
   url: string,
+  bride: "man" | "woman",
 }
 
 export default function(props: Props) {
@@ -45,7 +46,7 @@ export default function(props: Props) {
 
     const formData = new FormData();
     formData.append("file", assignedFile);
-    const error = await changeCoverAction(formData, props.url);
+    const error = await changeBridePhotoAction(formData, props.url, props.bride);
 
     if(error) {
       toast.error(error);

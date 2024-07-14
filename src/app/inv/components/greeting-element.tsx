@@ -1,7 +1,7 @@
 import {greeting} from "@prisma/client";
-import AvatarText from "./avatar-text";
-import Button from "./button";
-import deleteGreetingAction from "@/app/inv/delete-greeting-action";
+import AvatarText from "../../../components/avatar-text";
+import Button from "../../../components/button";
+import deleteGreetingAction from "@/app/inv/actions/delete-greeting-action";
 import {toast} from "react-hot-toast";
 
 type Props = {
