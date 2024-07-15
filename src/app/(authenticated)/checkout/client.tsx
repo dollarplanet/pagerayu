@@ -64,7 +64,9 @@ export default function(props: Props) {
   return (
     <>
       {props.hasVoucher && <div onClick={() => setUseVoucher(prev => !prev)} className="cursor-pointer mb-4 sticky z-[25] top-0 w-full p-4 bg-gradient-to-r from-yellow-300 via-yellow-200 to-orange-400">
-        {useVoucher && <BiSolidCheckCircle className="-right-8 transition-all absolute top-2 text-yellow-200" size="2rem" />}
+        {useVoucher && <div className="right-2 rounded-full bg-white absolute top-2 text-green-600">
+          <BiSolidCheckCircle size="2rem" />
+        </div>}
 
         <div className="flex gap-2">
           <h2 className="font-bold text-lg">Voucher Undangan Gratis</h2>
