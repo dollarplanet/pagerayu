@@ -3,12 +3,11 @@ import currentSession from "@/current-session";
 import {prismaServer} from "@/helpers/db";
 import {STATUS} from "@/helpers/status";
 import {invoiceClient} from "@/helpers/xendit";
+import {checkoutSchema} from "@/schemas/checkout-schema";
 import {revalidatePath} from "next/cache";
 import {redirect} from "next/navigation";
+import {parseAsync} from "valibot";
 import {InvoiceItem, Invoice} from "xendit-node/invoice/models";
-import {z} from "zod";
-
-const schema = z.string().array().min(1).max(10);
 
 export default async function(formData: FormData) {
   // check body
@@ -16,9 +15,9 @@ export default async function(formData: FormData) {
   const usingVoucher = formData.get("#voucher")?.toString() == "on";
 
   try {
-    schema.parse(data);
+    await parseAsync(checkoutSchema, data);
   } catch {
-    return;
+    return "Data tidak valid";
   }
 
   // check caller access
