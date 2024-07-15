@@ -6,12 +6,12 @@ import {STATUS} from "@/helpers/status";
 import {addGiftSchema} from "@/schemas/add-gift-schema";
 import {revalidatePath} from "next/cache";
 import {redirect} from "next/navigation";
-import * as bot from "valibot";
+import {safeParseAsync, InferInput} from "valibot";
 
-export default async function(data: bot.InferInput<typeof addGiftSchema>) {
+export default async function(data: InferInput<typeof addGiftSchema>) {
   // check request
-  await bot.parseAsync(addGiftSchema ,data, {message: "Data tidak valid"});
-
+  const {success} = await safeParseAsync(addGiftSchema, data);
+  if(!success) return "Data tidak valid";
   // extract url
   const url = data.themeUrl.split("/")[1];
 
@@ -22,7 +22,7 @@ export default async function(data: bot.InferInput<typeof addGiftSchema>) {
   }
 
   // check invitation
-  const invitation = await prismaServer.invitation.findUniqueOrThrow({
+  const invitation = await prismaServer.invitation.findUnique({
     where: {
       url: url,
     },
@@ -33,6 +33,8 @@ export default async function(data: bot.InferInput<typeof addGiftSchema>) {
       creator: true,
     }
   });
+
+  if (!invitation) return "Undangan tidak ditemukan";
 
   // check creator
   if(invitation.creator !== session.id) return redirect("/raise/forbidden");

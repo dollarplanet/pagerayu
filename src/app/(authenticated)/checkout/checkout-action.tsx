@@ -3,23 +3,24 @@ import currentSession from "@/current-session";
 import {prismaServer} from "@/helpers/db";
 import {STATUS} from "@/helpers/status";
 import {invoiceClient} from "@/helpers/xendit";
+import {checkoutSchema} from "@/schemas/checkout-schema";
 import {revalidatePath} from "next/cache";
 import {redirect} from "next/navigation";
+import {parseAsync} from "valibot";
 import {InvoiceItem, Invoice} from "xendit-node/invoice/models";
-import {z} from "zod";
 
-const schema = z.string().array().min(1).max(10);
-
-export default async function(formData: FormData) {
+export default async function(dat: string[]) {
   // check body
-  const data = [...formData.keys()].filter(value => (value != "#voucher") && !value.includes("$ACTION_ID_"));
-  const usingVoucher = formData.get("#voucher")?.toString() == "on";
-
+  const usingVoucher = dat.includes("VOUCHER");
+  dat = dat.filter(val => val != "VOUCHER");
+  
   try {
-    schema.parse(data);
+    await parseAsync(checkoutSchema, dat);
   } catch {
-    return;
+    return "Data tidak valid";
   }
+
+  const data = dat.map(val => parseInt(val));
 
   // check caller access
   const session = await currentSession();
@@ -30,7 +31,7 @@ export default async function(formData: FormData) {
   // check invitation valid
   let invDatas = await prismaServer.invitation.findMany({
     where: {
-      url: {
+      id: {
         in: data,
       }
     },
