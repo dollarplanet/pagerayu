@@ -1,10 +1,10 @@
 import {useForm, } from "react-hook-form";
-import {zodResolver} from '@hookform/resolvers/zod';
-import {zodAddGreetingForm} from "@/zods/zod-add-greeting";
+import {valibotResolver} from '@hookform/resolvers/valibot';
 import Button from "../../../components/button";
 import {BiCheckCircle, BiCircle} from "react-icons/bi";
 import addGreetingAction from "@/app/inv/actions/add-greeting-action";
 import {toast} from "react-hot-toast";
+import {addGreetingFormSchema} from "@/schemas/add-greeting-schema";
 
 type Props = {
   url: string,
@@ -13,7 +13,7 @@ type Props = {
 
 export default function(props: Props) {
   const {register, handleSubmit, formState: {errors}, reset} = useForm({
-    resolver: zodResolver(zodAddGreetingForm),
+    resolver: valibotResolver(addGreetingFormSchema),
   });
 
   const onSubmit = async (data: any) => {

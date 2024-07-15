@@ -6,11 +6,11 @@ import {STATUS} from "@/helpers/status";
 import {addGiftSchema} from "@/schemas/add-gift-schema";
 import {revalidatePath} from "next/cache";
 import {redirect} from "next/navigation";
-import * as bot from "valibot";
+import {safeParseAsync, InferInput} from "valibot";
 
-export default async function(data: bot.InferInput<typeof addGiftSchema>) {
+export default async function(data: InferInput<typeof addGiftSchema>) {
   // check request
-  const {success} = await bot.safeParseAsync(addGiftSchema, data);
+  const {success} = await safeParseAsync(addGiftSchema, data);
   if(!success) return "Data tidak valid";
   // extract url
   const url = data.themeUrl.split("/")[1];
