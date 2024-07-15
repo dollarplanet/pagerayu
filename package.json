@@ -41,8 +41,7 @@
     "react-photo-album": "^2.4.1",
     "react-timer-hook": "^3.0.7",
     "valibot": "^0.36.0",
-    "xendit-node": "^4.1.0",
-    "zod": "^3.22.4"
+    "xendit-node": "^4.1.0"
   },
   "devDependencies": {
     "@babel/preset-typescript": "^7.22.15",
