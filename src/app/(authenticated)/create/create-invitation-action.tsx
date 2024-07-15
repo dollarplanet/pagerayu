@@ -2,8 +2,8 @@
 import currentSession from "@/current-session";
 import {prismaServer} from "@/helpers/db";
 import {STATUS} from "@/helpers/status";
-import {zodCreateInvitation} from "@/zods/zod-create-invitation";
-import {z} from "zod";
+import {createInvitationSchema} from "@/schemas/create-invitation-schema";
+import {InferInput, safeParseAsync} from "valibot";
 
 type ReturnType = {
   error?: string;
@@ -17,10 +17,10 @@ type ReturnType = {
  * @property {string} [error] - The error message, if any.
  * @property {boolean} [done] - Indicates if the operation is done.
  */
-export default async function(data: z.infer<typeof zodCreateInvitation>): Promise<ReturnType> {
+export default async function(data: InferInput<typeof createInvitationSchema>): Promise<ReturnType> {
   try {
     // check body
-    const {success} = zodCreateInvitation.safeParse(data);
+    const {success} = await safeParseAsync(createInvitationSchema ,data);
     if(!success) {
       return {error: "Data tidak valid"};
     }
