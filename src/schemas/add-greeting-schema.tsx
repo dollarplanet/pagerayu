@@ -12,9 +12,9 @@ const schema = {
   present: bot.optional(bot.boolean(), false),
 };
 
-export const addGreetingFormSchema = bot.object(schema);
+export const addGreetingFormSchema = bot.strictObject(schema);
 
-export const addGreetingSchema = bot.object({
+export const addGreetingSchema = bot.strictObject({
   url: bot.pipe(
     bot.string(),
     bot.nonEmpty("Silahkan isi url"),
