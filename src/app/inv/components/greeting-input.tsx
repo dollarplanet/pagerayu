@@ -5,6 +5,7 @@ import {BiCheckCircle, BiCircle} from "react-icons/bi";
 import addGreetingAction from "@/app/inv/actions/add-greeting-action";
 import {toast} from "react-hot-toast";
 import {addGreetingFormSchema} from "@/schemas/add-greeting-schema";
+import InputError from "@/components/input-error";
 
 type Props = {
   url: string,
@@ -23,7 +24,7 @@ export default function(props: Props) {
       ...data,
     });
 
-    if (error) {
+    if(error) {
       toast.error(error);
     } else {
       reset();
@@ -35,13 +36,13 @@ export default function(props: Props) {
       <div className="flex flex-col items-stretch text-left">
         <label htmlFor="writer">Nama</label>
         <input {...register("writer")} placeholder="Nama anda" className="rounded px-2 bg-gray-200 text-black font-albert max-w-[20rem]" id="writer" />
-        {errors.writer?.message && <p>{errors.writer?.message as string}</p>}
+        <InputError errors={errors} name="writer" />
       </div>
 
       <div className="flex flex-col items-stretch text-left">
         <label htmlFor="description">Keterangan</label>
         <textarea {...register("description")} placeholder="Tulis keterangan" className="rounded px-2 bg-gray-200 text-black font-albert" id="description" />
-        {errors.description?.message && <p>{errors.description?.message as string}</p>}
+        <InputError errors={errors} name="description" />
       </div>
 
       <div className="flex flex-col items-stretch text-left">
@@ -51,7 +52,7 @@ export default function(props: Props) {
           <BiCircle className="uncheck peer block text-gray-600" />
           <p>Saya akan menghadiri acara</p>
         </label>
-        {errors.present?.message && <p>{errors.present?.message as string}</p>}
+        <InputError errors={errors} name="present" />
       </div>
 
       <Button type="submit" className="self-start">Kirim</Button>
