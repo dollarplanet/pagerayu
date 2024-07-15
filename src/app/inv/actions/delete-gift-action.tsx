@@ -14,7 +14,7 @@ export default async function(id: number) {
   }
 
   // get data
-  const gift = await prismaServer.gift.findUniqueOrThrow({
+  const gift = await prismaServer.gift.findUnique({
     where: {
       id: id,
     },
@@ -23,8 +23,10 @@ export default async function(id: number) {
     }
   });
 
+  if(!gift) return "Tidak ditemukan";
+
   // check invitation
-  const invitation = await prismaServer.invitation.findUniqueOrThrow({
+  const invitation = await prismaServer.invitation.findUnique({
     where: {
       id: gift.invId,
     },
@@ -35,6 +37,8 @@ export default async function(id: number) {
       themeUrl: true,
     }
   });
+
+  if (!invitation) return "Undangan tidak ditemukan";
 
   // check creator
   if(invitation.creator !== session.id) return redirect("/raise/forbidden");

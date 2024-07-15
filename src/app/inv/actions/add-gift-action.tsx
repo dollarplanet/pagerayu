@@ -10,8 +10,8 @@ import * as bot from "valibot";
 
 export default async function(data: bot.InferInput<typeof addGiftSchema>) {
   // check request
-  await bot.parseAsync(addGiftSchema ,data, {message: "Data tidak valid"});
-
+  const {success} = await bot.safeParseAsync(addGiftSchema, data);
+  if(!success) return "Data tidak valid";
   // extract url
   const url = data.themeUrl.split("/")[1];
 
@@ -22,7 +22,7 @@ export default async function(data: bot.InferInput<typeof addGiftSchema>) {
   }
 
   // check invitation
-  const invitation = await prismaServer.invitation.findUniqueOrThrow({
+  const invitation = await prismaServer.invitation.findUnique({
     where: {
       url: url,
     },
@@ -33,6 +33,8 @@ export default async function(data: bot.InferInput<typeof addGiftSchema>) {
       creator: true,
     }
   });
+
+  if (!invitation) return "Undangan tidak ditemukan";
 
   // check creator
   if(invitation.creator !== session.id) return redirect("/raise/forbidden");
