@@ -1,12 +1,13 @@
 "use server";
 
 import {prismaServer} from "@/helpers/db";
-import {zodAddGreeting} from "@/zods/zod-add-greeting";
+import {addGreetingSchema} from "@/schemas/add-greeting-schema";
 import {revalidatePath} from "next/cache";
+import {safeParseAsync, InferInput} from "valibot";
 
-export default async function(data: {url: string, themeUrl: string, writer: string, present: boolean, description?: string}) {
+export default async function(data: InferInput<typeof addGreetingSchema>) {
   // check request
-  const {success} = await zodAddGreeting.safeParseAsync(data);
+  const {success} = await safeParseAsync(addGreetingSchema ,data);
   if (!success) return "Data tidak valid";
 
   // check invitation
