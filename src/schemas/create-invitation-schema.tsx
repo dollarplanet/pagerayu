@@ -18,6 +18,7 @@ const schema = {
     bot.string(),
     bot.trim(),
     bot.nonEmpty("Silakan isi URL"),
+    bot.toLowerCase(),
     bot.regex(new RegExp(/^[a-zA-Z0-9-]+$/), "Hanya boleh mengandung huruf, angka, dan tanda pemisah (-)"),
   ),
 };
