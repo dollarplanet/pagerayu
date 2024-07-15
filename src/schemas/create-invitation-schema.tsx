@@ -23,8 +23,8 @@ const schema = {
   ),
 };
 
-export const createInvitationFormSchema = bot.object(schema);
-export const createInvitationSchema = bot.object({
+export const createInvitationFormSchema = bot.strictObject(schema);
+export const createInvitationSchema = bot.strictObject({
   theme: bot.pipe(
     bot.number(),
     bot.minValue(1, "Data tidak valid"),
