@@ -20,7 +20,6 @@ export default async function(session: Awaited<ReturnType<typeof currentSession>
       url: true,
       status: true,
       trashedAt: true,
-      themeUrl: true,
     },
     where: {
       creator: (await prismaServer.user.findUniqueOrThrow({where: {email: session.email}, select: {id: true}})).id,

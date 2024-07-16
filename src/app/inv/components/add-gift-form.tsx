@@ -12,7 +12,7 @@ import {toast} from "react-hot-toast";
 
 type Props = {
   payments: payment[];
-  themeUrl: string;
+  url: string;
 }
 
 export default function(props: Props) {
@@ -24,7 +24,7 @@ export default function(props: Props) {
   const onSubmit = async (data: any) => {
     setLoading(true);
     const error = await addGiftAction({
-      themeUrl: props.themeUrl,
+      url: props.url,
       ...data,
     });
 

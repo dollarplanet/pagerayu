@@ -11,7 +11,7 @@ import {toast} from "react-hot-toast";
 type Props = {
   gift: Pick<FullInvitation, "gift">["gift"],
   edit?: boolean,
-  themeUrl: string,
+  url: string,
 }
 
 export default function(props: Props) {

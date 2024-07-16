@@ -34,7 +34,7 @@ export default async function(id: number) {
       status: true,
       trashedAt: true,
       creator: true,
-      themeUrl: true,
+      url: true,
     }
   });
 
@@ -52,5 +52,5 @@ export default async function(id: number) {
     }
   });
 
-  revalidatePath(`/inv/${invitation.themeUrl}`);
+  revalidatePath(`/inv/${invitation.url}`);
 }
