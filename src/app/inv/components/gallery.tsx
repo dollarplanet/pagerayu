@@ -3,7 +3,7 @@
 import Image from "next/image";
 import {PhotoAlbum, type RenderPhotoProps} from "react-photo-album";
 import IconButton from "@/components/icon-button";
-import {BiSolidTrash} from "react-icons/bi";
+import {BiTrash} from "react-icons/bi";
 import deletePhotoAction from "@/app/inv/actions/delete-photo-action";
 import {toast} from "react-hot-toast";
 
@@ -40,8 +40,8 @@ export default function Gallery(props: Props) {
 
     return (
       <div style={{...wrapperStyle, position: "relative"}}>
-        {props.edit && <IconButton onClick={handleDelete} className="!text-red-600 !absolute !right-0 !top-0 !w-8 !h-8 !z-10">
-          <BiSolidTrash />
+        {props.edit && <IconButton onClick={handleDelete} className="absolute disabled:!bg-gray-400 right-0 top-0 !bg-red-600 !rounded-full !text-white !z-10">
+          <BiTrash />
         </IconButton>}
         <Image
           fill
