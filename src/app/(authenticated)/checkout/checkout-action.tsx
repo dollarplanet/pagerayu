@@ -113,7 +113,7 @@ export default async function(dat: string[]) {
             price: 0,
             referenceId: freeInv.url,
             quantity: 1,
-            url: `https://www.pagerayu.com/inv/${freeInv.themeUrl}`,
+            url: `https://www.pagerayu.com/inv/${freeInv.url}`,
           }],
           price: 0,
           url: "",
@@ -155,7 +155,7 @@ export default async function(dat: string[]) {
         price: inv.tag,
         referenceId: inv.url,
         quantity: 1,
-        url: `https://www.pagerayu.com/inv/${inv.themeUrl}`,
+        url: `https://www.pagerayu.com/inv/${inv.url}`,
       }));
 
       // register invoice to xendit

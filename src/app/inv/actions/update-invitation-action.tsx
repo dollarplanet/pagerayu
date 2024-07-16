@@ -59,7 +59,7 @@ export default async function(data: {url: string, key: string, value: any}) {
   // check creator
   const invitation = await prismaServer.invitation.findUniqueOrThrow({
     where: {
-      url: data.url.split("/")[1],
+      url: data.url,
     },
     select: {
       id: true,
