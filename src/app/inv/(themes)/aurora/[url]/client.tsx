@@ -33,20 +33,20 @@ export default function(props: Props) {
 
   const Decor1 = () => {
     return (
-      <Image className="h-auto rotate-90 self-center" alt="decoration" width={52} height={0} src="/templates/aurora/asset-1.png" />
+      <Image className="!h-36 rotate-90 self-center" alt="decoration" width={0} height={0} src="/templates/aurora/asset-1.png" />
     );
   };
 
   const Decor2 = () => {
     return (
-      <Image className="h-auto m-8 self-center" alt="decoration" width={60} height={0} src="/templates/aurora/asset-3.png" />
+      <Image className="!h-32 m-8 self-center" alt="decoration" width={0} height={0} src="/templates/aurora/asset-3.png" />
     );
   };
 
   const Decor3 = () => {
     return (
       <div className="absolute w-[150px] h-[150px]">
-        <Image className="h-auto absolute -bottom-9 -left-9" alt="decoration" width={150} height={0} src="/templates/aurora/asset-6.png" />
+        <Image className="!w-48 absolute -bottom-9 -left-9" alt="decoration" width={0} height={0} src="/templates/aurora/asset-6.png" />
       </div>
     );
   };
@@ -54,7 +54,7 @@ export default function(props: Props) {
   const Cover = () => {
     return (
       <div className={`z-50 md:z-10 relative h-full`}>
-        <Image layout="fill" alt="cover" src={detail!.cover} objectFit="cover" objectPosition="center" />
+        <Image fill alt="cover" className="object-cover object-center" src={detail!.cover} />
         <div className="absolute top-0 h-[20vh] w-full bg-gradient-to-t from-transparent to-black" />
         <div className="absolute bottom-0 h-[40vh] w-full bg-gradient-to-b from-transparent to-white" />
 
@@ -98,10 +98,10 @@ export default function(props: Props) {
         <TextareaEdit url={props.data.url} name="sentence1" className="px-8">{detail?.sentence1}</TextareaEdit>
         <Decor2 />
         <div className="flex flex-col relative items-stretch w-full">
-          <Image className="h-auto absolute -right-9 top-[300px] m-8" alt="decoration" width={70} height={0} src="/templates/aurora/asset-2.png" />
-          <Image className="h-auto absolute -left-9 top-[400px] m-8" alt="decoration" width={60} height={0} src="/templates/aurora/asset-1.png" />
+          <Image className="!w-16 absolute -right-9 top-[300px] m-8" alt="decoration" width={0} height={0} src="/templates/aurora/asset-2.png" />
+          <Image className="!w-16 absolute -left-9 top-[400px] m-8" alt="decoration" width={0} height={0} src="/templates/aurora/asset-1.png" />
           <div className="flex w-full items-center justify-center self-center relative m-8">
-            <Image className="h-auto rounded-full max-h-[150px] max-w-[150px] min-h-[150px] min-w-[150px] object-cover" alt="decoration" width={150} height={0} src={detail!.womanPhoto} />
+            <Image className="!w-48 rounded-full max-h-[150px] max-w-[150px] min-h-[150px] min-w-[150px] object-cover" alt="decoration" width={0} height={0} src={detail!.womanPhoto} />
             <Decor3 />
           </div>
           {props.edit && <div className="py-8 px-12 flex flex-col w-full">
@@ -116,7 +116,7 @@ export default function(props: Props) {
           </div>
           <p className="font-irish font-bold py-12 text-6xl">&</p>
           <div className="flex justify-center items-center self-center realtive m-8">
-            <Image className="h-auto rounded-full max-h-[150px] max-w-[150px] min-h-[150px] min-w-[150px] object-cover" alt="decoration" width={150} height={0} src={detail!.manPhoto} />
+            <Image className="!w-48 rounded-full max-h-[150px] max-w-[150px] min-h-[150px] min-w-[150px] object-cover" alt="decoration" width={0} height={0} src={detail!.manPhoto} />
             <Decor3 />
           </div>
           {props.edit && <div className="py-8 px-12 flex flex-col w-full">
@@ -166,7 +166,7 @@ export default function(props: Props) {
               <TextEdit url={props.data.url} name="contractTime" >{detail?.contractTime}</TextEdit>
               <TextEdit url={props.data.url} name="contractAddress" >{detail?.contractAddress}</TextEdit>
             </div>
-            <Image className="h-auto absolute -top-20 -right-9" alt="decoration" width={100} height={0} src="/templates/aurora/asset-4.png" />
+            <Image className="!w-32 absolute -top-20 -right-9" alt="decoration" width={0} height={0} src="/templates/aurora/asset-4.png" />
             <div className="absolute bottom-36 left-0">
               <Decor3 />
             </div>
