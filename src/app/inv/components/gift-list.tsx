@@ -38,7 +38,7 @@ export default function(props: Props) {
             <BiTrash />
           </IconButton>}
 
-          <Image alt="payment" width={80} height={80} src={gift.payment.logo!} />
+          <Image className="!w-24" alt="payment" width={0} height={0} src={gift.payment.logo!} />
           <div className="fex flex-col flex-1 items-start text-start">
             <p className="h-6">{gift.accountNumber}</p>
             <p className="text-sm"><span className="text-gray-600 font-bold text-xs">a/n </span>{gift.accountName}</p>
