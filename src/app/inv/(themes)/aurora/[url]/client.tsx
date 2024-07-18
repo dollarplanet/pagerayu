@@ -5,7 +5,6 @@ import {BiExport, BiMouse} from "react-icons/bi";
 import Link from "next/link";
 import dynamic from "next/dynamic";
 import InvitationProvider from "../../../providers/invitation-provider";
-import {Toaster} from "react-hot-toast";
 import Gallery from "@/app/inv/components/gallery";
 import GreetingInput from "@/app/inv/components/greeting-input";
 import GreetingElement from "@/app/inv/components/greeting-element";
@@ -16,6 +15,7 @@ const EditableText = dynamic(() => import("@/app/inv/components/editable-text"))
 const EditableTextarea = dynamic(() => import("@/app/inv/components/editable-textarea"));
 const BasicText = dynamic(() => import("@/app/inv/components/basic-text"));
 const GalleryForm = dynamic(() => import("@/app/inv/components/gallery-form"));
+const StoryForm = dynamic(() => import("@/app/inv/components/story-form"));
 const BridePhotoForm = dynamic(() => import("@/app/inv/components/bride-photo-form"));
 const CoverForm = dynamic(() => import("@/app/inv/components/cover-form"));
 const AddGiftForm = dynamic(() => import("@/app/inv/components/add-gift-form"));
@@ -92,7 +92,6 @@ export default function(props: Props) {
 
   return (
     <InvitationProvider Cover={Cover}>
-      <Toaster />
       <div className="font-albert flex flex-col items-stretch leading-8 w-full text-center">
         <Decor1 />
         <TextareaEdit url={props.data.url} name="sentence1" className="px-8">{detail?.sentence1}</TextareaEdit>
@@ -139,10 +138,13 @@ export default function(props: Props) {
               <p>Awal pertemuan bersemi cinta</p>
             </div>
           </div>
+
+          {props.edit && <StoryForm url={props.data.url} />}
+
           <TextareaEdit url={props.data.url} name="sentence2" className="px-8">{detail?.sentence2}</TextareaEdit>
 
           <div className="p-4">
-            <Gallery edit={props.edit} data={props.data.gallery} />
+            {(props.data.gallery.length > 0) && <Gallery edit={props.edit} data={props.data.gallery} />}
 
             {props.edit && (props.data.gallery.length < 10) && <div className="pt-4">
               <p className="text-gray-600 text-sm self-start text-left">Tambah Foto Gallery</p>
