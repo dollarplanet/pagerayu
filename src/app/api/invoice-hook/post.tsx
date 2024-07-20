@@ -19,20 +19,23 @@ export async function POST(req: NextRequest) {
     const token = req.headers.get("x-callback-token");
     if(token !== process.env.XENDIT_WEBHOOK_TOKEN) throw new Error();
 
-    const invoice = await req.json();
+    const incoming = await req.json();
 
-    if(invoice.status === "EXPIRED") {
+    if(incoming.status === "EXPIRED") {
       await prismaServer.$transaction(async (tr) => {
         // get old invoice
-        const oldInvoice = await tr.invoicePending.findFirst({
+        const oldInvoice = await tr.transactionPending.findFirst({
           where: {
-            invoiceId: invoice.id,
+            extId: incoming.external_id,
+          },
+          include: {
+            items: true,
           }
         });
 
         if(oldInvoice) {
           // update invitation status
-          for(const url of(oldInvoice.items as any[]).map((val: any) => val?.referenceId)) {
+          for(const url of oldInvoice.items.map((val) => val.url)) {
             // get expiredAt
             const expiredAt = (await tr.invitation.findFirstOrThrow({
               select: {
@@ -56,34 +59,48 @@ export async function POST(req: NextRequest) {
           }
 
           // delete old invoice
-          await tr.invoicePending.deleteMany({
+          await tr.transactionPending.deleteMany({
             where: {
               id: oldInvoice.id,
             }
           });
 
           // save invoice to fail
-          await tr.invoiceFail.create({
+          const failCreated = await tr.transactionFail.create({
+            select: {
+              id: true,
+            },
             data: {
-              customer: oldInvoice.customer,
               creator: oldInvoice.creator,
               expiredAt: oldInvoice.expiredAt,
-              externalId: oldInvoice.externalId,
-              invoiceId: oldInvoice.invoiceId,
-              items: oldInvoice.items as any,
+              extId: oldInvoice.extId,
+              invId: oldInvoice.invId,
               price: oldInvoice.price,
               url: oldInvoice.url,
-              reason: "Kadaluarsa",
+              method: "FAIL",
             }
+          });
+
+          // add fail items
+          await tr.itemFail.createMany({
+            data: oldInvoice.items.map((val) => ({
+              name: val.name,
+              price: val.price,
+              url: val.url,
+              transactionId: failCreated.id,
+            })),
           });
         }
       });
-    } else if(invoice.status === "PAID") {
+    } else if(incoming.status === "PAID") {
       //get pending invoice
       await prismaServer.$transaction(async (tr) => {
-        const invDB = await tr.invoicePending.findFirst({
+        const invDB = await tr.transactionPending.findFirst({
           where: {
-            invoiceId: invoice.id,
+            extId: incoming.external_id,
+          },
+          include: {
+            items: true,
           }
         });
 
@@ -97,38 +114,49 @@ export async function POST(req: NextRequest) {
             },
             where: {
               url: {
-                in: (invDB.items as any[]).map((val: any) => val?.referenceId),
+                in: invDB.items.map((val) => val.url),
               },
             }
           });
 
           // delete invoice from pending table
-          await tr.invoicePending.deleteMany({
+          await tr.transactionPending.deleteMany({
             where: {
-              invoiceId: invoice.id,
+              extId: incoming.external_id,
             }
           });
 
-          await tr.invoiceSuccess.create({
+          const successCreated = await tr.transactionSuccess.create({
+            select: {
+              id: true,
+            },
             data: {
-              items: invDB.items as any,
               price: invDB.price,
               expiredAt: invDB.expiredAt,
-              paidAt: new Date(Date.parse(invoice.paid_at)),
-              method: invoice.payment_method,
+              paidAt: new Date(Date.parse(incoming.paid_at)),
+              method: incoming.payment_method,
               creator: invDB.creator,
-              externalId: invDB.externalId,
+              extId: invDB.extId,
+              invId: invDB.invId,
               url: invDB.url,
-              invoiceId: invDB.invoiceId,
-              customer: invDB.customer,
-              paidAmount: invoice.amount,
-              channel: invoice.payment_channel,
-              query: (invDB.items as any)
-                .reduce((acc: any, curr: any) => {
+              paidAmount: incoming.amount,
+              channel: incoming.payment_channel,
+              query: (invDB.items)
+                .reduce((acc, curr) => {
                   return acc + " " + curr.name.replace("(", "").replace(")", "").replace("&", "");
                 }, "")
-                .replace(/\s+/g, " ") + " " + invDB.externalId,
+                .replace(/\s+/g, " ") + " " + invDB.extId,
             }
+          });
+
+          // add success items
+          await tr.itemSuccess.createMany({
+            data: invDB.items.map((val) => ({
+              name: val.name,
+              price: val.price,
+              url: val.url,
+              transactionId: successCreated.id,
+            })),
           });
 
           // select user role

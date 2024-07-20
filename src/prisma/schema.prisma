@@ -9,26 +9,26 @@ datasource db {
 }
 
 model user {
-  id             Int              @id @unique @default(autoincrement())
-  name           String?
-  eventRoll      Boolean?
-  nickname       String?
-  address        String?
-  phoneNumber    String?
-  email          String           @unique
-  image          String?
-  role           String           @default("consumer")
-  sponsor        String?
-  status         Int              @default(1)
-  eventActive    eventActive?
-  eventDisable   eventDisable[]
-  invitation     invitation[]
-  invoiceFail    invoiceFail[]
-  invoicePending invoicePending[]
-  invoiceSuccess invoiceSuccess[]
-  message        message[]
-  voucherActive  voucherActive?
-  voucherDisable voucherDisable[]
+  id                 Int                  @id @unique @default(autoincrement())
+  name               String?
+  eventRoll          Boolean?
+  nickname           String?
+  address            String?
+  phoneNumber        String?
+  email              String               @unique
+  image              String?
+  role               String               @default("consumer")
+  sponsor            String?
+  status             Int                  @default(1)
+  eventActive        eventActive?
+  eventDisable       eventDisable[]
+  invitation         invitation[]
+  transactionFail    transactionFail[]
+  transactionPending transactionPending?
+  transactionSuccess transactionSuccess[]
+  message            message[]
+  voucherActive      voucherActive?
+  voucherDisable     voucherDisable[]
 }
 
 model eventActive {
@@ -179,56 +179,85 @@ model story {
   invitation  invitation @relation(fields: [invId], references: [id], onDelete: Cascade, onUpdate: NoAction)
 }
 
-model invoiceFail {
-  id         Int       @id @default(autoincrement())
-  createdAt  DateTime  @default(now()) @db.Timestamp
-  updatedAt  DateTime  @default(now()) @db.Timestamp
-  items      Json?     @db.Json
-  price      Int?
-  method     String?
-  expiredAt  DateTime? @db.Timestamp
-  reason     String?
-  creator    Int?
-  externalId String?
-  url        String?
-  invoiceId  String?
-  customer   String
-  user       user?     @relation(fields: [creator], references: [id], onDelete: SetNull)
+model itemPending {
+  id                 Int                 @id @default(autoincrement())
+  createdAt          DateTime            @default(now()) @db.Timestamp
+  updatedAt          DateTime            @default(now()) @db.Timestamp
+  url                String
+  name               String
+  price              Int
+  transactionId      Int
+  transactionPending transactionPending? @relation(fields: [transactionId], references: [id], onDelete: Cascade)
 }
 
-model invoicePending {
-  id         Int       @id @default(autoincrement())
-  createdAt  DateTime  @default(now()) @db.Timestamp
-  updatedAt  DateTime  @default(now()) @db.Timestamp
-  items      Json?     @db.Json
-  price      Int?
-  expiredAt  DateTime? @db.Timestamp
-  creator    Int
-  externalId String    @unique
-  url        String?
-  invoiceId  String?   @unique
-  customer   String
-  user       user?     @relation(fields: [creator], references: [id], onDelete: Cascade)
+model itemSuccess {
+  id                 Int                 @id @default(autoincrement())
+  createdAt          DateTime            @default(now()) @db.Timestamp
+  updatedAt          DateTime            @default(now()) @db.Timestamp
+  url                String
+  name               String
+  price              Int
+  transactionId      Int
+  transactionSuccess transactionSuccess? @relation(fields: [transactionId], references: [id], onDelete: Cascade)
 }
 
-model invoiceSuccess {
+model itemFail {
+  id              Int              @id @default(autoincrement())
+  createdAt       DateTime         @default(now()) @db.Timestamp
+  updatedAt       DateTime         @default(now()) @db.Timestamp
+  url             String
+  name            String
+  price           Int
+  transactionId   Int
+  transactionFail transactionFail? @relation(fields: [transactionId], references: [id], onDelete: Cascade)
+}
+
+model transactionFail {
+  id        Int        @id @default(autoincrement())
+  createdAt DateTime   @default(now()) @db.Timestamp
+  updatedAt DateTime   @default(now()) @db.Timestamp
+  price     Int
+  method    String
+  expiredAt DateTime   @db.Timestamp
+  creator   Int?
+  extId     String
+  invId     String
+  url       String
+  items     itemFail[]
+  user      user?      @relation(fields: [creator], references: [id], onDelete: SetNull)
+}
+
+model transactionPending {
+  id        Int           @id @default(autoincrement())
+  createdAt DateTime      @default(now()) @db.Timestamp
+  updatedAt DateTime      @default(now()) @db.Timestamp
+  price     Int
+  expiredAt DateTime      @db.Timestamp
+  creator   Int           @unique
+  extId     String        @unique
+  invId     String        @unique
+  url       String
+  items     itemPending[]
+  user      user?         @relation(fields: [creator], references: [id], onDelete: Cascade)
+}
+
+model transactionSuccess {
   id             Int             @id @default(autoincrement())
   createdAt      DateTime        @default(now()) @db.Timestamp
   updatedAt      DateTime        @default(now()) @db.Timestamp
-  items          Json?           @db.Json
-  price          Int?
-  method         String?
-  query          String?         @db.Text
-  expiredAt      DateTime?       @db.Timestamp
+  price          Int
+  method         String
+  query          String          @db.Text
+  expiredAt      DateTime        @db.Timestamp
   paidAt         DateTime        @default(now()) @db.Timestamp
   creator        Int?
   voucherId      Int?
-  externalId     String?
-  url            String?
-  invoiceId      String?
-  customer       String
-  paidAmount     Int?
-  channel        String?
+  extId          String
+  invId          String
+  url            String
+  paidAmount     Int
+  channel        String
+  items          itemSuccess[]
   voucherDisable voucherDisable? @relation(fields: [voucherId], references: [id], onDelete: NoAction, onUpdate: NoAction)
   user           user?           @relation(fields: [creator], references: [id], onDelete: SetNull)
 
@@ -301,14 +330,14 @@ model voucherActive {
 }
 
 model voucherDisable {
-  id             Int              @id @default(autoincrement())
-  createdAt      DateTime         @default(now()) @db.Timestamp
-  updatedAt      DateTime         @default(now()) @db.Timestamp
-  seller         Int?
-  reason         String?
-  eventId        Int?
-  claimed        Boolean?
-  invoiceSuccess invoiceSuccess[]
-  eventDisable   eventDisable?    @relation(fields: [eventId], references: [id], onDelete: NoAction, onUpdate: NoAction)
-  user           user?            @relation(fields: [seller], references: [id], onDelete: SetNull)
+  id                 Int                  @id @default(autoincrement())
+  createdAt          DateTime             @default(now()) @db.Timestamp
+  updatedAt          DateTime             @default(now()) @db.Timestamp
+  seller             Int?
+  reason             String?
+  eventId            Int?
+  claimed            Boolean?
+  transactionSuccess transactionSuccess[]
+  eventDisable       eventDisable?        @relation(fields: [eventId], references: [id], onDelete: NoAction, onUpdate: NoAction)
+  user               user?                @relation(fields: [seller], references: [id], onDelete: SetNull)
 }
