@@ -29,7 +29,7 @@ export async function getBadge() {
       trashedAt: null,
     },
   });
-  const pendingInvoice = await prismaServer.invoicePending.count({
+  const pendingInvoice = await prismaServer.transactionPending.count({
     where: {
       creator: user.id,
     }
