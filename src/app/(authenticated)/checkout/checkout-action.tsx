@@ -13,7 +13,7 @@ export default async function(dat: string[]) {
   // check body
   const usingVoucher = dat.includes("VOUCHER");
   dat = dat.filter(val => val != "VOUCHER");
-  
+
   try {
     await parseAsync(checkoutSchema, dat);
   } catch {
@@ -68,7 +68,7 @@ export default async function(dat: string[]) {
   let invUsingVoucher = "";
   if(usingVoucher && (session.role == "seller") && (activeVoucherCount > 0)) {
     const freeInv = invDatas[0];
-    const externalId = `VOUCHER/${freeInv.url}/${(new Date()).getTime()}`;
+    const externalId = `VOUCHER-${freeInv.url}-${(new Date()).getTime()}`;
 
     await prismaServer.$transaction(async (trs) => {
       // update invitation status
@@ -90,7 +90,7 @@ export default async function(dat: string[]) {
         },
       });
 
-      const created = await trs.voucherDisable.create({
+      const voucherCreated = await trs.voucherDisable.create({
         data: {
           claimed: true,
           eventId: res.eventId,
@@ -99,25 +99,32 @@ export default async function(dat: string[]) {
       });
 
       // create invoice
-      await trs.invoiceSuccess.create({
+      const createResult = await trs.transactionSuccess.create({
+        select: {
+          id: true,
+        },
         data: {
           method: "VOUCHER",
           channel: "VOUCHER",
-          voucherId: created.id,
+          voucherId: voucherCreated.id,
           creator: session.id,
-          customer: user.name ?? "",
-          externalId: externalId,
-          invoiceId: externalId,
-          items: [{
-            name: `${freeInv.url} (${freeInv.man} & ${freeInv.woman})`,
-            price: 0,
-            referenceId: freeInv.url,
-            quantity: 1,
-            url: `https://www.pagerayu.com/inv/${freeInv.url}`,
-          }],
+          extId: externalId,
+          invId: externalId,
+          paidAmount: 0,
+          query: `${externalId} ${freeInv.url} (${freeInv.man} & ${freeInv.woman})`,
           price: 0,
           url: "",
           expiredAt: new Date(),
+        }
+      });
+
+      // add items
+      await trs.itemSuccess.create({
+        data: {
+          name: `${freeInv.url} (${freeInv.man} & ${freeInv.woman})`,
+          price: 0,
+          url: freeInv.url,
+          transactionId: createResult.id,
         }
       });
 
@@ -155,14 +162,13 @@ export default async function(dat: string[]) {
         price: inv.tag,
         referenceId: inv.url,
         quantity: 1,
-        url: `https://www.pagerayu.com/inv/${inv.url}`,
       }));
 
       // register invoice to xendit
-      const transactionId = "INV/" + data[0] + "/" + Date.now();
+      const transactionId = "INV-" + data[0] + "-" + Date.now();
       xenditInv = await invoiceClient.createInvoice({
         data: {
-          externalId: transactionId,
+          externalId: "INV-" + data[0] + "-" + Date.now(),
           successRedirectUrl: `${process.env.XENDIT_SUCCESS_REDIRECT}?voucher=${invUsingVoucher}&invoice=${transactionId}`,
           failureRedirectUrl: process.env.XENDIT_FAILURE_REDIRECT,
           amount: totalPrice,
@@ -192,36 +198,108 @@ export default async function(dat: string[]) {
       });
 
       // get old invoices
-      const oldInvoice = await trs.invoicePending.findMany({
+      const oldInvoice = await trs.transactionPending.findMany({
         where: {
           creator: session.id,
-        }
+        },
+        include: {
+          items: true,
+        },
       });
 
       // delete old invoice from xendit
       for(const old of oldInvoice) {
         try {
           await invoiceClient.expireInvoice({
-            invoiceId: old.invoiceId ?? '',
+            invoiceId: old.invId,
           });
         } catch {
           // do nothing
         }
+
+        // update invitation status
+        for(const url of old.items.map((val) => val.url)) {
+          // get expiredAt
+          const expiredAt = (await trs.invitation.findFirstOrThrow({
+            select: {
+              expiredAt: true,
+            },
+            where: {
+              url: url,
+            }
+          })).expiredAt;
+
+          // update status based on expiredAt
+          await trs.invitation.update({
+            data: {
+              status: (expiredAt.getTime() < (new Date).getTime()) ? STATUS.UNPAIDEXPIRED : STATUS.UNPAID,
+              updatedAt: new Date(),
+            },
+            where: {
+              url: url,
+            }
+          });
+        }
+
+        // delete old invoice from db
+        await trs.transactionPending.delete({
+          where: {
+            id: old.id,
+          }
+        });
+
+        // save invoice to fail
+        const failCreated = await trs.transactionFail.create({
+          select: {
+            id: true,
+          },
+          data: {
+            creator: old.creator,
+            expiredAt: old.expiredAt,
+            extId: old.extId,
+            invId: old.invId,
+            price: old.price,
+            url: old.url,
+            method: "FAIL",
+          }
+        });
+
+        // add fail items
+        await trs.itemFail.createMany({
+          data: old.items.map((val) => ({
+            name: val.name,
+            price: val.price,
+            url: val.url,
+            transactionId: failCreated.id,
+          })),
+        });
       }
 
       // save invoice to pending
-      await trs.invoicePending.create({
+      const createdTransaction = await trs.transactionPending.create({
+        select: {
+          id: true,
+        },
         data: {
           creator: session.id,
-          customer: user.name ?? "",
-          externalId: xenditInv.externalId,
-          invoiceId: xenditInv.id,
-          items: items as any,
+          extId: xenditInv.externalId,
+          invId: xenditInv.id!,
           price: totalPrice,
           url: xenditInv.invoiceUrl,
           expiredAt: xenditInv.expiryDate,
         },
       });
+
+      // add items
+      await trs.itemPending.createMany({
+        data: invDatas.map((inv) => ({
+          name: `${inv.url} (${inv.man} & ${inv.woman})`,
+          price: inv.tag,
+          url: inv.url,
+          transactionId: createdTransaction.id,
+        })),
+      });
+
     });
   } catch(err: any) {
     // delete xendit invoice if error
