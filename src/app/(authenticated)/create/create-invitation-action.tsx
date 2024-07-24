@@ -11,15 +11,15 @@ export default async function(data: InferInput<typeof createInvitationSchema>) {
   const {success} = await safeParseAsync(createInvitationSchema, data);
   if(!success) return "Data tidak valid";
 
-  
+
   // check caller access
   const session = await currentSession();
   if(!session || !["consumer", "seller"].includes(session.role)) return redirect("/raise/forbidden");
-  
+
   // set expired
   const expiredDate = new Date();
   expiredDate.setDate(expiredDate.getDate() + 2);
-  
+
   // get theme
   const theme = await prismaServer.theme.findFirstOrThrow({
     where: {
@@ -27,7 +27,7 @@ export default async function(data: InferInput<typeof createInvitationSchema>) {
     },
   });
   const fullUrl = theme.url + "/" + data.url;
-  
+
   // check url available
   const temp = await prismaServer.invitation.count({
     where: {
@@ -36,7 +36,7 @@ export default async function(data: InferInput<typeof createInvitationSchema>) {
   });
   const exist = temp > 0;
   if(exist) return "URL sudah digunakan";
-  
+
   // create invitation
   await prismaServer.invitation.create({
     data: {
@@ -48,6 +48,7 @@ export default async function(data: InferInput<typeof createInvitationSchema>) {
       query: `${data.man} ${data.woman} ${data.url}`,
       creator: session.id,
       themeId: data.theme,
+      thumb: theme.thumb,
       tag: session.role == "seller" ? theme.seller : theme.consumer,
       expiredAt: expiredDate,
       galleryOn: theme.galleryOn,

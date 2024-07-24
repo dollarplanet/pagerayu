@@ -65,6 +65,7 @@ model invitation {
   status         Int        @db.SmallInt
   password       String
   themeId        Int
+  thumb          String?
   url            String     @unique
   tag            Int
   query          String?    @db.Text
