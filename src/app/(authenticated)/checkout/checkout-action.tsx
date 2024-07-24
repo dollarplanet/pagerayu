@@ -4,7 +4,6 @@ import {prismaServer} from "@/helpers/db";
 import {dokuCheckout} from "@/helpers/doku";
 import {STATUS} from "@/helpers/status";
 import {checkoutSchema} from "@/schemas/checkout-schema";
-import {revalidatePath} from "next/cache";
 import {redirect} from "next/navigation";
 import {parseAsync} from "valibot";
 
@@ -64,7 +63,7 @@ export default async function(dat: string[]) {
       name: user.name ?? "",
       email: session.email,
     },
-    invoiceNumber: "INV-" + Date.now(),
+    invoiceNumber: "INV-" + session + Date.now(),
     items: invDatas.map((inv) => ({
       name: `${inv.url} ${inv.man}  ${inv.woman}`,
       price: inv.tag,
@@ -72,8 +71,7 @@ export default async function(dat: string[]) {
     })),
   });
 
-  revalidatePath("/checkout");
-  if(checkoutPage) {
+  if (checkoutPage) {
     return redirect(checkoutPage);
   }
 }
