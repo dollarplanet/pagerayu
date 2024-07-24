@@ -1,4 +1,5 @@
 import {createHash, createHmac, randomUUID} from "crypto";
+import {redirect} from "next/navigation";
 
 type SignatureRequired = {
   timestamp: string;
@@ -43,6 +44,8 @@ type CheckoutData = {
 export async function dokuCheckout(props: CheckoutData) {
   const requestId = randomUUID();
   const timestamp = (new Date()).toISOString().split(".")[0] + "Z";
+
+  // generate json body
   const jsonBody = JSON.stringify({
     order: {
       amount: props.amount,
@@ -60,6 +63,7 @@ export async function dokuCheckout(props: CheckoutData) {
     }
   });
 
+  // generate headers with signature
   const headers = {
     "Content-Type": "application/json",
     "Client-Id": process.env.DOKU_CLIENT_ID!,
@@ -68,13 +72,26 @@ export async function dokuCheckout(props: CheckoutData) {
     "Signature": createSignature({requestId, timestamp, jsonBody}),
   };
 
+  // call doku api
   const res = await fetch(process.env.DOKU_API!, {
     method: "POST",
     headers: headers,
     body: jsonBody,
   });
   
+  // handle response
   if (!res.ok) return undefined;
+  const responseJson = await res.json();
 
-  return (await res.json()).response?.payment?.url as string | undefined;
+  // create response signature
+  const responseSignature = createSignature({
+    jsonBody: jsonBody,
+    requestId: responseJson.response.headers.request_id,
+    timestamp: responseJson.response.headers.date,
+  });
+
+  // validate response signature
+  if (responseSignature !== responseJson.response.headers.signature) return redirect("/raise/forbidden");
+
+  return responseJson.response?.payment?.url as string | undefined;
 }
