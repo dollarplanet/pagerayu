@@ -3,13 +3,16 @@ import {useCallback, useRef, useState} from "react";
 import {BiSolidCheckCircle, BiSolidPurchaseTag, BiAddToQueue} from "react-icons/bi";
 import {invitationCardDecoration, money} from "@/helpers/utils";
 import checkoutAction from "./checkout-action";
-import {useRouter} from "next/navigation";
 import {EmptyData} from "@/components/empty-data";
 import Button from "@/components/button";
 import Badge from "@/components/badge";
 import Link from "next/link";
 import {STATUS} from "@/helpers/status";
 import {GetUnpaid} from "./get-unpaid";
+
+export function closeJokul() {
+  document.getElementById("jokul_checkout_modal")!.style.display = "none";
+}
 
 type Props = {
   data: GetUnpaid;
@@ -19,7 +22,6 @@ type Props = {
 
 export default function(props: Props) {
   const [selected, setSelected] = useState<(string)[]>([]);
-  const router = useRouter();
   const loading = useRef(false);
   const [useVoucher, setUseVoucher] = useState(props.usingVoucher ?? false);
 
@@ -50,15 +52,10 @@ export default function(props: Props) {
     if(loading.current) return;
     loading.current = true;
     const temp = selected;
-    if (useVoucher) {
+    if(useVoucher) {
       temp.push("VOUCHER");
     }
-    const res = await checkoutAction(temp);
-
-    if(res) {
-      router.push(res);
-      router.refresh();
-    }
+    await checkoutAction(temp);
   };
 
   return (
