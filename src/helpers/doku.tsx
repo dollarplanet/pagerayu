@@ -59,7 +59,7 @@ export async function dokuCheckout(props: CheckoutData) {
     },
     customer: props.customer,
     payment: {
-      payment_due_date: 5,
+      payment_due_date: 10,
     }
   });
 

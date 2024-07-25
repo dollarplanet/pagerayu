@@ -1,6 +1,6 @@
 "use client";
 import {useCallback, useRef, useState} from "react";
-import {BiSolidCheckCircle, BiSolidPurchaseTag, BiAddToQueue} from "react-icons/bi";
+import {BiSolidCheckCircle, BiSolidPurchaseTag, BiAddToQueue, BiExit} from "react-icons/bi";
 import {invitationCardDecoration, money} from "@/helpers/utils";
 import checkoutAction from "./checkout-action";
 import {EmptyData} from "@/components/empty-data";
@@ -24,6 +24,8 @@ export default function(props: Props) {
   const [selected, setSelected] = useState<(string)[]>([]);
   const loading = useRef(false);
   const [useVoucher, setUseVoucher] = useState(props.usingVoucher ?? false);
+  const [checkoutShowed, setCheckoutShowed] = useState(false);
+  const [checkoutPage, setCheckoutPage] = useState(undefined as string | undefined);
 
   const totalPrice = useCallback(() => {
     let price = 0;
@@ -55,11 +57,25 @@ export default function(props: Props) {
     if(useVoucher) {
       temp.push("VOUCHER");
     }
-    await checkoutAction(temp);
+
+    const res = await checkoutAction(temp);
+    loading.current = false;
+    setCheckoutPage(res);
+    setCheckoutShowed(true);
   };
 
   return (
     <>
+      {checkoutPage && checkoutShowed && <div onClick={() => setCheckoutShowed(false)} className="z-[200] fixed top-0 left-0 flex justify-center w-full h-screen bg-black/30 md:px-4">
+        <div onClick={e => e.stopPropagation()} className="bg-white h-full w-full flex flex-col items-stretch max-w-md text-sm">
+          <iframe src={checkoutPage} className="w-full h-full relative" />
+          <Button onClick={() => setCheckoutShowed(false)} className="!bg-red-600 hover:!bg-red-400 flex gap-2 justify-center items-center !rounded-none">
+            Batalkan Transaksi
+            <BiExit size="1.2rem"/>
+          </Button>
+        </div>
+      </div>}
+
       {props.hasVoucher && <div onClick={() => setUseVoucher(prev => !prev)} className="cursor-pointer mb-4 sticky z-[25] top-0 w-full p-4 bg-gradient-to-r from-yellow-300 via-yellow-200 to-orange-400">
         {useVoucher && <div className="right-2 rounded-full bg-white absolute top-2 text-green-600">
           <BiSolidCheckCircle size="2rem" />
@@ -81,7 +97,7 @@ export default function(props: Props) {
           </div>
           <div className="md:mr-64">
             <p className="text-[0.5rem] text-end mb-1 text-white">Maksimal 10</p>
-            <Button onClick={onCheckout} className="flex items-center bg-gray-100/30 ">
+            <Button onClick={onCheckout} className="flex items-center !bg-teal-700 ">
               Bayar
               <Badge className="ml-2">{selected.length}</Badge>
             </Button>
