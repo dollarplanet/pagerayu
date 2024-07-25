@@ -18,7 +18,7 @@ const schema = {
 export const addGiftFormSchema = bot.strictObject(schema);
 
 export const addGiftSchema = bot.strictObject({
-  themeUrl: bot.pipe(
+  url: bot.pipe(
     bot.string(),
     bot.nonEmpty("Harap isi tema"),
   ),

@@ -6,9 +6,10 @@ export function EmptyData() {
     <div className="pt-12 flex flex-col md:flex-row flex-1 gap-12 justify-center items-center">
       <div className="flex flex-col text-[0.5rem] items-start">
         <Image
+          className="!w-80"
           alt="Error Image"
-          width={300}
-          height={300}
+          width={0}
+          height={0}
           src="/image/empty.png" />
         <Link prefetch={false} href="https://www.freepik.com/free-vector/empty-concept-illustration_18840616.htm">Image by storyset on Freepik</Link>
       </div>

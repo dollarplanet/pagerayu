@@ -6,7 +6,7 @@ import {toast} from "react-hot-toast";
 
 type Props = {
   data: greeting,
-  themeUrl: string,
+  url: string,
 }
 
 export default function(props: Props) {
@@ -14,7 +14,7 @@ export default function(props: Props) {
     const answer =  prompt("Masukan password untuk menghapus");
     if (!answer) return;
 
-    const error = await deleteGreetingAction(props.data.id, answer, props.themeUrl);
+    const error = await deleteGreetingAction(props.data.id, answer, props.url);
 
     if (error) {
       toast.error(error);

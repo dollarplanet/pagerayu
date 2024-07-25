@@ -9,7 +9,6 @@ import InputError from "@/components/input-error";
 
 type Props = {
   url: string,
-  themeUrl: string,
 }
 
 export default function(props: Props) {
@@ -20,7 +19,6 @@ export default function(props: Props) {
   const onSubmit = async (data: any) => {
     const error = await addGreetingAction({
       url: props.url,
-      themeUrl: props.themeUrl,
       ...data,
     });
 
