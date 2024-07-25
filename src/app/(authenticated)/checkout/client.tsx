@@ -1,5 +1,5 @@
 "use client";
-import {useCallback, useRef, useState} from "react";
+import {useCallback, useState} from "react";
 import {BiSolidCheckCircle, BiSolidPurchaseTag, BiAddToQueue, BiExit} from "react-icons/bi";
 import {invitationCardDecoration, money} from "@/helpers/utils";
 import checkoutAction from "./checkout-action";
@@ -9,6 +9,7 @@ import Badge from "@/components/badge";
 import Link from "next/link";
 import {STATUS} from "@/helpers/status";
 import {GetUnpaid} from "./get-unpaid";
+import Spinner from "@/components/spinner";
 
 export function closeJokul() {
   document.getElementById("jokul_checkout_modal")!.style.display = "none";
@@ -22,7 +23,7 @@ type Props = {
 
 export default function(props: Props) {
   const [selected, setSelected] = useState<(string)[]>([]);
-  const loading = useRef(false);
+  const [loading, setLoading] = useState(false);
   const [useVoucher, setUseVoucher] = useState(props.usingVoucher ?? false);
   const [checkoutShowed, setCheckoutShowed] = useState(false);
   const [checkoutPage, setCheckoutPage] = useState(undefined as string | undefined);
@@ -51,28 +52,40 @@ export default function(props: Props) {
   }, []);
 
   const onCheckout = async () => {
-    if(loading.current) return;
-    loading.current = true;
+    if(loading) return;
+    setCheckoutShowed(true);
+    setLoading(true);
     const temp = selected;
     if(useVoucher) {
       temp.push("VOUCHER");
     }
 
     const res = await checkoutAction(temp);
-    loading.current = false;
+    setLoading(false);
     setCheckoutPage(res);
     setCheckoutShowed(true);
+
+    if(!res) {
+      setCheckoutShowed(false);
+    }
+  };
+
+  const closeCheckout = () => {
+    if (loading) return;
+    setCheckoutShowed(false);
   };
 
   return (
     <>
-      {checkoutPage && checkoutShowed && <div onClick={() => setCheckoutShowed(false)} className="z-[200] fixed top-0 left-0 flex justify-center w-full h-screen bg-black/30 md:px-4">
+      {checkoutShowed && <div onClick={closeCheckout} className="z-[200] fixed top-0 left-0 flex justify-center w-full h-screen bg-black/30 md:px-4">
         <div onClick={e => e.stopPropagation()} className="bg-white h-full w-full flex flex-col items-stretch max-w-md text-sm">
-          <iframe src={checkoutPage} className="w-full h-full relative" />
-          <Button onClick={() => setCheckoutShowed(false)} className="!bg-red-600 hover:!bg-red-400 flex gap-2 justify-center items-center !rounded-none">
+          {!loading && <iframe src={checkoutPage} className="w-full h-full relative" />}
+          {!loading && <Button onClick={closeCheckout} className="!bg-red-600 hover:!bg-red-400 flex gap-2 justify-center items-center !rounded-none">
             Batalkan Transaksi
-            <BiExit size="1.2rem"/>
-          </Button>
+            <BiExit size="1.2rem" />
+          </Button>}
+
+          {loading && <Spinner className="!self-center !mt-8" />}
         </div>
       </div>}
 
@@ -97,9 +110,10 @@ export default function(props: Props) {
           </div>
           <div className="md:mr-64">
             <p className="text-[0.5rem] text-end mb-1 text-white">Maksimal 10</p>
-            <Button onClick={onCheckout} className="flex items-center !bg-teal-700 ">
+            <Button onClick={onCheckout} disabled={loading} className="flex items-center gap-2 !bg-teal-700 ">
+              {loading && <Spinner className="!max-h-4 !max-w-4" />}
               Bayar
-              <Badge className="ml-2">{selected.length}</Badge>
+              <Badge>{selected.length}</Badge>
             </Button>
           </div>
         </div>
