@@ -11,9 +11,10 @@ export default function() {
       <div className="flex flex-1 flex-col md:flex-row gap-12 justify-center items-center">
         <div className="flex flex-col text-[0.5rem] items-start">
           <Image
+            className="!w-80"
             alt="Error Image"
-            width={300}
-            height={300}
+            width={0}
+            height={0}
             src="/image/500.png" />
           <Link prefetch={false} href="https://www.freepik.com/free-vector/500-internal-server-error-concept-illustration_13416109.htm">Image by storyset on Freepik</Link>
         </div>

@@ -5,7 +5,6 @@ import {BiExport, BiMouse} from "react-icons/bi";
 import Link from "next/link";
 import dynamic from "next/dynamic";
 import InvitationProvider from "../../../providers/invitation-provider";
-import {Toaster} from "react-hot-toast";
 import Gallery from "@/app/inv/components/gallery";
 import GreetingInput from "@/app/inv/components/greeting-input";
 import GreetingElement from "@/app/inv/components/greeting-element";
@@ -16,6 +15,7 @@ const EditableText = dynamic(() => import("@/app/inv/components/editable-text"))
 const EditableTextarea = dynamic(() => import("@/app/inv/components/editable-textarea"));
 const BasicText = dynamic(() => import("@/app/inv/components/basic-text"));
 const GalleryForm = dynamic(() => import("@/app/inv/components/gallery-form"));
+const StoryForm = dynamic(() => import("@/app/inv/components/story-form"));
 const BridePhotoForm = dynamic(() => import("@/app/inv/components/bride-photo-form"));
 const CoverForm = dynamic(() => import("@/app/inv/components/cover-form"));
 const AddGiftForm = dynamic(() => import("@/app/inv/components/add-gift-form"));
@@ -30,24 +30,23 @@ export default function(props: Props) {
   const detail = props.data.detail;
   const TextEdit = props.edit ? EditableText : BasicText;
   const TextareaEdit = props.edit ? EditableTextarea : BasicText;
-  const themeUrl = props.data.themeUrl;
 
   const Decor1 = () => {
     return (
-      <Image className="h-auto rotate-90 self-center" alt="decoration" width={52} height={0} src="/templates/aurora/asset-1.png" />
+      <Image className="!h-36 rotate-90 self-center" alt="decoration" width={0} height={0} src="/templates/aurora/asset-1.png" />
     );
   };
 
   const Decor2 = () => {
     return (
-      <Image className="h-auto m-8 self-center" alt="decoration" width={60} height={0} src="/templates/aurora/asset-3.png" />
+      <Image className="!h-32 m-8 self-center" alt="decoration" width={0} height={0} src="/templates/aurora/asset-3.png" />
     );
   };
 
   const Decor3 = () => {
     return (
       <div className="absolute w-[150px] h-[150px]">
-        <Image className="h-auto absolute -bottom-9 -left-9" alt="decoration" width={150} height={0} src="/templates/aurora/asset-6.png" />
+        <Image className="!w-48 absolute -bottom-9 -left-9" alt="decoration" width={0} height={0} src="/templates/aurora/asset-6.png" />
       </div>
     );
   };
@@ -55,19 +54,19 @@ export default function(props: Props) {
   const Cover = () => {
     return (
       <div className={`z-50 md:z-10 relative h-full`}>
-        <Image layout="fill" alt="cover" src={detail!.cover} objectFit="cover" objectPosition="center" />
+        <Image fill alt="cover" className="object-cover object-center" src={detail!.cover} />
         <div className="absolute top-0 h-[20vh] w-full bg-gradient-to-t from-transparent to-black" />
         <div className="absolute bottom-0 h-[40vh] w-full bg-gradient-to-b from-transparent to-white" />
 
         <div className="font-inknut flex flex-col h-full p-8 items-center">
           <div className="flex flex-col items-center text-center text-white z-10">
-            <TextEdit url={themeUrl} name="title1">{detail?.title1}</TextEdit>
+            <TextEdit url={props.data.url} name="title1">{detail?.title1}</TextEdit>
             <div className="font-irish text-3xl flex items-center justify-center gap-3">
-              <TextEdit url={themeUrl} name="manNickname">{detail?.manNickname}</TextEdit>
+              <TextEdit url={props.data.url} name="manNickname">{detail?.manNickname}</TextEdit>
               <span>&</span>
-              <TextEdit url={themeUrl} name="womanNickname">{detail?.womanNickname}</TextEdit>
+              <TextEdit url={props.data.url} name="womanNickname">{detail?.womanNickname}</TextEdit>
             </div>
-            <TextEdit url={themeUrl} name="title10">{detail?.title10}</TextEdit>
+            <TextEdit url={props.data.url} name="title10">{detail?.title10}</TextEdit>
           </div>
 
           <div className="flex-1" />
@@ -93,16 +92,15 @@ export default function(props: Props) {
 
   return (
     <InvitationProvider Cover={Cover}>
-      <Toaster />
       <div className="font-albert flex flex-col items-stretch leading-8 w-full text-center">
         <Decor1 />
-        <TextareaEdit url={themeUrl} name="sentence1" className="px-8">{detail?.sentence1}</TextareaEdit>
+        <TextareaEdit url={props.data.url} name="sentence1" className="px-8">{detail?.sentence1}</TextareaEdit>
         <Decor2 />
         <div className="flex flex-col relative items-stretch w-full">
-          <Image className="h-auto absolute -right-9 top-[300px] m-8" alt="decoration" width={70} height={0} src="/templates/aurora/asset-2.png" />
-          <Image className="h-auto absolute -left-9 top-[400px] m-8" alt="decoration" width={60} height={0} src="/templates/aurora/asset-1.png" />
+          <Image className="!w-16 absolute -right-9 top-[300px] m-8" alt="decoration" width={0} height={0} src="/templates/aurora/asset-2.png" />
+          <Image className="!w-16 absolute -left-9 top-[400px] m-8" alt="decoration" width={0} height={0} src="/templates/aurora/asset-1.png" />
           <div className="flex w-full items-center justify-center self-center relative m-8">
-            <Image className="h-auto rounded-full max-h-[150px] max-w-[150px] min-h-[150px] min-w-[150px] object-cover" alt="decoration" width={150} height={0} src={detail!.womanPhoto} />
+            <Image className="!w-48 rounded-full max-h-[150px] max-w-[150px] min-h-[150px] min-w-[150px] object-cover" alt="decoration" width={0} height={0} src={detail!.womanPhoto} />
             <Decor3 />
           </div>
           {props.edit && <div className="py-8 px-12 flex flex-col w-full">
@@ -111,13 +109,13 @@ export default function(props: Props) {
           </div>}
           <div className="flex flex-col font-bold items-center">
             <p className="font-irish text-3xl">{props.data.woman}</p>
-            <TextEdit url={themeUrl} name="title8" className="font-irish font-normal text-base">{detail?.title8}</TextEdit>
-            <TextEdit url={themeUrl} name="womanFather" >{detail?.womanFather}</TextEdit>
-            <TextEdit url={themeUrl} name="womanMother" >{detail?.womanMother}</TextEdit>
+            <TextEdit url={props.data.url} name="title8" className="font-irish font-normal text-base">{detail?.title8}</TextEdit>
+            <TextEdit url={props.data.url} name="womanFather" >{detail?.womanFather}</TextEdit>
+            <TextEdit url={props.data.url} name="womanMother" >{detail?.womanMother}</TextEdit>
           </div>
           <p className="font-irish font-bold py-12 text-6xl">&</p>
           <div className="flex justify-center items-center self-center realtive m-8">
-            <Image className="h-auto rounded-full max-h-[150px] max-w-[150px] min-h-[150px] min-w-[150px] object-cover" alt="decoration" width={150} height={0} src={detail!.manPhoto} />
+            <Image className="!w-48 rounded-full max-h-[150px] max-w-[150px] min-h-[150px] min-w-[150px] object-cover" alt="decoration" width={0} height={0} src={detail!.manPhoto} />
             <Decor3 />
           </div>
           {props.edit && <div className="py-8 px-12 flex flex-col w-full">
@@ -126,24 +124,27 @@ export default function(props: Props) {
           </div>}
           <div className="flex flex-col font-bold items-center">
             <p className="font-irish text-3xl">{props.data.man}</p>
-            <TextEdit url={themeUrl} name="title9" className="font-irish font-normal text-base" >{detail?.title9}</TextEdit>
-            <TextEdit url={themeUrl} name="manFather" >{detail?.manFather}</TextEdit>
-            <TextEdit url={themeUrl} name="manMother" >{detail?.manMother}</TextEdit>
+            <TextEdit url={props.data.url} name="title9" className="font-irish font-normal text-base" >{detail?.title9}</TextEdit>
+            <TextEdit url={props.data.url} name="manFather" >{detail?.manFather}</TextEdit>
+            <TextEdit url={props.data.url} name="manMother" >{detail?.manMother}</TextEdit>
           </div>
         </div>
         <Decor1 />
         <div className="flex flex-col items-stretch m-8 gap-8">
-          <TextEdit url={themeUrl} name="title3" className="font-irish text-3xl">{detail?.title3}</TextEdit>
+          <TextEdit url={props.data.url} name="title3" className="font-irish text-3xl">{detail?.title3}</TextEdit>
           <div className="relative h-[300px] bg-gray-200 rounded-lg">
             <div className="flex flex-col w-full absolute bottom-3 items-center">
               <p className="font-irish">Persekolahan</p>
               <p>Awal pertemuan bersemi cinta</p>
             </div>
           </div>
-          <TextareaEdit url={themeUrl} name="sentence2" className="px-8">{detail?.sentence2}</TextareaEdit>
+
+          {props.edit && <StoryForm url={props.data.url} />}
+
+          <TextareaEdit url={props.data.url} name="sentence2" className="px-8">{detail?.sentence2}</TextareaEdit>
 
           <div className="p-4">
-            <Gallery edit={props.edit} data={props.data.gallery} />
+            {(props.data.gallery.length > 0) && <Gallery edit={props.edit} data={props.data.gallery} />}
 
             {props.edit && (props.data.gallery.length < 10) && <div className="pt-4">
               <p className="text-gray-600 text-sm self-start text-left">Tambah Foto Gallery</p>
@@ -153,21 +154,21 @@ export default function(props: Props) {
         </div>
         <Decor2 />
         <div className="flex flex-col items-stretch m-8 gap-8">
-          <TextEdit url={themeUrl} name="title6" className="!font-irish text-3xl">"Save The Date"</TextEdit>
+          <TextEdit url={props.data.url} name="title6" className="!font-irish text-3xl">"Save The Date"</TextEdit>
           <div className="relative w-full border border-solid border-gray-600 py-8 px-4 leading-5 rounded-lg">
             <div className="flex flex-col gap-3 items-start text-start text-base">
-              <TextEdit url={themeUrl} name="title4" className="font-irish">{detail?.title4}</TextEdit>
-              <TextEdit url={themeUrl} name="receptionDate" >{detail?.receptionDate}</TextEdit>
-              <TextEdit url={themeUrl} name="receptionTime" >{detail?.receptionTime}</TextEdit>
-              <TextEdit url={themeUrl} name="receptionAddress" >{detail?.receptionAddress}</TextEdit>
+              <TextEdit url={props.data.url} name="title4" className="font-irish">{detail?.title4}</TextEdit>
+              <TextEdit url={props.data.url} name="receptionDate" >{detail?.receptionDate}</TextEdit>
+              <TextEdit url={props.data.url} name="receptionTime" >{detail?.receptionTime}</TextEdit>
+              <TextEdit url={props.data.url} name="receptionAddress" >{detail?.receptionAddress}</TextEdit>
             </div>
             <div className="flex flex-col gap-3 pt-8 items-end text-end text-base">
-              <TextEdit url={themeUrl} name="title5" className="font-irish" >{detail?.title5}</TextEdit>
-              <TextEdit url={themeUrl} name="contractDate" >{detail?.contractDate}</TextEdit>
-              <TextEdit url={themeUrl} name="contractTime" >{detail?.contractTime}</TextEdit>
-              <TextEdit url={themeUrl} name="contractAddress" >{detail?.contractAddress}</TextEdit>
+              <TextEdit url={props.data.url} name="title5" className="font-irish" >{detail?.title5}</TextEdit>
+              <TextEdit url={props.data.url} name="contractDate" >{detail?.contractDate}</TextEdit>
+              <TextEdit url={props.data.url} name="contractTime" >{detail?.contractTime}</TextEdit>
+              <TextEdit url={props.data.url} name="contractAddress" >{detail?.contractAddress}</TextEdit>
             </div>
-            <Image className="h-auto absolute -top-20 -right-9" alt="decoration" width={100} height={0} src="/templates/aurora/asset-4.png" />
+            <Image className="!w-32 absolute -top-20 -right-9" alt="decoration" width={0} height={0} src="/templates/aurora/asset-4.png" />
             <div className="absolute bottom-36 left-0">
               <Decor3 />
             </div>
@@ -175,25 +176,25 @@ export default function(props: Props) {
         </div>
         <Decor2 />
         <div className="flex flex-col items-stretch m-8 gap-8">
-          <TextEdit url={themeUrl} name="title6" className="font-irish text-3xl" >{detail?.title6}</TextEdit>
+          <TextEdit url={props.data.url} name="title6" className="font-irish text-3xl" >{detail?.title6}</TextEdit>
 
-          {props.edit && props.payments && <AddGiftForm payments={props.payments} themeUrl={themeUrl} />}
+          {props.edit && props.payments && <AddGiftForm payments={props.payments} url={props.data.url} />}
 
-          <GiftList gift={props.data.gift} themeUrl={themeUrl} edit={props.edit} />
+          <GiftList gift={props.data.gift} url={props.data.url} edit={props.edit} />
 
-          <TextareaEdit url={themeUrl} name="sentence3" className="px-8">{detail?.sentence3}</TextareaEdit>
-          <TextareaEdit url={themeUrl} name="sentence5" className="px-8">{detail?.sentence5}</TextareaEdit>
+          <TextareaEdit url={props.data.url} name="sentence3" className="px-8">{detail?.sentence3}</TextareaEdit>
+          <TextareaEdit url={props.data.url} name="sentence5" className="px-8">{detail?.sentence5}</TextareaEdit>
         </div>
         <Decor1 />
         <div className="flex flex-col items-stretchm m-8">
-          <TextEdit url={themeUrl} name="title7" className="font-irish text-3xl">{detail?.title7}</TextEdit>
-          <TextareaEdit url={themeUrl} name="sentence4" className="px-8 text-xs text-gray-600 mb-4">{detail?.sentence4}</TextareaEdit>
+          <TextEdit url={props.data.url} name="title7" className="font-irish text-3xl">{detail?.title7}</TextEdit>
+          <TextareaEdit url={props.data.url} name="sentence4" className="px-8 text-xs text-gray-600 mb-4">{detail?.sentence4}</TextareaEdit>
 
-          <GreetingInput themeUrl={themeUrl} url={props.data.url} />
+          <GreetingInput url={props.data.url} />
         </div>
         <div className="flex flex-col gap-8 items-stretch m-8 text-start leading-4">
           {props.data.greeting.map((data, index) => (
-            <GreetingElement data={data} key={index} themeUrl={themeUrl} />
+            <GreetingElement data={data} key={index} url={props.data.url} />
           ))}
         </div>
         <Decor2 />

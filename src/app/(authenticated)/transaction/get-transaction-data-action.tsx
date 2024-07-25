@@ -6,8 +6,11 @@ const pageLimit = 10;
 
 async function getTransaction(props: {creator: number, cursor: number, query?: string}) {
   const search = props.query ? props.query.replace(/\s+/g, ' | ') : undefined;
-  const suc = await prismaServer.invoiceSuccess.findMany({
+  const suc = await prismaServer.transactionSuccess.findMany({
     take: pageLimit,
+    include: {
+      items: true
+    },
     cursor: props.cursor > 0 ? {
       id: props.cursor,
     } : undefined,
@@ -27,7 +30,7 @@ async function getTransaction(props: {creator: number, cursor: number, query?: s
       }
     ],
   });
-  const pen = await prismaServer.invoicePending.findFirst({
+  const pen = await prismaServer.transactionPending.findFirst({
     where: {
       creator: props.creator,
     },

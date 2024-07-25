@@ -1,15 +1,19 @@
 "use client";
-import {useCallback, useRef, useState} from "react";
-import {BiSolidCheckCircle, BiSolidPurchaseTag, BiAddToQueue} from "react-icons/bi";
+import {useCallback, useState} from "react";
+import {BiSolidCheckCircle, BiSolidPurchaseTag, BiAddToQueue, BiExit} from "react-icons/bi";
 import {invitationCardDecoration, money} from "@/helpers/utils";
 import checkoutAction from "./checkout-action";
-import {useRouter} from "next/navigation";
 import {EmptyData} from "@/components/empty-data";
 import Button from "@/components/button";
 import Badge from "@/components/badge";
 import Link from "next/link";
 import {STATUS} from "@/helpers/status";
 import {GetUnpaid} from "./get-unpaid";
+import Spinner from "@/components/spinner";
+
+export function closeJokul() {
+  document.getElementById("jokul_checkout_modal")!.style.display = "none";
+}
 
 type Props = {
   data: GetUnpaid;
@@ -19,9 +23,10 @@ type Props = {
 
 export default function(props: Props) {
   const [selected, setSelected] = useState<(string)[]>([]);
-  const router = useRouter();
-  const loading = useRef(false);
+  const [loading, setLoading] = useState(false);
   const [useVoucher, setUseVoucher] = useState(props.usingVoucher ?? false);
+  const [checkoutShowed, setCheckoutShowed] = useState(false);
+  const [checkoutPage, setCheckoutPage] = useState(undefined as string | undefined);
 
   const totalPrice = useCallback(() => {
     let price = 0;
@@ -47,22 +52,43 @@ export default function(props: Props) {
   }, []);
 
   const onCheckout = async () => {
-    if(loading.current) return;
-    loading.current = true;
+    if(loading) return;
+    setCheckoutShowed(true);
+    setLoading(true);
     const temp = selected;
-    if (useVoucher) {
+    if(useVoucher) {
       temp.push("VOUCHER");
     }
-    const res = await checkoutAction(temp);
 
-    if(res) {
-      router.push(res);
-      router.refresh();
+    const res = await checkoutAction(temp);
+    setLoading(false);
+    setCheckoutPage(res);
+    setCheckoutShowed(true);
+
+    if(!res) {
+      setCheckoutShowed(false);
     }
+  };
+
+  const closeCheckout = () => {
+    if (loading) return;
+    setCheckoutShowed(false);
   };
 
   return (
     <>
+      {checkoutShowed && <div onClick={closeCheckout} className="z-[200] fixed top-0 left-0 flex justify-center w-full h-screen bg-black/30 md:px-4">
+        <div onClick={e => e.stopPropagation()} className="bg-white h-full w-full flex flex-col items-stretch max-w-md text-sm">
+          {!loading && <iframe src={checkoutPage} className="w-full h-full relative" />}
+          {!loading && <Button onClick={closeCheckout} className="!bg-red-600 hover:!bg-red-400 flex gap-2 justify-center items-center !rounded-none">
+            Batalkan Transaksi
+            <BiExit size="1.2rem" />
+          </Button>}
+
+          {loading && <Spinner className="!self-center !mt-8" />}
+        </div>
+      </div>}
+
       {props.hasVoucher && <div onClick={() => setUseVoucher(prev => !prev)} className="cursor-pointer mb-4 sticky z-[25] top-0 w-full p-4 bg-gradient-to-r from-yellow-300 via-yellow-200 to-orange-400">
         {useVoucher && <div className="right-2 rounded-full bg-white absolute top-2 text-green-600">
           <BiSolidCheckCircle size="2rem" />
@@ -84,9 +110,10 @@ export default function(props: Props) {
           </div>
           <div className="md:mr-64">
             <p className="text-[0.5rem] text-end mb-1 text-white">Maksimal 10</p>
-            <Button onClick={onCheckout} className="flex items-center bg-gray-100/30 ">
+            <Button onClick={onCheckout} disabled={loading} className="flex items-center gap-2 !bg-teal-700 ">
+              {loading && <Spinner className="!max-h-4 !max-w-4" />}
               Bayar
-              <Badge className="ml-2">{selected.length}</Badge>
+              <Badge>{selected.length}</Badge>
             </Button>
           </div>
         </div>

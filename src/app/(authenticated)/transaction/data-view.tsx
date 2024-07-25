@@ -58,7 +58,7 @@ export default function(props: GetTransactionAction & {query?: string}) {
           <Link prefetch={false} href={props.pending?.url ?? "/"} className="max-w-md">
             <div className="rounded-full h-2 w-full mb-8 bg-gradient-to-r from-teal-600 via-sky-400 to-teal-600 bg-bottom bg-[length:30px_5px] bg-repeat-x" />
             <h2 className='text-lg font-bold'>
-              {props.pending?.externalId}
+              {props.pending?.extId}
             </h2>
             <p>{money(props.pending?.price ?? 0)}</p>
             <p className="text-blue-600 mt-4 font-medium text-xs">Bayar Sebelum</p>
@@ -102,7 +102,7 @@ export default function(props: GetTransactionAction & {query?: string}) {
                 <input className="accordion-input" type="radio" name="accordion-1" id={`tab-${val.id}`} />
                 <label htmlFor={`tab-${val.id}`} className="flex flex-col items-start w-full">
                   <h3 className="font-bold">
-                    {val.externalId}
+                    {val.extId}
                   </h3>
                   <p className="text-xs font-bold text-gray-600">{indonesianFormatShort(val.paidAt as any)}</p>
                   <p>{money(val.price ?? 0)}</p>
@@ -125,7 +125,7 @@ export default function(props: GetTransactionAction & {query?: string}) {
                   <div className="mb-4 text-xs flex flex-col mt-4 gap-0 text-start items-start">
                     <p className='font-bold'>Undangan :</p>
                     <div className="flex flex-col mt-3 w-full items-stretch">
-                      {(val.items as any[])?.map((item) => (
+                      {val.items.map((item) => (
                         <div key={item.name} className="justify-between flex">
                           <span className='flex-1'>{item.name}</span>
                           <span>{money(item.price ?? 0)}</span>

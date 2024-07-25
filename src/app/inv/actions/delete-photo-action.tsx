@@ -23,7 +23,7 @@ export default async function(src: string) {
       invitation:{
         select: {
           creator: true,
-          themeUrl: true,
+          url: true,
         }
       }
     },
@@ -55,5 +55,5 @@ export default async function(src: string) {
     return "Gagal menghapus foto";
   }
 
-  revalidatePath("/inv/" + photo.invitation.themeUrl);
+  revalidatePath("/inv/" + photo.invitation.url);
 }

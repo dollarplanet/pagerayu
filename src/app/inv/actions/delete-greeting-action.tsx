@@ -3,7 +3,7 @@
 import {prismaServer} from "@/helpers/db";
 import {revalidatePath} from "next/cache";
 
-export default async function(id: number, password: string, themeUrl: string) {
+export default async function(id: number, password: string, url: string) {
   // get greeting
   const greeting = await prismaServer.greeting.findFirst({
     where: {
@@ -34,5 +34,5 @@ export default async function(id: number, password: string, themeUrl: string) {
     },
   });
 
-  revalidatePath("/inv/" + themeUrl);
+  revalidatePath("/inv/" + url);
 }

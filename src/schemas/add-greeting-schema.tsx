@@ -19,9 +19,5 @@ export const addGreetingSchema = bot.strictObject({
     bot.string(),
     bot.nonEmpty("Silahkan isi url"),
   ),
-  themeUrl: bot.pipe(
-    bot.string(),
-    bot.nonEmpty("Silahkan isi tema"),
-  ),
   ...schema,
 });
