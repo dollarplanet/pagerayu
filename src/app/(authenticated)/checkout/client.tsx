@@ -71,7 +71,7 @@ export default function(props: Props) {
   };
 
   const closeCheckout = () => {
-    if (loading) return;
+    if(loading) return;
     setCheckoutShowed(false);
   };
 
@@ -79,11 +79,11 @@ export default function(props: Props) {
     <>
       {checkoutShowed && <div onClick={closeCheckout} className="z-[200] fixed top-0 left-0 flex justify-center w-full h-screen bg-black/30 md:px-4">
         <div onClick={e => e.stopPropagation()} className="bg-white h-full w-full flex flex-col items-stretch max-w-md text-sm">
-          {!loading && <iframe src={checkoutPage} className="w-full h-full relative" />}
           {!loading && <Button onClick={closeCheckout} className="!bg-red-600 hover:!bg-red-400 flex gap-2 justify-center items-center !rounded-none">
             Batalkan Transaksi
             <BiExit size="1.2rem" />
           </Button>}
+          {!loading && <iframe src={checkoutPage} className="w-full h-full relative" />}
 
           {loading && <Spinner className="!self-center !mt-8" />}
         </div>
