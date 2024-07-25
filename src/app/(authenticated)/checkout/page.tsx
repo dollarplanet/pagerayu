@@ -27,7 +27,6 @@ export default async function({searchParams}: any) {
       tag: true,
       status: true,
       expiredAt: true,
-      themeUrl: true,
     },
     where: {
       creator: (await prismaServer.user.findUniqueOrThrow({where: {email: session.email}, select: {id: true}})).id,

@@ -80,10 +80,10 @@ export function ManagementClientLayout({children, userData}: Props) {
           <div className="overflow-y-auto overflow-x-clip h-full w-full flex-1 pt-12 md:pt-0">
             <div className="p-4 md:flex gap-2 items-center hidden text-gray-700">
               <Image
-                className="w-4 h-4 mt-1"
+                className="!w-4 mt-1"
                 alt="logo"
-                width={20}
-                height={20}
+                width={0}
+                height={0}
                 src="/logo-b.png" />
               <span>pagerayu</span>
               {pathname.split('/').slice(1).map((path, index) => {
