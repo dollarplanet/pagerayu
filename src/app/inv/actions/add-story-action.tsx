@@ -1,0 +1,87 @@
+"use server";
+import {writeFile} from "fs/promises";
+import path from "path";
+import sizeOf from "image-size";
+import currentSession from "@/current-session";
+import {redirect} from "next/navigation";
+import {prismaServer} from "@/helpers/db";
+import {revalidatePath} from "next/cache";
+import {maxPhotoSize} from "@/helpers/utils";
+
+export default async function(formData: FormData, url: string, description?: string) {
+  // check session
+  const session = await currentSession();
+  if(!session || !["seller", "consumer"].includes(session.role)) {
+    redirect("/raise/forbidden");
+  }
+
+  // check creator
+  const invitation = await prismaServer.invitation.findUniqueOrThrow({
+    where: {
+      url: url,
+    },
+    select: {
+      id: true,
+      creator: true,
+      url: true,
+    },
+  });
+
+  if(invitation.creator !== session.id) return redirect("/raise/forbidden");
+
+  // file check
+  const file = formData.get("file") as File | null | undefined;
+
+  if(!file) {
+    return "Harap pilih foto";
+  }
+
+  if(file.size > maxPhotoSize) {
+    return "Ukuran foto terlalu besar, maksimal 500KB setelah kompresi.";
+  }
+
+  // file save
+  const arrayBuffer = await file.arrayBuffer();
+  const dimension = sizeOf(new Uint8Array(arrayBuffer));
+  const buffer = Buffer.from(arrayBuffer);
+  const fileName = `${url.replace("/", "_")}_-${dimension.width}x${dimension.height}_-${Date.now()}.webp`;
+
+  try {
+    await prismaServer.$transaction(async (trs) => {
+      // count existing
+      const count = await trs.story.count({
+        where: {
+          invId: invitation.id,
+        }
+      });
+
+      // max photo 10
+      if(count >= 10) {
+        throw new Error("MAX");
+      }
+
+      await trs.story.create({
+        data: {
+          invId: invitation.id,
+          src: process.env.PHOTO_BASEURL + fileName,
+          width: dimension.width!,
+          height: dimension.height!,
+          description: description,
+        },
+      });
+
+      await writeFile(
+        path.join(process.env.PHOTO_PATH!, fileName),
+        buffer
+      );
+    });
+  } catch(err: any) {
+    if(err.message === "MAX") {
+      return "Maksimal 10 story per undangan";
+    } else {
+      throw new Error();
+    }
+  }
+
+  revalidatePath("/inv/" + invitation.url);
+}

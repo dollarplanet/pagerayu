@@ -30,5 +30,5 @@ export default async function(data: InferInput<typeof addGreetingSchema>) {
     },
   });
 
-  revalidatePath("/inv/" + data.themeUrl);
+  revalidatePath("/inv/" + data.url);
 }

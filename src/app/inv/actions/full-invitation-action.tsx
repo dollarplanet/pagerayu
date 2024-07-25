@@ -29,7 +29,6 @@ export default async function action(url: string) {
       },
       story: true,
       gallery: true,
-      themeUrl: true,
       url: true,
     },
   });

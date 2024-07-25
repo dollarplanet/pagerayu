@@ -12,8 +12,6 @@ export default async function(data: InferInput<typeof addGiftSchema>) {
   // check request
   const {success} = await safeParseAsync(addGiftSchema, data);
   if(!success) return "Data tidak valid";
-  // extract url
-  const url = data.themeUrl.split("/")[1];
 
   // check session
   const session = await currentSession();
@@ -24,7 +22,7 @@ export default async function(data: InferInput<typeof addGiftSchema>) {
   // check invitation
   const invitation = await prismaServer.invitation.findUnique({
     where: {
-      url: url,
+      url: data.url,
     },
     select: {
       id: true,
@@ -51,5 +49,5 @@ export default async function(data: InferInput<typeof addGiftSchema>) {
     }
   });
 
-  revalidatePath(`/inv/${url}`);
+  revalidatePath(`/inv/${data.url}`);
 }

@@ -2,6 +2,13 @@
 @tailwind components;
 @tailwind utilities;
 
+@layer base {
+  img {
+    width: auto;
+    height: auto;
+  }
+}
+
 /* width */
 @media only screen and (min-width: 48em) {
   ::-webkit-scrollbar {
@@ -44,12 +51,12 @@
 }
 
 .accordion-input:checked {
-  ~ .accordion-panel{
+  ~.accordion-panel {
     max-height: 10000px;
     padding: 0.5rem;
   }
 
-  ~ .accordion-icon {
+  ~.accordion-icon {
     transform: rotate(180deg);
   }
 }

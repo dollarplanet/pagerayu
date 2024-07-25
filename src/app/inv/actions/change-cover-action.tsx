@@ -23,7 +23,6 @@ export default async function(formData: FormData, url: string) {
     select: {
       id: true,
       creator: true,
-      themeUrl: true,
     },
   });
 
@@ -44,7 +43,7 @@ export default async function(formData: FormData, url: string) {
   const arrayBuffer = await file.arrayBuffer();
   const dimension = sizeOf(new Uint8Array(arrayBuffer));
   const buffer = Buffer.from(arrayBuffer);
-  const fileName = `${url}_-${dimension.width}x${dimension.height}_-${Date.now()}.webp`;
+  const fileName = `${url.replace("/","_")}_-${dimension.width}x${dimension.height}_-${Date.now()}.webp`;
 
   try {
     await prismaServer.$transaction(async (trs) => {
@@ -68,5 +67,5 @@ export default async function(formData: FormData, url: string) {
     return "Terjadi kesalahan, silahkan coba lagi.";
   }
 
-  revalidatePath("/inv/" + invitation.themeUrl);
+  revalidatePath("/inv/" + url);
 }
