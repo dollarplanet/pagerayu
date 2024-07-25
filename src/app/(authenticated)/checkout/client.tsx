@@ -102,7 +102,7 @@ export default function(props: Props) {
         <p className="hidden text-xs italic">Voucher ini akan digunakan untuk 1 undangan</p>
       </div>}
 
-      <div className={`transition-all duration-700 ease-in-out ${(totalPrice() > 0) ? "mb-0" : "-mb-40"} z-50 w-full left-0 md:left-64 h-[75px] bg-teal-600 fixed bottom-0`}>
+      <div className={`transition-all duration-700 ease-in-out ${(totalPrice() > 0) ? "mb-0" : "-mb-40"} z-20 w-full left-0 md:left-64 h-[75px] bg-teal-600 fixed bottom-0`}>
         <div className="flex items-center h-full px-8">
           <div className="flex flex-col items-stretch justify-center flex-1 h-full text-white">
             <p className="text-[0.5rem]">Total harga :</p>
