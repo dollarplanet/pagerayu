@@ -64,7 +64,7 @@ export default async function(dat: string[]) {
     },
     invoiceNumber: "INV-" + session + Date.now(),
     items: invDatas.map((inv) => ({
-      name: `${inv.url} ${inv.man}  ${inv.woman}`,
+      name: `${inv.url} ${inv.man} dan ${inv.woman}`,
       price: inv.tag,
       id: inv.url,
     })),

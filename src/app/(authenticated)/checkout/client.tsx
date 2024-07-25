@@ -77,7 +77,7 @@ export default function(props: Props) {
 
   return (
     <>
-      {checkoutShowed && <div onClick={closeCheckout} className="z-[200] fixed top-0 left-0 flex justify-center w-full h-screen bg-black/30 md:px-4">
+      {checkoutShowed && <div onClick={closeCheckout} className="z-[200] fixed top-0 left-0 flex justify-center w-full h-full bg-black/30 md:px-4">
         <div onClick={e => e.stopPropagation()} className="bg-white h-full w-full flex flex-col items-stretch max-w-md text-sm">
           {!loading && <Button onClick={closeCheckout} className="!bg-red-600 hover:!bg-red-400 flex gap-2 justify-center items-center !rounded-none">
             Batalkan Transaksi
