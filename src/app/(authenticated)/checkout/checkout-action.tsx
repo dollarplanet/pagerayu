@@ -1,7 +1,7 @@
 "use server";
 import currentSession from "@/current-session";
 import {prismaServer} from "@/helpers/db";
-import {dokuCheckout} from "@/helpers/doku";
+import {createSnap} from "@/helpers/midtrans";
 import {STATUS} from "@/helpers/status";
 import {checkoutSchema} from "@/schemas/checkout-schema";
 import {redirect} from "next/navigation";
@@ -57,21 +57,39 @@ export default async function(dat: string[]) {
   const totalPrice = invDatas.reduce((prev, curr) => prev + curr.tag, 0);
 
   // doku
-  const checkoutPage = await dokuCheckout({
-    amount: totalPrice,
+  // const checkoutPage = await dokuCheckout({
+  //   amount: totalPrice,
+  //   customer: {
+  //     name: user.name ?? "",
+  //     email: session.email,
+  //   },
+  //   invoiceNumber: "INV-" + session.id + Date.now(),
+  //   items: invDatas.map((inv) => ({
+  //     name: `${inv.url} ${inv.man} dan ${inv.woman}`,
+  //     price: inv.tag,
+  //     id: inv.url,
+  //   })),
+  // });
+
+  // midtrans
+  const checkoutPage = await createSnap({
+    transactionDetail: {
+      orderId: "INV-" + session.id + Date.now(),
+      grossAmount: totalPrice,
+    },
     customer: {
       name: user.name ?? "",
       email: session.email,
     },
-    invoiceNumber: "INV-" + session.id + Date.now(),
     items: invDatas.map((inv) => ({
       name: `${inv.url} ${inv.man} dan ${inv.woman}`,
       price: inv.tag,
+      quantity: 1,
       id: inv.url,
     })),
   });
 
-  if (checkoutPage) {
+  if(checkoutPage) {
     redirect(checkoutPage);
   }
 }
