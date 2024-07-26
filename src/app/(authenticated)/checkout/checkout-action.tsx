@@ -55,38 +55,50 @@ export default async function(dat: string[]) {
   });
 
   const totalPrice = invDatas.reduce((prev, curr) => prev + curr.tag, 0);
-
-  // doku
-  // const checkoutPage = await dokuCheckout({
-  //   amount: totalPrice,
-  //   customer: {
-  //     name: user.name ?? "",
-  //     email: session.email,
-  //   },
-  //   invoiceNumber: "INV-" + session.id + Date.now(),
-  //   items: invDatas.map((inv) => ({
-  //     name: `${inv.url} ${inv.man} dan ${inv.woman}`,
-  //     price: inv.tag,
-  //     id: inv.url,
-  //   })),
-  // });
+  const orderId = "INV-" + session.id + Date.now() + dat[0];
+  const items = invDatas.map((inv) => ({
+    name: `${inv.url} ${inv.man} dan ${inv.woman}`,
+    price: inv.tag,
+    quantity: 1,
+    id: inv.url,
+  }));
 
   // midtrans
   const checkoutPage = await createSnap({
     transactionDetail: {
-      orderId: "INV-" + session.id + Date.now(),
+      orderId: orderId,
       grossAmount: totalPrice,
     },
     customer: {
       name: user.name ?? "",
       email: session.email,
     },
-    items: invDatas.map((inv) => ({
-      name: `${inv.url} ${inv.man} dan ${inv.woman}`,
-      price: inv.tag,
-      quantity: 1,
-      id: inv.url,
-    })),
+    items: items,
+  });
+
+
+  await prismaServer.$transaction(async (trs) => {
+    // save invoice to pending
+    const createdTransaction = await trs.transactionHanging.create({
+      select: {
+        id: true,
+      },
+      data: {
+        creator: session.id,
+        url: checkoutPage,
+        orderId: orderId,
+      },
+    });
+
+    // add items
+    await trs.itemHanging.createMany({
+      data: items.map((val) => ({
+        name: val.name,
+        price: val.price,
+        url: val.id,
+        transactionId: createdTransaction.id,
+      }))
+    });
   });
 
   if(checkoutPage) {

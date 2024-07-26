@@ -1,9 +1,9 @@
 import {prismaServer} from "@/helpers/db";
 
-export default async function getTransactionAction(invoice: string) {
+export default async function getTransactionAction(orderId: string) {
   return prismaServer.transactionSuccess.findFirst({
     where: {
-      extId: invoice,
+      orderId: orderId,
     },
     include: {
       items: true,
