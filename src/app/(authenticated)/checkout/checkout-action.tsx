@@ -4,6 +4,7 @@ import {prismaServer} from "@/helpers/db";
 import {dokuCheckout} from "@/helpers/doku";
 import {STATUS} from "@/helpers/status";
 import {checkoutSchema} from "@/schemas/checkout-schema";
+import {redirect} from "next/navigation";
 import {parseAsync} from "valibot";
 
 export default async function(dat: string[]) {
@@ -70,5 +71,7 @@ export default async function(dat: string[]) {
     })),
   });
 
-  return checkoutPage;
+  if (checkoutPage) {
+    redirect(checkoutPage);
+  }
 }
