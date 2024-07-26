@@ -23,7 +23,7 @@ model user {
   eventActive        eventActive?
   eventDisable       eventDisable[]
   invitation         invitation[]
-  transactionFail    transactionFail[]
+  transactionFail    transactionHanging[]
   transactionPending transactionPending?
   transactionSuccess transactionSuccess[]
   message            message[]
@@ -202,44 +202,45 @@ model itemSuccess {
   transactionSuccess transactionSuccess? @relation(fields: [transactionId], references: [id], onDelete: Cascade)
 }
 
-model itemFail {
-  id              Int              @id @default(autoincrement())
-  createdAt       DateTime         @default(now()) @db.Timestamp
-  updatedAt       DateTime         @default(now()) @db.Timestamp
+model itemHanging {
+  id              Int                 @id @default(autoincrement())
+  createdAt       DateTime            @default(now()) @db.Timestamp
+  updatedAt       DateTime            @default(now()) @db.Timestamp
   url             String
   name            String
   price           Int
   transactionId   Int
-  transactionFail transactionFail? @relation(fields: [transactionId], references: [id], onDelete: Cascade)
+  transactionFail transactionHanging? @relation(fields: [transactionId], references: [id], onDelete: Cascade)
+
+  @@map("itemFail")
 }
 
-model transactionFail {
-  id        Int        @id @default(autoincrement())
-  createdAt DateTime   @default(now()) @db.Timestamp
-  updatedAt DateTime   @default(now()) @db.Timestamp
-  price     Int
-  method    String
-  expiredAt DateTime   @db.Timestamp
-  creator   Int?
-  extId     String
-  invId     String
-  url       String
-  items     itemFail[]
-  user      user?      @relation(fields: [creator], references: [id], onDelete: SetNull)
-}
-
-model transactionPending {
+model transactionHanging {
   id        Int           @id @default(autoincrement())
   createdAt DateTime      @default(now()) @db.Timestamp
   updatedAt DateTime      @default(now()) @db.Timestamp
-  price     Int
-  expiredAt DateTime      @db.Timestamp
-  creator   Int           @unique
-  extId     String        @unique
-  invId     String        @unique
+  creator   Int
+  orderId   String        @unique
   url       String
-  items     itemPending[]
+  items     itemHanging[]
   user      user?         @relation(fields: [creator], references: [id], onDelete: Cascade)
+
+  @@map("transactionFail")
+}
+
+model transactionPending {
+  id          Int           @id @default(autoincrement())
+  createdAt   DateTime      @default(now()) @db.Timestamp
+  updatedAt   DateTime      @default(now()) @db.Timestamp
+  price       Int
+  expiredAt   DateTime      @db.Timestamp
+  creator     Int           @unique
+  method      String
+  methodThumb String?
+  orderId     String        @unique
+  url         String
+  items       itemPending[]
+  user        user?         @relation(fields: [creator], references: [id], onDelete: Cascade)
 }
 
 model transactionSuccess {
@@ -248,13 +249,13 @@ model transactionSuccess {
   updatedAt      DateTime        @default(now()) @db.Timestamp
   price          Int
   method         String
+  methodThumb    String?
   query          String          @db.Text
   expiredAt      DateTime        @db.Timestamp
   paidAt         DateTime        @default(now()) @db.Timestamp
   creator        Int?
   voucherId      Int?
-  extId          String
-  invId          String
+  orderId        String          @unique
   url            String
   paidAmount     Int
   channel        String

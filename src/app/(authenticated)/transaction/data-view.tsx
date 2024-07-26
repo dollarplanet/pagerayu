@@ -58,7 +58,7 @@ export default function(props: GetTransactionAction & {query?: string}) {
           <Link prefetch={false} href={props.pending?.url ?? "/"} className="max-w-md">
             <div className="rounded-full h-2 w-full mb-8 bg-gradient-to-r from-teal-600 via-sky-400 to-teal-600 bg-bottom bg-[length:30px_5px] bg-repeat-x" />
             <h2 className='text-lg font-bold'>
-              {props.pending?.extId}
+              {props.pending?.orderId}
             </h2>
             <p>{money(props.pending?.price ?? 0)}</p>
             <p className="text-blue-600 mt-4 font-medium text-xs">Bayar Sebelum</p>
@@ -102,7 +102,7 @@ export default function(props: GetTransactionAction & {query?: string}) {
                 <input className="accordion-input" type="radio" name="accordion-1" id={`tab-${val.id}`} />
                 <label htmlFor={`tab-${val.id}`} className="flex flex-col items-start w-full">
                   <h3 className="font-bold">
-                    {val.extId}
+                    {val.orderId}
                   </h3>
                   <p className="text-xs font-bold text-gray-600">{indonesianFormatShort(val.paidAt as any)}</p>
                   <p>{money(val.price ?? 0)}</p>
