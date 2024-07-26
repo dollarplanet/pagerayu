@@ -50,6 +50,7 @@ export async function dokuCheckout(props: CheckoutData) {
     order: {
       amount: props.amount,
       invoice_number: props.invoiceNumber,
+      callback_url: process.env.DOKU_SUCCESS_CALLBACK,
       language: "ID",
       disable_retry_payment: true,
       line_items: props.items.map((item) => ({
