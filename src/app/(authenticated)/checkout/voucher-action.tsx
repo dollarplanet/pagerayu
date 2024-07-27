@@ -61,6 +61,14 @@ export default async function(invitationId: number) {
       }
     });
 
+    // create success message
+    await trs.successMessage.create({
+      data: {
+        message: invData.url,
+        creator: session.id,
+      }
+    });
+
     // disable voucher
     const res = await trs.voucherActive.delete({
       where: {

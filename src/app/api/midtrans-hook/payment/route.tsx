@@ -48,7 +48,7 @@ export async function POST(req: NextRequest) {
   } else if(body.transactionStatus === "settlement") {
     //get pending invoice
     await prismaServer.$transaction(async (tr) => {
-      const invDB = await tr.transactionPending.findFirst({
+      const transactionPending = await tr.transactionPending.findFirst({
         where: {
           orderId: body.orderId,
         },
@@ -57,7 +57,7 @@ export async function POST(req: NextRequest) {
         }
       });
 
-      if(invDB) {
+      if(transactionPending) {
         // update invitation status
         await tr.invitation.updateMany({
           data: {
@@ -67,8 +67,16 @@ export async function POST(req: NextRequest) {
           },
           where: {
             url: {
-              in: invDB.items.map((val) => val.url),
+              in: transactionPending.items.map((val) => val.url),
             },
+          }
+        });
+
+        // create success message
+        await tr.successMessage.create({
+          data: {
+            message: transactionPending.items.map((val) => val.url).join(", "),
+            creator: transactionPending.creator,
           }
         });
 
@@ -86,20 +94,20 @@ export async function POST(req: NextRequest) {
           data: {
             price: body.grossAmount,
             method: body.paymentType,
-            creator: invDB.creator,
-            orderId: invDB.orderId,
-            url: invDB.url,
-            query: (invDB.items)
+            creator: transactionPending.creator,
+            orderId: transactionPending.orderId,
+            url: transactionPending.url,
+            query: (transactionPending.items)
               .reduce((acc, curr) => {
                 return acc + " " + curr.name.replace("(", "").replace(")", "").replace("&", "");
               }, "")
-              .replace(/\s+/g, " ") + " " + invDB.orderId,
+              .replace(/\s+/g, " ") + " " + transactionPending.orderId,
           }
         });
 
         // add success items
         await tr.itemSuccess.createMany({
-          data: invDB.items.map((val) => ({
+          data: transactionPending.items.map((val) => ({
             name: val.name,
             price: val.price,
             url: val.url,
@@ -113,7 +121,7 @@ export async function POST(req: NextRequest) {
             role: true,
           },
           where: {
-            id: invDB.creator,
+            id: transactionPending.creator,
           }
         })).role;
 
@@ -127,19 +135,19 @@ export async function POST(req: NextRequest) {
               challengeRemain: true,
             },
             where: {
-              seller: invDB.creator,
+              seller: transactionPending.creator,
             }
           });
 
           if(event) {
             // check challenge remain
-            const remain = event.challengeRemain - invDB.items.length;
+            const remain = event.challengeRemain - transactionPending.items.length;
 
             if(remain <= 0) {
               // save event into disable
               const disabledEvent = await tr.eventDisable.create({
                 data: {
-                  seller: invDB.creator,
+                  seller: transactionPending.creator,
                   challenge: event.challenge,
                   isSuccess: true,
                 }
@@ -148,10 +156,10 @@ export async function POST(req: NextRequest) {
               // create new voucher
               await tr.voucherActive.upsert({
                 where: {
-                  seller: invDB.creator,
+                  seller: transactionPending.creator,
                 },
                 create: {
-                  seller: invDB.creator,
+                  seller: transactionPending.creator,
                   eventId: disabledEvent.id,
                 },
                 update: {}
@@ -171,7 +179,7 @@ export async function POST(req: NextRequest) {
                   updatedAt: new Date(),
                 },
                 where: {
-                  seller: invDB.creator,
+                  seller: transactionPending.creator,
                 }
               });
             }

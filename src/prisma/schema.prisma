@@ -28,6 +28,7 @@ model user {
   message            message[]
   voucherActive      voucherActive?
   voucherDisable     voucherDisable[]
+  successMessage     successMessage?
 }
 
 model eventActive {
@@ -231,6 +232,15 @@ model transactionSuccess {
   user           user?           @relation(fields: [creator], references: [id], onDelete: SetNull)
 
   @@fulltext(query)
+}
+
+model successMessage {
+  id        Int      @id @default(autoincrement())
+  createdAt DateTime @default(now()) @db.Timestamp
+  updatedAt DateTime @default(now()) @db.Timestamp
+  message   String
+  creator   Int      @unique
+  user      user     @relation(fields: [creator], references: [id], onDelete: Cascade)
 }
 
 model message {
