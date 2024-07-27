@@ -75,7 +75,7 @@ export default function(props: GetTransactionAction & {query?: string}) {
                   <h3 className="font-bold">
                     {val.orderId}
                   </h3>
-                  <p className="text-xs font-bold text-gray-600">{indonesianFormatShort(val.paidAt as any)}</p>
+                  <p className="text-xs font-bold text-gray-600">{indonesianFormatShort(val.createdAt.getTime())}</p>
                   <p>{money(val.price ?? 0)}</p>
                 </label>
                 <BiChevronDown className="accordion-icon" />
@@ -86,11 +86,11 @@ export default function(props: GetTransactionAction & {query?: string}) {
                   <div className="flex justify-between">
                     <div className="mt-4 flex flex-col gap-0 text-start items-start">
                       <p className="text-xs">Metode</p>
-                      <h3 className="text-xs font-bold">{val.channel}</h3>
+                      <h3 className="text-xs font-bold">{val.method}</h3>
                     </div>
                     <div className="mt-4 flex flex-col gap-0 text-end items-end">
                       <p className="text-xs">Tanggal</p>
-                      <h3 className="text-xs font-bold">{indonesianFormatShort(val.paidAt as any)}</h3>
+                      <h3 className="text-xs font-bold">{indonesianFormatShort(val.createdAt.getTime())}</h3>
                     </div>
                   </div>
                   <div className="mb-4 text-xs flex flex-col mt-4 gap-0 text-start items-start">

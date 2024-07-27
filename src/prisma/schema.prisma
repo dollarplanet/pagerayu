@@ -209,7 +209,7 @@ model transactionPending {
   creator   Int
   orderId   String        @unique
   status    Int           @default(0)
-  url       String
+  url       String        @db.Text
   items     itemPending[]
   user      user?         @relation(fields: [creator], references: [id], onDelete: Cascade)
 }
@@ -222,14 +222,10 @@ model transactionSuccess {
   method         String
   methodThumb    String?
   query          String          @db.Text
-  expiredAt      DateTime        @db.Timestamp
-  paidAt         DateTime        @default(now()) @db.Timestamp
   creator        Int?
   voucherId      Int?
   orderId        String          @unique
-  url            String
-  paidAmount     Int
-  channel        String
+  url            String          @db.Text
   items          itemSuccess[]
   voucherDisable voucherDisable? @relation(fields: [voucherId], references: [id], onDelete: NoAction, onUpdate: NoAction)
   user           user?           @relation(fields: [creator], references: [id], onDelete: SetNull)
