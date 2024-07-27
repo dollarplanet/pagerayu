@@ -1,22 +1,18 @@
 "use server";
 import currentSession from "@/current-session";
 import {prismaServer} from "@/helpers/db";
-import {dokuCheckout} from "@/helpers/doku";
+import {cancelSnap, createSnap} from "@/helpers/midtrans";
 import {STATUS} from "@/helpers/status";
 import {checkoutSchema} from "@/schemas/checkout-schema";
+import {redirect} from "next/navigation";
 import {parseAsync} from "valibot";
 
-export default async function(dat: string[]) {
-  // check body
-  dat = dat.filter(val => val != "VOUCHER");
-
+export default async function(data: number[]) {
   try {
-    await parseAsync(checkoutSchema, dat);
+    await parseAsync(checkoutSchema, data);
   } catch {
     return "Data tidak valid";
   }
-
-  const data = dat.map(val => parseInt(val));
 
   // check caller access
   const session = await currentSession();
@@ -54,21 +50,84 @@ export default async function(dat: string[]) {
   });
 
   const totalPrice = invDatas.reduce((prev, curr) => prev + curr.tag, 0);
+  const orderId = "INV" + session.id + Date.now() + data[0];
+  const items = invDatas.map((inv) => ({
+    name: `${inv.url} ${inv.man} ${inv.woman}`,
+    price: inv.tag,
+    quantity: 1,
+    id: inv.url,
+  }));
 
-  // doku
-  const checkoutPage = await dokuCheckout({
-    amount: totalPrice,
+  // midtrans
+  const checkoutPage = await createSnap({
+    transactionDetail: {
+      orderId: orderId,
+      grossAmount: totalPrice,
+    },
     customer: {
       name: user.name ?? "",
       email: session.email,
     },
-    invoiceNumber: "INV-" + session + Date.now(),
-    items: invDatas.map((inv) => ({
-      name: `${inv.url} ${inv.man} dan ${inv.woman}`,
-      price: inv.tag,
-      id: inv.url,
-    })),
+    items: items,
   });
 
-  return checkoutPage;
+
+  await prismaServer.$transaction(async (trs) => {
+    // save invoice to pending
+    const createdTransaction = await trs.transactionPending.create({
+      select: {
+        id: true,
+      },
+      data: {
+        creator: session.id,
+        url: checkoutPage,
+        orderId: orderId,
+      },
+    });
+
+    // add items
+    await trs.itemPending.createMany({
+      data: items.map((val) => ({
+        name: val.name,
+        price: val.price,
+        url: val.id,
+        transactionId: createdTransaction.id,
+      }))
+    });
+  });
+
+  // cancel old pending transaction
+  try {
+    await prismaServer.$transaction(async (trs) => {
+
+      // get old transaction
+      const olds = await trs.transactionPending.findMany({
+        where: {
+          status: 1,
+          creator: session.id,
+        }
+      });
+
+      // delete old transaction
+      await trs.transactionPending.deleteMany({
+        where: {
+          status: 1,
+          creator: session.id,
+        },
+      });
+
+      if(olds.length > 0) {
+        // cancel transaction on midtrans server
+        for(const old of olds) {
+          await cancelSnap(old.orderId);
+        }
+      }
+    });
+  } catch {
+    // do nothing
+  }
+
+  if(checkoutPage) {
+    redirect(checkoutPage);
+  }
 }

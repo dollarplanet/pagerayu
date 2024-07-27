@@ -1,6 +1,6 @@
 "use client";
 import {useCallback, useState} from "react";
-import {BiSolidCheckCircle, BiSolidPurchaseTag, BiAddToQueue, BiExit} from "react-icons/bi";
+import {BiSolidCheckCircle, BiSolidPurchaseTag, BiAddToQueue} from "react-icons/bi";
 import {invitationCardDecoration, money} from "@/helpers/utils";
 import checkoutAction from "./checkout-action";
 import {EmptyData} from "@/components/empty-data";
@@ -10,6 +10,7 @@ import Link from "next/link";
 import {STATUS} from "@/helpers/status";
 import {GetUnpaid} from "./get-unpaid";
 import Spinner from "@/components/spinner";
+import voucherAction from "./voucher-action";
 
 export function closeJokul() {
   document.getElementById("jokul_checkout_modal")!.style.display = "none";
@@ -18,26 +19,22 @@ export function closeJokul() {
 type Props = {
   data: GetUnpaid;
   hasVoucher: boolean;
-  usingVoucher?: boolean;
 }
 
 export default function(props: Props) {
-  const [selected, setSelected] = useState<(string)[]>([]);
+  const [selected, setSelected] = useState<number[]>([]);
   const [loading, setLoading] = useState(false);
-  const [useVoucher, setUseVoucher] = useState(props.usingVoucher ?? false);
-  const [checkoutShowed, setCheckoutShowed] = useState(false);
-  const [checkoutPage, setCheckoutPage] = useState(undefined as string | undefined);
 
   const totalPrice = useCallback(() => {
     let price = 0;
-    const all = props.data.filter((val) => selected.includes(val.id.toString()));
+    const all = props.data.filter((val) => selected.includes(val.id));
     for(const item of(all ?? [])) {
       price += item.tag;
     }
     return price;
   }, [selected]);
 
-  const select = useCallback((id: string) => {
+  const select = (id: number) => {
     setSelected((prev) => {
       if((prev.length > 9) && !prev.includes(id)) {
         return prev;
@@ -49,64 +46,53 @@ export default function(props: Props) {
         return [...prev, id];
       }
     });
-  }, []);
+  };
 
   const onCheckout = async () => {
     if(loading) return;
-    setCheckoutShowed(true);
     setLoading(true);
-    const temp = selected;
-    if(useVoucher) {
-      temp.push("VOUCHER");
-    }
 
-    const res = await checkoutAction(temp);
+    await checkoutAction(selected);
     setLoading(false);
-    setCheckoutPage(res);
-    setCheckoutShowed(true);
-
-    if(!res) {
-      setCheckoutShowed(false);
-    }
   };
 
-  const closeCheckout = () => {
+  const onVoucherCheckout = async () => {
     if(loading) return;
-    setCheckoutShowed(false);
+    setLoading(true);
+
+    await voucherAction(selected[0]);
+    setLoading(false);
   };
+
+  const checkoutType = useCallback(() => {
+    if(selected.length == 1) {
+      if(props.hasVoucher) {
+        return "voucher";
+      } else {
+        return "normal";
+      }
+    } else if(selected.length > 1) {
+      return "normal";
+    } else {
+      return "none";
+    }
+  }, [selected]);
 
   return (
     <>
-      {checkoutShowed && <div onClick={closeCheckout} className="z-[200] fixed top-0 left-0 flex justify-center w-full h-full bg-black/30 md:px-4">
-        <div onClick={e => e.stopPropagation()} className="bg-white h-full w-full flex flex-col items-stretch max-w-md text-sm">
-          {!loading && <Button onClick={closeCheckout} className="!bg-red-600 hover:!bg-red-400 flex gap-2 justify-center items-center !rounded-none">
-            Batalkan Transaksi
-            <BiExit size="1.2rem" />
-          </Button>}
-          {!loading && <iframe src={checkoutPage} className="w-full h-full relative" />}
-
-          {loading && <Spinner className="!self-center !mt-8" />}
-        </div>
-      </div>}
-
-      {props.hasVoucher && <div onClick={() => setUseVoucher(prev => !prev)} className="cursor-pointer mb-4 sticky z-[25] top-0 w-full p-4 bg-gradient-to-r from-yellow-300 via-yellow-200 to-orange-400">
-        {useVoucher && <div className="right-2 rounded-full bg-white absolute top-2 text-green-600">
-          <BiSolidCheckCircle size="2rem" />
-        </div>}
-
+      {props.hasVoucher && <div className="mb-4 sticky z-[25] top-0 w-full p-4 bg-gradient-to-r from-yellow-300 via-yellow-200 to-orange-400">
         <div className="flex gap-2">
           <h2 className="font-bold text-lg">Voucher Undangan Gratis</h2>
           <div className="animate__animated animate__tada animate__slow animate__infinite">🎉</div>
         </div>
-        <p className="text-xs italic">Klik untuk menggunakan voucher</p>
-        <p className="hidden text-xs italic">Voucher ini akan digunakan untuk 1 undangan</p>
+        <p className="text-xs italic">Pilih satu undangan untuk menggunakan voucher</p>
       </div>}
 
-      <div className={`transition-all duration-700 ease-in-out ${(totalPrice() > 0) ? "mb-0" : "-mb-40"} z-20 w-full left-0 md:left-64 h-[75px] bg-teal-600 fixed bottom-0`}>
+      <div className={`transition-all duration-700 ease-in-out ${(checkoutType() === "normal") ? "mb-0" : "-mb-40"} z-20 w-full left-0 md:left-64 h-[75px] bg-teal-600 fixed bottom-0`}>
         <div className="flex items-center h-full px-8">
           <div className="flex flex-col items-stretch justify-center flex-1 h-full text-white">
             <p className="text-[0.5rem]">Total harga :</p>
-            <p className='font-bold'>{money(totalPrice())}</p>
+            {(selected.length > 0) && <p className='font-bold'>{money(totalPrice())}</p>}
           </div>
           <div className="md:mr-64">
             <p className="text-[0.5rem] text-end mb-1 text-white">Maksimal 10</p>
@@ -114,6 +100,19 @@ export default function(props: Props) {
               {loading && <Spinner className="!max-h-4 !max-w-4" />}
               Bayar
               <Badge>{selected.length}</Badge>
+            </Button>
+          </div>
+        </div>
+      </div>
+
+      <div className={`transition-all duration-700 ease-in-out ${(checkoutType() === "voucher") ? "mb-0" : "-mb-40"} z-20 w-full left-0 md:left-64 h-[75px] bg-gradient-to-r from-yellow-300 via-yellow-200 to-orange-400 fixed bottom-0`}>
+        <div className="flex items-center justify-end h-full px-8">
+          <p className="flex-1 font-black text-xl text-red-900 hidden sm:block">GRATIS</p>
+          <div className="md:mr-64">
+            <Button onClick={onVoucherCheckout} disabled={loading} className="flex items-center gap-2 !bg-orange-700 ">
+              {loading && <Spinner className="!max-h-4 !max-w-4" />}
+              <p className="line-clamp-1">Bayar Menggunakan Voucher</p>
+              <div className="animate__animated animate__tada animate__slow animate__infinite">🎉</div>
             </Button>
           </div>
         </div>
@@ -137,10 +136,10 @@ export default function(props: Props) {
           const {decorationBg} = invitationCardDecoration(val.status);
 
           return (
-            <div key={val.url} onClick={() => (val.status < 15) && select(val.id.toString())} className="cursor-pointer mx-4 rounded overflow-hidden shadow flex py-3 px-4 gap-2">
+            <div key={val.url} onClick={() => (val.status < 15) && select(val.id)} className="cursor-pointer mx-4 rounded overflow-hidden shadow flex py-3 px-4 gap-2">
               {/* INDEX */}
               <div className="flex flex-col items-center justify-center">
-                {selected.includes(val.id.toString()) && <BiSolidCheckCircle color="green" size="2rem" />}
+                {selected.includes(val.id) && <BiSolidCheckCircle color="green" size="2rem" />}
               </div>
               <div className={`w-[1px] md:w-0.5 h-auto rounded ${decorationBg}`} />
               {/* CONTENT */}
