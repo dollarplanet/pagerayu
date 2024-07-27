@@ -1,7 +1,7 @@
 "use server";
 import currentSession from "@/current-session";
 import {prismaServer} from "@/helpers/db";
-import {createSnap} from "@/helpers/midtrans";
+import {cancelSnap, createSnap} from "@/helpers/midtrans";
 import {STATUS} from "@/helpers/status";
 import {checkoutSchema} from "@/schemas/checkout-schema";
 import {redirect} from "next/navigation";
@@ -100,6 +100,37 @@ export default async function(dat: string[]) {
       }))
     });
   });
+
+  // cancel old pending transaction
+  try {
+    await prismaServer.$transaction(async (trs) => {
+
+      // get old transaction
+      const olds = await trs.transactionPending.findMany({
+        where: {
+          status: 1,
+          creator: session.id,
+        }
+      });
+
+      // delete old transaction
+      await trs.transactionPending.deleteMany({
+        where: {
+          status: 1,
+          creator: session.id,
+        },
+      });
+
+      if(olds.length > 0) {
+        // cancel transaction on midtrans server
+        for(const old of olds) {
+          await cancelSnap(old.orderId);
+        }
+      }
+    });
+  } catch {
+    // do nothing
+  }
 
   if(checkoutPage) {
     redirect(checkoutPage);

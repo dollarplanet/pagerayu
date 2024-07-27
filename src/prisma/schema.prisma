@@ -208,6 +208,7 @@ model transactionPending {
   updatedAt DateTime      @default(now()) @db.Timestamp
   creator   Int
   orderId   String        @unique
+  status    Int           @default(0)
   url       String
   items     itemPending[]
   user      user?         @relation(fields: [creator], references: [id], onDelete: Cascade)
