@@ -48,7 +48,7 @@ export function Sidebar(props: Props) {
           Checkout
         </SidebarMenu>
 
-        <SidebarMenu badge={props.badges?.invoice} onClick={props.onClose} icon={BiTransfer} path="/transaction" role={props.user.role} >
+        <SidebarMenu onClick={props.onClose} icon={BiTransfer} path="/transaction" role={props.user.role} >
           Transaksi
         </SidebarMenu>
 
