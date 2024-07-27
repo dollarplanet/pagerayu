@@ -30,18 +30,9 @@ async function getTransaction(props: {creator: number, cursor: number, query?: s
       }
     ],
   });
-  const pen = await prismaServer.transactionPending.findFirst({
-    where: {
-      creator: props.creator,
-    },
-    orderBy: {
-      createdAt: "desc",
-    },
-  });
 
   return {
     success: suc,
-    pending: pen,
   };
 }
 
@@ -49,7 +40,6 @@ type GetTransaction = Awaited<ReturnType<typeof getTransaction>>;
 
 export type GetTransactionAction = {
   success?: GetTransaction["success"],
-  pending?: GetTransaction["pending"],
   done?: boolean,
   cursor?: number,
 }
@@ -78,7 +68,6 @@ export default async function({cursor, query, session}: Props): Promise<GetTrans
 
   return {
     success: res.success,
-    pending: res.pending,
     cursor: res.success.length > 0 ? res.success[res.success.length - 1].id : 0,
     done: (res.success.length < pageLimit) || (res.success.length == 0),
   };
