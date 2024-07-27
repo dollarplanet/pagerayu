@@ -45,11 +45,7 @@ export default function(props: GetTransactionAction & {query?: string}) {
   return (
     <div className="flex flex-col gap-4 items-stretch">    
       <div>
-        <h2 className="text-lg font-bold">
-          Riwayat Transaksi
-        </h2>
-
-        <form action='/transaction' className='flex gap-4 max-w-md mb-4 mt-4'>
+        <form action='/transaction' className='flex gap-4 max-w-md mb-4'>
           <Input outClass='flex-1' type='text' name='query' placeholder={props.query ? props.query : 'Cari Transaksi'} />
           <Button type="submit">
             Cari
