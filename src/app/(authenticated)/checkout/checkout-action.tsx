@@ -7,17 +7,12 @@ import {checkoutSchema} from "@/schemas/checkout-schema";
 import {redirect} from "next/navigation";
 import {parseAsync} from "valibot";
 
-export default async function(dat: string[]) {
-  // check body
-  dat = dat.filter(val => val != "VOUCHER");
-
+export default async function(data: number[]) {
   try {
-    await parseAsync(checkoutSchema, dat);
+    await parseAsync(checkoutSchema, data);
   } catch {
     return "Data tidak valid";
   }
-
-  const data = dat.map(val => parseInt(val));
 
   // check caller access
   const session = await currentSession();
@@ -55,9 +50,9 @@ export default async function(dat: string[]) {
   });
 
   const totalPrice = invDatas.reduce((prev, curr) => prev + curr.tag, 0);
-  const orderId = "INV-" + session.id + Date.now() + dat[0];
+  const orderId = "INV" + session.id + Date.now() + data[0];
   const items = invDatas.map((inv) => ({
-    name: `${inv.url} ${inv.man} dan ${inv.woman}`,
+    name: `${inv.url} ${inv.man} ${inv.woman}`,
     price: inv.tag,
     quantity: 1,
     id: inv.url,

@@ -4,7 +4,7 @@ import {STATUS} from "@/helpers/status";
 import {prismaServer} from "@/helpers/db";
 import Client from "./client";
 
-export default async function({searchParams}: any) {
+export default async function() {
   const session = await currentSession();
   if(!session || !["seller", "consumer"].includes(session.role)) {
     redirect("/raise/forbidden");
@@ -50,7 +50,7 @@ export default async function({searchParams}: any) {
 
   return (
     <div className="pt-4">
-      <Client hasVoucher={voucher > 0} data={data} usingVoucher={searchParams.voucher === "on"} />
+      <Client hasVoucher={voucher > 0} data={data}/>
     </div>
   );
 }
