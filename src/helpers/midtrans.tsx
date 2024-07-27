@@ -20,10 +20,9 @@ type CheckoutData = {
   items: Item[];
 }
 
+const auth = Buffer.from(process.env.MIDTRANS_SERVER_KEY! + ":").toString("base64");
 export async function createSnap(props: CheckoutData) {
-  const auth = Buffer.from(process.env.MIDTRANS_SERVER_KEY! + ":").toString("base64");
-
-  const res = await fetch(process.env.MIDTRANS_API!, {
+  const res = await fetch(process.env.MIDTRANS_CREATE_API!, {
     method: "POST",
     headers: {
       "Content-Type": "application/json",
@@ -53,4 +52,15 @@ export async function createSnap(props: CheckoutData) {
   const responseJson = await res.json();
 
   return responseJson.redirect_url;
+}
+
+export async function cancelSnap(orderId: string) {
+  await fetch(process.env.MIDTRANS_CANCEL_API!.replace("#ORDER_ID#", orderId), {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+      "Accept": "application/json",
+      "Authorization": "Basic " + auth
+    },
+  });
 }
