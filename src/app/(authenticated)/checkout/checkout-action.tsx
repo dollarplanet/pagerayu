@@ -79,7 +79,7 @@ export default async function(dat: string[]) {
 
   await prismaServer.$transaction(async (trs) => {
     // save invoice to pending
-    const createdTransaction = await trs.transactionHanging.create({
+    const createdTransaction = await trs.transactionPending.create({
       select: {
         id: true,
       },
@@ -91,7 +91,7 @@ export default async function(dat: string[]) {
     });
 
     // add items
-    await trs.itemHanging.createMany({
+    await trs.itemPending.createMany({
       data: items.map((val) => ({
         name: val.name,
         price: val.price,

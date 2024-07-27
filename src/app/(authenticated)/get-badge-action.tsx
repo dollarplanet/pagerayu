@@ -29,15 +29,9 @@ export async function getBadge() {
       trashedAt: null,
     },
   });
-  const pendingInvoice = await prismaServer.transactionPending.count({
-    where: {
-      creator: user.id,
-    }
-  });
 
   return {
     unpaid: unpaid,
-    invoice: pendingInvoice,
-    all: unpaid + pendingInvoice,
+    all: unpaid,
   };
 }
