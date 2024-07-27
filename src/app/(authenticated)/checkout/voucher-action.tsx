@@ -125,5 +125,5 @@ export default async function(invitationId: number) {
   });
 
   // redirect
-  redirect("/invitation");
+  redirect("/invitation/success");
 }
