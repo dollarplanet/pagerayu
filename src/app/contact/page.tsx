@@ -1,0 +1,38 @@
+import Footer from "@/components/footer";
+import {Pagerayu} from "@/components/pagerayu";
+import Link from "next/link";
+import {BiHomeAlt} from "react-icons/bi";
+
+export default function() {
+  return (
+    <div>
+      <div className="py-4 px-8 flex justify-end font-bold w-full">
+        <Link href="/" className="flex gap-2 items-center rounded border border-gray-400 py-2 px-4">
+          <BiHomeAlt />
+          Home
+        </Link>
+      </div>
+
+      <div className="grid grid-cols-1 md:grid-cols-2  p-10 pt-6 md:p-32 md:pt-6 min-h-screen">
+        <div className="flex flex-col gap-10 items-start">
+          <Pagerayu />
+          <h1 className="font-black text-3xl">Terhubung Dengan Kami</h1>
+          <div className="flex flex-col gap-4">
+            <div>
+              <p className="font-bold text-lg">Email</p>
+              <p>support@pagerayu.com</p>
+            </div>
+            <div>
+              <p className="font-bold text-lg">Alamat</p>
+              <p>Jalan Siban RT 1 RW 3</p>
+              <p>Mekarsari, Cipari, Cilacap</p>
+              <p>Jawa Tengah</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <Footer />
+    </div>
+  );
+}
