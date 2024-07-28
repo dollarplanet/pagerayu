@@ -20,13 +20,16 @@ export default function() {
       <div className="grid grid-cols-1 md:grid-cols-2 p-10 pt-6 md:p-32 md:pt-6">
         <div className="flex flex-col gap-10 items-start">
           <Pagerayu />
-          <h1 className="font-black text-3xl">Undangan Pernikahan Online</h1>
+          <h1 className="font-black text-3xl">Undangan Pernikahan Digital</h1>
           <p className="text-gray-600">Sebarkan momen bahagia anda dengan undangan yang istimewa hanya <span className="font-bold">Rp 70k</span> (1 harga untuk semua tema), masuk dan buat sekarang!</p>
-          <div className="flex flex-col flex-wrap md:flex-row w-full items-center gap-2">
-            <GoogleLogin />
-            <Link prefetch={false} href="/katalog">
-              <Button className="flex gap-2 items-center h-10"><BiCategoryAlt /> <span>Lihat Katalog</span></Button>
-            </Link>
+          <div className="flex flex-col items-center md:items-start w-full gap-2">
+            <div className="flex flex-col flex-wrap md:flex-row w-full items-center gap-2">
+              <GoogleLogin />
+              <Link prefetch={false} href="/katalog">
+                <Button className="flex gap-2 items-center h-10"><BiCategoryAlt /> <span>Lihat Katalog</span></Button>
+              </Link>
+            </div>
+            <Link href="/privacy" className="text-gray-600 text-sm">Kebijakan Privasi</Link>
           </div>
         </div>
         <div>
