@@ -4,7 +4,7 @@ import {useInView} from "framer-motion";
 import {useState, useRef, useEffect} from "react";
 import Fallback from "./fallback";
 import IconButton from "@/components/icon-button";
-import { BiCart, BiCheckCircle, BiEdit, BiSolidCreditCardAlt, BiTrash } from "react-icons/bi";
+import {BiBookmarkAltPlus, BiCart, BiCheckCircle, BiCommentDots, BiEdit, BiLock, BiShowAlt, BiSolidCreditCardAlt, BiTrash} from "react-icons/bi";
 import {STATUS} from "@/helpers/status";
 import Link from "next/link";
 import Badge from "@/components/badge";
@@ -113,9 +113,9 @@ export default function(props: GetByCreatorAction & Props) {
             <label htmlFor={`tab-${value.url}`} className="rounded overflow-hidden shadow flex py-3 px-4 gap-2">
               {/* INDEX */}
               {/* <Badge className={badgeBg}>{index + 1}</Badge> */}
-              <div className={`w-[1px] md:w-0.5 h-auto rounded ${decorationBg}`}/>
+              <div className={`w-[1px] md:w-0.5 h-auto rounded ${decorationBg}`} />
               {/* CONTENT */}
-              <div className="flex flex-col gap-1 flex-1">
+              <div className="flex flex-col flex-1">
                 {/* UPPER */}
                 <div className="flex flex-1 gap-2 justify-between items-center">
                   {/* UPPER LEFT */}
@@ -129,6 +129,27 @@ export default function(props: GetByCreatorAction & Props) {
                     <Action />
                   </div>
                 </div>
+
+                {/* MIDDLE */}
+                <div className="flex gap-4 text-xs text-gray-600 items-center">
+                  <div className="flex gap-1 items-center">
+                    <BiShowAlt />
+                    <span>{value.visitor}</span>
+                  </div>
+                  <div className="flex gap-1 items-center">
+                    <BiCommentDots />
+                    <span>{value.greeting.length}</span>
+                  </div>
+                  <div className="flex gap-1 items-center">
+                    <BiBookmarkAltPlus />
+                    <span>{value.greeting.filter(g => g.present).length}</span>
+                  </div>
+                  <div className="flex gap-1 items-center">
+                    <BiLock />
+                    <span>{value.password}</span>
+                  </div>
+                </div>
+
                 {/* FOOTER */}
                 <div className="flex flex-col md:flex-row items-start md:items-end gap-1 justify-between">
                   <p className="text-xs">pagerayu.com/inv/<span className='text-sm font-bold text-teal-600'>{value.url}</span></p>

@@ -34,7 +34,7 @@ export default async function({searchParams}: any) {
       </form>
 
       <Suspense fallback={<Fallback />}>
-        <DataLoad query={searchParams.query} session={session}/>
+        <DataLoad query={searchParams.query}/>
       </Suspense>
     </div>
   );

@@ -47,15 +47,12 @@ export type GetTransactionAction = {
 type Props = {
   cursor: number,
   query?: string,
-  session?: Awaited<ReturnType<typeof currentSession>>,
 }
 
-export default async function({cursor, query, session}: Props): Promise<GetTransactionAction> {
+export default async function({cursor, query}: Props): Promise<GetTransactionAction> {
 
   // check caller access
-  if(!session) {
-    session = await currentSession();
-  }
+  const session = await currentSession();
   if(!session || !["seller", "consumer"].includes(session.role)) {
     throw new Error();
   }

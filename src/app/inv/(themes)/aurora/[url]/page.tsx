@@ -1,5 +1,5 @@
 import {notFound, redirect} from "next/navigation";
-import getFullInvitation from "../../../actions/full-invitation-action";
+import getFullInvitationAction from "../../../actions/get-full-invitation-action";
 import dynamic from "next/dynamic";
 import currentSession from "@/current-session";
 import {payment} from "@prisma/client";
@@ -9,7 +9,7 @@ const Client = dynamic(() => import("./client"));
 
 export default async function({params, searchParams}: any) {
   const session = await currentSession();
-  const data = await getFullInvitation(`aurora/${params.url}`);
+  const data = await getFullInvitationAction(`aurora/${params.url}`, searchParams.edit == "on");
   let payments = undefined as payment[] | undefined;
 
   if(!data) return notFound();

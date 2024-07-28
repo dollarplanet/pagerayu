@@ -1,5 +1,5 @@
 "use client";
-import {FullInvitation} from "../../../actions/full-invitation-action";
+import {FullInvitation} from "../../../actions/get-full-invitation-action";
 import Image from "next/image";
 import {BiExport, BiMouse} from "react-icons/bi";
 import Link from "next/link";

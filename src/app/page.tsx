@@ -1,24 +1,35 @@
-import {BiCategoryAlt} from "react-icons/bi";
+import {BiCategoryAlt, BiNavigation} from "react-icons/bi";
 import {FeatureCard} from "@/components/feature-card";
 import {Pagerayu} from "@/components/pagerayu";
 import Link from "next/link";
 import GoogleLogin from "@/components/google-login";
 import Button from "@/components/button";
 import {HorizontalLine} from "@/components/line";
+import Footer from "@/components/footer";
 
 export default function() {
   return (
     <div>
-      <div className="grid grid-cols-1 md:grid-cols-2 p-10 md:p-32">
+      <div className="py-4 px-8 flex justify-end font-bold w-full">
+        <Link href="/contact" className="flex gap-2 items-center rounded border border-gray-400 py-2 px-4">
+          <BiNavigation />
+          Hubungi Kami
+        </Link>
+      </div>
+
+      <div className="grid grid-cols-1 md:grid-cols-2 p-10 pt-6 md:p-32 md:pt-6">
         <div className="flex flex-col gap-10 items-start">
           <Pagerayu />
-          <h1 className="font-black text-3xl">Undangan Pernikahan Online</h1>
+          <h1 className="font-black text-3xl">Undangan Pernikahan Digital</h1>
           <p className="text-gray-600">Sebarkan momen bahagia anda dengan undangan yang istimewa hanya <span className="font-bold">Rp 70k</span> (1 harga untuk semua tema), masuk dan buat sekarang!</p>
-          <div className="flex flex-col flex-wrap md:flex-row w-full items-center gap-2">
-            <GoogleLogin />
-            <Link prefetch={false} href="/katalog">
-              <Button className="flex gap-2 items-center h-10"><BiCategoryAlt /> <span>Lihat Katalog</span></Button>
-            </Link>
+          <div className="flex flex-col items-center md:items-start w-full gap-2">
+            <div className="flex flex-col flex-wrap md:flex-row w-full items-center gap-2">
+              <GoogleLogin />
+              <Link prefetch={false} href="/katalog">
+                <Button className="flex gap-2 items-center h-10"><BiCategoryAlt /> <span>Lihat Katalog</span></Button>
+              </Link>
+            </div>
+            <Link href="/privacy" className="text-gray-600 text-sm">Kebijakan Privasi</Link>
           </div>
         </div>
         <div>
@@ -90,13 +101,7 @@ export default function() {
         </div>
       </div>
 
-      <div className="text-white bg-gray-800 py-8 px-8 md:px-32">
-
-        <div className="flex flex-col items-center gap-4">
-          <h3 className="text-lg font-bold">Pagerayu.com</h3>
-          <p className="text-sm">Est. 2023</p>
-        </div>
-      </div>
+      <Footer />
     </div>
   );
 }
