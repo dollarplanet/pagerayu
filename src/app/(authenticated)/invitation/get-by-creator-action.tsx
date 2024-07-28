@@ -13,6 +13,21 @@ async function getByCreatorDb(props: {creator: number, cursor: number, query?: s
       id: props.cursor,
     } : undefined,
     skip: props.cursor === 0 ? 0 : 1,
+    select: {
+      id: true,
+      man: true,
+      password: true,
+      woman: true,
+      visitor: true,
+      url: true,
+      expiredAt: true,
+      status: true,
+      greeting: {
+        select: {
+          present: true,
+        }
+      }
+    },
     where: {
       creator: props.creator,
       trashedAt: null,
@@ -47,20 +62,17 @@ export type GetByCreatorAction = {
 type Props = {
   cursor: number,
   query?: string,
-  session?: Awaited<ReturnType<typeof currentSession>>
 }
 
 export default async function(props: Props): Promise<GetByCreatorAction> {
   // check caller access  
-  if(!props.session) {
-    props.session = await currentSession();
-  }
-  if(!props.session || !["seller", "consumer"].includes(props.session.role)) {
+  const session = await currentSession();
+  if(!session || !["seller", "consumer"].includes(session.role)) {
     throw new Error();
   }
 
   const data = await getByCreatorDb({
-    creator: (await prismaServer.user.findUniqueOrThrow({where: {email: props.session.email}, select: {id: true}})).id,
+    creator: session.id,
     ...props,
   });
 

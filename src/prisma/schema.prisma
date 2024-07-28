@@ -69,6 +69,7 @@ model invitation {
   url            String     @unique
   tag            Int
   query          String?    @db.Text
+  visitor        Int        @default(0)
   expiredAt      DateTime   @default(now()) @db.Timestamp
   trashedAt      DateTime?  @db.Timestamp
   updatedAt      DateTime   @default(now()) @db.Timestamp
