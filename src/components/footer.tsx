@@ -10,7 +10,7 @@ export default function() {
         <Link href="/delivery-policy">Kebijakan Pengiriman</Link>
       </div>
 
-      <div className="flex flex-col items-center gap-4">
+      <div className="flex flex-col items-center gap-1 mt-4">
         <h3 className="text-lg font-bold">Pagerayu.com</h3>
         <p className="text-sm">Est. 2023</p>
       </div>
