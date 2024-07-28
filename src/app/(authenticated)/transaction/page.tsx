@@ -13,7 +13,7 @@ export default async function({searchParams}: any) {
   return (
     <div className="p-4">
       <Suspense fallback={<Fallback />}>
-        <DataLoad query={searchParams.query} session={session}/>
+        <DataLoad query={searchParams.query}/>
       </Suspense>
     </div>
   );
