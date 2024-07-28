@@ -2,7 +2,7 @@
 
 import {prismaServer} from "@/helpers/db";
 import {STATUS} from "@/helpers/status";
-import {detail, gallery, gift, greeting, story} from "@prisma/client";
+import {detail, gallery, gift, greeting, payment, story} from "@prisma/client";
 
 export type FullInvitation = {
   creator: number | null;
@@ -12,7 +12,9 @@ export type FullInvitation = {
   woman: string | null;
   greeting: greeting[];
   detail: detail | null;
-  gift: gift[];
+  gift: ({
+    payment: payment,
+  } & gift)[];
   story: story[];
   gallery: gallery[];
   url: string;
@@ -39,7 +41,11 @@ export default async function action(url: string, edit: boolean) {
         woman: true,
         greeting: true,
         detail: true,
-        gift: true,
+        gift: {
+          include: {
+            payment: true,
+          }
+        },
         story: true,
         gallery: true,
         url: true,
