@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import {FullInvitation} from "../actions/full-invitation-action";
+import {FullInvitation} from "../actions/get-full-invitation-action";
 import IconButton from "@/components/icon-button";
 import {BiTrash} from "react-icons/bi";
 import {useState} from "react";
