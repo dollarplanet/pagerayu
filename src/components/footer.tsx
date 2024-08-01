@@ -12,7 +12,7 @@ export default function() {
 
       <div className="flex flex-col items-center gap-1 mt-4">
         <h3 className="text-lg font-bold">Pagerayu.com</h3>
-        <p className="text-sm">Est. 2023</p>
+        <p className="text-xs">PT Wahyu Future Tech</p>
       </div>
     </footer>
   );
