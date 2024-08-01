@@ -7,7 +7,7 @@ import Fallback from "./fallback";
 export default async function({searchParams}: any) {
   const session = await currentSession();
   if(!session || !["seller", "consumer"].includes(session.role)) {
-    redirect("/raise/forbidden");
+    redirect("/");
   }
 
   return (

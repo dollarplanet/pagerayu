@@ -8,7 +8,7 @@ const Modal = dynamic(() => import("./modal"));
 export default async function() {
   const session = await currentSession();
   if(!session || !["seller", "consumer"].includes(session.role)) {
-    redirect("/raise/forbidden");
+    redirect("/");
   }
 
   let message = "Undangan ";
