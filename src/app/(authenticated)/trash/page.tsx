@@ -50,7 +50,7 @@ export default async function() {
           const Action = () => {
             return (
               <div className="flex gap-1 items-stretch max-h-6">
-                <Link prefetch={false} href="/checkout">
+                <Link prefetch={false} href={`/trash/delete-forever?url=${val.url}`}>
                   <IconButton className="!max-h-6 !min-h-6 text-red-600">
                     <BiTrashAlt />
                   </IconButton>
