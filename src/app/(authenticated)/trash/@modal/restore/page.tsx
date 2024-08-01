@@ -9,6 +9,8 @@ export default async function({searchParams}: any) {
   if(!session || !["seller", "consumer"].includes(session.role)) {
     redirect("/");
   }
+  
+  if (!searchParams.url) redirect("/trash");
 
   return (
     <Modal url={searchParams.url} />
