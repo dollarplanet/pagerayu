@@ -1,5 +1,5 @@
 import {SidebarMenu} from "@/components/sidebar-menu";
-import { BiBookHeart, BiBookOpen, BiCart, BiTransfer, BiTrash } from "react-icons/bi";
+import {BiBookHeart, BiBookOpen, BiCart, BiTransfer, BiTrash} from "react-icons/bi";
 import {Pagerayu} from "@/components/pagerayu";
 import Link from "next/link";
 import {HorizontalLine} from "@/components/line";
@@ -16,7 +16,7 @@ type Props = {
 
 export function Sidebar(props: Props) {
 
-  if(!props.user.role) {
+  if(!props.user?.role) {
     return null;
   }
 
@@ -76,15 +76,12 @@ export function Sidebar(props: Props) {
 
       <HorizontalLine />
 
-      {props.user && <Link prefetch={false}
-        href="/profil">
-        <div className="flex flex-col gap-0 m-6 items-center text-center">
-          {props.user.image && <Avatar alt="avatar" src={props.user.image} />}
-          <p className="text-sm font-bold">{props.user.name}</p>
-          <p className="text-xs font-bold">{props.user.email}</p>
-          <p className="text-xs">{props.user.address ?? "Alamat tidak tersedia"}</p>
-        </div>
-      </Link>}
+      <div className="flex flex-col gap-0 m-6 items-center text-center">
+        {props.user.image && <Avatar alt="avatar" src={props.user.image} />}
+        <p className="text-sm font-bold">{props.user.name}</p>
+        <p className="text-xs font-bold">{props.user.email}</p>
+        <p className="text-xs">{props.user.address ?? "Alamat tidak tersedia"}</p>
+      </div>
 
     </div>
   );

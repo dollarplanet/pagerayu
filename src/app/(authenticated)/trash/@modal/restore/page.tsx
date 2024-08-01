@@ -7,8 +7,10 @@ const Modal = dynamic(() => import("@/app/(authenticated)/trash/@modal/restore/m
 export default async function({searchParams}: any) {
   const session = await currentSession();
   if(!session || !["seller", "consumer"].includes(session.role)) {
-    redirect("/raise/forbidden");
+    redirect("/");
   }
+  
+  if (!searchParams.url) redirect("/trash");
 
   return (
     <Modal url={searchParams.url} />

@@ -2,13 +2,12 @@
 
 import {auth} from "@/auth-config";
 import {prismaServer} from "@/helpers/db";
-import {redirect} from "next/navigation";
 
 export async function getUserDataAction() {
   const session = await auth();
 
   if(!session?.user) {
-    redirect("/raise/forbidden");
+    return undefined;
   }
 
   const userData = await prismaServer.user.findUniqueOrThrow({

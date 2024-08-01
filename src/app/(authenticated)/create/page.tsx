@@ -1,8 +1,15 @@
 import {prismaServer} from "@/helpers/db";
 import Image from "next/image";
 import Form from "./form";
+import currentSession from "@/current-session";
+import {redirect} from "next/navigation";
 
 export default async function({searchParams}: any) {
+  const session = await currentSession();
+  if(!session || !["seller", "consumer"].includes(session.role)) {
+    redirect("/");
+  }
+  
   const theme = await prismaServer.theme.findUniqueOrThrow({
     select: {
       name: true,

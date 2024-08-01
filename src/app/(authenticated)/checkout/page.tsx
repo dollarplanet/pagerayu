@@ -7,11 +7,7 @@ import Client from "./client";
 export default async function() {
   const session = await currentSession();
   if(!session || !["seller", "consumer"].includes(session.role)) {
-    redirect("/raise/forbidden");
-  }
-
-  if(!session || !["seller", "consumer"].includes(session.role)) {
-    throw new Error();
+    redirect("/");
   }
 
   const data = await prismaServer.invitation.findMany({

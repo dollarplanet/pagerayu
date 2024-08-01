@@ -28,6 +28,10 @@ export default function() {
               <p>Mekarsari, Cipari, Cilacap</p>
               <p>Jawa Tengah</p>
             </div>
+            <div>
+              <p className="font-bold text-lg">Kami</p>
+              <p>PT Wahyu Future Tech</p>
+            </div>
           </div>
         </div>
       </div>
