@@ -12,7 +12,7 @@ import {STATUS} from '@/helpers/status';
 export default async function() {
   const session = await currentSession();
   if(!session || !["seller", "consumer"].includes(session.role)) {
-    redirect("/raise/forbidden");
+    redirect("/");
   }
 
   const data = await getTrashedAction(session);

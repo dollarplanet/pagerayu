@@ -16,7 +16,7 @@ type Props = {
 
 export function Sidebar(props: Props) {
 
-  if(!props.user.role) {
+  if(!props.user?.role) {
     return null;
   }
 
