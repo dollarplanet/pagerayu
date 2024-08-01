@@ -31,9 +31,21 @@ export default async function() {
 
       <div className="flex flex-col items-stretch pb-16 gap-2">
         {data.map((val) => {
-          const timeDiff = val.trashedAt!.getTime() + (86400000 * 7) - (new Date()).getTime();
+          const dateBegin = (val.trashedAt! < val.expiredAt) ? val.trashedAt! : val.expiredAt;
+          let added = dateBegin.getTime() + (86400000 * 7);
+          
+          if ((val.status >= STATUS.PAID) && (added > val.expiredAt.getTime())) {
+            added = val.expiredAt.getTime();
+          }
+          
+          const expiredAdded = val.expiredAt.getTime() + (86400000 * 7);
+          if ((val.status < STATUS.PAID) && (added > expiredAdded)) {
+            added = expiredAdded;
+          }
+          
+          const timeDiff = added - (new Date()).getTime();
           const dayLeft = Math.ceil(timeDiff / 86400000);
-          const sameDay = val.trashedAt!.getDate() == ((new Date()).getDate());
+          const sameDay = (new Date(added)).getDate() == ((new Date()).getDate());
 
           const Action = () => {
             return (
