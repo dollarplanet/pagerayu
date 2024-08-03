@@ -1,5 +1,7 @@
 import {prismaServer} from "@/helpers/db";
 import {STATUS} from "@/helpers/status";
+import {rm} from "fs/promises";
+import path from "path";
 
 export default async function() {
   const invs = await prismaServer.invitation.findMany({
@@ -42,9 +44,8 @@ export default async function() {
         }
       });
 
-      // delete from gallery
-
-      // delete from story
+      // delete images
+      await rm(path.join(process.env.PHOTO_PATH!, inv.url.replace("/", "_")), {recursive: true, force: true});
     });
   }
 }
