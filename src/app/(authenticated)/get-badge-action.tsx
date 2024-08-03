@@ -23,7 +23,7 @@ export async function getBadge() {
     where: {
       creator: user.id,
       status: {
-        lte: STATUS.UNPAIDEXPIRED,
+        lt: STATUS.PAID,
         gte: STATUS.UNPAID,
       },
       trashedAt: null,

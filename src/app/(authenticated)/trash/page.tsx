@@ -88,7 +88,7 @@ export default async function() {
                     {/* UPPER LEFT */}
                     <div className='flex flex-1 gap-2 items-center'>
                       <span className='font-bold'>{val.man} & {val.woman}</span>
-                      {(((val.status == STATUS.WAITPAYMENT) && (dayLeft < 1)) || (val.status == STATUS.UNPAIDEXPIRED)) && <Badge className="bg-red-50 text-red-600 font-semibold">Kadaluarsa</Badge>}
+                      {(timeDiff < 1) && <Badge className="bg-red-50 text-red-600 font-semibold">Kadaluarsa</Badge>}
                     </div>
                     {/* UPPER RIGHT */}
                     <div className="hidden md:block">

@@ -11,7 +11,7 @@ export default async function() {
         },
       },
       data: {
-        status: STATUS.PAIDEXPIRED,
+        status: STATUS.PAID,
         updatedAt: new Date(),
       },
     },

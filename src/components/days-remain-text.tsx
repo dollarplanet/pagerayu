@@ -20,9 +20,6 @@ export default function({status, expiredAt}: Props) {
     case STATUS.UNPAID:
       color = "text-red-600";
       break;
-    case STATUS.UNPAIDEXPIRED:
-      color = "text-red-600";
-      break;
     case STATUS.PAID:
       color = "text-green-600";
       break;

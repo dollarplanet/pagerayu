@@ -7,7 +7,6 @@ import {EmptyData} from "@/components/empty-data";
 import Button from "@/components/button";
 import Badge from "@/components/badge";
 import Link from "next/link";
-import {STATUS} from "@/helpers/status";
 import {GetUnpaid} from "./get-unpaid";
 import Spinner from "@/components/spinner";
 import voucherAction from "./voucher-action";
@@ -131,7 +130,6 @@ export default function(props: Props) {
       <div className="flex flex-col items-stretch pb-16 gap-2">
         {props.data.map((val) => {
           const timeDiff = val.expiredAt.getTime() - (new Date()).getTime();
-          const dayLeft = Math.ceil(timeDiff / 86400000);
 
           const {decorationBg} = invitationCardDecoration(val.status);
 
@@ -147,7 +145,7 @@ export default function(props: Props) {
                 {/* UPPER */}
                 <div className='flex flex-1 gap-2 items-center'>
                   <span className='font-bold'>{val.man} & {val.woman}</span>
-                  {(((val.status == STATUS.WAITPAYMENT) && (dayLeft < 1)) || (val.status == STATUS.UNPAIDEXPIRED)) && <Badge className="bg-red-50 text-red-600 font-semibold">Kadaluarsa</Badge>}
+                  {(timeDiff < 1) && <Badge className="bg-red-50 text-red-600 font-semibold">Kadaluarsa</Badge>}
                 </div>
                 {/* FOOTER */}
                 <div className="flex flex-col md:flex-row items-start md:items-end gap-1 justify-between">
