@@ -25,7 +25,7 @@ export default async function(session: Awaited<ReturnType<typeof currentSession>
     where: {
       creator: (await prismaServer.user.findUniqueOrThrow({where: {email: session.email}, select: {id: true}})).id,
       trashedAt: {not: null},
-      status: {lt: STATUS.PAIDEXPIRED},
+      status: {lte: STATUS.PAID},
     },
     orderBy: [
       {

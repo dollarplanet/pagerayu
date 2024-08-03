@@ -1,7 +1,5 @@
 export const STATUS = {
   WAITPAYMENT: 1,
   UNPAID: 5,
-  UNPAIDEXPIRED: 10,
   PAID: 20,
-  PAIDEXPIRED: 40,
 };

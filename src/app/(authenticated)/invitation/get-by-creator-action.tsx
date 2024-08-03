@@ -32,7 +32,7 @@ async function getByCreatorDb(props: {creator: number, cursor: number, query?: s
       creator: props.creator,
       trashedAt: null,
       status: {
-        lt: STATUS.PAIDEXPIRED,
+        lte: STATUS.PAID,
       },
       query: {
         search: search,

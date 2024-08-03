@@ -3,6 +3,7 @@
 import currentSession from "@/current-session";
 import {prismaServer} from "@/helpers/db";
 import {STATUS} from "@/helpers/status";
+import {oneDay} from "@/helpers/utils";
 import {redirect} from "next/navigation";
 
 export default async function(invitationId: number) {
@@ -32,9 +33,8 @@ export default async function(invitationId: number) {
   });
 
   if(!invData) throw new Error();
-  if(invData.status == STATUS.PAIDEXPIRED) throw new Error();
+  if(invData.status >= STATUS.PAID) throw new Error();
   if(invData.trashedAt) throw new Error();
-  if(invData.status == STATUS.PAID) throw new Error();
 
   // Get User
   const user = await prismaServer.user.findUniqueOrThrow({
@@ -54,10 +54,17 @@ export default async function(invitationId: number) {
       data: {
         status: STATUS.PAID,
         updatedAt: new Date(),
-        expiredAt: new Date((new Date).getTime() + (86400000 * 365)),
+        expiredAt: new Date((new Date).getTime() + (oneDay * 365)),
       },
       where: {
         url: invData.url,
+      }
+    });
+
+    // delete old success message 
+    await trs.successMessage.deleteMany({
+      where: {
+        creator: session.id,
       }
     });
 
@@ -125,5 +132,5 @@ export default async function(invitationId: number) {
   });
 
   // redirect
-  redirect("/invitation/success");
+  redirect("/invitation/success?voucher=on");
 }

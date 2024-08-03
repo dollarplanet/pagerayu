@@ -2,6 +2,7 @@
 import currentSession from "@/current-session";
 import {prismaServer} from "@/helpers/db";
 import {STATUS} from "@/helpers/status";
+import {oneDay} from "@/helpers/utils";
 import {createInvitationSchema} from "@/schemas/create-invitation-schema";
 import {redirect} from "next/navigation";
 import {InferInput, safeParseAsync} from "valibot";
@@ -55,7 +56,7 @@ export default async function(data: InferInput<typeof createInvitationSchema>) {
       storyOn: theme.storyOn,
       detail: {
         create: {
-          countdownDate: new Date((new Date()).getTime() + (86400000 * 30)),
+          countdownDate: new Date((new Date()).getTime() + (oneDay * 30)),
           sentence1: theme.sentence1,
           sentence2: theme.sentence2,
           sentence3: theme.sentence3,

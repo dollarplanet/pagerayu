@@ -1,5 +1,6 @@
 import {prismaServer} from "@/helpers/db";
 import {STATUS} from "@/helpers/status";
+import {oneDay} from "@/helpers/utils";
 import {NextRequest} from "next/server";
 
 class MidtransRequest {
@@ -45,6 +46,15 @@ export async function POST(req: NextRequest) {
         status: 1,
       }
     });
+
+    return new Response(
+      JSON.stringify({message: "Berhasil"}),
+      {
+        headers: {
+          "Content-Type": "application/json"
+        }
+      },
+    );
   } else if(body.transactionStatus === "settlement") {
     //get pending invoice
     await prismaServer.$transaction(async (tr) => {
@@ -63,12 +73,19 @@ export async function POST(req: NextRequest) {
           data: {
             status: STATUS.PAID,
             updatedAt: new Date(),
-            expiredAt: new Date((new Date).getTime() + (86400000 * 365)),
+            expiredAt: new Date((new Date()).getTime() + (oneDay * 365)),
           },
           where: {
             url: {
               in: transactionPending.items.map((val) => val.url),
             },
+          }
+        });
+
+        // delete old success message 
+        await tr.successMessage.deleteMany({
+          where: {
+            creator: transactionPending.creator,
           }
         });
 
@@ -187,14 +204,16 @@ export async function POST(req: NextRequest) {
         }
       }
     });
+
+    return new Response(
+      JSON.stringify({message: "Berhasil"}),
+      {
+        headers: {
+          "Content-Type": "application/json"
+        }
+      },
+    );
   }
 
-  return new Response(
-    JSON.stringify({message: "Berhasil"}),
-    {
-      headers: {
-        "Content-Type": "application/json"
-      }
-    },
-  );
+  throw new Error();
 }

@@ -21,19 +21,21 @@ export default function(props: Props) {
   });
 
   const onSubmit = async (data: any) => {
-    setLoading(true);
-    const error = await createInvitationAction({
-      theme: parseInt(props.theme),
-      ...data,
-    });
+    try {
+      setLoading(true);
+      const error = await createInvitationAction({
+        theme: parseInt(props.theme),
+        ...data,
+      });
 
-    if(error) {
-      toast.error(error);
-    } else {
-      reset();
+      if(error) {
+        toast.error(error);
+      } else {
+        reset();
+      }
+    } finally {
+      setLoading(false);
     }
-
-    setLoading(false);
   };
 
   const inputClass = "block w-full rounded border-0 py-1.5 px-3 text-gray-900 ring-1 ring-inset ring-gray-300 placeholder:text-gray-400 sm:text-sm sm:leading-6";

@@ -16,7 +16,7 @@ export default async function(url: string) {
     where: {
       url: url,
       status: {
-        lt: STATUS.PAIDEXPIRED,
+        lte: STATUS.PAID,
       }
     },
     data: {
