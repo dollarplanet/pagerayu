@@ -61,10 +61,17 @@ export default async function(invitationId: number) {
       }
     });
 
+    // delete old success message 
+    await trs.successMessage.deleteMany({
+      where: {
+        creator: session.id,
+      }
+    });
+
     // create success message
     await trs.successMessage.create({
       data: {
-        message: invData.url,
+        message: "invData.url",
         creator: session.id,
       }
     });

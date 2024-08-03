@@ -46,6 +46,15 @@ export async function POST(req: NextRequest) {
         status: 1,
       }
     });
+
+    return new Response(
+      JSON.stringify({message: "Berhasil"}),
+      {
+        headers: {
+          "Content-Type": "application/json"
+        }
+      },
+    );
   } else if(body.transactionStatus === "settlement") {
     //get pending invoice
     await prismaServer.$transaction(async (tr) => {
@@ -70,6 +79,13 @@ export async function POST(req: NextRequest) {
             url: {
               in: transactionPending.items.map((val) => val.url),
             },
+          }
+        });
+
+        // delete old success message 
+        await tr.successMessage.deleteMany({
+          where: {
+            creator: transactionPending.creator,
           }
         });
 
@@ -188,14 +204,16 @@ export async function POST(req: NextRequest) {
         }
       }
     });
+
+    return new Response(
+      JSON.stringify({message: "Berhasil"}),
+      {
+        headers: {
+          "Content-Type": "application/json"
+        }
+      },
+    );
   }
 
-  return new Response(
-    JSON.stringify({message: "Berhasil"}),
-    {
-      headers: {
-        "Content-Type": "application/json"
-      }
-    },
-  );
+  throw new Error();
 }
