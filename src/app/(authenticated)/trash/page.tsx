@@ -31,16 +31,17 @@ export default async function() {
 
       <div className="flex flex-col items-stretch pb-16 gap-2">
         {data.map((val) => {
-          const dateBegin = (val.trashedAt! < val.expiredAt) ? val.trashedAt! : val.expiredAt;
+          const dateBegin = val.trashedAt!;
+          const addedCompare = dateBegin.getTime() + (86400000 * 7);
           let added = dateBegin.getTime() + (86400000 * 7);
           
-          if ((val.status >= STATUS.PAID) && (added > val.expiredAt.getTime())) {
-            added = val.expiredAt.getTime();
+          const expiredAdded = val.expiredAt.getTime() + (86400000 * 7);
+          if ((val.status < STATUS.PAID) && (addedCompare > expiredAdded)) {
+            added = expiredAdded;
           }
           
-          const expiredAdded = val.expiredAt.getTime() + (86400000 * 7);
-          if ((val.status < STATUS.PAID) && (added > expiredAdded)) {
-            added = expiredAdded;
+          if ((val.status >= STATUS.PAID) && (addedCompare > val.expiredAt.getTime())) {
+            added = val.expiredAt.getTime();
           }
           
           const timeDiff = added - (new Date()).getTime();
@@ -88,7 +89,7 @@ export default async function() {
                     {/* UPPER LEFT */}
                     <div className='flex flex-1 gap-2 items-center'>
                       <span className='font-bold'>{val.man} & {val.woman}</span>
-                      {(timeDiff < 1) && <Badge className="bg-red-50 text-red-600 font-semibold">Kadaluarsa</Badge>}
+                      {(val.expiredAt < new Date()) && <Badge className="bg-red-50 text-red-600 font-semibold">Kadaluarsa</Badge>}
                     </div>
                     {/* UPPER RIGHT */}
                     <div className="hidden md:block">
