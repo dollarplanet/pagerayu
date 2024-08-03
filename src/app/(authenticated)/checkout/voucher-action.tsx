@@ -71,7 +71,7 @@ export default async function(invitationId: number) {
     // create success message
     await trs.successMessage.create({
       data: {
-        message: "invData.url",
+        message: invData.url,
         creator: session.id,
       }
     });
@@ -132,5 +132,5 @@ export default async function(invitationId: number) {
   });
 
   // redirect
-  redirect("/invitation/success");
+  redirect("/invitation/success?voucher=on");
 }
