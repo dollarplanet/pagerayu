@@ -165,3 +165,5 @@ export function compressOption(onProgress: (p: number) => void): CompressOption 
 }
 
 export const maxPhotoSize = 500 * 1024;
+
+export const oneDay = 24 * 60 * 60 * 1000;

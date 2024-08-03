@@ -1,5 +1,6 @@
 import {prismaServer} from "@/helpers/db";
 import {STATUS} from "@/helpers/status";
+import {oneDay} from "@/helpers/utils";
 import {rm} from "fs/promises";
 import path from "path";
 
@@ -22,13 +23,13 @@ export default async function() {
             lt: STATUS.PAID,
           },
           expiredAt: {
-            lt: new Date((new Date()).getTime() - (86400000 * 7)),
+            lt: new Date((new Date()).getTime() - (oneDay * 7)),
           },
         },
         {
           trashedAt: {
             not: null,
-            lt: new Date((new Date()).getTime() - (86400000 * 7)),
+            lt: new Date((new Date()).getTime() - (oneDay * 7)),
           },
         }
       ]

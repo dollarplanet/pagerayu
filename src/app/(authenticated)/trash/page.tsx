@@ -8,6 +8,7 @@ import {EmptyData} from '@/components/empty-data';
 import Button from '@/components/button';
 import getTrashedAction from './get-trashed-action';
 import {STATUS} from '@/helpers/status';
+import {oneDay} from "@/helpers/utils";
 
 export default async function() {
   const session = await currentSession();
@@ -32,10 +33,10 @@ export default async function() {
       <div className="flex flex-col items-stretch pb-16 gap-2">
         {data.map((val) => {
           const dateBegin = val.trashedAt!;
-          const addedCompare = dateBegin.getTime() + (86400000 * 7);
-          let added = dateBegin.getTime() + (86400000 * 7);
+          const addedCompare = dateBegin.getTime() + (oneDay * 7);
+          let added = dateBegin.getTime() + (oneDay * 7);
           
-          const expiredAdded = val.expiredAt.getTime() + (86400000 * 7);
+          const expiredAdded = val.expiredAt.getTime() + (oneDay * 7);
           if ((val.status < STATUS.PAID) && (addedCompare > expiredAdded)) {
             added = expiredAdded;
           }
@@ -45,7 +46,7 @@ export default async function() {
           }
           
           const timeDiff = added - (new Date()).getTime();
-          const dayLeft = Math.ceil(timeDiff / 86400000);
+          const dayLeft = Math.ceil(timeDiff / oneDay);
           const sameDay = (new Date(added)).getDate() == ((new Date()).getDate());
 
           const Action = () => {
