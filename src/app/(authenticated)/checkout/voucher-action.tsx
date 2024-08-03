@@ -32,9 +32,8 @@ export default async function(invitationId: number) {
   });
 
   if(!invData) throw new Error();
-  if(invData.status == STATUS.PAIDEXPIRED) throw new Error();
+  if(invData.status >= STATUS.PAID) throw new Error();
   if(invData.trashedAt) throw new Error();
-  if(invData.status == STATUS.PAID) throw new Error();
 
   // Get User
   const user = await prismaServer.user.findUniqueOrThrow({

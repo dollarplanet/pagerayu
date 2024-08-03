@@ -23,7 +23,7 @@ export default async function() {
     where: {
       creator: (await prismaServer.user.findUniqueOrThrow({where: {email: session.email}, select: {id: true}})).id,
       status: {
-        lte: STATUS.UNPAIDEXPIRED,
+        lt: STATUS.PAID,
         gte: STATUS.UNPAID,
       },
       trashedAt: null,

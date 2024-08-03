@@ -68,17 +68,11 @@ export default function(props: GetByCreatorAction & Props) {
 
       {data.map(function(value) {
         const timeDiff = value.expiredAt.getTime() - (new Date()).getTime();
-        const dayLeft = Math.ceil(timeDiff / 86400000);
 
         const Action = () => {
           return (
             <div className="flex gap-1 items-stretch max-h-6">
               {(value.status == STATUS.UNPAID) && <Link prefetch={false} href="/checkout">
-                <IconButton className="!max-h-6 !min-h-6 !text-red-600">
-                  <BiCart />
-                </IconButton>
-              </Link>}
-              {(value.status == STATUS.UNPAIDEXPIRED) && <Link prefetch={false} href="/checkout">
                 <IconButton className="!max-h-6 !min-h-6 !text-red-600">
                   <BiCart />
                 </IconButton>
@@ -121,7 +115,7 @@ export default function(props: GetByCreatorAction & Props) {
                   {/* UPPER LEFT */}
                   <div className='flex flex-1 gap-2 items-center'>
                     <span className='font-bold'>{value.man} & {value.woman}</span>
-                    {(((value.status == STATUS.WAITPAYMENT) && (dayLeft < 1)) || (value.status == STATUS.UNPAIDEXPIRED)) && <Badge className="bg-red-50 text-red-600 font-semibold">Kadaluarsa</Badge>}
+                    {(timeDiff < 1) && <Badge className="bg-red-50 text-red-600 font-semibold">Kadaluarsa</Badge>}
                   </div>
                   {/* UPPER RIGHT */}
                   <div className="hidden md:block">
