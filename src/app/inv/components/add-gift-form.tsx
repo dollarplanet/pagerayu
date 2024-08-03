@@ -22,19 +22,21 @@ export default function(props: Props) {
   });
 
   const onSubmit = async (data: any) => {
-    setLoading(true);
-    const error = await addGiftAction({
-      url: props.url,
-      ...data,
-    });
+    try {
+      setLoading(true);
+      const error = await addGiftAction({
+        url: props.url,
+        ...data,
+      });
 
-    if(error) {
-      toast.error(error);
-    } else {
-      reset();
+      if(error) {
+        toast.error(error);
+      } else {
+        reset();
+      }
+    } finally {
+      setLoading(false);
     }
-
-    setLoading(false);
   };
 
   return (
