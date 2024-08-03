@@ -1,5 +1,6 @@
 import {prismaServer} from "@/helpers/db";
 import {STATUS} from "@/helpers/status";
+import {oneDay} from "@/helpers/utils";
 import {NextRequest} from "next/server";
 
 class MidtransRequest {
@@ -58,15 +59,12 @@ export async function POST(req: NextRequest) {
       });
 
       if(transactionPending) {
-        const exp = new Date();
-        exp.setFullYear(exp.getFullYear() + 1);
-
         // update invitation status
         await tr.invitation.updateMany({
           data: {
             status: STATUS.PAID,
             updatedAt: new Date(),
-            expiredAt: exp,
+            expiredAt: new Date((new Date()).getTime() + (oneDay * 365)),
           },
           where: {
             url: {

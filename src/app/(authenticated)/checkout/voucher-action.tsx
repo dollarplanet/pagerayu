@@ -3,6 +3,7 @@
 import currentSession from "@/current-session";
 import {prismaServer} from "@/helpers/db";
 import {STATUS} from "@/helpers/status";
+import {oneDay} from "@/helpers/utils";
 import {redirect} from "next/navigation";
 
 export default async function(invitationId: number) {
@@ -53,7 +54,7 @@ export default async function(invitationId: number) {
       data: {
         status: STATUS.PAID,
         updatedAt: new Date(),
-        expiredAt: new Date((new Date).getTime() + (86400000 * 365)),
+        expiredAt: new Date((new Date).getTime() + (oneDay * 365)),
       },
       where: {
         url: invData.url,

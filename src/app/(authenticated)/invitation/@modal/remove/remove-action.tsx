@@ -3,6 +3,7 @@
 import currentSession from "@/current-session";
 import {prismaServer} from "@/helpers/db";
 import {STATUS} from "@/helpers/status";
+import {oneDay} from "@/helpers/utils";
 import {revalidatePath} from "next/cache";
 import {redirect} from "next/navigation";
 
@@ -20,7 +21,7 @@ export default async function(url: string) {
         not: STATUS.WAITPAYMENT,
       },
       expiredAt: {
-        gt: new Date((new Date()).getTime() - (86400000 * 23)),
+        gt: new Date((new Date()).getTime() - (oneDay * 23)),
       },
     },
     data: {

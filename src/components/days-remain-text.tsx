@@ -1,5 +1,6 @@
 import {dateOnlyFormatted} from "@/helpers/date-formatter";
 import {STATUS} from "@/helpers/status";
+import {oneDay} from "@/helpers/utils";
 
 type Props = {
   status: number,
@@ -8,7 +9,7 @@ type Props = {
 
 export default function({status, expiredAt}: Props) {
   const timeDiff = expiredAt.getTime() - (new Date()).getTime();
-  const dayLeft = Math.ceil(timeDiff / 86400000);
+  const dayLeft = Math.ceil(timeDiff / oneDay);
   const sameDay = expiredAt.getDate() == ((new Date()).getDate());
 
   let color = "text-orange-600";
