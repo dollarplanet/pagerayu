@@ -48,19 +48,25 @@ export default function(props: Props) {
   };
 
   const onCheckout = async () => {
-    if(loading) return;
-    setLoading(true);
+    try {
+      if(loading) return;
+      setLoading(true);
 
-    await checkoutAction(selected);
-    setLoading(false);
+      await checkoutAction(selected);
+    } finally {
+      setLoading(false);
+    }
   };
 
   const onVoucherCheckout = async () => {
-    if(loading) return;
-    setLoading(true);
+    try {
+      if(loading) return;
+      setLoading(true);
 
-    await voucherAction(selected[0]);
-    setLoading(false);
+      await voucherAction(selected[0]);
+    } finally {
+      setLoading(false);
+    }
   };
 
   const checkoutType = useCallback(() => {

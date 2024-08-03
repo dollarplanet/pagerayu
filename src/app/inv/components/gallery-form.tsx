@@ -16,45 +16,48 @@ export default function(props: Props) {
   const [loading, setLoading] = useState(false);
 
   const uploadImage = async ({file}: any) => {
-    setLoading(true);
-    let assignedFile = file[0];
+    try {
+      setLoading(true);
+      let assignedFile = file[0];
 
-    if(fileOversize()) {
-      const compression = toast.loading("Mengkompresi foto...");
-      try {
-        const compressed = await imageCompression(assignedFile, compressOption(
-          (p) => toast.loading(`Mengkompresi foto... ${p}%`, {id: compression})
-        ));
-        if(compressed.size > maxPhotoSize) {
-          throw new Error("MAX");
-        } else {
-          assignedFile = compressed;
+      if(fileOversize()) {
+        const compression = toast.loading("Mengkompresi foto...");
+        try {
+          const compressed = await imageCompression(assignedFile, compressOption(
+            (p) => toast.loading(`Mengkompresi foto... ${p}%`, {id: compression})
+          ));
+          if(compressed.size > maxPhotoSize) {
+            throw new Error("MAX");
+          } else {
+            assignedFile = compressed;
+          }
+
+          toast.dismiss(compression);
+        } catch(err: any) {
+          if(err.message == "MAX") {
+            toast.error("Ukuran foto masih terlalu besar setelah dikompresi, silahkan untuk kompress foto secara manual", {id: compression});
+          }
+          toast.error("Gagal mengkompresi foto", {id: compression});
+
+          setLoading(false);
+          return;
         }
-
-        toast.dismiss(compression);
-      } catch(err: any) {
-        if(err.message == "MAX") {
-          toast.error("Ukuran foto masih terlalu besar setelah dikompresi, silahkan untuk kompress foto secara manual", {id: compression});
-        }
-        toast.error("Gagal mengkompresi foto", {id: compression});
-
-        setLoading(false);
-        return;
       }
+
+      const formData = new FormData();
+      formData.append("file", assignedFile);
+      const error = await galleryUploadAction(formData, props.url);
+
+      if(error) {
+        toast.error(error);
+      } else {
+        galleryForm.reset();
+      }
+
+    } finally {
+      setLoading(false);
+      setFileSize(0);
     }
-
-    const formData = new FormData();
-    formData.append("file", assignedFile);
-    const error = await galleryUploadAction(formData, props.url);
-
-    if(error) {
-      toast.error(error);
-    } else {
-      galleryForm.reset();
-    }
-
-    setLoading(false);
-    setFileSize(0);
   };
 
   const onChange = (e: ChangeEvent<HTMLInputElement>) => {

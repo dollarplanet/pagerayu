@@ -21,7 +21,7 @@ export default function(props: GetByCreatorAction & Props) {
   const [data, setData] = useState(props.data ?? []);
   const [isDone, setIsDone] = useState(props.done ?? true);
   const cursor = useRef(props.cursor ?? 0);
-  const loading = useRef(false);
+  const [loading, setLoading] = useState(false);
   const searchParams = useSearchParams();
   const router = useRouter();
 
@@ -29,23 +29,26 @@ export default function(props: GetByCreatorAction & Props) {
   const loaderShowed = useInView(ref);
 
   async function getData() {
-    if(loading.current) return;
-    loading.current = true;
-    const res = await getByCreatorAction({
-      cursor: cursor.current,
-      query: props.query,
-    });
+    try {
+      if(loading) return;
+      setLoading(true);
+      const res = await getByCreatorAction({
+        cursor: cursor.current,
+        query: props.query,
+      });
 
-    cursor.current = res.cursor ?? 0;
-    setIsDone(res.done ?? true);
-    setData(prev => {
-      return [...prev, ...(res.data ?? [])];
-    });
-    loading.current = false;
+      cursor.current = res.cursor ?? 0;
+      setIsDone(res.done ?? true);
+      setData(prev => {
+        return [...prev, ...(res.data ?? [])];
+      });
+    } finally {
+      setLoading(false);
+    }
   }
 
   useEffect(() => {
-    if(loaderShowed && !loading.current) {
+    if(loaderShowed && !loading) {
       getData();
     }
   }, [loaderShowed]);
