@@ -80,7 +80,7 @@ export function Sidebar(props: Props) {
         {props.user.image && <Avatar alt="avatar" src={props.user.image} />}
         <p className="text-sm font-bold">{props.user.name}</p>
         <p className="text-xs font-bold">{props.user.email}</p>
-        <p className="text-xs">{props.user.address ?? "Alamat tidak tersedia"}</p>
+        {/* <p className="text-xs">{props.user.address ?? "Alamat tidak tersedia"}</p> */}
       </div>
 
     </div>

@@ -5,7 +5,7 @@ import {redirect} from "next/navigation";
 
 const Modal = dynamic(() => import("./modal"));
 
-export default async function() {
+export default async function({searchParams}: any) {
   const session = await currentSession();
   if(!session || !["seller", "consumer"].includes(session.role)) {
     redirect("/");
@@ -14,11 +14,22 @@ export default async function() {
   let message = "Undangan ";
 
   try {
-    const mes = await prismaServer.successMessage.delete({
+    const mes = await prismaServer.successMessage.findUniqueOrThrow({
       where: {
         creator: session.id,
+      },
+      select: {
+        message: true,
       }
     });
+
+    if(searchParams.voucher != "on") {
+      await prismaServer.successMessage.delete({
+        where: {
+          creator: session.id,
+        }
+      });
+    }
 
     message += mes.message;
     message += " Berhasil diaktifkan.";

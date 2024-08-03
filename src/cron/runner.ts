@@ -1,9 +1,9 @@
-import cronUpdatePaidExpired from "@/cron/cron-update-paid-expired";
 import {CronJob} from "cron";
+import deleteInvitationCron from "./delete-invitation-cron";
 
 CronJob.from({
-  cronTime: "0 * * * * *",
+  cronTime: process.env.DELETE_CRON!,
   timeZone: "Asia/Jakarta",
-  onTick: cronUpdatePaidExpired,
+  onTick: deleteInvitationCron,
   start: true,
 });

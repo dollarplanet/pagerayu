@@ -131,9 +131,6 @@ export function invitationCardDecoration(status: number) {
     case STATUS.UNPAID:
       badgeBg = "bg-red-100";
       break;
-    case STATUS.UNPAIDEXPIRED:
-      badgeBg = "bg-red-100";
-      break;
     case STATUS.PAID:
       badgeBg = "bg-green-100";
       break;
@@ -145,9 +142,6 @@ export function invitationCardDecoration(status: number) {
       decorationBg = "bg-orange-400";
       break;
     case STATUS.UNPAID:
-      decorationBg = "bg-red-400";
-      break;
-    case STATUS.UNPAIDEXPIRED:
       decorationBg = "bg-red-400";
       break;
     case STATUS.PAID:
@@ -171,3 +165,5 @@ export function compressOption(onProgress: (p: number) => void): CompressOption 
 }
 
 export const maxPhotoSize = 500 * 1024;
+
+export const oneDay = 24 * 60 * 60 * 1000;
