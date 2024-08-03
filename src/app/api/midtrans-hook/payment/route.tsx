@@ -58,12 +58,15 @@ export async function POST(req: NextRequest) {
       });
 
       if(transactionPending) {
+        const exp = new Date();
+        exp.setFullYear(exp.getFullYear() + 1);
+
         // update invitation status
         await tr.invitation.updateMany({
           data: {
             status: STATUS.PAID,
             updatedAt: new Date(),
-            expiredAt: new Date((new Date).getTime() + (86400000 * 365)),
+            expiredAt: exp,
           },
           where: {
             url: {
