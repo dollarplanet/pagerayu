@@ -1,5 +1,5 @@
 "use server";
-import { writeFile } from "fs/promises";
+import { mkdir, writeFile } from "fs/promises";
 import path from "path";
 import sizeOf from "image-size";
 import currentSession from "@/current-session";
@@ -43,12 +43,11 @@ export default async function(formData: FormData, url: string) {
   const arrayBuffer = await file.arrayBuffer();
   const dimension = sizeOf(new Uint8Array(arrayBuffer));
   const buffer = Buffer.from(arrayBuffer);
-  const fileName = `${url.replace("/","_")}_-${dimension.width}x${dimension.height}_-${Date.now()}.webp`;
+  const folderName = url.replace("/","_");
+  const fileName = `${folderName}/${dimension.width}x${dimension.height}_-${Date.now()}.webp`;
 
   try {
     await prismaServer.$transaction(async (trs) => {
-      const filePath = path.join(process.env.PHOTO_PATH!, fileName);
-
       await trs.detail.update({
         where: {
           invId: invitation.id,
@@ -58,9 +57,15 @@ export default async function(formData: FormData, url: string) {
         },
       });
 
+      try {
+        await mkdir(`${process.env.PHOTO_PATH}/${url.replace("/", "_")}`);
+      } catch {
+        // do nothing
+      }
+
       await writeFile(
-        filePath,
-        buffer
+        path.join(process.env.PHOTO_PATH!, fileName),
+        Uint8Array.from(buffer),
       );
     });
   } catch(err: any) {

@@ -2,7 +2,11 @@ import {prismaServer} from "@/helpers/db";
 import {STATUS} from "@/helpers/status";
 
 export default async function() {
-  await prismaServer.invitation.deleteMany({
+  const invs = await prismaServer.invitation.findMany({
+    select: {
+      id: true,
+      url: true,
+    },
     where: {
       OR: [
         {
@@ -28,4 +32,19 @@ export default async function() {
       ]
     },
   });
+
+  for (const inv of invs) {
+    await prismaServer.$transaction(async (trs) => {
+      // delete from db
+      await trs.invitation.delete({
+        where: {
+          id: inv.id
+        }
+      });
+
+      // delete from gallery
+
+      // delete from story
+    });
+  }
 }
