@@ -8,7 +8,7 @@ import {revalidatePath} from "next/cache";
 import {redirect} from "next/navigation";
 import path from "path";
 
-export default async function(original: string) {
+export default async function(id: number) {
   const session = await currentSession();
   if(!session || !["seller", "consumer"].includes(session.role)) {
     redirect("/raise/forbidden");
@@ -17,9 +17,10 @@ export default async function(original: string) {
   // check creator
   const story = await prismaServer.story.findFirstOrThrow({
     where: {
-      src: original,
+      id: id,
     },
     select: {
+      src: true,
       invitation: {
         select: {
           creator: true,
@@ -36,11 +37,11 @@ export default async function(original: string) {
     await prismaServer.$transaction(async (trs) => {
       await trs.story.deleteMany({
         where: {
-          src: original,
+          id: id,
         }
       });
 
-      const filePath = path.join(process.env.PHOTO_PATH!, original.replace(process.env.PHOTO_BASEURL!, ""));
+      const filePath = path.join(process.env.PHOTO_PATH!, story.src.replace(process.env.PHOTO_BASEURL!, ""));
 
       // check file exist
       const exist = existsSync(filePath);
