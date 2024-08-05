@@ -75,7 +75,7 @@ export default function(props: Props) {
 
   return (
     <form onSubmit={storyForm.handleSubmit(uploadImage)} className="flex gap-2 flex-col items-stretch w-full">
-      <input {...storyForm.register("file")} onChange={onChange} type="file" accept="image/*" className="bg-white w-full pr-4 h-9 rounded border border-gray-400 outline-1 outline-gray-800 file:bg-teal-300 file:border-0 file:text-xs file:p-2.5 file:font-bold file:h-full" />
+      <input {...storyForm.register("file")} onChange={onChange} type="file" accept="image/*" className="bg-white file:text-white w-full pr-4 h-9 rounded border border-gray-400 outline-1 outline-gray-800 file:bg-teal-600 file:border-0 file:text-xs file:p-2.5 file:font-bold file:h-full" />
       {fileOversize() && <p className="text-orange-600 text-sm self-start text-left">Foto anda berukuran {(fileSize / 1024).toFixed(0)}KB, ukuran ini melebihi batas maksimum 500KB. Kami akan mengkompresi foto anda hingga memenuhi batas maksimum.</p>}
 
       <textarea {...storyForm.register("description")} />
