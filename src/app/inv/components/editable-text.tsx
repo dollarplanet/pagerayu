@@ -45,13 +45,13 @@ export default function(props: EditableProps) {
   return (
     <form id="container" onSubmit={onSubmit} className={`z-10 relative ${onEdit ? "flex flex-col gap-2 px-4 self-stretch" : ""} ${props.containerClassName}`}>
       {onEdit && <div className={`flex gap-2 text-white self-end`}>
-        {!loading && <IconButton type="submit" className="bg-teal-600 hover:bg-teal-400 opacity-80 z-20">
+        {!loading && <IconButton type="submit" className="bg-teal-600 hover:bg-teal-400 z-20">
           <BiCheck />
         </IconButton>}
-        {!loading && <IconButton onClick={() => setOnEdit(false)} className="bg-red-600 hover:bg-red-400 opacity-80 z-20">
+        {!loading && <IconButton onClick={() => setOnEdit(false)} className="bg-red-600 hover:bg-red-400 z-20">
           <BiExit />
         </IconButton>}
-        {loading && <IconButton type="submit" className="bg-gray-400 opacity-80 z-20">
+        {loading && <IconButton type="submit" className="bg-gray-400 z-20">
           <Spinner className="p-2" />
         </IconButton>}
       </div>}
@@ -62,7 +62,7 @@ export default function(props: EditableProps) {
 
       {!onEdit && <p className={`${props.className}`}>{props.children}</p>}
 
-      {!onEdit && <IconButton onClick={() => setOnEdit(true)} className="opacity-80 z-20 absolute text-white right-0 -top-2 bg-teal-600 hover:bg-teal-400 px-0.5 min-h-5 h-6">
+      {!onEdit && <IconButton onClick={() => setOnEdit(true)} className="z-20 absolute text-white right-0 -top-2 bg-teal-600 hover:bg-teal-400 px-0.5 min-h-5 h-6">
         <BiEdit />
       </IconButton>}
     </form>
