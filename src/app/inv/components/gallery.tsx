@@ -1,11 +1,12 @@
 "use client";
 
-import ImageGallery from "react-image-gallery";
 import {gallery} from "@prisma/client";
-import Button from "@/components/button";
-import {useRef} from "react";
 import deletePhotoAction from "../actions/delete-photo-action";
 import {toast} from "react-hot-toast";
+import {ColumnsPhotoAlbum} from "react-photo-album";
+import "react-photo-album/columns.css";
+import IconButton from "@/components/icon-button";
+import {BiTrash} from "react-icons/bi";
 
 type Props = {
   data: gallery[],
@@ -13,28 +14,34 @@ type Props = {
 }
 
 export default function Gallery(props: Props) {
-  const index = useRef(0);
-  
-  const handleDelete = async () => {
+  const handleDelete = async (src: string) => {
     if(confirm("Apakah Anda yakin ingin menghapus foto ini?")) {
-      const error = await deletePhotoAction(props.data[index.current].src);
+      const error = await deletePhotoAction(src);
 
       if(error) {
         toast.error(error);
-      } else {
-        index.current = 0;
       }
     }
   };
 
   return (
     <div className="w-full">
-      <ImageGallery
-        items={props.data.map(i => ({original: i.src, thumbnail: i.src}))}
-        onSlide={(i) => index.current = i}
-      />
+      <ColumnsPhotoAlbum columns={(props.data.length > 1) ? 2 : 1} photos={props.data.map(val => ({
+        src: val.src,
+        width: val.width,
+        height: val.height
+      }))} render={{
+        extras: (_, {photo: {src}}) => {
+          if (!props.edit) return null;
 
-      <Button onClick={handleDelete} className="mt-2 !bg-red-600 hover:!bg-red-500">Hapus Foto Ini</Button>
+          return (
+            <IconButton onClick={() => handleDelete(src)} className="absolute right-0 top-0 text-white rounded-full !bg-red-600 hover:!bg-red-500">
+              <BiTrash />
+            </IconButton>
+          );
+        }
+      }} />
+
     </div>
   );
 }
