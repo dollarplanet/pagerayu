@@ -10,6 +10,7 @@ import GreetingInput from "@/app/inv/components/greeting-input";
 import GreetingElement from "@/app/inv/components/greeting-element";
 import {payment} from "@prisma/client";
 import GiftList from "@/app/inv/components/gift-list";
+import Story from "@/app/inv/components/story";
 
 const EditableText = dynamic(() => import("@/app/inv/components/editable-text"));
 const EditableTextarea = dynamic(() => import("@/app/inv/components/editable-textarea"));
@@ -129,12 +130,7 @@ export default function(props: Props) {
         <Decor1 />
         <div className="flex flex-col items-stretch m-8 gap-8">
           <TextEdit url={props.data.url} name="title3" className="font-irish text-3xl">{detail?.title3}</TextEdit>
-          <div className="relative h-[300px] bg-gray-200 rounded-lg">
-            <div className="flex flex-col w-full absolute bottom-3 items-center">
-              <p className="font-irish">Persekolahan</p>
-              <p>Awal pertemuan bersemi cinta</p>
-            </div>
-          </div>
+          <Story stories={props.data.story} bgImage="/templates/aurora/asset-3.png" edit={props.edit} />
 
           {props.edit && <StoryForm url={props.data.url} />}
 
