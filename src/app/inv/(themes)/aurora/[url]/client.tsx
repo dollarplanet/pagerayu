@@ -10,6 +10,7 @@ import GreetingInput from "@/app/inv/components/greeting-input";
 import GreetingElement from "@/app/inv/components/greeting-element";
 import {payment} from "@prisma/client";
 import GiftList from "@/app/inv/components/gift-list";
+import Story from "@/app/inv/components/story";
 
 const EditableText = dynamic(() => import("@/app/inv/components/editable-text"));
 const EditableTextarea = dynamic(() => import("@/app/inv/components/editable-textarea"));
@@ -72,7 +73,6 @@ export default function(props: Props) {
           <div className="flex-1" />
 
           {props.edit && <div className="w-full z-50 px-12 max-w-lg font-albert" >
-            <p className="bg-white/70 rounded p-1 mb-0.5 text-sm text-left">Ganti Foto Sampul</p>
             <CoverForm url={props.data.url} />
           </div>}
 
@@ -104,7 +104,6 @@ export default function(props: Props) {
             <Decor3 />
           </div>
           {props.edit && <div className="py-8 px-12 flex flex-col w-full">
-            <p className="text-gray-600 text-sm text-left">Ganti Foto Pengantin Wanita</p>
             {props.edit && <BridePhotoForm bride="woman" url={props.data.url} />}
           </div>}
           <div className="flex flex-col font-bold items-center">
@@ -119,7 +118,6 @@ export default function(props: Props) {
             <Decor3 />
           </div>
           {props.edit && <div className="py-8 px-12 flex flex-col w-full">
-            <p className="text-gray-600 text-sm text-left">Ganti Foto Pengantin Pria</p>
             <BridePhotoForm bride="man" url={props.data.url} />
           </div>}
           <div className="flex flex-col font-bold items-center">
@@ -132,12 +130,7 @@ export default function(props: Props) {
         <Decor1 />
         <div className="flex flex-col items-stretch m-8 gap-8">
           <TextEdit url={props.data.url} name="title3" className="font-irish text-3xl">{detail?.title3}</TextEdit>
-          <div className="relative h-[300px] bg-gray-200 rounded-lg">
-            <div className="flex flex-col w-full absolute bottom-3 items-center">
-              <p className="font-irish">Persekolahan</p>
-              <p>Awal pertemuan bersemi cinta</p>
-            </div>
-          </div>
+          <Story stories={props.data.story} bgImage="/templates/aurora/asset-3.png" edit={props.edit} />
 
           {props.edit && <StoryForm url={props.data.url} />}
 
@@ -147,7 +140,6 @@ export default function(props: Props) {
             {(props.data.gallery.length > 0) && <Gallery edit={props.edit} data={props.data.gallery} />}
 
             {props.edit && (props.data.gallery.length < 10) && <div className="pt-4">
-              <p className="text-gray-600 text-sm self-start text-left">Tambah Foto Gallery</p>
               <GalleryForm url={props.data.url} />
             </div>}
           </div>

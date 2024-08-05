@@ -1,4 +1,4 @@
-import {useForm} from "react-hook-form";
+import {useForm, useWatch} from "react-hook-form";
 import {toast} from "react-hot-toast";
 import Button from "@/components/button";
 import {ChangeEvent, useCallback, useState} from "react";
@@ -14,8 +14,9 @@ export default function(props: Props) {
   const storyForm = useForm();
   const [fileSize, setFileSize] = useState(0);
   const [loading, setLoading] = useState(false);
+  const formValue = useWatch({control: storyForm.control});
 
-  const uploadImage = async ({file}: any) => {
+  const uploadStory = async ({file}: any) => {
     try {
       setLoading(true);
       let assignedFile = file[0];
@@ -46,7 +47,7 @@ export default function(props: Props) {
 
       const formData = new FormData();
       formData.append("file", assignedFile);
-      const error = await addStoryAction(formData, props.url);
+      const error = await addStoryAction(formData, props.url, formValue.description);
 
       if(error) {
         toast.error(error);
@@ -74,13 +75,14 @@ export default function(props: Props) {
   }, [fileSize]);
 
   return (
-    <form onSubmit={storyForm.handleSubmit(uploadImage)} className="flex gap-2 flex-col items-stretch w-full">
-      <input {...storyForm.register("file")} onChange={onChange} type="file" accept="image/*" className="bg-white file:text-white w-full pr-4 h-9 rounded border border-gray-400 outline-1 outline-gray-800 file:bg-teal-600 file:border-0 file:text-xs file:p-2.5 file:font-bold file:h-full" />
-      {fileOversize() && <p className="text-orange-600 text-sm self-start text-left">Foto anda berukuran {(fileSize / 1024).toFixed(0)}KB, ukuran ini melebihi batas maksimum 500KB. Kami akan mengkompresi foto anda hingga memenuhi batas maksimum.</p>}
-
-      <textarea {...storyForm.register("description")} />
-
-      <Button disabled={(fileSize == 0) || loading} className={`!self-start ${fileOversize() && "!bg-orange-600 hover:!bg-orange-400 disabled:!bg-gray-400"}`} type="submit">{loading ? "Loading..." : (fileOversize() ? "Kompres & Upload" : "Upload Foto")}</Button>
-    </form>
+    <div>
+      <p className="text-gray-600 text-sm text-left">Tambah Story</p>
+      <form onSubmit={storyForm.handleSubmit(uploadStory)} className="flex gap-2 flex-col items-stretch w-full">
+        <input {...storyForm.register("file")} onChange={onChange} type="file" accept="image/*" className="bg-white file:text-white w-full pr-4 h-9 rounded border border-gray-400 outline-1 outline-gray-800 file:bg-teal-600 file:border-0 file:text-xs file:p-2.5 file:font-bold file:h-full" />
+        {fileOversize() && <p className="text-orange-600 text-sm self-start text-left">Foto anda berukuran {(fileSize / 1024).toFixed(0)}KB, ukuran ini melebihi batas maksimum 500KB. Kami akan mengkompresi foto anda hingga memenuhi batas maksimum.</p>}
+        <textarea placeholder="Deskripsi" className="px-4 py-2 border border-gray-400 rounded outline-1 outline-gray-800" {...storyForm.register("description")} />
+        <Button disabled={(fileSize == 0) || loading || !formValue.description} className={`!self-start ${fileOversize() && "!bg-orange-600 hover:!bg-orange-400 disabled:!bg-gray-400"}`} type="submit">{loading ? "Loading..." : (fileOversize() ? "Kompres & Upload" : "Upload Story")}</Button>
+      </form>
+    </div>
   );
 }
