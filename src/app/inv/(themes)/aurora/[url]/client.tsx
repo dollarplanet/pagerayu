@@ -72,7 +72,6 @@ export default function(props: Props) {
           <div className="flex-1" />
 
           {props.edit && <div className="w-full z-50 px-12 max-w-lg font-albert" >
-            <p className="bg-white/70 rounded p-1 mb-0.5 text-sm text-left">Ganti Foto Sampul</p>
             <CoverForm url={props.data.url} />
           </div>}
 
@@ -104,7 +103,6 @@ export default function(props: Props) {
             <Decor3 />
           </div>
           {props.edit && <div className="py-8 px-12 flex flex-col w-full">
-            <p className="text-gray-600 text-sm text-left">Ganti Foto Pengantin Wanita</p>
             {props.edit && <BridePhotoForm bride="woman" url={props.data.url} />}
           </div>}
           <div className="flex flex-col font-bold items-center">
@@ -119,7 +117,6 @@ export default function(props: Props) {
             <Decor3 />
           </div>
           {props.edit && <div className="py-8 px-12 flex flex-col w-full">
-            <p className="text-gray-600 text-sm text-left">Ganti Foto Pengantin Pria</p>
             <BridePhotoForm bride="man" url={props.data.url} />
           </div>}
           <div className="flex flex-col font-bold items-center">
@@ -147,7 +144,6 @@ export default function(props: Props) {
             {(props.data.gallery.length > 0) && <Gallery edit={props.edit} data={props.data.gallery} />}
 
             {props.edit && (props.data.gallery.length < 10) && <div className="pt-4">
-              <p className="text-gray-600 text-sm self-start text-left">Tambah Foto Gallery</p>
               <GalleryForm url={props.data.url} />
             </div>}
           </div>
