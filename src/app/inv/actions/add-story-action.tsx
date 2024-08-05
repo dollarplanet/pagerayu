@@ -8,7 +8,18 @@ import {prismaServer} from "@/helpers/db";
 import {revalidatePath} from "next/cache";
 import {maxPhotoSize} from "@/helpers/utils";
 
-export default async function(formData: FormData, url: string, description?: string) {
+export default async function(formData: FormData, url: string, description: string) {
+  // body check
+  const file = formData.get("file") as File | null | undefined;
+
+  if(!file) {
+    return "Harap pilih foto";
+  }
+
+  if(!description) {
+    return "Harap isi deskripsi";
+  }
+
   // check session
   const session = await currentSession();
   if(!session || !["seller", "consumer"].includes(session.role)) {
@@ -28,13 +39,6 @@ export default async function(formData: FormData, url: string, description?: str
   });
 
   if(invitation.creator !== session.id) return redirect("/raise/forbidden");
-
-  // file check
-  const file = formData.get("file") as File | null | undefined;
-
-  if(!file) {
-    return "Harap pilih foto";
-  }
 
   if(file.size > maxPhotoSize) {
     return "Ukuran foto terlalu besar, maksimal 500KB setelah kompresi.";
