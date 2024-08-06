@@ -8,6 +8,43 @@ datasource db {
   url      = env("DATABASE_URL")
 }
 
+enum roleEnum {
+  CONSUMER
+  SELLER
+}
+
+enum permissionEnum {
+  INVITATION_VIEW
+  INVITATION_CREATE
+  INVITATION_DELETE
+  INVITATION_EDIT
+}
+
+model role {
+  id             roleEnum         @id
+  createdAt      DateTime         @default(now()) @db.Timestamp
+  updatedAt      DateTime         @default(now()) @db.Timestamp
+  rolePermission rolePermission[]
+  user           user[]
+}
+
+model permission {
+  id             permissionEnum   @id
+  createdAt      DateTime         @default(now()) @db.Timestamp
+  updatedAt      DateTime         @default(now()) @db.Timestamp
+  rolePermission rolePermission[]
+}
+
+model rolePermission {
+  id           Int            @id @default(autoincrement())
+  createdAt    DateTime       @default(now()) @db.Timestamp
+  updatedAt    DateTime       @default(now()) @db.Timestamp
+  roleId       roleEnum
+  permissionId permissionEnum
+  role         role           @relation(fields: [roleId], references: [id], onDelete: Cascade)
+  permission   permission     @relation(fields: [permissionId], references: [id], onDelete: Cascade)
+}
+
 model user {
   id                 Int                  @id @unique @default(autoincrement())
   name               String?
@@ -17,7 +54,7 @@ model user {
   phoneNumber        String?
   email              String               @unique
   image              String?
-  role               String               @default("consumer")
+  role               roleEnum             @default(CONSUMER)
   sponsor            String?
   status             Int                  @default(1)
   eventActive        eventActive?
@@ -29,6 +66,7 @@ model user {
   voucherActive      voucherActive?
   voucherDisable     voucherDisable[]
   successMessage     successMessage?
+  roleId             role                 @relation(fields: [role], references: [id], onDelete: NoAction, onUpdate: NoAction)
 }
 
 model eventActive {
@@ -39,7 +77,7 @@ model eventActive {
   seller          Int       @unique
   challenge       Int       @db.SmallInt
   challengeRemain Int       @db.SmallInt
-  user            user?     @relation(fields: [seller], references: [id], onDelete: Cascade)
+  user            user      @relation(fields: [seller], references: [id], onDelete: Cascade)
 }
 
 model eventDisable {
@@ -193,15 +231,15 @@ model itemSuccess {
 }
 
 model itemPending {
-  id              Int                 @id @default(autoincrement())
-  createdAt       DateTime            @default(now()) @db.Timestamp
-  updatedAt       DateTime            @default(now()) @db.Timestamp
+  id              Int                @id @default(autoincrement())
+  createdAt       DateTime           @default(now()) @db.Timestamp
+  updatedAt       DateTime           @default(now()) @db.Timestamp
   url             String
   name            String
-  status          Int                 @default(0)
+  status          Int                @default(0)
   price           Int
   transactionId   Int
-  transactionFail transactionPending? @relation(fields: [transactionId], references: [id], onDelete: Cascade)
+  transactionFail transactionPending @relation(fields: [transactionId], references: [id], onDelete: Cascade)
 }
 
 model transactionPending {
@@ -213,7 +251,7 @@ model transactionPending {
   status    Int           @default(0)
   url       String        @db.Text
   items     itemPending[]
-  user      user?         @relation(fields: [creator], references: [id], onDelete: Cascade)
+  user      user          @relation(fields: [creator], references: [id], onDelete: Cascade)
 }
 
 model transactionSuccess {
@@ -253,7 +291,7 @@ model message {
   expiredAt   DateTime? @db.Timestamp
   target      Int
   read        Boolean   @default(false)
-  user        user?     @relation(fields: [target], references: [id], onDelete: Cascade)
+  user        user      @relation(fields: [target], references: [id], onDelete: Cascade)
 }
 
 model payment {
@@ -306,7 +344,7 @@ model voucherActive {
   seller       Int           @unique
   eventId      Int?
   eventDisable eventDisable? @relation(fields: [eventId], references: [id], onDelete: NoAction, onUpdate: NoAction)
-  user         user?         @relation(fields: [seller], references: [id], onDelete: Cascade)
+  user         user          @relation(fields: [seller], references: [id], onDelete: Cascade)
 }
 
 model voucherDisable {
