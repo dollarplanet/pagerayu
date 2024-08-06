@@ -1,6 +1,7 @@
 "use server";
 import currentSession from "@/current-session";
 import {prismaServer} from "@/helpers/db";
+import isForbidden from "@/helpers/is-forbidden";
 import {STATUS} from "@/helpers/status";
 
 const pageLimit = 10;
@@ -67,7 +68,7 @@ type Props = {
 export default async function(props: Props): Promise<GetByCreatorAction> {
   // check caller access  
   const session = await currentSession();
-  if(!session || !["SELLER", "CONSUMER"].includes(session.role)) {
+  if(!session || (await isForbidden(session.role, "INVITATION_VIEW"))) {
     throw new Error();
   }
 
