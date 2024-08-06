@@ -67,7 +67,7 @@ type Props = {
 export default async function(props: Props): Promise<GetByCreatorAction> {
   // check caller access  
   const session = await currentSession();
-  if(!session || !["seller", "consumer"].includes(session.role)) {
+  if(!session || !["SELLER", "CONSUMER"].includes(session.role)) {
     throw new Error();
   }
 

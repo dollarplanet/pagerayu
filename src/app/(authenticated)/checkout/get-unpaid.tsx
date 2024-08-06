@@ -7,7 +7,7 @@ import {redirect} from "next/navigation";
 export async function getUnpaid() {
   // check caller access  
   const session = await currentSession();
-  if(!session || !["seller", "consumer"].includes(session.role)) {
+  if(!session || !["SELLER", "CONSUMER"].includes(session.role)) {
     return redirect("/raise/forbidden");
   }
 

@@ -9,7 +9,7 @@ import {redirect} from "next/navigation";
 export default async function(invitationId: number) {
   // check caller access
   const session = await currentSession();
-  if(!session || (session.role != "seller")) {
+  if(!session || (session.role != "SELLER")) {
     throw new Error();
   }
 

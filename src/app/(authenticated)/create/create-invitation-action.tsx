@@ -15,7 +15,7 @@ export default async function(data: InferInput<typeof createInvitationSchema>) {
 
   // check caller access
   const session = await currentSession();
-  if(!session || !["consumer", "seller"].includes(session.role)) return redirect("/raise/forbidden");
+  if(!session || !["CONSUMER", "SELLER"].includes(session.role)) return redirect("/raise/forbidden");
 
   // set expired
   const expiredDate = new Date();
@@ -50,7 +50,7 @@ export default async function(data: InferInput<typeof createInvitationSchema>) {
       creator: session.id,
       themeId: data.theme,
       thumb: theme.thumb,
-      tag: session.role == "seller" ? theme.seller : theme.consumer,
+      tag: session.role == "SELLER" ? theme.SELLER : theme.CONSUMER,
       expiredAt: expiredDate,
       galleryOn: theme.galleryOn,
       storyOn: theme.storyOn,

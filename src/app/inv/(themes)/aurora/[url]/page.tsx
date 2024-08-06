@@ -16,7 +16,7 @@ export default async function({params, searchParams}: any) {
 
   if(searchParams.edit == "on") {
     // check session role if edit
-    if(!session || !["seller", "consumer"].includes(session.role)) {
+    if(!session || !["SELLER", "CONSUMER"].includes(session.role)) {
       redirect("/raise/forbidden");
     }
 

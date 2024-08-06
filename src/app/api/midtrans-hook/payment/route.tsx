@@ -143,7 +143,7 @@ export async function POST(req: NextRequest) {
         })).role;
 
         // if seller
-        if((role === "seller")) {
+        if((role === "SELLER")) {
           // select current active event 
           const event = await tr.eventActive.findFirst({
             select: {

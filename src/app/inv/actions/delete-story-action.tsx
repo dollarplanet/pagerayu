@@ -10,7 +10,7 @@ import path from "path";
 
 export default async function(id: number) {
   const session = await currentSession();
-  if(!session || !["seller", "consumer"].includes(session.role)) {
+  if(!session || !["SELLER", "CONSUMER"].includes(session.role)) {
     redirect("/raise/forbidden");
   }
 

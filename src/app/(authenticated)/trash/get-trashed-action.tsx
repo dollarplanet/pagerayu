@@ -8,7 +8,7 @@ export default async function(session: Awaited<ReturnType<typeof currentSession>
   if(!session) {
     session = await currentSession();
   }
-  if(!session || !["seller", "consumer"].includes(session.role)) {
+  if(!session || !["SELLER", "CONSUMER"].includes(session.role)) {
     throw new Error();
   }
 

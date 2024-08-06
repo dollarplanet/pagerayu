@@ -16,7 +16,7 @@ export default async function(data: number[]) {
 
   // check caller access
   const session = await currentSession();
-  if(!session || !["seller", "consumer"].includes(session.role)) {
+  if(!session || !["SELLER", "CONSUMER"].includes(session.role)) {
     throw new Error();
   }
 

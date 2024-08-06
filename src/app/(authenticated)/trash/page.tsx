@@ -12,7 +12,7 @@ import {oneDay} from "@/helpers/utils";
 
 export default async function() {
   const session = await currentSession();
-  if(!session || !["seller", "consumer"].includes(session.role)) {
+  if(!session || !["SELLER", "CONSUMER"].includes(session.role)) {
     redirect("/");
   }
 
