@@ -50,7 +50,7 @@ export default async function(data: InferInput<typeof createInvitationSchema>) {
       creator: session.id,
       themeId: data.theme,
       thumb: theme.thumb,
-      tag: session.role == "SELLER" ? theme.SELLER : theme.CONSUMER,
+      tag: session.role == "SELLER" ? theme.seller : theme.consumer,
       expiredAt: expiredDate,
       galleryOn: theme.galleryOn,
       storyOn: theme.storyOn,
