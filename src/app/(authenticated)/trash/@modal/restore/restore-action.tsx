@@ -2,14 +2,19 @@
 
 import currentSession from "@/current-session";
 import {prismaServer} from "@/helpers/db";
+import isForbidden from "@/helpers/is-forbidden";
 import {STATUS} from "@/helpers/status";
 import {revalidatePath} from "next/cache";
-import {redirect} from "next/navigation";
 
 export default async function(url: string) {
   const session = await currentSession();
-  if(!session || !["SELLER", "CONSUMER"].includes(session.role)) {
-    redirect("/raise/forbidden");
+
+  if(!session) {
+    throw new Error();
+  }
+
+  if (await isForbidden(session.role, "TRASH_RESTORE")) {
+    throw new Error();
   }
 
   await prismaServer.invitation.update({

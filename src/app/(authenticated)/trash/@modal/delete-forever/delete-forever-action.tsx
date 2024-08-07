@@ -3,14 +3,19 @@
 import currentSession from "@/current-session";
 import {prismaServer} from "@/helpers/db";
 import {revalidatePath} from "next/cache";
-import {redirect} from "next/navigation";
 import {rm} from "fs/promises";
 import path from "path";
+import isForbidden from "@/helpers/is-forbidden";
 
 export default async function(url: string) {
   const session = await currentSession();
-  if(!session || !["SELLER", "CONSUMER"].includes(session.role)) {
-    redirect("/raise/forbidden");
+
+  if(!session) {
+    throw new Error();
+  }
+
+  if (await isForbidden(session.role, "TRASH_DELETE")) {
+    throw new Error();
   }
 
   await prismaServer.$transaction(async (trs) => {
