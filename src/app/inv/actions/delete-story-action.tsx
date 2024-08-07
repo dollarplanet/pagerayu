@@ -25,11 +25,13 @@ export default async function(id: number) {
         select: {
           creator: true,
           url: true,
+          storyOn: true,
         }
       }
     },
   });
 
+  if(!story.invitation.storyOn) return redirect("/raise/forbidden");
   if(story.invitation.creator !== session.id) return redirect("/raise/forbidden");
 
   try {

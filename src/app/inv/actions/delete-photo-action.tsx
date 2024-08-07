@@ -24,11 +24,13 @@ export default async function(src: string) {
         select: {
           creator: true,
           url: true,
+          galleryOn: true,
         }
       }
     },
   });
 
+  if(!photo.invitation.galleryOn) return redirect("/raise/forbidden");
   if(photo.invitation.creator !== session.id) return redirect("/raise/forbidden");
 
   try {
