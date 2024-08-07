@@ -24,9 +24,11 @@ export default async function(formData: FormData, url: string) {
       id: true,
       creator: true,
       url: true,
+      galleryOn: true,
     },
   });
 
+  if(!invitation.galleryOn) return redirect("/raise/forbidden");
   if(invitation.creator !== session.id) return redirect("/raise/forbidden");
 
   // file check

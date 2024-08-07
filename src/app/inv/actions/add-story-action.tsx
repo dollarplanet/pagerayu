@@ -35,9 +35,11 @@ export default async function(formData: FormData, url: string, description: stri
       id: true,
       creator: true,
       url: true,
+      storyOn: true,
     },
   });
 
+  if(!invitation.storyOn) return redirect("/raise/forbidden");
   if(invitation.creator !== session.id) return redirect("/raise/forbidden");
 
   if(file.size > maxPhotoSize) {
