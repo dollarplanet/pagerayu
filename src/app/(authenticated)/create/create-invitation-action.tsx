@@ -21,7 +21,7 @@ export default async function(data: InferInput<typeof createInvitationSchema>) {
     redirect("/");
   }
 
-  if (await isForbidden(session.role, "CHECKOUT_PROCESS")) {
+  if (await isForbidden(session.role, "INVITATION_CREATE")) {
     redirect("/");
   }
 

@@ -3,11 +3,18 @@ import Image from "next/image";
 import Form from "./form";
 import currentSession from "@/current-session";
 import {redirect} from "next/navigation";
+import isForbidden from "@/helpers/is-forbidden";
+import Forbidden from "@/components/forbidden";
 
 export default async function({searchParams}: any) {
   const session = await currentSession();
-  if(!session || !["SELLER", "CONSUMER"].includes(session.role)) {
+
+  if(!session) {
     redirect("/");
+  }
+
+  if (await isForbidden(session.role, "INVITATION_CREATE")) {
+    return <Forbidden />;
   }
   
   const theme = await prismaServer.theme.findUniqueOrThrow({
