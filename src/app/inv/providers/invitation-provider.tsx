@@ -1,9 +1,9 @@
 "use client";
 
 import IconButton from "@/components/icon-button";
-import {useInView} from "framer-motion";
-import {useEffect, useRef, useState} from "react";
+import {useState} from "react";
 import {BiBook} from "react-icons/bi";
+import {InView} from "react-intersection-observer";
 
 type Props = {
   children: React.ReactNode;
@@ -11,11 +11,7 @@ type Props = {
 }
 
 export default function({children, Cover}: Props) {
-  const coverRef = useRef(undefined);
   const [coverShown, setCoverShown] = useState(true);
-  const coverInView = useInView(coverRef as any);
-
-  useEffect(() => setCoverShown(coverInView), [coverInView]);
 
   return (
     <div className="flex h-screen">
@@ -40,9 +36,9 @@ export default function({children, Cover}: Props) {
           </div>
         </div>
 
-        <div className="overflow-clip block md:hidden snap-start h-full flex-1" ref={coverRef as any}>
+        <InView className="overflow-clip block md:hidden snap-start h-full flex-1" onChange={inView => setCoverShown(inView)}>
           <Cover />
-        </div>
+        </InView>
 
         <div className="snap-start">{children}</div>
       </div>
