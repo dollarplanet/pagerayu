@@ -1,0 +1,44 @@
+"use client";
+
+import IconButton from "@/components/icon-button";
+import {BiGift, BiHeart, BiMap, BiMusic, BiNote, BiPhotoAlbum} from "react-icons/bi";
+
+type Props = {
+  children: React.ReactNode;
+  Cover: () => React.ReactNode;
+}
+
+export default function({children, Cover}: Props) {
+  return (
+    <div className="flex h-screen relative">
+      <div className="hidden md:block w-full md:w-0 h-full flex-1">
+        <Cover />
+      </div>
+
+      <input id="cover-checkbox" type="checkbox" className="hidden peer"/>
+      <div className="transition-all duration-[2s] mt-0 peer-checked:-mt-[1000px] overflow-clip block md:hidden h-full w-full flex-1 fixed top-0 left-0 z-50">
+        <Cover />
+      </div>
+
+      <div className="scroll-auto bg-white h-full w-full md:w-[500px] overflow-x-clip overflow-y-scroll">
+        <div className="flex flex-row md:flex-col fixed bottom-0 right-0 md:right-[500px] p-4 w-full md:w-20 h-20 md:h-screen z-30 items-center">
+          <div className="flex justify-center items-center rounded-full bg-gray-100 shadow-md w-10 h-10">
+            <IconButton><BiMusic size={16} /></IconButton>
+          </div>
+
+          <div className="flex-1" />
+
+          <div className="flex items-center justify-center h-10 w-auto md:h-auto md:w-10 flex-row md:flex-col rounded-full bg-gray-100 shadow-md px-2 py-0 md:px-0 md:py-2">
+            <IconButton><BiHeart size={16} /></IconButton>
+            <IconButton><BiPhotoAlbum size={16} /></IconButton>
+            <IconButton><BiGift size={16} /></IconButton>
+            <IconButton><BiMap size={16} /></IconButton>
+            <IconButton><BiNote size={16} /></IconButton>
+          </div>
+        </div>
+
+        <div>{children}</div>
+      </div>
+    </div>
+  );
+}

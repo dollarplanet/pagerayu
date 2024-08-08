@@ -4,6 +4,7 @@ import dynamic from "next/dynamic";
 import currentSession from "@/current-session";
 import {payment} from "@prisma/client";
 import {prismaServer} from "@/helpers/db";
+import isForbidden from "@/helpers/is-forbidden";
 
 const Client = dynamic(() => import("./client"));
 
@@ -16,7 +17,7 @@ export default async function({params, searchParams}: any) {
 
   if(searchParams.edit == "on") {
     // check session role if edit
-    if(!session || !["SELLER", "CONSUMER"].includes(session.role)) {
+    if(!session || await isForbidden(session.role, "INVITATION_EDIT")) {
       redirect("/raise/forbidden");
     }
 
