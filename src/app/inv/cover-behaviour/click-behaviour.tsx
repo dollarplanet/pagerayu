@@ -1,6 +1,7 @@
 "use client";
 
 import IconButton from "@/components/icon-button";
+import Image from "next/image";
 import {BiGift, BiHeart, BiMap, BiMusic, BiNote, BiPhotoAlbum} from "react-icons/bi";
 
 type Props = {
@@ -22,8 +23,11 @@ export default function({children, Cover}: Props) {
 
       <div className="scroll-auto bg-white h-full w-full md:w-[500px] overflow-x-clip overflow-y-scroll">
         <div className="flex flex-row md:flex-col fixed bottom-0 right-0 md:right-[500px] p-4 w-full md:w-20 h-20 md:h-screen z-30 items-center">
-          <div className="flex justify-center items-center rounded-full bg-gray-100 shadow-md w-10 h-10">
-            <IconButton><BiMusic size={16} /></IconButton>
+          <div className="relative flex justify-center items-center rounded-full bg-gray-100 shadow-md shadow-white w-10 h-10">
+            <Image src="/image/vinyl.png" alt="cover" fill className="object-cover animate-shakeSpin"/>
+            <div className="absolute -top-1 -left-1 text-white rounded-full p-0.5 bg-red-500 animate-heartbeat shadow-md">
+              <BiMusic/>
+            </div>
           </div>
 
           <div className="flex-1" />
