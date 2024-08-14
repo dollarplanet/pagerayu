@@ -25,7 +25,7 @@ export default function({children, Cover}: Props) {
         </div>
       </div>
 
-      <div className="scroll-auto bg-white h-full w-full md:w-[500px] overflow-x-clip overflow-y-scroll">
+      <div className="relative scroll-auto bg-white h-full w-full md:w-[500px] overflow-x-clip overflow-y-scroll md:z-[100]">
         <div className="flex flex-row md:flex-col fixed bottom-0 right-0 md:right-[500px] p-4 w-full md:w-20 h-20 md:h-screen z-30 items-center">
           <div className="relative flex justify-center items-center rounded-full bg-gray-100 shadow-md shadow-white w-10 h-10">
             <Image src="/image/vinyl.png" alt="cover" fill className="object-cover animate-shakeSpin" />
@@ -36,7 +36,7 @@ export default function({children, Cover}: Props) {
 
           <div className="flex-1" />
 
-          <div className="flex items-center justify-center h-10 w-auto md:h-auto md:w-10 flex-row md:flex-col rounded-full bg-gray-100 shadow-md px-2 py-0 md:px-0 md:py-2">
+          <div className="relative flex items-center justify-center h-10 w-auto md:h-auto md:w-10 flex-row md:flex-col rounded-full bg-gray-100 shadow-md px-2 py-0 md:px-0 md:py-2">
             <IconButton><BiHeart size={16} /></IconButton>
             <IconButton><BiPhotoAlbum size={16} /></IconButton>
             <IconButton><BiGift size={16} /></IconButton>
