@@ -4,6 +4,7 @@ import IconButton from "@/components/icon-button";
 import {useState} from "react";
 import {BiBook} from "react-icons/bi";
 import {InView} from "react-intersection-observer";
+import Snow from "../components/snow";
 
 type Props = {
   children: React.ReactNode;
@@ -15,6 +16,7 @@ export default function({children, Cover}: Props) {
 
   return (
     <div className="flex h-screen">
+
       <div className="hidden md:block w-full md:w-0 h-full flex-1">
         <Cover />
       </div>
@@ -38,6 +40,9 @@ export default function({children, Cover}: Props) {
 
         <InView className="overflow-clip block md:hidden snap-start h-full flex-1" onChange={inView => setCoverShown(inView)}>
           <Cover />
+          <div className="fixed h-full w-full z-[100]">
+            <Snow />
+          </div>
         </InView>
 
         <div className="snap-start">{children}</div>

@@ -21,6 +21,8 @@
     "@hookform/error-message": "^2.0.1",
     "@hookform/resolvers": "^3.3.4",
     "@prisma/client": "^5.7.1",
+    "@tsparticles/preset-snow": "^3.1.0",
+    "@tsparticles/react": "^3.0.0",
     "autosize": "^6.0.1",
     "browser-image-compression": "^2.0.2",
     "cron": "^3.1.7",
@@ -47,6 +49,7 @@
     "@typescript-eslint/eslint-plugin": "^6.5.0",
     "autoprefixer": "^10.4.19",
     "cross-env": "^7.0.3",
+    "dotenv": "^16.3.1",
     "eslint": "^8.48.0",
     "eslint-config-next": "^13.4.19",
     "eslint-plugin-es": "^4.1.0",
@@ -57,7 +60,6 @@
     "react-docgen-typescript-plugin": "^1.0.5",
     "tailwindcss": "^3.4.4",
     "tsx": "^4.15.7",
-    "dotenv": "^16.3.1",
     "typescript": "^5.2.2"
   }
 }
