@@ -35,9 +35,32 @@ module.exports = {
             transform: 'scale(1)',
           },
         },
+
+        shakeSpin: {
+          '0%, 100%': {
+            transform: 'rotate(0deg)',
+            transformOrigin: '50% 50%',
+          },
+          '10%': {
+            transform: 'rotate(8deg)',
+          },
+          '20%, 40%, 60%': {
+            transform: 'rotate(-10deg)',
+          },
+          '30%, 50%, 70%': {
+            transform: 'rotate(10deg)',
+          },
+          '80%': {
+            transform: 'rotate(-8deg)',
+          },
+          '90%': {
+            transform: 'rotate(8deg)',
+          },
+        },
       },
 
       animation: {
+        shakeSpin: "shakeSpin 10s linear 0s infinite normal forwards",
         heartbeat: "heartbeat 3s ease-in-out 0s infinite"
       }
     },
