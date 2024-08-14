@@ -65,36 +65,7 @@ export default function(props: Props) {
   return (
     <ClickBehaviour Cover={Cover}>
       <div className="font-albert flex flex-col items-stretch leading-8 w-full text-center">
-        <TextareaEdit url={props.data.url} name="sentence1" className="px-8">{detail?.sentence1}</TextareaEdit>
-        <div className="flex flex-col relative items-stretch w-full">
-          <Image className="!w-16 absolute -right-9 top-[300px] m-8" alt="decoration" width={0} height={0} src="/templates/aurora/asset-2.png" />
-          <Image className="!w-16 absolute -left-9 top-[400px] m-8" alt="decoration" width={0} height={0} src="/templates/aurora/asset-1.png" />
-          <div className="flex w-full items-center justify-center self-center relative m-8">
-            <Image className="!w-48 rounded-full max-h-[150px] max-w-[150px] min-h-[150px] min-w-[150px] object-cover" alt="decoration" width={0} height={0} src={detail!.womanPhoto} />
-          </div>
-          {props.edit && <div className="py-8 px-12 flex flex-col w-full">
-            {props.edit && <BridePhotoForm bride="woman" url={props.data.url} />}
-          </div>}
-          <div className="flex flex-col font-bold items-center">
-            <p className="font-irish text-3xl">{props.data.woman}</p>
-            <TextEdit url={props.data.url} name="title8" className="font-irish font-normal text-base">{detail?.title8}</TextEdit>
-            <TextEdit url={props.data.url} name="womanFather" >{detail?.womanFather}</TextEdit>
-            <TextEdit url={props.data.url} name="womanMother" >{detail?.womanMother}</TextEdit>
-          </div>
-          <p className="font-irish font-bold py-12 text-6xl">&</p>
-          <div className="flex justify-center items-center self-center realtive m-8">
-            <Image className="!w-48 rounded-full max-h-[150px] max-w-[150px] min-h-[150px] min-w-[150px] object-cover" alt="decoration" width={0} height={0} src={detail!.manPhoto} />
-          </div>
-          {props.edit && <div className="py-8 px-12 flex flex-col w-full">
-            <BridePhotoForm bride="man" url={props.data.url} />
-          </div>}
-          <div className="flex flex-col font-bold items-center">
-            <p className="font-irish text-3xl">{props.data.man}</p>
-            <TextEdit url={props.data.url} name="title9" className="font-irish font-normal text-base" >{detail?.title9}</TextEdit>
-            <TextEdit url={props.data.url} name="manFather" >{detail?.manFather}</TextEdit>
-            <TextEdit url={props.data.url} name="manMother" >{detail?.manMother}</TextEdit>
-          </div>
-        </div>
+        
       </div>
     </ClickBehaviour>
   );
