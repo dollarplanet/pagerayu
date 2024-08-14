@@ -18,7 +18,7 @@ export default function({children, Cover}: Props) {
       </div> */}
 
       <input id="cover-checkbox" type="checkbox" className="hidden peer" />
-      <div className="transition-all duration-[2s] mt-0 peer-checked:-mt-[1000px] peer-checked:[&>*:last-child]:hidden overflow-clip h-full w-full flex-1 fixed md:relative top-0 left-0 z-50">
+      <div className="transition-all duration-[2s] mt-0 peer-checked:-mt-[1000px] md:peer-checked:mt-0 peer-checked:[&>*:last-child]:hidden md:peer-checked:[&>*:last-child]:block overflow-clip h-full w-full flex-1 fixed md:relative top-0 left-0 z-50">
         <Cover />
         <div className="fixed h-full w-full z-[100]">
           <Snow />
