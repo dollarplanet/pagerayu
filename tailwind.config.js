@@ -9,6 +9,7 @@ module.exports = {
         inknut: ['InknutAntiqua', 'sans-serif'],
         albert: ['AlbertSans', 'sans-serif'],
         irish: ['IrishGrover', 'sans-serif'],
+        greatVibes: ['GreatVibes', 'sans-serif'],
       },
 
       keyframes: {
