@@ -334,7 +334,7 @@ model theme {
   title8     String   @default("Putri Pertama Dari")
   title9     String   @default("Putra Pertama Dari")
   title10    String   @default("06.06.26")
-  title11    String   @default("")
+  title11    String   @default("Save The Date")
   manPhoto   String   @default("/dummy/man.jpg")
   womanPhoto String   @default("/dummy/woman.jpg")
   cover      String   @default("/dummy/one.jpg")

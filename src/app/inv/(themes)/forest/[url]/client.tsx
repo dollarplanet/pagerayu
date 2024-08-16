@@ -107,6 +107,25 @@ export default function(props: Props) {
             </div>
           </div>
         </div>
+
+        <div className="flex flex-col w-full items-stretch px-8 mt-16">
+          <Image className="w-full" alt="decoration" width={0} height={0} src="/templates/forest/a5.png" />
+          <div className="relative w-full p-4 py-8 shadow-lg rounded-lg overflow-clip">
+            <Image fill alt="cover" className="object-cover" src="/templates/forest/a6.jpg" />
+
+            <div className="flex flex-col items-center relative">
+              <TextEdit url={props.data.url} name="title4" className="font-greatVibes text-3xl">{detail?.title4}</TextEdit>
+              <TextEdit url={props.data.url} name="receptionDate" >{detail?.receptionDate}</TextEdit>
+              <TextEdit url={props.data.url} name="receptionTime" >{detail?.receptionTime}</TextEdit>
+              <TextEdit url={props.data.url} name="receptionAddress" >{detail?.receptionAddress}</TextEdit>
+              <TextEdit url={props.data.url} name="title4" className="font-greatVibes text-3xl mt-14">{detail?.title5}</TextEdit>
+              <TextEdit url={props.data.url} name="contractDate" >{detail?.contractDate}</TextEdit>
+              <TextEdit url={props.data.url} name="contractTime" >{detail?.contractTime}</TextEdit>
+              <TextEdit url={props.data.url} name="contractAddress" >{detail?.contractAddress}</TextEdit>
+            </div>
+          </div>
+          <Image className="w-full rotate-180" alt="decoration" width={0} height={0} src="/templates/forest/a5.png" />
+        </div>
       </div>
     </ClickBehaviour>
   );
