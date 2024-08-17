@@ -12,7 +12,7 @@ import ClickBehaviour from "@/app/inv/cover-behaviour/click-behaviour";
 // import Button from "@/components/button";
 
 const EditableText = dynamic(() => import("@/app/inv/components/editable-text"));
-// const EditableTextarea = dynamic(() => import("@/app/inv/components/editable-textarea"));
+const EditableTextarea = dynamic(() => import("@/app/inv/components/editable-textarea"));
 const BasicText = dynamic(() => import("@/app/inv/components/basic-text"));
 // const GalleryForm = dynamic(() => import("@/app/inv/components/gallery-form"));
 // const StoryForm = dynamic(() => import("@/app/inv/components/story-form"));
@@ -29,7 +29,7 @@ type Props = {
 export default function(props: Props) {
   const detail = props.data.detail;
   const TextEdit = props.edit ? EditableText : BasicText;
-  // const TextareaEdit = props.edit ? EditableTextarea : BasicText;
+  const TextareaEdit = props.edit ? EditableTextarea : BasicText;
 
   const Cover = () => {
     return (
@@ -65,6 +65,13 @@ export default function(props: Props) {
   return (
     <ClickBehaviour Cover={Cover}>
       <div className="font-albert flex flex-col items-stretch leading-8 w-full text-center">
+        <Image className="w-full rotate-180" alt="decoration" width={0} height={0} src="/templates/forest/a5.png" />
+        <div className="h-16"/>
+        <TextEdit url={props.data.url} className="font-greatVibes text-4xl" name="title1">{detail?.title2}</TextEdit>
+        <div className="h-8"/>
+        <TextareaEdit url={props.data.url} name="sentence1" className="px-8 text-sm">{detail?.sentence1}</TextareaEdit>
+        <Image className="w-full my-16" alt="decoration" width={0} height={0} src="/templates/forest/a7.png" />
+
         <div className="relative w-full">
           <div className="flex flex-row justify-between absolute w-full">
             <Image className="w-28" alt="decoration" width={0} height={0} src="/templates/forest/a2.png" />
