@@ -4,7 +4,9 @@ module.exports = {
   ],
   theme: {
     extend: {
-
+      height: {
+        "view": "100dvh",
+      },
       fontFamily: {
         inknut: ['InknutAntiqua', 'sans-serif'],
         albert: ['AlbertSans', 'sans-serif'],
@@ -58,11 +60,33 @@ module.exports = {
             transform: 'rotate(8deg)',
           },
         },
+
+        slideInTop: {
+          "0%": {
+            opacity: "0",
+            transform: "translateY(-250px)",
+          },
+          "100%": {
+            opacity: "1",
+            transform: "translateY(0)",
+          },
+        },
+
+        fadeIn: {
+          '0%': {
+            opacity: '0',
+          },
+          '100%': {
+            opacity: '1',
+          },
+        },
       },
 
       animation: {
         shakeSpin: "shakeSpin 10s linear 0s infinite normal forwards",
-        heartbeat: "heartbeat 3s ease-in-out 0s infinite"
+        heartbeat: "heartbeat 3s ease-in-out 0s infinite",
+        slideInTop: "slideInTop 2s ease 0s 1 normal forwards",
+        fadeIn: "fadeIn 2s ease 0s 1 normal forwards"
       }
     },
   },
