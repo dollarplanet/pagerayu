@@ -27,7 +27,7 @@ export default function({children, Cover}: Props) {
       </div>
 
       <div className="relative bg-white h-view scroll-auto snap-mandatory snap-y w-full overflow-y-auto no-bar overflow-x-clip md:w-[500px] overflow-clip md:z-[100]">
-        <div className="flex flex-row md:flex-col fixed bottom-0 right-0 md:right-[500px] p-4 w-full md:w-20 h-20 md:h-view z-30 items-center">
+        <div className="flex flex-col fixed bottom-0 right-0 md:right-[500px] p-4 w-full md:w-20 md:h-view z-30 items-end gap-1">
           <div className="relative flex justify-center items-center rounded-full bg-gray-100 shadow-md shadow-white w-10 h-10">
             <Image src="/image/vinyl.png" alt="cover" fill className="object-cover animate-shakeSpin" />
             <div className="absolute -top-1 -left-1 text-white rounded-full p-0.5 bg-red-500 animate-heartbeat shadow-md">
@@ -46,6 +46,10 @@ export default function({children, Cover}: Props) {
             </Link>
             <IconButton><BiGift size={16} /></IconButton>
             <IconButton><BiMap size={16} /></IconButton>
+            <IconButton><BiNote size={16} /></IconButton>
+            <IconButton><BiNote size={16} /></IconButton>
+            <IconButton><BiNote size={16} /></IconButton>
+            <IconButton><BiNote size={16} /></IconButton>
             <IconButton><BiNote size={16} /></IconButton>
           </div>
         </div>
