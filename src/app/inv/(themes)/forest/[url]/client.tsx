@@ -9,8 +9,9 @@ import {payment} from "@prisma/client";
 // import GiftList from "@/app/inv/components/gift-list";
 // import Story from "@/app/inv/components/story";
 import ClickBehaviour from "@/app/inv/cover-behaviour/click-behaviour";
-import {useState} from "react";
+import {useContext} from "react";
 import {InView} from "react-intersection-observer";
+import {NavigatorContext} from "@/app/inv/context/navigator-context";
 // import Button from "@/components/button";
 
 const EditableText = dynamic(() => import("@/app/inv/components/editable-text"));
@@ -32,6 +33,7 @@ export default function(props: Props) {
   const detail = props.data.detail;
   const TextEdit = props.edit ? EditableText : BasicText;
   const TextareaEdit = props.edit ? EditableTextarea : BasicText;
+  const {sec1, sec2} = useContext(NavigatorContext)!;
 
   const Cover = () => {
     return (
@@ -64,14 +66,11 @@ export default function(props: Props) {
     );
   };
 
-  const [sec1, setSec1] = useState(false);
-  const [sec2, setSec2] = useState(false);
-
   return (
     <ClickBehaviour Cover={Cover}>
       <div className="font-albert flex flex-col items-stretch leading-8 w-full h-full text-center">
-        <InView id="sec1" className="snap-start h-view mb-[1px]" onChange={inView => setSec1(inView)}>
-          {sec1 && <div>
+        <InView id="sec1" className="snap-start h-view mb-[1px]" onChange={inView => sec1.set(inView)}>
+          {sec1.value && <div>
             <Image className="w-full animate-slideInTop" alt="decoration" width={0} height={0} src="/templates/forest/a4.png" />
             <div className="h-16" />
             <TextEdit url={props.data.url} className="font-greatVibes text-4xl animate-fadeIn" name="title1">{detail?.title2}</TextEdit>
@@ -80,8 +79,8 @@ export default function(props: Props) {
           </div>}
         </InView>
 
-        <InView id="sec2" className="snap-start h-view mb-[1px]" onChange={inView => setSec2(inView)}>
-          {sec2 && <div>
+        <InView id="sec2" className="snap-start h-view mb-[1px]" onChange={inView => sec2.set(inView)}>
+          {sec2.value && <div>
             <Image className="w-full animate-slideInTop" alt="decoration" width={0} height={0} src="/templates/forest/a4.png" />
             <div className="h-16" />
             <TextEdit url={props.data.url} className="font-greatVibes text-4xl animate-fadeIn" name="title1">{detail?.title2}</TextEdit>
