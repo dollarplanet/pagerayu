@@ -70,7 +70,7 @@ export default function(props: Props) {
   return (
     <ClickBehaviour Cover={Cover}>
       <div className="font-albert flex flex-col items-stretch leading-8 w-full h-full text-center">
-        <InView className="snap-start h-view mb-[1px]" onChange={inView => setSec1(inView)}>
+        <InView id="sec1" className="snap-start h-view mb-[1px]" onChange={inView => setSec1(inView)}>
           {sec1 && <div>
             <Image className="w-full animate-slideInTop" alt="decoration" width={0} height={0} src="/templates/forest/a4.png" />
             <div className="h-16" />
@@ -80,7 +80,7 @@ export default function(props: Props) {
           </div>}
         </InView>
 
-        <InView className="snap-start h-view mb-[1px]" onChange={inView => setSec2(inView)}>
+        <InView id="sec2" className="snap-start h-view mb-[1px]" onChange={inView => setSec2(inView)}>
           {sec2 && <div>
             <Image className="w-full animate-slideInTop" alt="decoration" width={0} height={0} src="/templates/forest/a4.png" />
             <div className="h-16" />
