@@ -4,6 +4,7 @@ import IconButton from "@/components/icon-button";
 import Image from "next/image";
 import {BiGift, BiHeart, BiMap, BiMusic, BiNote, BiPhotoAlbum} from "react-icons/bi";
 import Snow from "../components/snow";
+import Link from "next/link";
 
 type Props = {
   children: React.ReactNode;
@@ -25,7 +26,7 @@ export default function({children, Cover}: Props) {
         </div>
       </div>
 
-      <div className="relative bg-white h-view scroll-auto snap-mandatory snap-y w-full overflow-y-scroll overflow-x-clip md:w-[500px] overflow-clip md:z-[100]">
+      <div className="relative bg-white h-view scroll-auto snap-mandatory snap-y w-full overflow-y-auto no-bar overflow-x-clip md:w-[500px] overflow-clip md:z-[100]">
         <div className="flex flex-row md:flex-col fixed bottom-0 right-0 md:right-[500px] p-4 w-full md:w-20 h-20 md:h-view z-30 items-center">
           <div className="relative flex justify-center items-center rounded-full bg-gray-100 shadow-md shadow-white w-10 h-10">
             <Image src="/image/vinyl.png" alt="cover" fill className="object-cover animate-shakeSpin" />
@@ -37,8 +38,12 @@ export default function({children, Cover}: Props) {
           <div className="flex-1" />
 
           <div className="relative flex items-center justify-center h-10 w-auto md:h-auto md:w-10 flex-row md:flex-col rounded-full bg-gray-100 shadow-md px-2 py-0 md:px-0 md:py-2">
-            <IconButton><BiHeart size={16} /></IconButton>
-            <IconButton><BiPhotoAlbum size={16} /></IconButton>
+            <Link href="#sec1" className="text-center h-6 flex items-center justify-center min-h-8 px-2 rounded text-xl font-semibold">
+              <BiHeart size={16} />
+            </Link>
+            <Link href="#sec2" className="text-center h-6 flex items-center justify-center min-h-8 px-2 rounded text-xl font-semibold">
+              <BiPhotoAlbum size={16} />
+            </Link>
             <IconButton><BiGift size={16} /></IconButton>
             <IconButton><BiMap size={16} /></IconButton>
             <IconButton><BiNote size={16} /></IconButton>
