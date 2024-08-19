@@ -69,23 +69,45 @@ export default function(props: Props) {
   return (
     <ClickBehaviour Cover={Cover}>
       <div className="font-albert flex flex-col items-stretch leading-8 w-full h-full text-center">
-        <InView id="sec1" className="snap-start h-view mb-[1px]" onChange={inView => sec1.set(inView)}>
-          {sec1.value && <div>
-            <Image className="w-full animate-slideInTop" alt="decoration" width={0} height={0} src="/templates/forest/a4.png" />
-            <div className="h-16" />
-            <TextEdit url={props.data.url} className="font-greatVibes text-4xl animate-fadeIn" name="title1">{detail?.title2}</TextEdit>
-            <div className="h-8" />
-            <TextareaEdit url={props.data.url} name="sentence1" className="px-8 text-sm animate-fadeIn">{detail?.sentence1}</TextareaEdit>
+        <InView id="sec1" className="relative snap-start h-view mb-[1px]" onChange={inView => sec1.set(inView)}>
+          <Image className="w-full h-full object-cover z-0" alt="decoration" fill width={0} height={0} src="/templates/forest/bg.png" />
+
+          {sec1.value && <div className="relative flex flex-col items-center justify-between h-full w-full">
+            <div className="animate-slideInTop -mt-20 md:-mt-32 z-1">
+              <Image className="w-full animate-shakeRotate" alt="decoration" width={0} height={0} src="/templates/forest/a4.png" />
+            </div>
+
+            <div>
+              1
+              <TextEdit url={props.data.url} className="font-greatVibes text-4xl animate-fadeIn" name="title1">{detail?.title2}</TextEdit>
+              <div className="h-8" />
+              <TextareaEdit url={props.data.url} name="sentence1" className="px-8 text-sm animate-fadeIn">{detail?.sentence1}</TextareaEdit>
+            </div>
+
+            <div className="animate-slideInBottom -mb-10 md:-mb-32 z-1">
+              <Image className="w-full animate-shakeRotate" alt="decoration" width={0} height={0} src="/templates/forest/a3.png" />
+            </div>
           </div>}
         </InView>
 
-        <InView id="sec2" className="snap-start h-view mb-[1px]" onChange={inView => sec2.set(inView)}>
-          {sec2.value && <div>
-            <Image className="w-full animate-slideInTop" alt="decoration" width={0} height={0} src="/templates/forest/a4.png" />
-            <div className="h-16" />
-            <TextEdit url={props.data.url} className="font-greatVibes text-4xl animate-fadeIn" name="title1">{detail?.title2}</TextEdit>
-            <div className="h-8" />
-            <TextareaEdit url={props.data.url} name="sentence1" className="px-8 text-sm animate-fadeIn">{detail?.sentence1}</TextareaEdit>
+        <InView id="sec2" className="relative snap-start h-view mb-[1px]" onChange={inView => sec2.set(inView)}>
+          <Image className="w-full h-full object-cover z-0" alt="decoration" fill width={0} height={0} src="/templates/forest/bg.png" />
+
+          {sec2.value && <div className="relative flex flex-col items-center justify-between h-full w-full">
+            <div className="animate-slideInTop -mt-20 md:-mt-32 z-1">
+              <Image className="w-full animate-shakeRotate" alt="decoration" width={0} height={0} src="/templates/forest/a4.png" />
+            </div>
+
+            <div>
+              2
+              <TextEdit url={props.data.url} className="font-greatVibes text-4xl animate-fadeIn" name="title1">{detail?.title2}</TextEdit>
+              <div className="h-8" />
+              <TextareaEdit url={props.data.url} name="sentence1" className="px-8 text-sm animate-fadeIn">{detail?.sentence1}</TextareaEdit>
+            </div>
+
+            <div className="animate-slideInBottom -mb-10 md:-mb-32 z-1">
+              <Image className="w-full animate-shakeRotate" alt="decoration" width={0} height={0} src="/templates/forest/a3.png" />
+            </div>
           </div>}
         </InView>
 

@@ -7,6 +7,9 @@ module.exports = {
       height: {
         "view": "100dvh",
       },
+      zIndex: {
+        '1': '1',
+      },
       fontFamily: {
         inknut: ['InknutAntiqua', 'sans-serif'],
         albert: ['AlbertSans', 'sans-serif'],
@@ -72,6 +75,17 @@ module.exports = {
           },
         },
 
+        slideInBottom: {
+          "0%": {
+            opacity: "0",
+            transform: "translateY(250px)",
+          },
+          "100%": {
+            opacity: "1",
+            transform: "translateY(0)",
+          },
+        },
+
         fadeIn: {
           '0%': {
             opacity: '0',
@@ -80,13 +94,46 @@ module.exports = {
             opacity: '1',
           },
         },
+
+        fadeIn: {
+          '0%': {
+            opacity: '0',
+          },
+          '100%': {
+            opacity: '1',
+          },
+        },
+
+        shakeRotate: {
+          '0%': {
+            transform: 'rotate(0deg)',
+            transformOrigin: '50% 50%',
+          },
+          '10%': {
+            transform: 'rotate(2deg)',
+          },
+          '20%, 40%, 60%': {
+            transform: 'rotate(-5deg)',
+          },
+          '30%, 50%, 70%': {
+            transform: 'rotate(5deg)',
+          },
+          '80%': {
+            transform: 'rotate(-2deg)',
+          },
+          '90%': {
+            transform: 'rotate(2deg)',
+          },
+        },
       },
 
       animation: {
         shakeSpin: "shakeSpin 10s linear 0s infinite normal forwards",
         heartbeat: "heartbeat 3s ease-in-out 0s infinite",
         slideInTop: "slideInTop 2s ease 0s 1 normal forwards",
-        fadeIn: "fadeIn 2s ease 0s 1 normal forwards"
+        slideInBottom: "slideInBottom 2s ease 0s 1 normal forwards",
+        fadeIn: "fadeIn 2s ease 0s 1 normal forwards",
+        shakeRotate: "shakeRotate 50s ease 0s infinite normal forwards",
       }
     },
   },
