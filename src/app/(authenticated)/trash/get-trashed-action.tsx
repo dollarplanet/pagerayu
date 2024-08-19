@@ -1,14 +1,19 @@
 "use server";
 import currentSession from "@/current-session";
 import {prismaServer} from "@/helpers/db";
+import isForbidden from "@/helpers/is-forbidden";
 import {STATUS} from "@/helpers/status";
 
-export default async function(session: Awaited<ReturnType<typeof currentSession>>) {
-  // check caller access  
+export default async function() {
+
+  // check caller access
+  const session = await currentSession();
+
   if(!session) {
-    session = await currentSession();
+    throw new Error();
   }
-  if(!session || !["seller", "consumer"].includes(session.role)) {
+
+  if (await isForbidden(session.role, "TRASH_VIEW")) {
     throw new Error();
   }
 

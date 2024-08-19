@@ -22,7 +22,7 @@ export default async function(formData: FormData, url: string, description: stri
 
   // check session
   const session = await currentSession();
-  if(!session || !["seller", "consumer"].includes(session.role)) {
+  if(!session || !["SELLER", "CONSUMER"].includes(session.role)) {
     redirect("/raise/forbidden");
   }
 
@@ -35,9 +35,11 @@ export default async function(formData: FormData, url: string, description: stri
       id: true,
       creator: true,
       url: true,
+      storyOn: true,
     },
   });
 
+  if(!invitation.storyOn) return redirect("/raise/forbidden");
   if(invitation.creator !== session.id) return redirect("/raise/forbidden");
 
   if(file.size > maxPhotoSize) {

@@ -1,6 +1,5 @@
 "use client";
 import getByCreatorAction, {GetByCreatorAction} from "./get-by-creator-action";
-import {useInView} from "framer-motion";
 import {useState, useRef, useEffect} from "react";
 import Fallback from "./fallback";
 import IconButton from "@/components/icon-button";
@@ -12,6 +11,7 @@ import {EmptyData} from "@/components/empty-data";
 import DaysRemainText from "@/components/days-remain-text";
 import {useRouter, useSearchParams} from "next/navigation";
 import {invitationCardDecoration} from "@/helpers/utils";
+import {InView} from "react-intersection-observer";
 
 type Props = {
   query?: string,
@@ -24,9 +24,6 @@ export default function(props: GetByCreatorAction & Props) {
   const [loading, setLoading] = useState(false);
   const searchParams = useSearchParams();
   const router = useRouter();
-
-  const ref = useRef(null);
-  const loaderShowed = useInView(ref);
 
   async function getData() {
     try {
@@ -46,12 +43,6 @@ export default function(props: GetByCreatorAction & Props) {
       setLoading(false);
     }
   }
-
-  useEffect(() => {
-    if(loaderShowed && !loading) {
-      getData();
-    }
-  }, [loaderShowed]);
 
   useEffect(() => {
     if(searchParams.get("refresh") === "true") {
@@ -164,9 +155,9 @@ export default function(props: GetByCreatorAction & Props) {
       })}
 
       <div className='w-full'>
-        {!isDone && <div ref={ref} className="w-full">
+        {!isDone && <InView className="w-full" onChange={inView => inView && !loading && getData()}>
           <Fallback />
-        </div>}
+        </InView>}
       </div>
     </div>
   );

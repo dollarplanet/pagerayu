@@ -1,6 +1,7 @@
 "use server";
 import currentSession from "@/current-session";
 import {prismaServer} from "@/helpers/db";
+import isForbidden from "@/helpers/is-forbidden";
 import {STATUS} from "@/helpers/status";
 import {oneDay} from "@/helpers/utils";
 import {createInvitationSchema} from "@/schemas/create-invitation-schema";
@@ -15,7 +16,14 @@ export default async function(data: InferInput<typeof createInvitationSchema>) {
 
   // check caller access
   const session = await currentSession();
-  if(!session || !["consumer", "seller"].includes(session.role)) return redirect("/raise/forbidden");
+
+  if(!session) {
+    redirect("/");
+  }
+
+  if (await isForbidden(session.role, "INVITATION_CREATE")) {
+    redirect("/");
+  }
 
   // set expired
   const expiredDate = new Date();
@@ -50,7 +58,7 @@ export default async function(data: InferInput<typeof createInvitationSchema>) {
       creator: session.id,
       themeId: data.theme,
       thumb: theme.thumb,
-      tag: session.role == "seller" ? theme.seller : theme.consumer,
+      tag: session.role == "SELLER" ? theme.seller : theme.consumer,
       expiredAt: expiredDate,
       galleryOn: theme.galleryOn,
       storyOn: theme.storyOn,

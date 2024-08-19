@@ -1,6 +1,5 @@
 import {Metadata} from "next";
 import "./global.css";
-import 'animate.css';
 
 export const metadata: Metadata = {
   title: "Pagerayu Undangan Digital",

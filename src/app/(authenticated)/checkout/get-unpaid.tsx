@@ -1,14 +1,20 @@
 "use server";
 import currentSession from "@/current-session";
 import {prismaServer} from "@/helpers/db";
+import isForbidden from "@/helpers/is-forbidden";
 import {STATUS} from "@/helpers/status";
 import {redirect} from "next/navigation";
 
 export async function getUnpaid() {
   // check caller access  
   const session = await currentSession();
-  if(!session || !["seller", "consumer"].includes(session.role)) {
-    return redirect("/raise/forbidden");
+
+  if(!session) {
+    redirect("/");
+  }
+
+  if (await isForbidden(session.role, "CHECKOUT_VIEW")) {
+    redirect("/raise/forbidden");
   }
 
   const data = await prismaServer.invitation.findMany({

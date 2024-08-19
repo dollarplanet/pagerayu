@@ -88,7 +88,7 @@ export default function(props: Props) {
       {props.hasVoucher && <div className="mb-4 sticky z-[25] top-0 w-full p-4 bg-gradient-to-r from-yellow-300 via-yellow-200 to-orange-400">
         <div className="flex gap-2">
           <h2 className="font-bold text-lg">Voucher Undangan Gratis</h2>
-          <div className="animate__animated animate__tada animate__slow animate__infinite">🎉</div>
+          <div className="animate-heartbeat">🎉</div>
         </div>
         <p className="text-xs italic">Pilih satu undangan untuk menggunakan voucher</p>
       </div>}
@@ -117,7 +117,7 @@ export default function(props: Props) {
             <Button onClick={onVoucherCheckout} disabled={loading} className="flex items-center gap-2 !bg-orange-700 ">
               {loading && <Spinner className="!max-h-4 !max-w-4" />}
               <p className="line-clamp-1">Bayar Menggunakan Voucher</p>
-              <div className="animate__animated animate__tada animate__slow animate__infinite">🎉</div>
+              <div className="animate-heartbeat">🎉</div>
             </Button>
           </div>
         </div>

@@ -2,23 +2,20 @@
 import {indonesianFormatShort} from "@/helpers/date-formatter";
 import {money} from "@/helpers/utils";
 import getTransactionDataAction, {GetTransactionAction} from "./get-transaction-data-action";
-import {useInView} from "framer-motion";
-import {useState, useRef, useEffect} from "react";
+import {useState, useRef} from "react";
 import {EmptyData} from "@/components/empty-data";
 import {BiChevronDown, BiSolidCreditCardAlt} from "react-icons/bi";
 import {DataFallback} from "./fallback";
 import Input from "@/components/input";
 import Button from "@/components/button";
 import Link from "next/link";
+import {InView} from "react-intersection-observer";
 
 export default function(props: GetTransactionAction & {query?: string}) {
   const [data, setData] = useState(props.success ?? []);
   const [isDone, setIsDone] = useState(props.done ?? true);
   const loading = useRef(false);
   const cursor = useRef(props.cursor ?? 0);
-
-  const ref = useRef(null);
-  const loaderShowed = useInView(ref);
 
   async function getData() {
     if(loading.current) return;
@@ -35,12 +32,6 @@ export default function(props: GetTransactionAction & {query?: string}) {
       return [...prev, ...(res.success ?? [])];
     });
   }
-
-  useEffect(() => {
-    if(loaderShowed && !loading.current) {
-      getData();
-    }
-  }, [loaderShowed]);
 
   return (
     <div className="flex flex-col gap-4 items-stretch">    
@@ -108,9 +99,9 @@ export default function(props: GetTransactionAction & {query?: string}) {
         </div>
 
         <div className='w-full'>
-          {!isDone && <div ref={ref} className="w-full">
+          {!isDone && <InView className="w-full" onChange={inView => inView && !loading.current && getData()}>
             <DataFallback />
-          </div>}
+          </InView>}
         </div>
       </div>
     </div>

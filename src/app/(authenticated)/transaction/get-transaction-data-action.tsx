@@ -1,6 +1,7 @@
 "use server";
 import currentSession from "@/current-session";
 import {prismaServer} from "@/helpers/db";
+import isForbidden from "@/helpers/is-forbidden";
 
 const pageLimit = 10;
 
@@ -53,7 +54,12 @@ export default async function({cursor, query}: Props): Promise<GetTransactionAct
 
   // check caller access
   const session = await currentSession();
-  if(!session || !["seller", "consumer"].includes(session.role)) {
+
+  if(!session) {
+    throw new Error();
+  }
+
+  if (await isForbidden(session.role, "TRANSACTION_VIEW")) {
     throw new Error();
   }
 

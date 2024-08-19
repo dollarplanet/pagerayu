@@ -10,7 +10,6 @@ module.exports = {
     "plugin:import/warnings",
     "plugin:import/typescript",
     "plugin:@next/next/recommended",
-    "plugin:storybook/recommended",
   ],
   overrides: [
     {

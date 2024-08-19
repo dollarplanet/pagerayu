@@ -2,6 +2,7 @@
 
 import currentSession from "@/current-session";
 import {prismaServer} from "@/helpers/db";
+import isForbidden from "@/helpers/is-forbidden";
 import {STATUS} from "@/helpers/status";
 import {oneDay} from "@/helpers/utils";
 import {redirect} from "next/navigation";
@@ -9,7 +10,12 @@ import {redirect} from "next/navigation";
 export default async function(invitationId: number) {
   // check caller access
   const session = await currentSession();
-  if(!session || (session.role != "seller")) {
+
+  if(!session) {
+    throw new Error();
+  }
+
+  if (await isForbidden(session.role, "CHECKOUT_VOUCHER")) {
     throw new Error();
   }
 

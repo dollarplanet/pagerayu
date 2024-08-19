@@ -3,11 +3,18 @@ import DataLoad from "./data-load";
 import currentSession from "@/current-session";
 import {redirect} from "next/navigation";
 import Fallback from "./fallback";
+import isForbidden from "@/helpers/is-forbidden";
+import Forbidden from "@/components/forbidden";
 
 export default async function({searchParams}: any) {
   const session = await currentSession();
-  if(!session || !["seller", "consumer"].includes(session.role)) {
+
+  if(!session) {
     redirect("/");
+  }
+
+  if (await isForbidden(session.role, "TRANSACTION_VIEW")) {
+    return <Forbidden />;
   }
 
   return (
