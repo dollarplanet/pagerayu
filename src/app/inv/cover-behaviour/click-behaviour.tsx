@@ -16,7 +16,7 @@ type Props = {
 export default function({children, Cover}: Props) {
   const {sec1, sec2} = useContext(NavigatorContext)!;
 
-  const navigatorClass = " transition-all duration-500 rounded-full text-center h-6 flex items-center justify-center min-h-8 px-2 text-xl font-semibold ";
+  const navigatorClass = " transition-all duration-500 rounded-full text-center flex items-center justify-center min-h-9 px-2 text-xl font-semibold ";
 
   return (
       <div className="flex h-view relative">
@@ -24,7 +24,7 @@ export default function({children, Cover}: Props) {
           <Cover />
         </div> */}
         <input id="cover-checkbox" type="checkbox" className="hidden peer" />
-        <div className="transition-all duration-[2s] mt-0 peer-checked:-mt-[1000px] md:peer-checked:mt-0 peer-checked:[&>*:last-child]:hidden md:peer-checked:[&>*:last-child]:block overflow-clip h-full w-full flex-1 fixed md:relative top-0 left-0 z-50">
+        <div className="transition-all duration-[2s] mt-0 peer-checked:-mt-[3000px] md:peer-checked:mt-0 peer-checked:[&>*:last-child]:hidden md:peer-checked:[&>*:last-child]:block overflow-clip h-full w-full flex-1 fixed md:relative top-0 left-0 z-50">
           <Cover />
           <div className="fixed h-full w-full z-[100]">
             <Snow />
@@ -39,20 +39,16 @@ export default function({children, Cover}: Props) {
               </div>
             </div>
             <div className="flex-1" />
-            <div className="relative flex items-center justify-center h-10 w-auto md:h-auto md:w-10 flex-row md:flex-col rounded-full bg-gray-100 shadow-md px-1 py-0 md:px-0 md:py-1">
+            <div className="relative flex items-center justify-center h-11 w-auto md:h-auto md:w-11 flex-row md:flex-col rounded-full bg-gray-100 shadow-md px-1 py-0 md:px-0 md:py-1">
               <Link href="#sec1" className={navigatorClass + ((sec1.value && !sec2.value) ? "bg-green-900/30" : "bg-transparent")}>
-                <BiHeart size={16} />
+                <BiHeart size={20} />
               </Link>
               <Link href="#sec2" className={navigatorClass + ((sec2.value && !sec1.value) ? "bg-green-900/30" : "bg-transparent")}>
-                <BiPhotoAlbum size={16} />
+                <BiPhotoAlbum size={20} />
               </Link>
-              <IconButton><BiGift size={16} /></IconButton>
-              <IconButton><BiMap size={16} /></IconButton>
-              <IconButton><BiNote size={16} /></IconButton>
-              <IconButton><BiNote size={16} /></IconButton>
-              <IconButton><BiNote size={16} /></IconButton>
-              <IconButton><BiNote size={16} /></IconButton>
-              <IconButton><BiNote size={16} /></IconButton>
+              <IconButton><BiGift size={20} /></IconButton>
+              <IconButton><BiMap size={20} /></IconButton>
+              <IconButton><BiNote size={20} /></IconButton>
             </div>
           </div>
           <div>
