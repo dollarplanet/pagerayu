@@ -73,7 +73,7 @@ model user {
   voucherActive      voucherActive?
   voucherDisable     voucherDisable[]
   successMessage     successMessage?
-  roleId             role                 @relation(fields: [role], references: [id], onDelete: NoAction, onUpdate: NoAction)
+  roleId             role                 @relation(fields: [role], references: [id], onDelete: NoAction, onUpdate: Cascade)
 }
 
 model eventActive {
