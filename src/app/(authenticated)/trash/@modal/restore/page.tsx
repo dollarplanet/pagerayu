@@ -1,4 +1,6 @@
+import Forbidden from "@/components/forbidden";
 import currentSession from "@/current-session";
+import isForbidden from "@/helpers/is-forbidden";
 import dynamic from "next/dynamic";
 import {redirect} from "next/navigation";
 
@@ -6,9 +8,15 @@ const Modal = dynamic(() => import("@/app/(authenticated)/trash/@modal/restore/m
 
 export default async function({searchParams}: any) {
   const session = await currentSession();
-  if(!session || !["seller", "consumer"].includes(session.role)) {
+
+  if(!session) {
     redirect("/");
   }
+
+  if (await isForbidden(session.role, "TRASH_RESTORE")) {
+    return <Forbidden />;
+  }
+
   
   if (!searchParams.url) redirect("/trash");
 

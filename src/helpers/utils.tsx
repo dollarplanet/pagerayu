@@ -41,19 +41,19 @@ export function errorTranslate(err: any): string {
  * List of access library
  */
 export const accessLibrary = new Map([
-  ["/trash", ["seller", "consumer"]],
-  ["/dashboard", ["owner", "seller", "admin", "consumer"]],
-  ["/katalog", ["owner", "seller", "admin", "consumer"]],
-  ["/checkout", ["seller", "consumer"]],
-  ["/transaction", ["seller", "consumer"]],
-  ["/report", ["seller", "consumer"]],
-  ["/invitation", ["seller", "consumer"]],
-  ["/comment", ["seller", "consumer"]],
-  ["/edit", ["seller", "consumer"]],
+  ["/trash", ["SELLER", "CONSUMER"]],
+  ["/dashboard", ["owner", "SELLER", "admin", "CONSUMER"]],
+  ["/katalog", ["owner", "SELLER", "admin", "CONSUMER"]],
+  ["/checkout", ["SELLER", "CONSUMER"]],
+  ["/transaction", ["SELLER", "CONSUMER"]],
+  ["/report", ["SELLER", "CONSUMER"]],
+  ["/invitation", ["SELLER", "CONSUMER"]],
+  ["/comment", ["SELLER", "CONSUMER"]],
+  ["/edit", ["SELLER", "CONSUMER"]],
   ["/admin", ["admin"]],
   ["/owner", ["owner"]],
-  ["/setting", ["owner", "seller", "admin"]],
-  ["/denied", ["owner", "seller", "admin", "consumer"]],
+  ["/setting", ["owner", "SELLER", "admin"]],
+  ["/denied", ["owner", "SELLER", "admin", "CONSUMER"]],
 ]
 );
 

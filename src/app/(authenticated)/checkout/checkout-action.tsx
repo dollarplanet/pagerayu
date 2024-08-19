@@ -1,6 +1,7 @@
 "use server";
 import currentSession from "@/current-session";
 import {prismaServer} from "@/helpers/db";
+import isForbidden from "@/helpers/is-forbidden";
 import {cancelSnap, createSnap} from "@/helpers/midtrans";
 import {STATUS} from "@/helpers/status";
 import {checkoutSchema} from "@/schemas/checkout-schema";
@@ -16,7 +17,12 @@ export default async function(data: number[]) {
 
   // check caller access
   const session = await currentSession();
-  if(!session || !["seller", "consumer"].includes(session.role)) {
+
+  if(!session) {
+    throw new Error();
+  }
+
+  if (await isForbidden(session.role, "CHECKOUT_PROCESS")) {
     throw new Error();
   }
 

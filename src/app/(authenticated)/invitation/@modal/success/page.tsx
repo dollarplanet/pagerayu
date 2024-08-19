@@ -1,5 +1,6 @@
 import currentSession from "@/current-session";
 import {prismaServer} from "@/helpers/db";
+import isForbidden from "@/helpers/is-forbidden";
 import dynamic from "next/dynamic";
 import {redirect} from "next/navigation";
 
@@ -7,10 +8,15 @@ const Modal = dynamic(() => import("./modal"));
 
 export default async function({searchParams}: any) {
   const session = await currentSession();
-  if(!session || !["seller", "consumer"].includes(session.role)) {
+
+  if(!session) {
     redirect("/");
   }
 
+  if (await isForbidden(session.role, "INVITATION_VIEW")) {
+    redirect("/invitation");
+  }
+  
   let message = "Undangan ";
 
   try {

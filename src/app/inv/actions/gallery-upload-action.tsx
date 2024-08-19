@@ -11,7 +11,7 @@ import {maxPhotoSize} from "@/helpers/utils";
 export default async function(formData: FormData, url: string) {
   // check session
   const session = await currentSession();
-  if(!session || !["seller", "consumer"].includes(session.role)) {
+  if(!session || !["SELLER", "CONSUMER"].includes(session.role)) {
     redirect("/raise/forbidden");
   }
 
@@ -24,9 +24,11 @@ export default async function(formData: FormData, url: string) {
       id: true,
       creator: true,
       url: true,
+      galleryOn: true,
     },
   });
 
+  if(!invitation.galleryOn) return redirect("/raise/forbidden");
   if(invitation.creator !== session.id) return redirect("/raise/forbidden");
 
   // file check

@@ -10,7 +10,7 @@ import path from "path";
 
 export default async function(id: number) {
   const session = await currentSession();
-  if(!session || !["seller", "consumer"].includes(session.role)) {
+  if(!session || !["SELLER", "CONSUMER"].includes(session.role)) {
     redirect("/raise/forbidden");
   }
 
@@ -25,11 +25,13 @@ export default async function(id: number) {
         select: {
           creator: true,
           url: true,
+          storyOn: true,
         }
       }
     },
   });
 
+  if(!story.invitation.storyOn) return redirect("/raise/forbidden");
   if(story.invitation.creator !== session.id) return redirect("/raise/forbidden");
 
   try {

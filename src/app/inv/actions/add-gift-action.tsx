@@ -15,7 +15,7 @@ export default async function(data: InferInput<typeof addGiftSchema>) {
 
   // check session
   const session = await currentSession();
-  if(!session || !["seller", "consumer"].includes(session.role)) {
+  if(!session || !["SELLER", "CONSUMER"].includes(session.role)) {
     redirect("/raise/forbidden");
   }
 

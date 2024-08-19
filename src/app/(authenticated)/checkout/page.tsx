@@ -3,11 +3,18 @@ import currentSession from '@/current-session';
 import {STATUS} from "@/helpers/status";
 import {prismaServer} from "@/helpers/db";
 import Client from "./client";
+import isForbidden from "@/helpers/is-forbidden";
+import Forbidden from "@/components/forbidden";
 
 export default async function() {
   const session = await currentSession();
-  if(!session || !["seller", "consumer"].includes(session.role)) {
+
+  if(!session) {
     redirect("/");
+  }
+
+  if (await isForbidden(session.role, "CHECKOUT_VIEW")) {
+    return <Forbidden />;
   }
 
   const data = await prismaServer.invitation.findMany({

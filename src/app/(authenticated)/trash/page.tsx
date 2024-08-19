@@ -9,14 +9,21 @@ import Button from '@/components/button';
 import getTrashedAction from './get-trashed-action';
 import {STATUS} from '@/helpers/status';
 import {oneDay} from "@/helpers/utils";
+import isForbidden from "@/helpers/is-forbidden";
+import Forbidden from "@/components/forbidden";
 
 export default async function() {
   const session = await currentSession();
-  if(!session || !["seller", "consumer"].includes(session.role)) {
+
+  if(!session) {
     redirect("/");
   }
 
-  const data = await getTrashedAction(session);
+  if (await isForbidden(session.role, "TRASH_VIEW")) {
+    return <Forbidden />;
+  }
+
+  const data = await getTrashedAction();
 
   return (
     <div className="p-4">

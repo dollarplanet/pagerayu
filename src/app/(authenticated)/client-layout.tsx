@@ -99,11 +99,11 @@ export function ManagementClientLayout({children, userData}: Props) {
             <div className="w-full shadow-md font-medium text-sm sticky top-0 z-20">
               {(pathname != "/checkout") && userData?.voucherActive && <Link href="/checkout" className="px-4 py-1 bg-gradient-to-r from-yellow-300 via-yellow-200 to-orange-400 flex gap-2">
                 <p className="line-clamp-1">Pakai voucher gratis 1 undangan</p>
-                <div className="animate__animated animate__tada animate__slow animate__infinite">🎉</div>
+                <div className="animate-heartbeat">🎉</div>
               </Link>}
               {userData?.eventActive?.challengeRemain && <div className="px-4 py-1 bg-gradient-to-r from-blue-300 via-cyan-200 to-purple-400 flex gap-2">
                 <p className="line-clamp-1">Beli {userData?.eventActive?.challengeRemain} lagi gratis voucher 1 undangan</p>
-                <div className="animate__animated animate__tada animate__slow animate__infinite">👏</div>
+                <div className="animate-heartbeat">👏</div>
               </div>}
             </div>
 

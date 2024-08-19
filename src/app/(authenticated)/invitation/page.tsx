@@ -8,13 +8,20 @@ import Link from 'next/link';
 import {BiAddToQueue} from 'react-icons/bi';
 import currentSession from '@/current-session';
 import {redirect} from 'next/navigation';
+import isForbidden from "@/helpers/is-forbidden";
+import Forbidden from "@/components/forbidden";
 
 export default async function({searchParams}: any) {
   const session = await currentSession();
-  if(!session || !["seller", "consumer"].includes(session.role)) {
+
+  if(!session) {
     redirect("/");
   }
 
+  if (await isForbidden(session.role, "INVITATION_VIEW")) {
+    return <Forbidden />;
+  }
+  
   return (
     <div className="p-4">
       <Link prefetch={false} href="/katalog">
