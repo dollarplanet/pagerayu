@@ -9,9 +9,7 @@ import {payment} from "@prisma/client";
 // import GiftList from "@/app/inv/components/gift-list";
 // import Story from "@/app/inv/components/story";
 import ClickBehaviour from "@/app/inv/cover-behaviour/click-behaviour";
-import {useContext} from "react";
-import {InView} from "react-intersection-observer";
-import {NavigatorContext} from "@/app/inv/context/navigator-context";
+import usePageIndex from "@/app/inv/context/use-page-index";
 // import Button from "@/components/button";
 
 const EditableText = dynamic(() => import("@/app/inv/components/editable-text"));
@@ -33,7 +31,7 @@ export default function(props: Props) {
   const detail = props.data.detail;
   const TextEdit = props.edit ? EditableText : BasicText;
   const TextareaEdit = props.edit ? EditableTextarea : BasicText;
-  const {sec1, sec2} = useContext(NavigatorContext)!;
+  const {onTouchEnd, onTouchMove, onTouchStart, onWheel, page} = usePageIndex(3);
 
   const Cover = () => {
     return (
@@ -69,10 +67,11 @@ export default function(props: Props) {
   return (
     <ClickBehaviour Cover={Cover}>
       <div className="font-albert flex flex-col items-stretch leading-8 w-full h-full text-center">
-        <InView id="sec1" className="relative snap-start h-view mb-[1px]" onChange={inView => sec1.set(inView)}>
+
+        {(page == 1) && <div onWheel={onWheel} onTouchEnd={onTouchEnd} onTouchMove={onTouchMove} onTouchStart={onTouchStart} className="relative overflow-hidden h-view mb-[1px]">
           <Image className="w-full h-full object-cover z-0" alt="decoration" fill width={0} height={0} src="/templates/forest/bg.png" />
 
-          {sec1.value && <div className="relative flex flex-col items-center justify-between h-full w-full">
+          <div className="relative flex flex-col items-center justify-between h-full w-full">
             <div className="animate-slideInTop -mt-20 md:-mt-32 z-1">
               <Image className="w-full animate-shakeRotate" alt="decoration" width={0} height={0} src="/templates/forest/a4.png" />
             </div>
@@ -87,13 +86,13 @@ export default function(props: Props) {
             <div className="animate-slideInBottom -mb-10 md:-mb-32 z-1">
               <Image className="w-full animate-shakeRotate" alt="decoration" width={0} height={0} src="/templates/forest/a3.png" />
             </div>
-          </div>}
-        </InView>
+          </div>
+        </div>}
 
-        <InView id="sec2" className="relative snap-start h-view mb-[1px]" onChange={inView => sec2.set(inView)}>
+        {(page == 2) && <div onWheel={onWheel} onTouchEnd={onTouchEnd} onTouchMove={onTouchMove} onTouchStart={onTouchStart} className="relative overflow-hidden h-view mb-[1px]">
           <Image className="w-full h-full object-cover z-0" alt="decoration" fill width={0} height={0} src="/templates/forest/bg.png" />
 
-          {sec2.value && <div className="relative flex flex-col items-center justify-between h-full w-full">
+          <div className="relative flex flex-col items-center justify-between h-full w-full">
             <div className="animate-slideInTop -mt-20 md:-mt-32 z-1">
               <Image className="w-full animate-shakeRotate" alt="decoration" width={0} height={0} src="/templates/forest/a4.png" />
             </div>
@@ -108,8 +107,29 @@ export default function(props: Props) {
             <div className="animate-slideInBottom -mb-10 md:-mb-32 z-1">
               <Image className="w-full animate-shakeRotate" alt="decoration" width={0} height={0} src="/templates/forest/a3.png" />
             </div>
-          </div>}
-        </InView>
+          </div>
+        </div>}
+
+        {(page == 3) && <div onWheel={onWheel} onTouchEnd={onTouchEnd} onTouchMove={onTouchMove} onTouchStart={onTouchStart} className="relative overflow-hidden h-view mb-[1px]">
+          <Image className="w-full h-full object-cover z-0" alt="decoration" fill width={0} height={0} src="/templates/forest/bg.png" />
+
+          <div className="relative flex flex-col items-center justify-between h-full w-full">
+            <div className="animate-slideInTop -mt-20 md:-mt-32 z-1">
+              <Image className="w-full animate-shakeRotate" alt="decoration" width={0} height={0} src="/templates/forest/a4.png" />
+            </div>
+
+            <div>
+              3
+              <TextEdit url={props.data.url} className="font-greatVibes text-4xl animate-fadeIn" name="title1">{detail?.title2}</TextEdit>
+              <div className="h-8" />
+              <TextareaEdit url={props.data.url} name="sentence1" className="px-8 text-sm animate-fadeIn">{detail?.sentence1}</TextareaEdit>
+            </div>
+
+            <div className="animate-slideInBottom -mb-10 md:-mb-32 z-1">
+              <Image className="w-full animate-shakeRotate" alt="decoration" width={0} height={0} src="/templates/forest/a3.png" />
+            </div>
+          </div>
+        </div>}
 
       </div>
     </ClickBehaviour>
