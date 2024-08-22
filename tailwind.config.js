@@ -133,6 +133,7 @@ module.exports = {
         slideInTop: "slideInTop 2s ease 0s 1 normal forwards",
         slideInBottom: "slideInBottom 2s ease 0s 1 normal forwards",
         fadeIn: "fadeIn 2s ease 0s 1 normal forwards",
+        fadeInFast: "fadeIn 1s ease 0s 1 normal forwards",
         shakeRotate: "shakeRotate 50s ease 0s infinite normal forwards",
       }
     },
