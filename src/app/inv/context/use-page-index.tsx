@@ -1,9 +1,12 @@
+"use client";
+
 import {TouchEvent, useRef, useState, WheelEvent} from "react";
 
-export default function(maxPage: number = 5) {
+export default function() {
   const [touchStart, setTouchStart] = useState(null as number | null);
   const [touchEnd, setTouchEnd] = useState(null as number | null);
   const [page, setPage] = useState(1);
+  const maxPage = useRef(5);
   const minPage = 1;
   const lastScrollTime = useRef(Date.now());
 
@@ -23,7 +26,7 @@ export default function(maxPage: number = 5) {
     const isDownSwipe = distance < -minSwipeDistance;
 
     if(isUpSwipe) {
-      if(page === maxPage) return;
+      if(page === maxPage.current) return;
       setPage(prev => prev + 1);
     } else if(isDownSwipe) {
       if(page === minPage) return;
@@ -36,7 +39,7 @@ export default function(maxPage: number = 5) {
     lastScrollTime.current = Date.now();
 
     if(e.deltaY > 0) {
-      if(page === maxPage) return;
+      if(page === maxPage.current) return;
       setPage(prev => prev + 1);
     } else if(e.deltaY < 0) {
       if(page === minPage) return;
@@ -49,6 +52,8 @@ export default function(maxPage: number = 5) {
     onTouchMove,
     onTouchEnd,
     onWheel,
+    setPage,
+    maxPage,
     page,
   };
 }
