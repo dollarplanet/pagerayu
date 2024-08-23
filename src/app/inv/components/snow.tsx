@@ -5,17 +5,12 @@ import {initParticlesEngine, Particles} from "@tsparticles/react";
 import {loadSnowPreset} from "@tsparticles/preset-snow";
 
 export default function() {
-  const [init, setInit] = useState(false);
-
   useEffect(() => {
     initParticlesEngine(async (tss) => {
-      await loadSnowPreset(tss);
+    loadSnowPreset(tss);
     }).then(() => {
-      setInit(true);
     });
   }, []);
-
-  if(!init) return null;
 
   return (
     <Particles id="tsparticles" options={{

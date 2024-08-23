@@ -6,6 +6,7 @@ import {BiGift, BiHeart, BiMap, BiMusic, BiNote, BiPhotoAlbum} from "react-icons
 import Snow from "../components/snow";
 import {useContext} from "react";
 import {PageIndexContext} from "../context/page-index-context";
+import {CoverContext} from "../context/cover-context";
 
 type Props = {
   children: React.ReactNode;
@@ -14,16 +15,13 @@ type Props = {
 
 export default function({children, Cover}: Props) {
   const {page, setPage} = useContext(PageIndexContext)!;
+  const {opened} = useContext(CoverContext)!;
 
   return (
     <div className="flex h-view relative">
-      {/* <div className="hidden md:block w-full md:w-0 h-full flex-1">
-          <Cover />
-        </div> */}
-      <input id="cover-checkbox" type="checkbox" className="hidden peer" />
-      <div className="transition-all duration-[2s] mt-0 peer-checked:-mt-[3000px] md:peer-checked:mt-0 peer-checked:[&>*:last-child]:hidden md:peer-checked:[&>*:last-child]:block overflow-clip h-full w-full flex-1 fixed md:relative top-0 left-0 z-50">
+      <div className={`transition-all duration-[2s] md:transition-none ${opened && "-mt-[3000px]"} md:mt-0 overflow-clip h-full w-full flex-1 fixed md:relative top-0 left-0 z-50`}>
         <Cover />
-        <div className="fixed h-full w-full z-[100]">
+        <div className={`${opened && "hidden"} md:block fixed h-full w-full z-[100]`}>
           <Snow />
         </div>
       </div>
