@@ -4,6 +4,7 @@ import dynamic from "next/dynamic";
 import {useContext} from "react";
 import {CoverContext} from "@/app/inv/context/cover-context";
 import Spinner from "@/components/spinner";
+import {PageIndexContext} from "@/app/inv/context/page-index-context";
 
 const EditableText = dynamic(() => import("@/app/inv/components/editable-text"));
 const BasicText = dynamic(() => import("@/app/inv/components/basic-text"));
@@ -11,11 +12,12 @@ const CoverForm = dynamic(() => import("@/app/inv/components/cover-form"));
 
 export default function(props: MainProps) {
   const TextEdit = props.edit ? EditableText : BasicText;
-  const {setOpened, snowReady} = useContext(CoverContext)!;
+  const {snowReady} = useContext(CoverContext)!;
+  const {setPage} = useContext(PageIndexContext)!;
 
   const openCover = async () => {
     await document.documentElement.requestFullscreen();
-    setOpened(true);
+    setPage(1);
   };
 
   return (
@@ -25,9 +27,9 @@ export default function(props: MainProps) {
       <div className="absolute bottom-0 h-[40vh] w-full bg-gradient-to-b from-transparent to-black" />
 
       <div className="absolute bottom-16 left-8 flex flex-col font-greatVibes text-4xl items-start text-start text-white z-10">
-        <div onClick={openCover} className="block md:hidden font-albert mb-4 !rounded-full !bg-gray-600/70 text-base px-4 py-2 font-bold cursor-pointer">
+        <div onClick={() => snowReady && openCover()} className="block md:hidden font-albert mb-4 !rounded-full !bg-gray-600/70 text-base px-4 py-2 font-bold cursor-pointer">
           {snowReady && "Buka Undangan"}
-          {!snowReady && <Spinner className="!max-h-6 !mx-10"/>}
+          {!snowReady && <Spinner className="!max-h-6 !mx-10" />}
         </div>
 
         <div className="flex items-center justify-center gap-3">

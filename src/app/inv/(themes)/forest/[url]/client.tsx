@@ -35,7 +35,7 @@ export default function(props: MainProps) {
     <ClickBehaviour Cover={() => <Cover {...props} />}>
       <div className="font-albert flex flex-col items-stretch leading-8 w-full h-full text-center">
 
-        {(page == 1) && <Wrapper>
+        {((page == 1) || (page == 0)) && <Wrapper>
           <div>
             1
             <TextEdit url={props.data.url} className="font-greatVibes text-4xl animate-fadeIn" name="title1">{detail?.title2}</TextEdit>
