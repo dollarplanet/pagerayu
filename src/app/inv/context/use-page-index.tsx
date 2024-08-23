@@ -5,9 +5,9 @@ import {TouchEvent, useRef, useState, WheelEvent} from "react";
 export default function() {
   const [touchStart, setTouchStart] = useState(null as number | null);
   const [touchEnd, setTouchEnd] = useState(null as number | null);
-  const [page, setPage] = useState(1);
+  const [page, setPage] = useState(0);
   const maxPage = useRef(5);
-  const minPage = 1;
+  const minPage = 0;
   const lastScrollTime = useRef(Date.now());
 
   const minSwipeDistance = 50;

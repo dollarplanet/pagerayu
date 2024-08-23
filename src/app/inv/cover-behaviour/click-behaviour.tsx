@@ -2,7 +2,7 @@
 
 import IconButton from "@/components/icon-button";
 import Image from "next/image";
-import {BiGift, BiHeart, BiMap, BiMusic, BiNote, BiPhotoAlbum} from "react-icons/bi";
+import {BiEnvelope, BiGift, BiHeart, BiMap, BiMusic, BiNote, BiPhotoAlbum} from "react-icons/bi";
 import Snow from "../components/snow";
 import {useContext} from "react";
 import {PageIndexContext} from "../context/page-index-context";
@@ -17,13 +17,9 @@ export default function({children, Cover}: Props) {
 
   return (
     <div className="flex h-view relative">
-      {/* <div className="hidden md:block w-full md:w-0 h-full flex-1">
-          <Cover />
-        </div> */}
-      <input id="cover-checkbox" type="checkbox" className="hidden peer" />
-      <div className="transition-all duration-[2s] mt-0 peer-checked:-mt-[3000px] md:peer-checked:mt-0 peer-checked:[&>*:last-child]:hidden md:peer-checked:[&>*:last-child]:block overflow-clip h-full w-full flex-1 fixed md:relative top-0 left-0 z-50">
+      <div className={`transition-all duration-[2s] md:transition-none ${(page > 0) && "-mt-[3000px]"} md:mt-0 overflow-clip h-full w-full flex-1 fixed md:relative top-0 left-0 z-50`}>
         <Cover />
-        <div className="fixed h-full w-full z-[100]">
+        <div className={`${(page > 0) && "hidden"} md:block fixed h-full w-full z-[100]`}>
           <Snow />
         </div>
       </div>
@@ -37,6 +33,7 @@ export default function({children, Cover}: Props) {
           </div>
           <div className="flex-1" />
           <div className="relative flex items-center justify-center h-11 w-auto md:h-auto md:w-11 flex-row md:flex-col rounded-full bg-gray-100 shadow-md px-1 py-0 md:px-0 md:py-1">
+            <IconButton className={`!rounded-full transition-all ${(page === 0) ? "!bg-green-900/50" : "!bg-transparent"}`} onClick={() => setPage(0)}><BiEnvelope size={20} /></IconButton>
             <IconButton className={`!rounded-full transition-all ${(page === 1) ? "!bg-green-900/50" : "!bg-transparent"}`} onClick={() => setPage(1)}><BiHeart size={20} /></IconButton>
             <IconButton className={`!rounded-full transition-all ${(page === 2) ? "!bg-green-900/50" : "!bg-transparent"}`} onClick={() => setPage(2)}><BiPhotoAlbum size={20} /></IconButton>
             <IconButton className={`!rounded-full transition-all ${(page === 3) ? "!bg-green-900/50" : "!bg-transparent"}`} onClick={() => setPage(3)}><BiGift size={20} /></IconButton>

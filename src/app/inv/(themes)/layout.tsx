@@ -2,19 +2,15 @@
 
 import {Toaster} from "react-hot-toast";
 import {PageIndexProvider} from "../context/page-index-context";
-import {useEffect} from "react";
+import {CoverContextProvider} from "../context/cover-context";
 
 export default function({children}: {children: React.ReactNode}) {
-  useEffect(() => {
-    document.documentElement.requestFullscreen().catch(() => {
-      // do nothing
-    });
-  }, []);
-
   return (
-      <PageIndexProvider>
-        <Toaster />
-        {children}
-      </PageIndexProvider>
+      <CoverContextProvider>
+        <PageIndexProvider>
+          <Toaster />
+          {children}
+        </PageIndexProvider>
+      </CoverContextProvider>
   );
 }
