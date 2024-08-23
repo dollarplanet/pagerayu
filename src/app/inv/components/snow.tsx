@@ -1,16 +1,22 @@
 "use client";
 
-import {useEffect, useState} from "react";
+import {useContext, useEffect} from "react";
 import {initParticlesEngine, Particles} from "@tsparticles/react";
 import {loadSnowPreset} from "@tsparticles/preset-snow";
+import {CoverContext} from "../context/cover-context";
 
 export default function() {
+  const {setSnowReady, snowReady} = useContext(CoverContext)!;
+
   useEffect(() => {
     initParticlesEngine(async (tss) => {
-    loadSnowPreset(tss);
+      await loadSnowPreset(tss);
     }).then(() => {
+      setSnowReady(true);
     });
   }, []);
+
+  if(!snowReady) return null;
 
   return (
     <Particles id="tsparticles" options={{
