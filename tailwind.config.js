@@ -5,7 +5,7 @@ module.exports = {
   theme: {
     extend: {
       height: {
-        "view": "100dvh",
+        "view": ["100vh", "100dvh"],
       },
       zIndex: {
         '1': '1',
