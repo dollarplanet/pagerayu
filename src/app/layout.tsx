@@ -5,6 +5,7 @@ export const metadata: Metadata = {
   title: "Pagerayu Undangan Digital",
   description: "Pagerayu undangan digital online. Pagerayu digital online invitation.",
   creator: "Pagerayu labs",
+  colorScheme: "only light",
 };
 
 type Props = {
