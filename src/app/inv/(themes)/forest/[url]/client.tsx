@@ -37,7 +37,6 @@ export default function(props: MainProps) {
 
         {((page == 1) || (page == 0)) && <Wrapper>
           <div>
-            1
             <TextEdit url={props.data.url} className="font-greatVibes text-4xl animate-fadeIn" name="title1">{detail?.title2}</TextEdit>
             <div className="h-8" />
             <TextareaEdit url={props.data.url} name="sentence1" className="px-8 text-sm animate-fadeIn">{detail?.sentence1}</TextareaEdit>

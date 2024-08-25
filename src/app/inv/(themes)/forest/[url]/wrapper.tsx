@@ -20,7 +20,7 @@ export default function(props: Props) {
 
         {props.children}
 
-        <div className="fixed -bottom-10 md:-bottom-32 animate-slideInBottom z-1">
+        <div className="fixed -bottom-20 md:-bottom-32 animate-slideInBottom z-1">
           <Image className="w-full animate-shakeRotate" alt="decoration" width={0} height={0} src="/templates/forest/a3.png" />
         </div>
       </div>

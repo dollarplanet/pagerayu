@@ -2,7 +2,7 @@
 
 import IconButton from "@/components/icon-button";
 import Image from "next/image";
-import {BiEnvelope, BiGift, BiHeart, BiMap, BiMusic, BiNote, BiPhotoAlbum} from "react-icons/bi";
+import {BiEnvelope, BiGift, BiHeart, BiMap, BiMusic, BiNote, BiPhotoAlbum, BiShareAlt} from "react-icons/bi";
 import Snow from "../components/snow";
 import {useContext} from "react";
 import {PageIndexContext} from "../context/page-index-context";
@@ -25,10 +25,13 @@ export default function({children, Cover}: Props) {
       </div>
       <div className={`transition-all duration-[0.5s] relative bg-white h-view scroll-auto snap-mandatory snap-y w-full overflow-y-auto no-bar overflow-x-clip md:${(page > 0) ? "w-[500px]" : "w-0"} overflow-clip md:z-[100]`}>
         <div className={`transition-all duration-[0.5s] flex flex-col fixed bottom-0 right-0 md:${(page > 0) ? "right-[500px]" : "right-0"} ${(page > 0) ? "opacity-100" : "opacity-0"} p-4 w-full md:w-20 md:h-view z-30 items-end gap-1`}>
-          <div className="relative flex justify-center items-center rounded-full bg-gray-100 shadow-md shadow-white w-10 h-10">
-            <Image src="/image/vinyl.png" alt="cover" fill className="object-cover animate-shakeSpin" />
-            <div className="absolute -top-1 -left-1 text-white rounded-full p-0.5 bg-red-500 animate-heartbeat shadow-md">
-              <BiMusic />
+          <div className="relative flex flex-col md:flex-col-reverse items-end gap-3">
+            <IconButton className="!shadow-md !rounded-full !bg-white !min-h-8 !min-w-8 !max-h-8 !max-w-8"><BiShareAlt className="w-full" /></IconButton>
+            <div className="relative flex justify-center items-center rounded-full bg-gray-100 shadow-md shadow-white w-10 h-10">
+              <Image src="/image/vinyl.png" alt="cover" fill className="object-cover animate-shakeSpin" />
+              <div className="absolute -top-1 -left-1 text-white rounded-full p-0.5 bg-red-500 animate-heartbeat shadow-md">
+                <BiMusic />
+              </div>
             </div>
           </div>
           <div className="flex-1" />
