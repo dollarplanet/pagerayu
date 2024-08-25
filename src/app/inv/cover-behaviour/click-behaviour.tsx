@@ -16,15 +16,15 @@ export default function({children, Cover}: Props) {
   const {page, setPage} = useContext(PageIndexContext)!;
 
   return (
-    <div className="flex h-view relative">
-      <div className={`transition-all duration-[2s] md:transition-none ${(page > 0) && "-mt-[3000px]"} md:mt-0 overflow-clip h-full w-full flex-1 fixed md:relative top-0 left-0 z-50`}>
+    <div className="flex h-view relative bg-white">
+      <div className={`transition-all duration-[2s] ${(page > 0) && "-mt-[3000px]"} md:mt-0 overflow-clip h-full w-full flex-1 fixed md:relative top-0 left-0 z-50`}>
         <Cover />
         <div className={`${(page > 0) && "hidden"} md:block fixed h-full w-full z-[100]`}>
           <Snow />
         </div>
       </div>
-      <div className="relative bg-white h-view scroll-auto snap-mandatory snap-y w-full overflow-y-auto no-bar overflow-x-clip md:w-[500px] overflow-clip md:z-[100]">
-        <div className="flex flex-col fixed bottom-0 right-0 md:right-[500px] p-4 w-full md:w-20 md:h-view z-30 items-end gap-1">
+      <div className={`transition-all duration-[0.5s] relative bg-white h-view scroll-auto snap-mandatory snap-y w-full overflow-y-auto no-bar overflow-x-clip md:${(page > 0) ? "w-[500px]" : "w-0"} overflow-clip md:z-[100]`}>
+        <div className={`transition-all duration-[0.5s] flex flex-col fixed bottom-0 right-0 md:${(page > 0) ? "right-[500px]" : "right-0"} ${(page > 0) ? "opacity-100" : "opacity-0"} p-4 w-full md:w-20 md:h-view z-30 items-end gap-1`}>
           <div className="relative flex justify-center items-center rounded-full bg-gray-100 shadow-md shadow-white w-10 h-10">
             <Image src="/image/vinyl.png" alt="cover" fill className="object-cover animate-shakeSpin" />
             <div className="absolute -top-1 -left-1 text-white rounded-full p-0.5 bg-red-500 animate-heartbeat shadow-md">
