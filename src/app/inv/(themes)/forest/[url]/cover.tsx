@@ -13,12 +13,7 @@ const CoverForm = dynamic(() => import("@/app/inv/components/cover-form"));
 export default function(props: MainProps) {
   const TextEdit = props.edit ? EditableText : BasicText;
   const {snowReady} = useContext(CoverContext)!;
-  const {page, setPage} = useContext(PageIndexContext)!;
-
-  const openCover = async () => {
-    await document.documentElement.requestFullscreen();
-    setPage(1);
-  };
+  const {page, openCover} = useContext(PageIndexContext)!;
 
   return (
     <div className="z-50 md:z-10 relative h-full bg-white">
