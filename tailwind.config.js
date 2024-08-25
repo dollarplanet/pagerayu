@@ -86,6 +86,28 @@ module.exports = {
           },
         },
 
+        slideInLeft: {
+          "0%": {
+            opacity: "0",
+            transform: "translateX(250px)",
+          },
+          "100%": {
+            opacity: "1",
+            transform: "translateX(0)",
+          },
+        },
+
+        slideInRight: {
+          "0%": {
+            opacity: "0",
+            transform: "translateX(-250px)",
+          },
+          "100%": {
+            opacity: "1",
+            transform: "translateX(0)",
+          },
+        },
+
         fadeIn: {
           '0%': {
             opacity: '0',
@@ -132,6 +154,8 @@ module.exports = {
         heartbeat: "heartbeat 3s ease-in-out 0s infinite",
         slideInTop: "slideInTop 2s ease 0s 1 normal forwards",
         slideInBottom: "slideInBottom 2s ease 0s 1 normal forwards",
+        slideInLeft: "slideInLeft 2s ease 0s 1 normal forwards",
+        slideInRight: "slideInRight 2s ease 0s 1 normal forwards",
         fadeIn: "fadeIn 2s ease 0s 1 normal forwards",
         fadeInFast: "fadeIn 1s ease 0s 1 normal forwards",
         shakeRotate: "shakeRotate 50s ease 0s infinite normal forwards",

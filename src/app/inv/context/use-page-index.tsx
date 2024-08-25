@@ -47,12 +47,22 @@ export default function() {
     }
   };
 
+  const openCover = async () => {
+    try {
+      await document.documentElement.requestFullscreen();
+      await screen.orientation.lock("portrait");
+    } finally { 
+      setPage(1);
+    }
+  };
+
   return {
     onTouchStart,
     onTouchMove,
     onTouchEnd,
     onWheel,
     setPage,
+    openCover,
     maxPage,
     page,
   };
