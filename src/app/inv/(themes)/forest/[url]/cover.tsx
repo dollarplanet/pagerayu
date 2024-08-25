@@ -21,7 +21,7 @@ export default function(props: MainProps) {
   };
 
   return (
-    <div className="z-50 md:z-10 relative h-full">
+    <div className="z-50 md:z-10 relative h-full bg-white">
       <Image fill alt="cover" className="object-cover object-center" src={props.data.detail!.cover} />
       <div className="absolute top-0 h-[20vh] w-full bg-gradient-to-t from-transparent to-white" />
       <div className="absolute bottom-0 h-[40vh] w-full bg-gradient-to-b from-transparent to-black" />
