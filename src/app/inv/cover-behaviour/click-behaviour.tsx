@@ -16,7 +16,7 @@ export default function({children, Cover}: Props) {
   const {page, setPage} = useContext(PageIndexContext)!;
 
   return (
-    <div className="flex h-view relative">
+    <div className="flex h-view relative bg-white">
       <div className={`transition-all duration-[2s] md:transition-none ${(page > 0) && "-mt-[3000px]"} md:mt-0 overflow-clip h-full w-full flex-1 fixed md:relative top-0 left-0 z-50`}>
         <Cover />
         <div className={`${(page > 0) && "hidden"} md:block fixed h-full w-full z-[100]`}>
