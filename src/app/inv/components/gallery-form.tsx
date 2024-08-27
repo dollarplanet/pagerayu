@@ -73,7 +73,7 @@ export default function(props: Props) {
   }, [fileSize]);
 
   return (
-    <div>
+    <div className="z-50">
       <p className="text-gray-600 text-sm self-start text-left">Tambah Foto Gallery</p>
 
       <form onSubmit={galleryForm.handleSubmit(uploadImage)} className="flex gap-2 flex-col items-stretch w-full">
