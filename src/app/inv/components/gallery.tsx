@@ -3,7 +3,6 @@
 import {gallery} from "@prisma/client";
 import deletePhotoAction from "../actions/delete-photo-action";
 import {toast} from "react-hot-toast";
-import "react-photo-album/columns.css";
 import {Carousel} from 'react-responsive-3d-carousel';
 import Image from "next/image";
 
