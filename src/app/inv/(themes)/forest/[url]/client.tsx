@@ -65,7 +65,7 @@ export default function(props: MainProps) {
             <div className="w-full flex justify-end items-center gap-4 animate-fadeIn">
               <div className="flex-1 flex-col items-end text-end">
                 <p className="font-greatVibes text-3xl font-semibold">{props.data.man}</p>
-                <TextEdit url={props.data.url} name="title8" className="h-5 text-xs">{detail?.title8}</TextEdit>
+                <TextEdit url={props.data.url} name="title9" className="h-5 text-xs">{detail?.title9}</TextEdit>
                 <TextEdit url={props.data.url} name="manFather" className="h-5 text-sm font-medium" >{detail?.manFather}</TextEdit>
                 <TextEdit url={props.data.url} name="manMother" className="h-5 text-sm font-medium" >{detail?.manMother}</TextEdit>
               </div>
