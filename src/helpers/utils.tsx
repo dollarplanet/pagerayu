@@ -1,4 +1,3 @@
-import {toViewFormat, toViewFromDate} from "@/helpers/date-formatter";
 import {STATUS} from "@/helpers/status";
 import {Options as CompressOption} from "browser-image-compression";
 
@@ -66,23 +65,6 @@ export const accessLibrary = new Map([
 export function randomInteger(min: number, max: number): number {
   return Math.floor(Math.random() * (max - min + 1)) + min;
 }
-
-/**
- * Check if an object is dirty compared to its initial value
- * @param {Object} candidate The modified object
- * @param {Object} initial The initial object
- * @returns {boolean} Whether the object is dirty
- */
-export function isDirtyObject(candidate: any, initial: any): boolean {
-  return Object.keys(candidate).every((key) => {
-    if(["receptionAt", "contractAt"].includes(key)) {
-      return toViewFromDate(candidate[key]) != toViewFormat(initial[key]);
-    } else {
-      return candidate[key] != initial[key];
-    }
-  });
-}
-
 
 /**
  * Formats a number into a money string
