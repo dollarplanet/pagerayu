@@ -40,7 +40,7 @@ export default function(props: MainProps) {
 
         {((page == 1) || (page == 0)) && <Wrapper>
           <div>
-            <TextEdit url={props.data.url} className="font-greatVibes text-4xl animate-fadeIn" name="title1">{detail?.title2}</TextEdit>
+            <TextEdit url={props.data.url} className="font-greatVibes text-4xl animate-fadeIn" name="title2">{detail?.title2}</TextEdit>
             <div className="h-8" />
             <TextareaEdit url={props.data.url} name="sentence1" className="px-8 text-sm animate-fadeIn">{detail?.sentence1}</TextareaEdit>
           </div>
@@ -48,7 +48,7 @@ export default function(props: MainProps) {
 
         {(page == 2) && <Wrapper>
           <div className="w-full px-8 flex flex-col items-stretch gap-8">
-            <div className="w-full flex justify-start items-center gap-4 animate-slideInLeft">
+            <div className="w-full flex justify-start items-center gap-4 animate-fadeIn">
               <Image src={detail!.womanPhoto} alt="image1" className="w-28 h-28 max-w-28 max-h-28 object-cover rounded-full overflow-clip animate-fadeIn" width={0} height={0} />
               <div className="flex-1 flex-col items-start text-start">
                 <p className="font-greatVibes text-3xl font-semibold">{props.data.woman}</p>
@@ -62,7 +62,7 @@ export default function(props: MainProps) {
               <p className="animate-shakeRotate">&</p>
             </div>
 
-            <div className="w-full flex justify-end items-center gap-4 animate-slideInRight">
+            <div className="w-full flex justify-end items-center gap-4 animate-fadeIn">
               <div className="flex-1 flex-col items-end text-end">
                 <p className="font-greatVibes text-3xl font-semibold">{props.data.man}</p>
                 <TextEdit url={props.data.url} name="title8" className="h-5 text-xs">{detail?.title8}</TextEdit>
