@@ -1,6 +1,6 @@
 {
   "compilerOptions": {
-    "downlevelIteration" : true,
+    "downlevelIteration": true,
     "paths": {
       "@/*": [
         "./src/*"
@@ -31,16 +31,23 @@
     ]
   },
   "include": [
+    "new-types.d.ts",
     "next-env.d.ts",
     ".next/types/**/*.ts",
     "**/*.ts",
-    "**/*.tsx",
-    "test/**/*.ts"
+    "**/*.tsx"
   ],
   "exclude": [
     "node_modules",
     ".next",
     ".vercel",
     "**/*.stories.tsx",
-  ]
+    "jest"
+  ],
+  "typeAcquisition": {
+    "include": [
+      "jest",
+      "jest-environment-jsdom",
+    ]
+  }
 }

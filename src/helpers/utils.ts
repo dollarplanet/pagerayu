@@ -1,4 +1,3 @@
-import {toViewFormat, toViewFromDate} from "@/helpers/date-formatter";
 import {STATUS} from "@/helpers/status";
 import {Options as CompressOption} from "browser-image-compression";
 
@@ -7,34 +6,6 @@ export type ArrayElement<ArrayType extends readonly unknown[] | null> =
 
 export function uniqueNameMaker() {
   return Date.now().toString() + Math.floor(Math.random() * 100).toString();
-}
-
-
-
-/**
- * Translate error message from server
- * @param {Error} err error object from server
- * @return {string} translated error message
- */
-export function errorTranslate(err: any): string {
-  const str = err.message;
-
-  switch(str) {
-    case "Email already used":
-      return "Email sudah digunakan";
-    case "Email not confirmed":
-      return "Email belum dikonfirmasi";
-    case "Email rate limit exceeded":
-      return "Perminataan terlalu banyak";
-    case "For security purposes, you can only request this once every 60 seconds":
-      return "Untuk alasan keamanan, anda hanya dapat melakukan permintaan setiap 60 detik";
-    case "Auth session missing!":
-      return "Permintaan ditolak karena autentikasi salah";
-    case "Invalid login credentials":
-      return "Email atau password salah";
-    default:
-      return str;
-  }
 }
 
 /**
@@ -66,23 +37,6 @@ export const accessLibrary = new Map([
 export function randomInteger(min: number, max: number): number {
   return Math.floor(Math.random() * (max - min + 1)) + min;
 }
-
-/**
- * Check if an object is dirty compared to its initial value
- * @param {Object} candidate The modified object
- * @param {Object} initial The initial object
- * @returns {boolean} Whether the object is dirty
- */
-export function isDirtyObject(candidate: any, initial: any): boolean {
-  return Object.keys(candidate).every((key) => {
-    if(["receptionAt", "contractAt"].includes(key)) {
-      return toViewFromDate(candidate[key]) != toViewFormat(initial[key]);
-    } else {
-      return candidate[key] != initial[key];
-    }
-  });
-}
-
 
 /**
  * Formats a number into a money string
