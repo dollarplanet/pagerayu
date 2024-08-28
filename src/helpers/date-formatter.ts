@@ -61,23 +61,3 @@ export function timeHoursFromStamp(raw: number) {
 
   return `${hours} : ${minutes} : ${seconds}`;
 }
-
-export function toISOLocal(raw: number) {
-  const date = new Date(raw);
-  const hours = doubleNumber(date.getHours());
-  const minutes = doubleNumber(date.getMinutes());
-  const seconds = doubleNumber(date.getSeconds());
-  const day = doubleNumber(date.getDate());
-  const month = doubleNumber(date.getMonth() + 1);
-  const year = date.getFullYear();
-
-  return `${year}-${month}-${day}T${hours}:${minutes}:${seconds}`;
-}
-
-export function toViewFormat(raw: string | null | undefined) {
-  return toISOLocal(Date.parse(raw ?? "")).substring(0, 19);
-}
-
-export function toViewFromDate(raw: Date | null | undefined) {
-  return toISOLocal(raw?.getTime() ?? Date.parse("")).substring(0, 19);
-}
