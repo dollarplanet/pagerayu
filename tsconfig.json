@@ -31,13 +31,11 @@
     ]
   },
   "include": [
+    "new-types.d.ts",
     "next-env.d.ts",
     ".next/types/**/*.ts",
     "**/*.ts",
-    "**/*.test.ts",
-    "**/*.tsx",
-    "**/*.test.tsx",
-    "test/**/*.ts"
+    "**/*.tsx"
   ],
   "exclude": [
     "node_modules",
