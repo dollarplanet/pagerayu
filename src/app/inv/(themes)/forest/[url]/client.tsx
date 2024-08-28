@@ -12,6 +12,8 @@ import Wrapper from "./wrapper";
 import {useContext, useEffect} from "react";
 import {PageIndexContext} from "@/app/inv/context/page-index-context";
 import Image from "next/image";
+import Gallery from "@/app/inv/components/gallery";
+import GalleryForm from "@/app/inv/components/gallery-form";
 // import Button from "@/components/button";
 
 const EditableText = dynamic(() => import("@/app/inv/components/editable-text"));
@@ -73,12 +75,8 @@ export default function(props: MainProps) {
         </Wrapper>}
 
         {(page == 3) && <Wrapper>
-          <div>
-            3
-            <TextEdit url={props.data.url} className="font-greatVibes text-4xl animate-fadeIn" name="title1">{detail?.title2}</TextEdit>
-            <div className="h-8" />
-            <TextareaEdit url={props.data.url} name="sentence1" className="px-8 text-sm animate-fadeIn">{detail?.sentence1}</TextareaEdit>
-          </div>
+          <Gallery edit={props.edit} data={props.data.gallery} />
+          {props.edit && <GalleryForm url={props.data.url} />}
         </Wrapper>}
 
         {(page == 4) && <Wrapper>
@@ -100,6 +98,6 @@ export default function(props: MainProps) {
         </Wrapper>}
 
       </div>
-    </ClickBehaviour>
+    </ClickBehaviour >
   );
 }
