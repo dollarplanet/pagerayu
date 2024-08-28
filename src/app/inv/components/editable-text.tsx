@@ -47,8 +47,8 @@ export default function(props: EditableProps) {
     <div>
       <div className={`z-10 relative ${props.containerClassName}`}>
         <p className={`${props.className}`}>{props.children}</p>
-        {!onEdit && <IconButton onClick={() => setOnEdit(true)} className="z-20 absolute text-white right-0 -top-2 bg-teal-600 hover:bg-teal-400 px-0.5 min-h-5 h-6">
-          <BiEdit />
+        {!onEdit && <IconButton onClick={() => setOnEdit(true)} className="z-20 absolute flex items-center justify-center !p-0 text-black right-0 -top-2 !bg-white shadow-sm shadow-black px-0.5 !rounded-full !max-h-8 !min-h-8 !min-w-8 !max-w-8">
+          <BiEdit size={18}/>
         </IconButton>}
       </div>
 
