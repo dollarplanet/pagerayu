@@ -28,11 +28,11 @@ export default function(props: MainProps) {
         </div>}
 
         <div className="flex items-center justify-center gap-3">
-          <TextEdit url={props.data.url} name="manNickname">{props.data.detail?.manNickname}</TextEdit>
+          <TextEdit onCover url={props.data.url} name="manNickname">{props.data.detail?.manNickname}</TextEdit>
           <span>&</span>
         </div>
-        <TextEdit url={props.data.url} name="womanNickname">{props.data.detail?.womanNickname}</TextEdit>
-        <TextEdit className="font-albert text-sm" url={props.data.url} name="title10">{props.data.detail?.title10}</TextEdit>
+        <TextEdit onCover url={props.data.url} name="womanNickname">{props.data.detail?.womanNickname}</TextEdit>
+        <TextEdit onCover className="font-albert text-sm" url={props.data.url} name="title10">{props.data.detail?.title10}</TextEdit>
 
         <p className="font-albert text-sm pt-4">Yth. Budi Rahmatuloh 12A1</p>
       </div>

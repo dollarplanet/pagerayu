@@ -1,8 +1,8 @@
 import {createContext, Dispatch, SetStateAction, useState} from "react";
 
 type CoverContextType = {
-  opened: boolean;
-  setOpened: Dispatch<SetStateAction<boolean>>;
+  editOnCover: boolean;
+  setEditOnCover: Dispatch<SetStateAction<boolean>>;
   snowReady: boolean;
   setSnowReady: Dispatch<SetStateAction<boolean>>;
 }
@@ -10,11 +10,11 @@ type CoverContextType = {
 export const CoverContext = createContext<CoverContextType | undefined>(undefined);
 
 export function CoverContextProvider({children}: any) {
-  const [opened, setOpened] = useState(false);
   const [snowReady, setSnowReady] = useState(false);
+  const [editOnCover, setEditOnCover] = useState(false);
 
   return (
-    <CoverContext.Provider value={{opened, setOpened, setSnowReady, snowReady}}>
+    <CoverContext.Provider value={{setSnowReady, snowReady, editOnCover, setEditOnCover}}>
       {children}
     </CoverContext.Provider>
   );
