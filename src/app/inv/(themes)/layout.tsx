@@ -4,13 +4,13 @@ import {Toaster} from "react-hot-toast";
 import {PageIndexProvider} from "../context/page-index-context";
 import {CoverContextProvider} from "../context/cover-context";
 import {GalleryContextProvider} from "../context/gallery-context";
-import {ModalContextProvider} from "../context/modal-context";
-import ModalProvider from "../context/modal-provider";
+import {EditorModalContextProvider} from "../context/editor-modal-context";
+import EditorModalProvider from "../context/editor-modal-provider";
 
 export default function({children}: {children: React.ReactNode}) {
   return (
-      <ModalContextProvider>
-        <ModalProvider>
+      <EditorModalContextProvider>
+        <EditorModalProvider>
           <GalleryContextProvider>
             <CoverContextProvider>
               <PageIndexProvider>
@@ -19,7 +19,7 @@ export default function({children}: {children: React.ReactNode}) {
               </PageIndexProvider>
             </CoverContextProvider>
           </GalleryContextProvider>
-        </ModalProvider>
-      </ModalContextProvider>
+        </EditorModalProvider>
+      </EditorModalContextProvider>
   );
 }
