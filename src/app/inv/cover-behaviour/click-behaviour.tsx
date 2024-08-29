@@ -6,7 +6,6 @@ import {BiEnvelope, BiGift, BiHeart, BiMap, BiMusic, BiNote, BiPhotoAlbum, BiSha
 import Snow from "../components/snow";
 import {useContext} from "react";
 import {PageIndexContext} from "../context/page-index-context";
-import {CoverContext} from "../context/cover-context";
 
 type Props = {
   children: React.ReactNode;
@@ -15,17 +14,16 @@ type Props = {
 
 export default function({children, Cover}: Props) {
   const {page, setPage} = useContext(PageIndexContext)!;
-  const {editOnCover} = useContext(CoverContext)!;
 
   return (
     <div className="flex h-view relative bg-white">
-      <div className={`transition-all duration-[2s] ${(page > 0) && "-mt-[3000px]"} md:mt-0 overflow-clip h-full w-full flex-1 fixed md:relative top-0 left-0 ${((page > 0) && editOnCover) ? "z-[2000]" : "z-50"}`}>
+      <div className={`transition-all duration-[2s] ${(page > 0) && "-mt-[3000px]"} md:mt-0 overflow-clip h-full w-full flex-1 fixed md:relative top-0 left-0 z-50`}>
         <Cover />
         <div className={`${(page > 0) && "hidden"} md:block fixed h-full w-full z-[100]`}>
           <Snow />
         </div>
       </div>
-      <div className={`transition-all duration-[0.5s] relative bg-white h-view scroll-auto snap-mandatory snap-y w-full overflow-y-auto no-bar overflow-x-clip md:${(page > 0) ? "w-[500px]" : "w-0"} md:z-[1000] overflow-clip`}>
+      <div className={`transition-all duration-[0.5s] relative bg-white h-view scroll-auto snap-mandatory snap-y w-full overflow-y-auto no-bar overflow-x-clip md:${(page > 0) ? "w-[500px]" : "w-0"} md:z-50 overflow-clip`}>
         <div className={`transition-all duration-[0.5s] flex flex-col fixed bottom-0 right-0 md:${(page > 0) ? "right-[500px]" : "right-0"} ${(page > 0) ? "opacity-100" : "opacity-0"} p-4 w-full md:w-20 md:h-view z-30 items-end gap-1`}>
           <div className="relative flex flex-col md:flex-col-reverse items-end gap-3">
             <IconButton className="!shadow-md !rounded-full !bg-white !min-h-8 !min-w-8 !max-h-8 !max-w-8"><BiShareAlt className="w-full" /></IconButton>
