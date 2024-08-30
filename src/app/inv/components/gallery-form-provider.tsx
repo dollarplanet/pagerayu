@@ -58,6 +58,7 @@ export default function({children}: any) {
     } finally {
       setLoading(false);
       setFileSize(0);
+      closeModal();
     }
   };
 

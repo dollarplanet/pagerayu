@@ -87,7 +87,7 @@ export default async function(formData: FormData, url: string) {
     if(err.message === "MAX") {
       return "Maksimal 10 foto";
     } else {
-      throw new Error();
+      return "Terjadi kesalahan, silahkan coba lagi.";
     }
   }
 
