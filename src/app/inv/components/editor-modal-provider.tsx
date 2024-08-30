@@ -14,6 +14,7 @@ export default function({children}: any) {
   const onSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     if(!modalProps) return;
+    if(!modalProps.field) return;
 
     const data = new FormData(e.currentTarget);
 
@@ -34,15 +35,15 @@ export default function({children}: any) {
     <>
       {modalOpen && <div onClick={closeModal} className="fixed top-0 left-0 w-full h-full bg-black/50 z-[1000000] flex items-center justify-center p-4">
         <form onSubmit={onSubmit} id="container" onClick={e => e.stopPropagation()} onWheel={e => e.stopPropagation()} onTouchStart={e => e.stopPropagation()} onTouchEnd={e => e.stopPropagation()} onTouchMove={e => e.stopPropagation()} className="bg-white p-8 flex flex-col items-start gap-2 rounded font-albert text-base text-black w-full max-w-lg">
-          <h3 className="font-bold text-lg">Edit Konten</h3>
-          {(modalProps?.type == "text") && <input className="bg-white text-black w-full px-4 h-9 rounded border border-gray-400 outline-1 outline-gray-800" defaultValue={modalProps.defaultValue} required={true} name="value" />}
-          {(modalProps?.type == "textarea") && <AutoTextarea className="bg-white text-black w-full px-4 h-9 rounded border border-gray-400 outline-1 outline-gray-800" defaultValue={modalProps.defaultValue} required={true} name="value" />}
-          <div className="flex gap-2 self-end">
-            {!loading && <Button type="button" onClick={closeModal} className="!bg-red-600 hover:!bg-red-400">Batal</Button>}
+          <label htmlFor="editor" className="font-bold text-sm">Edit Konten</label>
+          {(modalProps?.type == "text") && <input id="editor" className="bg-white text-black w-full px-4 h-9 rounded border border-gray-400 outline-1 outline-gray-800" defaultValue={modalProps.defaultValue} required={true} name="value" />}
+          {(modalProps?.type == "textarea") && <AutoTextarea id="editor" className="bg-white text-black w-full px-4 h-9 rounded border border-gray-400 outline-1 outline-gray-800" defaultValue={modalProps.defaultValue} required={true} name="value" />}
+          <div className="flex gap-2">
             {!loading && <Button type="submit" form="container">Simpan</Button>}
             {loading && <IconButton type="submit" className="bg-gray-400 z-20">
               <Spinner className="p-2" />
             </IconButton>}
+            {!loading && <Button type="button" onClick={closeModal} className="!bg-red-600 hover:!bg-red-400">Batal</Button>}
           </div>
         </form>
       </div>}
