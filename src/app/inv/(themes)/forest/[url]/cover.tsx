@@ -17,6 +17,8 @@ export default function(props: MainProps) {
 
   return (
     <div className="z-50 md:z-10 relative h-full bg-white">
+      {props.edit && <CoverForm url={props.data.url} />}
+      
       <Image fill alt="cover" className="object-cover object-center" src={props.data.detail!.cover} />
       <div className="absolute top-0 h-[20vh] w-full bg-gradient-to-t from-transparent to-white" />
       <div className="absolute bottom-0 h-[40vh] w-full bg-gradient-to-b from-transparent to-black" />
@@ -35,12 +37,6 @@ export default function(props: MainProps) {
         <TextEdit className="font-albert text-sm" url={props.data.url} name="title10">{props.data.detail?.title10}</TextEdit>
 
         <p className="font-albert text-sm pt-4">Yth. Budi Rahmatuloh 12A1</p>
-      </div>
-
-      <div className="flex flex-col h-full p-8 py-32 items-center">
-        {props.edit && <div className="w-full z-50 px-12 max-w-lg font-albert" >
-          <CoverForm url={props.data.url} />
-        </div>}
       </div>
     </div>
   );

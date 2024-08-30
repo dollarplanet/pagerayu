@@ -1,37 +1,5 @@
-import {createContext, useState} from "react";
-
-type ModalProps = {
-  type: "text" | "textarea",
-  field: string,
-  url: string,
-  defaultValue?: string,
-}
-
-function useModal() {
-  const [modalOpen, setModalOpen] = useState(false);
-  const [modalProps, setModalProps] = useState<ModalProps | undefined>(undefined);
-  const [loading, setLoading] = useState(false);
-
-  const openModal = (props: ModalProps) => {
-    setModalProps(props);
-    setModalOpen(true);
-  };
-
-  const closeModal = () => {
-    if(loading) return;
-    setModalOpen(false);
-    setModalProps(undefined);
-  };
-
-  return {
-    modalOpen,
-    modalProps,
-    openModal,
-    closeModal,
-    loading,
-    setLoading,
-  };
-}
+import {createContext} from "react";
+import useModal from "./use-modal";
 
 export const EditorModalContext = createContext<ReturnType<typeof useModal> | undefined>(undefined);
 
