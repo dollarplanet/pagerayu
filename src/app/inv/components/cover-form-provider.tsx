@@ -16,7 +16,7 @@ export default function({children}: any) {
   const {loading, setLoading, modalOpen, modalProps, closeModal} = useContext(CoverFormModalContext)!;
 
   const uploadImage = async ({file}: any) => {
-    if(!modalProps) return;
+    if(!modalProps?.url) return;
     try {
       setLoading(true);
       let assignedFile = file[0];
@@ -57,6 +57,7 @@ export default function({children}: any) {
     } finally {
       setLoading(false);
       setFileSize(0);
+      closeModal();
     }
   };
 
