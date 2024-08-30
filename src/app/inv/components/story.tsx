@@ -32,7 +32,7 @@ export default function(props: Props) {
             {props.bgImage && <Image fill alt="cover" className="object-cover object-top" src={props.bgImage} />}
 
             <div className="p-8 flex flex-col gap-4 items-center text-center relative">
-              <Image className="rounded-lg w-full" alt="image" width={story.width} height={story.height} src={story.src} />
+              <Image className="rounded-lg w-full" alt="image" width={story.width} height={story.height} src={process.env.NEXT_PUBLIC_PHOTO_BASEURL + story.src} />
               <p className="text-center text-sm">{story.description}</p>
             </div>
 

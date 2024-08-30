@@ -66,7 +66,7 @@ export default async function(formData: FormData, url: string) {
       await trs.gallery.create({
         data: {
           invId: invitation.id,
-          src: process.env.PHOTO_BASEURL + fileName,
+          src: fileName,
           width: dimension.width!,
           height: dimension.height!,
         },

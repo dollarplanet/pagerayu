@@ -43,7 +43,7 @@ export default async function(id: number) {
         }
       });
 
-      const filePath = path.join(process.env.PHOTO_PATH!, story.src.replace(process.env.PHOTO_BASEURL!, ""));
+      const filePath = path.join(process.env.PHOTO_PATH!, story.src);
 
       // check file exist
       const exist = existsSync(filePath);
