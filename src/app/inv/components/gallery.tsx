@@ -30,7 +30,7 @@ export default function Gallery(props: Props) {
             {props.edit && <p className="absolute top-16 z-50 right-2 text-white text-xs px-4 py-1 bg-red-700/50">
               Klik gambar untuk menghapus
             </p>}
-            <Image key={index} onDragStart={e => e.preventDefault()} width={0} height={0} className="object-cover w-full h-full z-[5000]" src={image} alt={`example-image-${index}`} />
+            <Image key={index} onDragStart={e => e.preventDefault()} width={0} height={0} className="object-cover w-full h-full z-[5000]" src={process.env.NEXT_PUBLIC_PHOTO_BASEURL + image.src} alt={`example-image-${index}`} />
           </div>
         ))}
       </Carousel>

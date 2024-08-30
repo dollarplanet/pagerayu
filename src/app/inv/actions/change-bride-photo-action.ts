@@ -50,13 +50,13 @@ export default async function(formData: FormData, url: string, bride: "man" | "w
   const arrayBuffer = await file.arrayBuffer();
   const dimension = sizeOf(new Uint8Array(arrayBuffer));
   const buffer = Buffer.from(arrayBuffer);
-  const folderName = url.replace("/","_");
+  const folderName = url.replace("/", "_");
   const fileName = `${folderName}/${dimension.width}x${dimension.height}_-${Date.now()}.webp`;
 
   const data = bride == "man" ? {
-    manPhoto: process.env.PHOTO_BASEURL + fileName,
+    manPhoto: fileName,
   } : {
-    womanPhoto: process.env.PHOTO_BASEURL + fileName,
+    womanPhoto: fileName,
   };
 
   try {
@@ -67,7 +67,7 @@ export default async function(formData: FormData, url: string, bride: "man" | "w
         },
         data: data,
       });
-      const oldSource = ((bride == "man" ? invitation.detail?.manPhoto : invitation.detail?.womanPhoto) ?? "").replace(process.env.PHOTO_BASEURL!, "");
+      const oldSource = ((bride == "man" ? invitation.detail?.manPhoto : invitation.detail?.womanPhoto) ?? "");
       const oldPath = path.join(process.env.PHOTO_PATH!, oldSource);
       if(existsSync(oldPath)) {
         await unlink(oldPath);
