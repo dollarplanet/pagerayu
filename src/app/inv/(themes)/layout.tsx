@@ -8,24 +8,30 @@ import {EditorModalContextProvider} from "../context/editor-modal-context";
 import EditorModalProvider from "../components/editor-modal-provider";
 import {CoverFormModalContextProvider} from "../context/cover-form-modal-context";
 import CoverFormProvider from "../components/cover-form-provider";
+import {GalleryFormModalContextProvider} from "../context/gallery-form-modal-context";
+import GalleryFormProvider from "../components/gallery-form-provider";
 
 export default function({children}: {children: React.ReactNode}) {
   return (
-      <CoverFormModalContextProvider>
-        <CoverFormProvider>
-          <EditorModalContextProvider>
-            <EditorModalProvider>
-              <GalleryContextProvider>
-                <CoverContextProvider>
-                  <PageIndexProvider>
-                    <Toaster />
-                    {children}
-                  </PageIndexProvider>
-                </CoverContextProvider>
-              </GalleryContextProvider>
-            </EditorModalProvider>
-          </EditorModalContextProvider>
-        </CoverFormProvider>
-      </CoverFormModalContextProvider>
+      <GalleryFormModalContextProvider>
+        <GalleryFormProvider>
+          <CoverFormModalContextProvider>
+            <CoverFormProvider>
+              <EditorModalContextProvider>
+                <EditorModalProvider>
+                  <GalleryContextProvider>
+                    <CoverContextProvider>
+                      <PageIndexProvider>
+                        <Toaster />
+                        {children}
+                      </PageIndexProvider>
+                    </CoverContextProvider>
+                  </GalleryContextProvider>
+                </EditorModalProvider>
+              </EditorModalContextProvider>
+            </CoverFormProvider>
+          </CoverFormModalContextProvider>
+        </GalleryFormProvider>
+      </GalleryFormModalContextProvider>
   );
 }
