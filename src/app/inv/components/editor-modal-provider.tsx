@@ -1,7 +1,7 @@
 "use client";
 
 import {FormEvent, useContext} from "react";
-import {EditorModalContext} from "./editor-modal-context";
+import {EditorModalContext} from "../context/editor-modal-context";
 import updateInvitationAction from "../actions/update-invitation-action";
 import AutoTextarea from "@/components/auto-textarea";
 import Button from "@/components/button";
