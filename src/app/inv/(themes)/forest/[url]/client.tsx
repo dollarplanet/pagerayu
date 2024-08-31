@@ -51,7 +51,7 @@ export default function(props: MainProps) {
             <div className="w-full flex justify-start items-center gap-4 animate-slideInLeft">
               <div className="relative w-28 h-28 max-w-28 max-h-28 animate-fadeIn">
                 {props.edit && <BrideForm url={props.data.url} bride="woman" />}
-                <Image src={process.env.NEXT_PUBLIC_PHOTO_BASEURL + detail!.womanPhoto} alt="image1" className="w-28 h-28 max-w-28 max-h-28 object-cover rounded-full overflow-clip" width={0} height={0} />
+                <Image onDragStart={e => e.preventDefault()} src={process.env.NEXT_PUBLIC_PHOTO_BASEURL + detail!.womanPhoto} alt="image1" className="w-28 h-28 max-w-28 max-h-28 object-cover rounded-full overflow-clip" width={0} height={0} />
               </div>
               <div className="flex-1 flex-col items-start text-start">
                 <p className="font-greatVibes text-3xl font-semibold">{props.data.woman}</p>
@@ -74,7 +74,7 @@ export default function(props: MainProps) {
               </div>
               <div className="relative w-28 h-28 max-w-28 max-h-28 animate-fadeIn">
                 {props.edit && <BrideForm url={props.data.url} bride="man" />}
-                <Image src={process.env.NEXT_PUBLIC_PHOTO_BASEURL + detail!.manPhoto} alt="image1" className="w-28 h-28 max-w-28 max-h-28 object-cover rounded-full overflow-clip" width={0} height={0} />
+                <Image onDragStart={e => e.preventDefault()} src={process.env.NEXT_PUBLIC_PHOTO_BASEURL + detail!.manPhoto} alt="image1" className="w-28 h-28 max-w-28 max-h-28 object-cover rounded-full overflow-clip" width={0} height={0} />
               </div>
             </div>
           </div>
