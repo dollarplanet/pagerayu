@@ -21,7 +21,7 @@ const EditableTextarea = dynamic(() => import("@/app/inv/components/editable-tex
 const BasicText = dynamic(() => import("@/app/inv/components/basic-text"));
 // const GalleryForm = dynamic(() => import("@/app/inv/components/gallery-form"));
 // const StoryForm = dynamic(() => import("@/app/inv/components/story-form"));
-// const BridePhotoForm = dynamic(() => import("@/app/inv/components/bride-photo-form"));
+const BrideForm = dynamic(() => import("@/app/inv/components/bride-form"));
 // const AddGiftForm = dynamic(() => import("@/app/inv/components/add-gift-form"));
 
 export default function(props: MainProps) {
@@ -49,7 +49,10 @@ export default function(props: MainProps) {
         {(page == 2) && <Wrapper>
           <div className="w-full px-8 flex flex-col items-stretch gap-8">
             <div className="w-full flex justify-start items-center gap-4 animate-slideInLeft">
-              <Image src={process.env.NEXT_PUBLIC_PHOTO_BASEURL + detail!.womanPhoto} alt="image1" className="w-28 h-28 max-w-28 max-h-28 object-cover rounded-full overflow-clip animate-fadeIn" width={0} height={0} />
+              <div className="relative w-28 h-28 max-w-28 max-h-28 animate-fadeIn">
+                {props.edit && <BrideForm url={props.data.url} bride="woman" />}
+                <Image src={process.env.NEXT_PUBLIC_PHOTO_BASEURL + detail!.womanPhoto} alt="image1" className="w-28 h-28 max-w-28 max-h-28 object-cover rounded-full overflow-clip" width={0} height={0} />
+              </div>
               <div className="flex-1 flex-col items-start text-start">
                 <p className="font-greatVibes text-3xl font-semibold">{props.data.woman}</p>
                 <TextEdit url={props.data.url} name="title8" className="h-5 text-xs">{detail?.title8}</TextEdit>
@@ -69,7 +72,10 @@ export default function(props: MainProps) {
                 <TextEdit url={props.data.url} name="manFather" className="h-5 text-sm font-medium" >{detail?.manFather}</TextEdit>
                 <TextEdit url={props.data.url} name="manMother" className="h-5 text-sm font-medium" >{detail?.manMother}</TextEdit>
               </div>
-              <Image src={process.env.NEXT_PUBLIC_PHOTO_BASEURL + detail!.manPhoto} alt="image1" className="w-28 h-28 max-w-28 max-h-28 object-cover rounded-full overflow-clip animate-fadeIn" width={0} height={0} />
+              <div className="relative w-28 h-28 max-w-28 max-h-28 animate-fadeIn">
+                {props.edit && <BrideForm url={props.data.url} bride="man" />}
+                <Image src={process.env.NEXT_PUBLIC_PHOTO_BASEURL + detail!.manPhoto} alt="image1" className="w-28 h-28 max-w-28 max-h-28 object-cover rounded-full overflow-clip" width={0} height={0} />
+              </div>
             </div>
           </div>
         </Wrapper>}
