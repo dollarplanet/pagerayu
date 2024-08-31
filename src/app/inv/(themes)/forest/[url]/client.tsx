@@ -55,9 +55,9 @@ export default function(props: MainProps) {
               </div>
               <div className="flex-1 flex-col items-start text-start">
                 <p className="font-greatVibes text-3xl font-semibold">{props.data.woman}</p>
-                <TextEdit url={props.data.url} name="title8" className="h-5 text-xs">{detail?.title8}</TextEdit>
-                <TextEdit url={props.data.url} name="womanFather" className="h-5 text-sm font-medium" >{detail?.womanFather}</TextEdit>
-                <TextEdit url={props.data.url} name="womanMother" className="h-5 text-sm font-medium" >{detail?.womanMother}</TextEdit>
+                <TextEdit leftSide url={props.data.url} name="title8" className="h-5 text-xs">{detail?.title8}</TextEdit>
+                <TextEdit leftSide url={props.data.url} name="womanFather" className="h-5 text-sm font-medium" >{detail?.womanFather}</TextEdit>
+                <TextEdit leftSide url={props.data.url} name="womanMother" className="h-5 text-sm font-medium" >{detail?.womanMother}</TextEdit>
               </div>
             </div>
 
