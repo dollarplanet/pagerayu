@@ -76,6 +76,10 @@
   }
 }
 
+.react-responsive-3d-carousel__carousel {
+  padding-top: 0 !important;
+}
+
 @font-face {
   font-family: 'InknutAntiqua';
   src: url('/fonts/InknutAntiqua-Light.ttf') format('truetype');

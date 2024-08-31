@@ -53,7 +53,7 @@ export default async function(formData: FormData, url: string) {
           invId: invitation.id,
         },
         data: {
-          cover: process.env.PHOTO_BASEURL + fileName,
+          cover: fileName,
         },
       });
 
