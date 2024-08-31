@@ -92,7 +92,7 @@ export default async function(formData: FormData, url: string, description: stri
     if(err.message === "MAX") {
       return "Maksimal 10 story per undangan";
     } else {
-      throw new Error();
+      return "Terjadi kesalahan, silahkan coba lagi.";
     }
   }
 

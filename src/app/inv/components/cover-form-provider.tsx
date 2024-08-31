@@ -11,7 +11,7 @@ import Spinner from "@/components/spinner";
 
 
 export default function({children}: any) {
-  const galleryForm = useForm();
+  const coverForm = useForm();
   const [fileSize, setFileSize] = useState(0);
   const {loading, setLoading, modalOpen, modalProps, closeModal} = useContext(CoverFormModalContext)!;
 
@@ -52,7 +52,7 @@ export default function({children}: any) {
       if(error) {
         toast.error(error);
       } else {
-        galleryForm.reset();
+        coverForm.reset();
       }
     } finally {
       setLoading(false);
@@ -76,9 +76,9 @@ export default function({children}: any) {
   return (
     <>
       {modalOpen && <div onClick={closeModal} className="fixed top-0 left-0 w-full h-full bg-black/50 z-[1000000] flex items-center justify-center p-4">
-        <form onSubmit={galleryForm.handleSubmit(uploadImage)} onClick={e => e.stopPropagation()} onWheel={e => e.stopPropagation()} onTouchStart={e => e.stopPropagation()} onTouchEnd={e => e.stopPropagation()} onTouchMove={e => e.stopPropagation()} className="bg-white p-8 flex flex-col items-start gap-2 rounded font-albert text-base text-black w-full max-w-lg">
+        <form onSubmit={coverForm.handleSubmit(uploadImage)} onClick={e => e.stopPropagation()} onWheel={e => e.stopPropagation()} onTouchStart={e => e.stopPropagation()} onTouchEnd={e => e.stopPropagation()} onTouchMove={e => e.stopPropagation()} className="bg-white p-8 flex flex-col items-start gap-2 rounded font-albert text-base text-black w-full max-w-lg">
           <label htmlFor="file" className="font-bold text-sm">Ganti Foto Sampul</label>
-          <input id="file" {...galleryForm.register("file")} onChange={onChange} type="file" accept="image/*" className="bg-white file:text-white w-full pr-4 h-9 rounded border border-gray-400 outline-1 outline-gray-800 file:bg-teal-600 file:border-0 file:text-xs file:p-2.5 file:font-bold file:h-full" />
+          <input id="file" {...coverForm.register("file")} onChange={onChange} type="file" accept="image/*" className="bg-white file:text-white w-full pr-4 h-9 rounded border border-gray-400 outline-1 outline-gray-800 file:bg-teal-600 file:border-0 file:text-xs file:p-2.5 file:font-bold file:h-full" />
           {fileOversize() && <p className="text-orange-600 text-sm self-start text-left">Foto anda berukuran {(fileSize / 1024).toFixed(0)}KB, ukuran ini melebihi batas maksimum 500KB. Kami akan mengkompresi foto anda hingga memenuhi batas maksimum.</p>}
           <div className="flex gap-2">
             {!loading && <Button disabled={fileSize == 0} className={`!self-start ${fileOversize() && "!bg-orange-600 hover:!bg-orange-400 disabled:!bg-gray-400"}`} type="submit">{loading ? "Loading..." : (fileOversize() ? "Kompres & Upload" : "Upload Foto")}</Button>}
