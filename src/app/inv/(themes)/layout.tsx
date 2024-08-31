@@ -10,28 +10,34 @@ import {CoverFormModalContextProvider} from "../context/cover-form-modal-context
 import CoverFormProvider from "../components/cover-form-provider";
 import {GalleryFormModalContextProvider} from "../context/gallery-form-modal-context";
 import GalleryFormProvider from "../components/gallery-form-provider";
+import {BrideFormModalContextProvider} from "../context/bride-form-modal-context";
+import BrideFormProvider from "../components/bride-form-provider";
 
 export default function({children}: {children: React.ReactNode}) {
   return (
-      <GalleryFormModalContextProvider>
-        <GalleryFormProvider>
-          <CoverFormModalContextProvider>
-            <CoverFormProvider>
-              <EditorModalContextProvider>
-                <EditorModalProvider>
-                  <GalleryContextProvider>
-                    <CoverContextProvider>
-                      <PageIndexProvider>
-                        <Toaster />
-                        {children}
-                      </PageIndexProvider>
-                    </CoverContextProvider>
-                  </GalleryContextProvider>
-                </EditorModalProvider>
-              </EditorModalContextProvider>
-            </CoverFormProvider>
-          </CoverFormModalContextProvider>
-        </GalleryFormProvider>
-      </GalleryFormModalContextProvider>
+      <BrideFormModalContextProvider>
+        <BrideFormProvider>
+          <GalleryFormModalContextProvider>
+            <GalleryFormProvider>
+              <CoverFormModalContextProvider>
+                <CoverFormProvider>
+                  <EditorModalContextProvider>
+                    <EditorModalProvider>
+                      <GalleryContextProvider>
+                        <CoverContextProvider>
+                          <PageIndexProvider>
+                            <Toaster />
+                            {children}
+                          </PageIndexProvider>
+                        </CoverContextProvider>
+                      </GalleryContextProvider>
+                    </EditorModalProvider>
+                  </EditorModalContextProvider>
+                </CoverFormProvider>
+              </CoverFormModalContextProvider>
+            </GalleryFormProvider>
+          </GalleryFormModalContextProvider>
+        </BrideFormProvider>
+      </BrideFormModalContextProvider>
   );
 }

@@ -5,6 +5,7 @@ type ModalProps = {
   field?: string,
   url: string,
   defaultValue?: string,
+  bride?: "man" | "woman",
 }
 
 export default function() {
