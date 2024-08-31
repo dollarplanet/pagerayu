@@ -11,7 +11,9 @@ import {parseAsync} from "valibot";
 export default async function(data: number[]) {
   try {
     await parseAsync(checkoutSchema, data);
-  } catch {
+  } catch (err: any) {
+    // eslint-disable-next-line no-console
+    console.error(err);
     return "Data tidak valid";
   }
 

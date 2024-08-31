@@ -8,7 +8,7 @@ import {revalidatePath} from "next/cache";
 import {redirect} from "next/navigation";
 import path from "path";
 
-export default async function(src: string) {
+export default async function(id: number) {
   const session = await currentSession();
   if(!session || !["SELLER", "CONSUMER"].includes(session.role)) {
     redirect("/raise/forbidden");
@@ -17,10 +17,11 @@ export default async function(src: string) {
   // check creator
   const photo = await prismaServer.gallery.findFirstOrThrow({
     where: {
-      src: src,
+      id: id,
     },
     select: {
-      invitation:{
+      src: true,
+      invitation: {
         select: {
           creator: true,
           url: true,
@@ -38,22 +39,24 @@ export default async function(src: string) {
     await prismaServer.$transaction(async (trs) => {
       await trs.gallery.deleteMany({
         where: {
-          src: src,
+          id: id,
         }
       });
-      
-      const filePath = path.join(process.env.PHOTO_PATH!, src);
-  
+
+      const filePath = path.join(process.env.PHOTO_PATH!, photo.src);
+
       // check file exist
       const exist = existsSync(filePath);
-  
+
       // delete file if exist
-      if (exist) {
+      if(exist) {
         await unlink(filePath);
       }
     });
 
-  } catch {
+  } catch(err: any) {
+    // eslint-disable-next-line no-console
+    console.error(err);
     return "Gagal menghapus foto";
   }
 
