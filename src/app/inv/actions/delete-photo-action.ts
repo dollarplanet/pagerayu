@@ -21,7 +21,7 @@ export default async function(id: number) {
     },
     select: {
       src: true,
-      invitation:{
+      invitation: {
         select: {
           creator: true,
           url: true,
@@ -42,19 +42,21 @@ export default async function(id: number) {
           id: id,
         }
       });
-      
+
       const filePath = path.join(process.env.PHOTO_PATH!, photo.src);
-  
+
       // check file exist
       const exist = existsSync(filePath);
-  
+
       // delete file if exist
-      if (exist) {
+      if(exist) {
         await unlink(filePath);
       }
     });
 
-  } catch {
+  } catch(err: any) {
+    // eslint-disable-next-line no-console
+    console.error(err);
     return "Gagal menghapus foto";
   }
 

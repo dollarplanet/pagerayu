@@ -54,7 +54,9 @@ export default async function(id: number) {
       }
     });
 
-  } catch {
+  } catch(err: any) {
+    // eslint-disable-next-line no-console
+    console.error(err);
     return "Gagal menghapus foto";
   }
 

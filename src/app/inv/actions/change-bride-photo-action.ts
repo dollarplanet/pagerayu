@@ -85,6 +85,8 @@ export default async function(formData: FormData, url: string, bride: "man" | "w
       );
     });
   } catch(err: any) {
+    // eslint-disable-next-line no-console
+    console.error(err);
     return "Terjadi kesalahan, silahkan coba lagi.";
   }
 
