@@ -1,5 +1,5 @@
 "use server";
-import { mkdir, writeFile } from "fs/promises";
+import {mkdir, writeFile} from "fs/promises";
 import path from "path";
 import sizeOf from "image-size";
 import currentSession from "@/current-session";
@@ -43,7 +43,7 @@ export default async function(formData: FormData, url: string) {
   const arrayBuffer = await file.arrayBuffer();
   const dimension = sizeOf(new Uint8Array(arrayBuffer));
   const buffer = Buffer.from(arrayBuffer);
-  const folderName = url.replace("/","_");
+  const folderName = url.replace("/", "_");
   const fileName = `${folderName}/${dimension.width}x${dimension.height}_-${Date.now()}.webp`;
 
   try {
@@ -69,6 +69,8 @@ export default async function(formData: FormData, url: string) {
       );
     });
   } catch(err: any) {
+    // eslint-disable-next-line no-console
+    console.error(err);
     return "Terjadi kesalahan, silahkan coba lagi.";
   }
 
