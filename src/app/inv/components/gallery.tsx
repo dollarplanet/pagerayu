@@ -12,9 +12,9 @@ type Props = {
 }
 
 export default function Gallery(props: Props) {
-  const handleDelete = async (src: string) => {
+  const handleDelete = async (id: number) => {
     if(confirm("Apakah Anda yakin ingin menghapus foto ini?")) {
-      const error = await deletePhotoAction(src);
+      const error = await deletePhotoAction(id);
 
       if(error) {
         toast.error(error);
@@ -24,10 +24,10 @@ export default function Gallery(props: Props) {
 
   return (
     <div className="w-full h-full animate-fadeIn">
-      <Carousel onClickCenteredItem={(index) => props.edit && handleDelete(props.data[index].src)} transitionTime={2000} interval={5000} pauseOnHover={false} autoPlay={!props.edit} height="100%" showArrows={props.edit} selectable={false} showIndicators={false} showStatus={false}>
+      <Carousel onClickCenteredItem={(index) => props.edit && handleDelete(props.data[index].id)} transitionTime={2000} interval={5000} pauseOnHover={false} autoPlay={!props.edit} height="100%" showArrows={props.edit} selectable={false} showIndicators={false} showStatus={false}>
         {props.data.map((image, index) => (
           <div className="w-full h-full relative">
-            {props.edit && <div className="absolute h-full w-full flex items-center justify-center top-0 z-50 right-2 text-white text-xs">
+            {props.edit && <div className="absolute h-full w-full flex items-start pt-32 justify-center top-0 z-50 right-2 text-white text-xs">
               <p className=" px-4 py-1 bg-red-700/50">Klik gambar untuk menghapus</p>
             </div>}
             <Image key={index} onDragStart={e => e.preventDefault()} width={0} height={0} className="object-cover w-full h-full z-[5000]" src={process.env.NEXT_PUBLIC_PHOTO_BASEURL + image.src} alt={`example-image-${index}`} />

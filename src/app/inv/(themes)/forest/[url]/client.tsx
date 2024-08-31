@@ -4,7 +4,7 @@ import dynamic from "next/dynamic";
 // import GreetingInput from "@/app/inv/components/greeting-input";
 // import GreetingElement from "@/app/inv/components/greeting-element";
 // import GiftList from "@/app/inv/components/gift-list";
-// import Story from "@/app/inv/components/story";
+import Story from "@/app/inv/components/story";
 import ClickBehaviour from "@/app/inv/cover-behaviour/click-behaviour";
 import {MainProps} from "../../main-prop";
 import Cover from "./cover";
@@ -20,7 +20,7 @@ const EditableText = dynamic(() => import("@/app/inv/components/editable-text"))
 const EditableTextarea = dynamic(() => import("@/app/inv/components/editable-textarea"));
 const BasicText = dynamic(() => import("@/app/inv/components/basic-text"));
 // const GalleryForm = dynamic(() => import("@/app/inv/components/gallery-form"));
-// const StoryForm = dynamic(() => import("@/app/inv/components/story-form"));
+const StoryForm = dynamic(() => import("@/app/inv/components/story-form"));
 const BrideForm = dynamic(() => import("@/app/inv/components/bride-form"));
 // const AddGiftForm = dynamic(() => import("@/app/inv/components/add-gift-form"));
 
@@ -86,12 +86,8 @@ export default function(props: MainProps) {
         </Wrapper>}
 
         {(page == 4) && <Wrapper>
-          <div>
-            4
-            <TextEdit url={props.data.url} className="font-greatVibes text-4xl animate-fadeIn" name="title1">{detail?.title2}</TextEdit>
-            <div className="h-8" />
-            <TextareaEdit url={props.data.url} name="sentence1" className="px-8 text-sm animate-fadeIn">{detail?.sentence1}</TextareaEdit>
-          </div>
+          <Story edit={props.edit} data={props.data.story} />
+          {props.edit && <StoryForm url={props.data.url} />}
         </Wrapper>}
 
         {(page == 5) && <Wrapper>

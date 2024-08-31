@@ -50,7 +50,7 @@ export default async function(formData: FormData, url: string, description: stri
   const arrayBuffer = await file.arrayBuffer();
   const dimension = sizeOf(new Uint8Array(arrayBuffer));
   const buffer = Buffer.from(arrayBuffer);
-  const folderName = url.replace("/","_");
+  const folderName = url.replace("/", "_");
   const fileName = `${folderName}/${dimension.width}x${dimension.height}_-${Date.now()}.webp`;
 
   try {
@@ -89,10 +89,12 @@ export default async function(formData: FormData, url: string, description: stri
       );
     });
   } catch(err: any) {
+    // eslint-disable-next-line no-console
+    console.error(err);
     if(err.message === "MAX") {
       return "Maksimal 10 story per undangan";
     } else {
-      throw new Error();
+      return "Terjadi kesalahan, silahkan coba lagi.";
     }
   }
 
