@@ -1,15 +1,13 @@
 "use client";
 
-import IconButton from "@/components/icon-button";
 import {story} from "@prisma/client";
 import Image from "next/image";
-import {BiTrash} from "react-icons/bi";
 import {toast} from "react-hot-toast";
 import deleteStoryAction from "../actions/delete-story-action";
+import {Carousel} from "react-responsive-3d-carousel";
 
 type Props = {
-  stories: story[],
-  bgImage?: string,
+  data: story[],
   edit?: boolean,
 }
 
@@ -25,24 +23,22 @@ export default function(props: Props) {
   };
 
   return (
-    <div className="flex flex-col items-stretch w-full gap-4">
-      {props.stories.map((story) => {
-        return (
-          <div key={story.id} className="shadow-lg rounded-xl overflow-clip relative">
-            {props.bgImage && <Image fill alt="cover" className="object-cover object-top" src={props.bgImage} />}
-
-            <div className="p-8 flex flex-col gap-4 items-center text-center relative">
-              <Image className="rounded-lg w-full" alt="image" width={story.width} height={story.height} src={process.env.NEXT_PUBLIC_PHOTO_BASEURL + story.src} />
-              <p className="text-center text-sm">{story.description}</p>
+    <div className="w-full h-full animate-fadeIn">
+      <Carousel onClickCenteredItem={(index) => props.edit && handleDelete(props.data[index].id)} transitionTime={2000} interval={5000} pauseOnHover={false} autoPlay={!props.edit} height="100%" showArrows={props.edit} selectable={false} showIndicators={false} showStatus={false}>
+        {props.data.map((image, index) => (
+          <div className="w-full h-full relative">
+            {props.edit && <div className="absolute h-full w-full flex items-start pt-32 justify-center top-0 z-50 right-2 text-white text-xs">
+              <p className=" px-4 py-1 bg-red-700/50">Klik gambar untuk menghapus</p>
+            </div>}
+            <Image key={index} onDragStart={e => e.preventDefault()} width={0} height={0} className="object-cover w-full h-full z-[5000]" src={process.env.NEXT_PUBLIC_PHOTO_BASEURL + image.src} alt={`example-image-${index}`} />
+            <div className="absolute h-full w-full flex items-center justify-center top-0 left-0 p-4">
+              <div className="bg-white/50 border-2 border-white/70 rounded-lg p-4">
+                <p className="text-center text-2xl font-bold font-greatVibes">{image.description}</p>
+              </div>
             </div>
-
-
-            {props.edit && <IconButton onClick={() => handleDelete(story.id)} className="absolute right-0 top-0 text-white rounded-full !bg-red-600 hover:!bg-red-500">
-              <BiTrash />
-            </IconButton>}
           </div>
-        );
-      })}
+        ))}
+      </Carousel>
     </div>
   );
 }
