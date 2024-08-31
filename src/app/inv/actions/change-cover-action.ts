@@ -59,9 +59,8 @@ export default async function(formData: FormData, url: string) {
 
       try {
         await mkdir(`${process.env.PHOTO_PATH}/${url.replace("/", "_")}`);
-      } catch(err: any) {
-        // eslint-disable-next-line no-console
-        console.error(err);
+      } catch {
+        // do nothing
       }
 
       await writeFile(
