@@ -43,6 +43,7 @@ export default function({children, Cover}: Props) {
             <IconButton className={`!rounded-full transition-all ${(page === 4) ? "!bg-green-900/50" : "!bg-transparent"}`} onClick={() => setPage(4)}><BiMap size={20} /></IconButton>
             <IconButton className={`!rounded-full transition-all ${(page === 5) ? "!bg-green-900/50" : "!bg-transparent"}`} onClick={() => setPage(5)}><BiNote size={20} /></IconButton>
             <IconButton className={`!rounded-full transition-all ${(page === 6) ? "!bg-green-900/50" : "!bg-transparent"}`} onClick={() => setPage(6)}><BiNote size={20} /></IconButton>
+            <IconButton className={`!rounded-full transition-all ${(page === 7) ? "!bg-green-900/50" : "!bg-transparent"}`} onClick={() => setPage(7)}><BiNote size={20} /></IconButton>
           </div>
         </div>
         <div>

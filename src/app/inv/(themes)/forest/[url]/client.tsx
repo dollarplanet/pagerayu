@@ -126,7 +126,11 @@ export default function(props: MainProps) {
         </Wrapper>}
 
         {(page == 7) && <Wrapper>
-          <GiftList gift={props.data.gift} url={props.data.url} edit={props.edit} />
+          <TextEdit url={props.data.url} name="title6" className="animate-fadeIn font-greatVibes text-4xl font-medium mb-8">{detail?.title6}</TextEdit>
+          <div className="w-full animate-fadeIn">
+            <GiftList gift={props.data.gift} url={props.data.url} edit={props.edit} />
+          </div>
+          <TextareaEdit url={props.data.url} name="sentence3" className="px-8 text-sm animate-fadeIn mt-8">{detail?.sentence3}</TextareaEdit>
           {props.edit && <GiftForm url={props.data.url} />}
         </Wrapper>}
 
