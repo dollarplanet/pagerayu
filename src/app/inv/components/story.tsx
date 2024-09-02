@@ -26,7 +26,7 @@ export default function(props: Props) {
     <div className="w-full h-full animate-fadeIn">
       <Carousel onClickCenteredItem={(index) => props.edit && handleDelete(props.data[index].id)} transitionTime={2000} interval={5000} pauseOnHover={false} autoPlay={!props.edit} height="100%" showArrows={props.edit} selectable={false} showIndicators={false} showStatus={false}>
         {props.data.map((image, index) => (
-          <div key={index} className="w-full h-full relative">
+          <div key={index} className="w-full h-full relative bg-white">
             {props.edit && <div className="absolute h-full w-full flex items-start pt-32 justify-center top-0 z-50 right-2 text-white text-xs">
               <p className=" px-4 py-1 bg-red-700/50">Klik gambar untuk menghapus</p>
             </div>}
