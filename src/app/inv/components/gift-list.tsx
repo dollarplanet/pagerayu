@@ -15,7 +15,6 @@ import "slick-carousel/slick/slick-theme.css";
 type Props = {
   gift: Pick<FullInvitation, "gift">["gift"],
   edit?: boolean,
-  url: string,
 }
 
 export default function(props: Props) {
@@ -35,10 +34,10 @@ export default function(props: Props) {
   };
 
   return (
-    <div className="w-full self-stretch relative">
-      <Slider className="w-full" centerMode={true} slidesToShow={1.2} autoplay={true}>
+    <div className="w-full self-stretch relative animate-fadeIn">
+      <Slider className="w-full" centerMode={true} slidesToShow={1} autoplay={true}>
         {props.gift.map((gift, index) => (
-          <div key={index} className="pl-8 pb-4">
+          <div key={index} className="px-2 pb-4">
             <div className="flex shadow-lg flex-col items-stretch gap-4 rounded-xl w-full p-2 bg-gray-200 relative">
               {props.edit && <IconButton disabled={loading} onClick={() => onClick(gift.id)} className="absolute disabled:!bg-gray-400 -right-2 top-0 !bg-red-600 !rounded-full !text-white">
                 <BiTrash />
