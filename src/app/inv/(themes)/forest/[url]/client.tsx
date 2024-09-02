@@ -14,6 +14,8 @@ import {PageIndexContext} from "@/app/inv/context/page-index-context";
 import Image from "next/image";
 import Gallery from "@/app/inv/components/gallery";
 import GalleryForm from "@/app/inv/components/gallery-form";
+import GiftList from "@/app/inv/components/gift-list";
+import {GiftFormModalContext} from "@/app/inv/context/gift-form-modal-context";
 // import Button from "@/components/button";
 
 const EditableText = dynamic(() => import("@/app/inv/components/editable-text"));
@@ -22,16 +24,17 @@ const BasicText = dynamic(() => import("@/app/inv/components/basic-text"));
 // const GalleryForm = dynamic(() => import("@/app/inv/components/gallery-form"));
 const StoryForm = dynamic(() => import("@/app/inv/components/story-form"));
 const BrideForm = dynamic(() => import("@/app/inv/components/bride-form"));
-// const AddGiftForm = dynamic(() => import("@/app/inv/components/add-gift-form"));
+const GiftForm = dynamic(() => import("@/app/inv/components/gift-form"));
 
 export default function(props: MainProps) {
   const detail = props.data.detail;
   const TextEdit = props.edit ? EditableText : BasicText;
   const TextareaEdit = props.edit ? EditableTextarea : BasicText;
-  const {page, maxPage} = useContext(PageIndexContext)!;
+  const {page} = useContext(PageIndexContext)!;
+  const {setPayment} = useContext(GiftFormModalContext)!;
 
   useEffect(() => {
-    maxPage.current = 5;
+    setPayment(props.payments ?? []);
   }, []);
 
   return (
@@ -120,6 +123,11 @@ export default function(props: MainProps) {
               <TextEdit textarea url={props.data.url} name="receptionAddress">{detail?.receptionAddress}</TextEdit>
             </div>
           </div>
+        </Wrapper>}
+
+        {(page == 7) && <Wrapper>
+          <GiftList gift={props.data.gift} url={props.data.url} edit={props.edit} />
+          {props.edit && <GiftForm url={props.data.url} />}
         </Wrapper>}
 
       </div>

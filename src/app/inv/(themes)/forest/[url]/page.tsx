@@ -11,10 +11,11 @@ export default async function({params, searchParams}: any) {
   const session = await currentSession();
   const data = await getFullInvitationAction(`forest/${params.url}`, searchParams.edit == "on");
   const edit = (searchParams.edit == "on") && session && (await isAllowed(session.role, "INVITATION_EDIT")) && (data.creator === session?.id);
+  const payments = edit ? await prismaServer.payment.findMany() : undefined;
 
   if(!data) return notFound();
 
   return (
-    <Client data={data} edit={edit ?? undefined} payments={edit ? await prismaServer.payment.findMany() : undefined} />
+    <Client data={data} edit={edit ?? undefined} payments={payments} />
   );
 }
