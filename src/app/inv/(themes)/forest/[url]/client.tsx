@@ -16,6 +16,8 @@ import Gallery from "@/app/inv/components/gallery";
 import GalleryForm from "@/app/inv/components/gallery-form";
 import GiftList from "@/app/inv/components/gift-list";
 import {GiftFormModalContext} from "@/app/inv/context/gift-form-modal-context";
+import GreetingForm from "@/app/inv/components/greeting-form";
+import GreetingList from "@/app/inv/components/greeting-list";
 // import Button from "@/components/button";
 
 const EditableText = dynamic(() => import("@/app/inv/components/editable-text"));
@@ -127,11 +129,15 @@ export default function(props: MainProps) {
 
         {(page == 7) && <Wrapper>
           <TextEdit url={props.data.url} name="title6" className="animate-fadeIn font-greatVibes text-4xl font-medium mb-8">{detail?.title6}</TextEdit>
-          <div className="w-full animate-fadeIn">
-            <GiftList gift={props.data.gift} url={props.data.url} edit={props.edit} />
-          </div>
+          <GiftList gift={props.data.gift} edit={props.edit} />
           <TextareaEdit url={props.data.url} name="sentence3" className="px-8 text-sm animate-fadeIn mt-8">{detail?.sentence3}</TextareaEdit>
           {props.edit && <GiftForm url={props.data.url} />}
+        </Wrapper>}
+
+        {(page == 8) && <Wrapper>
+          <TextEdit url={props.data.url} name="title7" className="animate-fadeIn font-greatVibes text-4xl font-medium mb-8">{detail?.title7}</TextEdit>
+          <GreetingList greeting={props.data.greeting} />
+          <GreetingForm url={props.data.url} />
         </Wrapper>}
 
       </div>
