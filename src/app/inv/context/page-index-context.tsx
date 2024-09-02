@@ -6,7 +6,7 @@ function usePageIndex() {
   const [touchStart, setTouchStart] = useState(null as number | null);
   const [touchEnd, setTouchEnd] = useState(null as number | null);
   const [page, setPage] = useState(0);
-  const maxPage = useRef(5);
+  const maxPage = useRef(8);
   const minPage = 0;
   const lastScrollTime = useRef(Date.now());
 
