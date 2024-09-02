@@ -2,7 +2,7 @@
 
 import IconButton from "@/components/icon-button";
 import Image from "next/image";
-import {BiGift, BiHeart, BiMap, BiMusic, BiNote, BiPhotoAlbum, BiShareAlt} from "react-icons/bi";
+import {PiBirdDuotone, PiBirdFill, PiChatCircleDotsDuotone, PiChatCircleDotsFill, PiConfettiDuotone, PiConfettiFill, PiEnvelopeDuotone, PiEnvelopeFill, PiGiftDuotone, PiGiftFill, PiHandshakeDuotone, PiHandshakeFill, PiHeartDuotone, PiHeartFill, PiImageDuotone, PiImageFill, PiMusicNoteFill, PiShareFatDuotone,} from "react-icons/pi";
 import Snow from "../components/snow";
 import {useContext} from "react";
 import {PageIndexContext} from "../context/page-index-context";
@@ -26,25 +26,25 @@ export default function({children, Cover}: Props) {
       <div className={`transition-all duration-[0.5s] relative bg-white h-view scroll-auto snap-mandatory snap-y w-full overflow-y-auto no-bar overflow-x-clip md:${(page > 0) ? "w-[500px]" : "w-0"} md:z-50 overflow-clip`}>
         <div className={`transition-all duration-[0.5s] flex flex-col fixed bottom-0 right-0 md:${(page > 0) ? "right-[500px]" : "right-0"} ${(page > 0) ? "opacity-100" : "opacity-0"} p-4 w-full md:w-20 md:h-view z-30 items-end gap-1`}>
           <div className="relative flex flex-col md:flex-col-reverse items-end gap-3">
-            <IconButton className="!shadow-md !rounded-full !bg-white !min-h-8 !min-w-8 !max-h-8 !max-w-8"><BiShareAlt className="w-full" /></IconButton>
+            <IconButton className="!shadow-md !rounded-full !bg-white !min-h-8 !min-w-8 !max-h-8 !max-w-8"><PiShareFatDuotone className="w-full" /></IconButton>
             <div className="relative flex justify-center items-center rounded-full bg-gray-100 shadow-md shadow-white w-10 h-10">
               <Image src="/image/vinyl.png" alt="cover" fill className="object-cover animate-shakeSpin" />
               <div className="absolute -top-1 -left-1 text-white rounded-full p-0.5 bg-red-500 animate-heartbeat shadow-md">
-                <BiMusic />
+                <PiMusicNoteFill />
               </div>
             </div>
           </div>
           <div className="flex-1" />
           <div className="relative flex items-center justify-center h-11 w-auto md:h-auto md:w-11 flex-row md:flex-col rounded-full bg-gray-100 shadow-md px-1 py-0 md:px-0 md:py-1">
             {/* <IconButton className={`!rounded-full transition-all ${(page === 0) ? "!bg-green-900/50" : "!bg-transparent"}`} onClick={() => setPage(0)}><BiEnvelope size={20} /></IconButton> */}
-            <IconButton className={`!rounded-full transition-all ${(page === 1) ? "!bg-green-900/50" : "!bg-transparent"}`} onClick={() => setPage(1)}><BiHeart size={20} /></IconButton>
-            <IconButton className={`!rounded-full transition-all ${(page === 2) ? "!bg-green-900/50" : "!bg-transparent"}`} onClick={() => setPage(2)}><BiPhotoAlbum size={20} /></IconButton>
-            <IconButton className={`!rounded-full transition-all ${(page === 3) ? "!bg-green-900/50" : "!bg-transparent"}`} onClick={() => setPage(3)}><BiGift size={20} /></IconButton>
-            <IconButton className={`!rounded-full transition-all ${(page === 4) ? "!bg-green-900/50" : "!bg-transparent"}`} onClick={() => setPage(4)}><BiMap size={20} /></IconButton>
-            <IconButton className={`!rounded-full transition-all ${(page === 5) ? "!bg-green-900/50" : "!bg-transparent"}`} onClick={() => setPage(5)}><BiNote size={20} /></IconButton>
-            <IconButton className={`!rounded-full transition-all ${(page === 6) ? "!bg-green-900/50" : "!bg-transparent"}`} onClick={() => setPage(6)}><BiNote size={20} /></IconButton>
-            <IconButton className={`!rounded-full transition-all ${(page === 7) ? "!bg-green-900/50" : "!bg-transparent"}`} onClick={() => setPage(7)}><BiNote size={20} /></IconButton>
-            <IconButton className={`!rounded-full transition-all ${(page === 8) ? "!bg-green-900/50" : "!bg-transparent"}`} onClick={() => setPage(8)}><BiNote size={20} /></IconButton>
+            <IconButton className={`!rounded-full transition-all ${(page === 1) ? "!bg-green-900/50" : "!bg-transparent"}`} onClick={() => setPage(1)}>{(page === 1) ? <PiEnvelopeFill size={20} /> : <PiEnvelopeDuotone size={20} />}</IconButton>
+            <IconButton className={`!rounded-full transition-all ${(page === 2) ? "!bg-green-900/50" : "!bg-transparent"}`} onClick={() => setPage(2)}>{(page === 2) ? <PiHeartFill size={20} /> : <PiHeartDuotone size={20} />}</IconButton>
+            <IconButton className={`!rounded-full transition-all ${(page === 3) ? "!bg-green-900/50" : "!bg-transparent"}`} onClick={() => setPage(3)}>{(page === 3) ? <PiImageFill size={20} /> : <PiImageDuotone size={20} />}</IconButton>
+            <IconButton className={`!rounded-full transition-all ${(page === 4) ? "!bg-green-900/50" : "!bg-transparent"}`} onClick={() => setPage(4)}>{(page === 4) ? <PiHandshakeFill size={20} /> : <PiHandshakeDuotone size={20} />}</IconButton>
+            <IconButton className={`!rounded-full transition-all ${(page === 5) ? "!bg-green-900/50" : "!bg-transparent"}`} onClick={() => setPage(5)}>{(page === 5) ? <PiConfettiFill size={20} /> : <PiConfettiDuotone size={20} />}</IconButton>
+            <IconButton className={`!rounded-full transition-all ${(page === 6) ? "!bg-green-900/50" : "!bg-transparent"}`} onClick={() => setPage(6)}>{(page === 6) ? <PiBirdFill size={20} /> : <PiBirdDuotone size={20} />}</IconButton>
+            <IconButton className={`!rounded-full transition-all ${(page === 7) ? "!bg-green-900/50" : "!bg-transparent"}`} onClick={() => setPage(7)}>{(page === 7) ? <PiGiftFill size={20} /> : <PiGiftDuotone size={20} />}</IconButton>
+            <IconButton className={`!rounded-full transition-all ${(page === 8) ? "!bg-green-900/50" : "!bg-transparent"}`} onClick={() => setPage(8)}>{(page === 8) ? <PiChatCircleDotsFill size={20} /> : <PiChatCircleDotsDuotone size={20} />}</IconButton>
           </div>
         </div>
         <div>

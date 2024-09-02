@@ -91,11 +91,6 @@ export default function(props: MainProps) {
         </Wrapper>}
 
         {(page == 4) && <Wrapper>
-          <Story edit={props.edit} data={props.data.story} />
-          {props.edit && <StoryForm url={props.data.url} />}
-        </Wrapper>}
-
-        {(page == 5) && <Wrapper>
           <div className="p-2 border-2 border-gray-300 animate-fadeIn m-4">
             <div className="p-8 b border-8 border-gray-300 bg-white/50">
               <TextEdit url={props.data.url} name="title5" className="font-greatVibes text-4xl font-medium mb-16">{detail?.title5}</TextEdit>
@@ -111,7 +106,7 @@ export default function(props: MainProps) {
           </div>
         </Wrapper>}
 
-        {(page == 6) && <Wrapper>
+        {(page == 5) && <Wrapper>
           <div className="p-2 border-2 border-gray-300 animate-fadeIn m-4">
             <div className="p-8 b border-8 border-gray-300 bg-white/50">
               <TextEdit url={props.data.url} name="title4" className="font-greatVibes text-4xl font-medium mb-16">{detail?.title4}</TextEdit>
@@ -127,6 +122,11 @@ export default function(props: MainProps) {
           </div>
         </Wrapper>}
 
+        {(page == 6) && <Wrapper>
+          <Story edit={props.edit} data={props.data.story} />
+          {props.edit && <StoryForm url={props.data.url} />}
+        </Wrapper>}
+
         {(page == 7) && <Wrapper>
           <TextEdit url={props.data.url} name="title6" className="animate-fadeIn font-greatVibes text-4xl font-medium mb-8">{detail?.title6}</TextEdit>
           <GiftList gift={props.data.gift} edit={props.edit} />
@@ -138,6 +138,7 @@ export default function(props: MainProps) {
           <TextEdit url={props.data.url} name="title7" className="animate-fadeIn font-greatVibes text-4xl font-medium mb-8">{detail?.title7}</TextEdit>
           <GreetingList greeting={props.data.greeting} />
           <GreetingForm url={props.data.url} />
+          <TextareaEdit url={props.data.url} name="sentence5" className="mt-8 px-8 text-sm animate-fadeIn">{detail?.sentence5}</TextareaEdit>
         </Wrapper>}
 
       </div>
