@@ -58,9 +58,9 @@ export default function(props: MainProps) {
               </div>
               <div className="flex-1 flex-col items-start text-start">
                 <p className="font-greatVibes text-3xl font-semibold">{props.data.woman}</p>
-                <TextEdit leftSide url={props.data.url} name="title8" className="h-5 text-xs">{detail?.title8}</TextEdit>
-                <TextEdit leftSide url={props.data.url} name="womanFather" className="h-5 text-sm font-medium" >{detail?.womanFather}</TextEdit>
-                <TextEdit leftSide url={props.data.url} name="womanMother" className="h-5 text-sm font-medium" >{detail?.womanMother}</TextEdit>
+                <TextEdit {...(props.edit ? {leftSide: true} : {})} url={props.data.url} name="title8" className="h-5 text-xs">{detail?.title8}</TextEdit>
+                <TextEdit {...(props.edit ? {leftSide: true} : {})} url={props.data.url} name="womanFather" className="h-5 text-sm font-medium" >{detail?.womanFather}</TextEdit>
+                <TextEdit {...(props.edit ? {leftSide: true} : {})} url={props.data.url} name="womanMother" className="h-5 text-sm font-medium" >{detail?.womanMother}</TextEdit>
               </div>
             </div>
 
@@ -104,7 +104,7 @@ export default function(props: MainProps) {
               <TextEdit url={props.data.url} name="contractTwo">{detail?.contractTwo}</TextEdit>
               <hr className="border-2 my-4" />
               <p className="font-semibold text-lg">Alamat</p>
-              <TextEdit textarea url={props.data.url} name="contractAddress">{detail?.contractAddress}</TextEdit>
+              <TextEdit {...(props.edit ? {textarea: true} : {})} url={props.data.url} name="contractAddress">{detail?.contractAddress}</TextEdit>
             </div>
           </div>
         </Wrapper>}
@@ -120,7 +120,7 @@ export default function(props: MainProps) {
               <TextEdit url={props.data.url} name="receptionTwo">{detail?.receptionTwo}</TextEdit>
               <hr className="border-2 my-4" />
               <p className="font-semibold text-lg">Alamat</p>
-              <TextEdit textarea url={props.data.url} name="receptionAddress">{detail?.receptionAddress}</TextEdit>
+              <TextEdit {...(props.edit ? {textarea: true} : {})} url={props.data.url} name="receptionAddress">{detail?.receptionAddress}</TextEdit>
             </div>
           </div>
         </Wrapper>}
