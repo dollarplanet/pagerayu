@@ -35,7 +35,7 @@ export default function(props: Props) {
 
   return (
     <div className="w-full self-stretch relative animate-fadeIn">
-      <Slider className="w-full" centerMode={true} slidesToShow={1} autoplay={true}>
+      <Slider className="w-full" centerMode={true} slidesToShow={1} autoplay={true} adaptiveHeight={true}>
         {props.gift.map((gift, index) => (
           <div key={index} className="px-2 pb-4">
             <div className="flex shadow-lg flex-col items-stretch gap-4 rounded-xl w-full p-2 bg-gray-200 relative">
