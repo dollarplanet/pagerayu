@@ -18,6 +18,7 @@ import GiftList from "@/app/inv/components/gift-list";
 import {GiftFormModalContext} from "@/app/inv/context/gift-form-modal-context";
 import GreetingForm from "@/app/inv/components/greeting-form";
 import GreetingList from "@/app/inv/components/greeting-list";
+import ReactPlayer from "react-player/youtube";
 // import Button from "@/components/button";
 
 const EditableText = dynamic(() => import("@/app/inv/components/editable-text"));
@@ -128,13 +129,18 @@ export default function(props: MainProps) {
         </Wrapper>}
 
         {(page == 7) && <Wrapper>
+          {detail?.music && <ReactPlayer url={detail?.music}/>}
+          <TextareaEdit url={props.data.url} name="sentence3" className="px-8 text-sm animate-fadeIn mt-8">{detail?.sentence3}</TextareaEdit>
+        </Wrapper>}
+
+        {(page == 8) && <Wrapper>
           <TextEdit url={props.data.url} name="title6" className="animate-fadeIn font-greatVibes text-4xl font-medium mb-8">{detail?.title6}</TextEdit>
           <GiftList gift={props.data.gift} edit={props.edit} />
           <TextareaEdit url={props.data.url} name="sentence3" className="px-8 text-sm animate-fadeIn mt-8">{detail?.sentence3}</TextareaEdit>
           {props.edit && <GiftForm url={props.data.url} />}
         </Wrapper>}
 
-        {(page == 8) && <Wrapper>
+        {(page == 9) && <Wrapper>
           <TextEdit url={props.data.url} name="title7" className="animate-fadeIn font-greatVibes text-4xl font-medium mb-8">{detail?.title7}</TextEdit>
           <GreetingList greeting={props.data.greeting} />
           <GreetingForm url={props.data.url} />
