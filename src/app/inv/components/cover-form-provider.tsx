@@ -75,7 +75,7 @@ export default function({children}: any) {
 
   return (
     <>
-      {modalOpen && <div onClick={closeModal} className="fixed top-0 left-0 w-full h-full bg-black/50 z-[1000000] flex items-center justify-center p-4">
+      {modalOpen && <div onClick={closeModal} className="fixed top-0 left-0 w-full h-full bg-black/50 backdrop-blur z-[1000000] flex items-center justify-center p-4">
         <form onSubmit={coverForm.handleSubmit(uploadImage)} onClick={e => e.stopPropagation()} onWheel={e => e.stopPropagation()} onTouchStart={e => e.stopPropagation()} onTouchEnd={e => e.stopPropagation()} onTouchMove={e => e.stopPropagation()} className="bg-white p-8 flex flex-col items-start gap-2 rounded font-albert text-base text-black w-full max-w-lg">
           <label htmlFor="file" className="font-bold text-sm">Ganti Foto Sampul</label>
           <input id="file" {...coverForm.register("file")} onChange={onChange} type="file" accept="image/*" className="bg-white file:text-white w-full pr-4 h-9 rounded border border-gray-400 outline-1 outline-gray-800 file:bg-teal-600 file:border-0 file:text-xs file:p-2.5 file:font-bold file:h-full" />
