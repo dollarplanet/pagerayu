@@ -40,7 +40,7 @@ export default function(props: MainProps) {
   }, []);
 
   return (
-    <ClickBehaviour Cover={() => <Cover {...props} />}>
+    <ClickBehaviour edit={props.edit} Cover={() => <Cover {...props} />}>
       <div className="font-albert flex flex-col items-stretch leading-8 w-full h-full text-center">
 
         {((page == 1) || (page == 0)) && <Wrapper>
