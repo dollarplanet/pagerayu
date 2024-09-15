@@ -6,13 +6,15 @@ import {PiBirdDuotone, PiBirdFill, PiChatCircleDotsDuotone, PiChatCircleDotsFill
 import Snow from "../components/snow";
 import {useContext} from "react";
 import {PageIndexContext} from "../context/page-index-context";
+import {BiEdit} from "react-icons/bi";
 
 type Props = {
   children: React.ReactNode;
+  edit?: boolean;
   Cover: () => React.ReactNode;
 }
 
-export default function({children, Cover}: Props) {
+export default function({children, Cover, edit}: Props) {
   const {page, setPage} = useContext(PageIndexContext)!;
 
   return (
@@ -27,10 +29,16 @@ export default function({children, Cover}: Props) {
         <div className={`transition-all duration-[0.5s] flex flex-col fixed bottom-0 right-0 md:${(page > 0) ? "right-[500px]" : "right-0"} ${(page > 0) ? "opacity-100" : "opacity-0"} p-4 w-full md:w-20 md:h-view z-30 items-end gap-1`}>
           <div className="relative flex flex-col md:flex-col-reverse items-end gap-3">
             <IconButton className="!shadow-md !rounded-full !bg-white !min-h-8 !min-w-8 !max-h-8 !max-w-8"><PiShareFatDuotone className="w-full" /></IconButton>
-            <div className="relative flex justify-center items-center rounded-full bg-gray-100 shadow-md shadow-white w-10 h-10">
-              <Image src="/image/vinyl.png" alt="cover" fill className="object-cover animate-shakeSpin" />
-              <div className="absolute -top-1 -left-1 text-white rounded-full p-0.5 bg-red-500 animate-heartbeat shadow-md">
-                <PiMusicNoteFill />
+            <div className="flex items-center justify-end md:w-96">
+              {edit && <div className="bg-white cursor-pointer rounded-l-full py-1 px-4 pr-10 line-clamp-1 -mr-8 flex gap-2 items-center shadow">
+                <BiEdit size={18}/>
+                Ganti Musik
+              </div>}
+              <div className="relative flex justify-center items-center rounded-full bg-gray-100 shadow-md shadow-white w-10 h-10">
+                <Image src="/image/vinyl.png" alt="cover" fill className="object-cover animate-shakeSpin" />
+                <div className="absolute -top-1 -left-1 text-white rounded-full p-0.5 bg-red-500 animate-heartbeat shadow-md">
+                  <PiMusicNoteFill />
+                </div>
               </div>
             </div>
           </div>
