@@ -2,7 +2,7 @@
 
 import IconButton from "@/components/icon-button";
 import Image from "next/image";
-import {PiBirdDuotone, PiBirdFill, PiChatCircleDotsDuotone, PiChatCircleDotsFill, PiConfettiDuotone, PiConfettiFill, PiEnvelopeDuotone, PiEnvelopeFill, PiGiftDuotone, PiGiftFill, PiHandshakeDuotone, PiHandshakeFill, PiHeartDuotone, PiHeartFill, PiImageDuotone, PiImageFill, PiMusicNoteFill, PiShareFatDuotone,} from "react-icons/pi";
+import {PiBirdDuotone, PiBirdFill, PiChatCircleDotsDuotone, PiChatCircleDotsFill, PiConfettiDuotone, PiConfettiFill, PiEnvelopeDuotone, PiEnvelopeFill, PiGiftDuotone, PiGiftFill, PiHandshakeDuotone, PiHandshakeFill, PiHeartDuotone, PiHeartFill, PiImageDuotone, PiImageFill, PiMusicNoteFill, PiShareFatDuotone, PiVideoDuotone, PiVideoFill, } from "react-icons/pi";
 import Snow from "../components/snow";
 import {useContext} from "react";
 import {PageIndexContext} from "../context/page-index-context";
@@ -51,8 +51,9 @@ export default function({children, Cover, edit}: Props) {
             <IconButton className={`!rounded-full transition-all ${(page === 4) ? "!bg-green-900/50" : "!bg-transparent"}`} onClick={() => setPage(4)}>{(page === 4) ? <PiHandshakeFill size={20} /> : <PiHandshakeDuotone size={20} />}</IconButton>
             <IconButton className={`!rounded-full transition-all ${(page === 5) ? "!bg-green-900/50" : "!bg-transparent"}`} onClick={() => setPage(5)}>{(page === 5) ? <PiConfettiFill size={20} /> : <PiConfettiDuotone size={20} />}</IconButton>
             <IconButton className={`!rounded-full transition-all ${(page === 6) ? "!bg-green-900/50" : "!bg-transparent"}`} onClick={() => setPage(6)}>{(page === 6) ? <PiBirdFill size={20} /> : <PiBirdDuotone size={20} />}</IconButton>
-            <IconButton className={`!rounded-full transition-all ${(page === 7) ? "!bg-green-900/50" : "!bg-transparent"}`} onClick={() => setPage(7)}>{(page === 7) ? <PiGiftFill size={20} /> : <PiGiftDuotone size={20} />}</IconButton>
-            <IconButton className={`!rounded-full transition-all ${(page === 8) ? "!bg-green-900/50" : "!bg-transparent"}`} onClick={() => setPage(8)}>{(page === 8) ? <PiChatCircleDotsFill size={20} /> : <PiChatCircleDotsDuotone size={20} />}</IconButton>
+            <IconButton className={`!rounded-full transition-all ${(page === 7) ? "!bg-green-900/50" : "!bg-transparent"}`} onClick={() => setPage(7)}>{(page === 7) ? <PiVideoFill size={20} /> : <PiVideoDuotone size={20} />}</IconButton>
+            <IconButton className={`!rounded-full transition-all ${(page === 8) ? "!bg-green-900/50" : "!bg-transparent"}`} onClick={() => setPage(8)}>{(page === 8) ? <PiGiftFill size={20} /> : <PiGiftDuotone size={20} />}</IconButton>
+            <IconButton className={`!rounded-full transition-all ${(page === 9) ? "!bg-green-900/50" : "!bg-transparent"}`} onClick={() => setPage(9)}>{(page === 9) ? <PiChatCircleDotsFill size={20} /> : <PiChatCircleDotsDuotone size={20} />}</IconButton>
           </div>
         </div>
         <div>
