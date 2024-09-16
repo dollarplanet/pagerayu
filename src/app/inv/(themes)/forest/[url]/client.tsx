@@ -1,10 +1,5 @@
 "use client";
 import dynamic from "next/dynamic";
-// import Gallery from "@/app/inv/components/gallery";
-// import GreetingInput from "@/app/inv/components/greeting-input";
-// import GreetingElement from "@/app/inv/components/greeting-element";
-// import GiftList from "@/app/inv/components/gift-list";
-import Story from "@/app/inv/components/story";
 import ClickBehaviour from "@/app/inv/cover-behaviour/click-behaviour";
 import {MainProps} from "../../main-prop";
 import Cover from "./cover";
@@ -12,23 +7,22 @@ import Wrapper from "./wrapper";
 import {useContext, useEffect} from "react";
 import {PageIndexContext} from "@/app/inv/context/page-index-context";
 import Image from "next/image";
-import Gallery from "@/app/inv/components/gallery";
-import GalleryForm from "@/app/inv/components/gallery-form";
-import GiftList from "@/app/inv/components/gift-list";
 import {GiftFormModalContext} from "@/app/inv/context/gift-form-modal-context";
-import GreetingForm from "@/app/inv/components/greeting-form";
 import GreetingList from "@/app/inv/components/greeting-list";
 import ReactPlayer from "react-player/youtube";
-import VideoForm from "@/app/inv/components/video-form";
-// import Button from "@/components/button";
 
 const EditableText = dynamic(() => import("@/app/inv/components/editable-text"));
 const EditableTextarea = dynamic(() => import("@/app/inv/components/editable-textarea"));
 const BasicText = dynamic(() => import("@/app/inv/components/basic-text"));
-// const GalleryForm = dynamic(() => import("@/app/inv/components/gallery-form"));
+const GalleryForm = dynamic(() => import("@/app/inv/components/gallery-form"));
 const StoryForm = dynamic(() => import("@/app/inv/components/story-form"));
 const BrideForm = dynamic(() => import("@/app/inv/components/bride-form"));
 const GiftForm = dynamic(() => import("@/app/inv/components/gift-form"));
+const GreetingForm = dynamic(() => import("@/app/inv/components/greeting-form"));
+const VideoForm = dynamic(() => import("@/app/inv/components/video-form"));
+const Gallery = dynamic(() => import("@/app/inv/components/gallery"));
+const Story = dynamic(() => import("@/app/inv/components/story"));
+const GiftList = dynamic(() => import("@/app/inv/components/gift-list"));
 
 export default function(props: MainProps) {
   const detail = props.data.detail;
