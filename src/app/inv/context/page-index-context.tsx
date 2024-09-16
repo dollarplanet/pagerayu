@@ -1,14 +1,17 @@
 "use client";
 
-import {TouchEvent, useRef, useState, WheelEvent, createContext} from "react";
+import {TouchEvent, useRef, useState, WheelEvent, createContext, useCallback, useContext} from "react";
+import {MusicModalContext} from "./music-form-modal-context";
+
+export type PageType = "COVER" | "OPENING" | "BRIDE" | "GALLERY" | "CONTRACT" | "RECEPTION" | "STORY" | "VIDEO" | "GIFT" | "GREETING";
 
 function usePageIndex() {
   const [touchStart, setTouchStart] = useState(null as number | null);
   const [touchEnd, setTouchEnd] = useState(null as number | null);
-  const [page, setPage] = useState(0);
-  const maxPage = useRef(8);
-  const minPage = 0;
+  const [pages, setPages] = useState<PageType[]>([]);
+  const [pageIndex, setPageIndex] = useState(0);
   const lastScrollTime = useRef(Date.now());
+  const {setPlaying} = useContext(MusicModalContext)!;
 
   const minSwipeDistance = 50;
 
@@ -26,34 +29,48 @@ function usePageIndex() {
     const isDownSwipe = distance < -minSwipeDistance;
 
     if(isUpSwipe) {
-      if(page === maxPage.current) return;
-      setPage(prev => prev + 1);
+      if(pageIndex === (pages.length - 1)) return;
+      setPageIndex(prev => prev + 1);
     } else if(isDownSwipe) {
-      if(page === minPage) return;
-      setPage(prev => prev - 1);
+      if(pageIndex === 0) return;
+      setPageIndex(prev => prev - 1);
     }
   };
 
   const onWheel = (e: WheelEvent<HTMLElement>) => {
-    if ((Date.now() - lastScrollTime.current) < 1000) return;
+    if((Date.now() - lastScrollTime.current) < 1000) return;
     lastScrollTime.current = Date.now();
 
     if(e.deltaY > 0) {
-      if(page === maxPage.current) return;
-      setPage(prev => prev + 1);
+      if(pageIndex === (pages.length - 1)) return;
+      setPageIndex(prev => prev + 1);
     } else if(e.deltaY < 0) {
-      if(page === minPage) return;
-      setPage(prev => prev - 1);
+      if(pageIndex === 0) return;
+      setPageIndex(prev => prev - 1);
     }
   };
 
   const openCover = async () => {
     try {
+      setPlaying(true);
       await document.documentElement.requestFullscreen();
       await screen.orientation.lock("portrait");
-    } finally { 
-      setPage(1);
+    } finally {
+      setPageIndex(1);
     }
+  };
+
+  const currentPage = useCallback(() => {
+    if (!pageIndex || !pages) return "COVER";
+    return pages[pageIndex];
+  }, [pageIndex, pages]);
+
+  const indexOfPage = (current: PageType) => {
+    return pages.indexOf(current);
+  };
+
+  const pageActive = (current: PageType) => {
+    return pages.includes(current);
   };
 
   return {
@@ -61,10 +78,13 @@ function usePageIndex() {
     onTouchMove,
     onTouchEnd,
     onWheel,
-    setPage,
     openCover,
-    maxPage,
-    page,
+    currentPage,
+    setPageIndex,
+    setPages,
+    indexOfPage,
+    pageActive,
+    pages,
   };
 }
 
