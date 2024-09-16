@@ -28,7 +28,7 @@ export default function(props: MainProps) {
   const detail = props.data.detail;
   const TextEdit = props.edit ? EditableText : BasicText;
   const TextareaEdit = props.edit ? EditableTextarea : BasicText;
-  const {page} = useContext(PageIndexContext)!;
+  const {currentPage, pageActive} = useContext(PageIndexContext)!;
   const {setPayment} = useContext(GiftFormModalContext)!;
 
   useEffect(() => {
@@ -38,10 +38,10 @@ export default function(props: MainProps) {
   if(!detail) return null;
 
   return (
-    <ClickBehaviour url={props.data.url} music={detail.music} edit={props.edit} Cover={() => <Cover {...props} />}>
+    <ClickBehaviour url={props.data.url} data={props.data} edit={props.edit} Cover={() => <Cover {...props} />}>
       <div className="font-albert flex flex-col items-stretch leading-8 w-full h-full text-center">
 
-        {((page == 1) || (page == 0)) && <Wrapper>
+        {(["COVER", "OPENING"].includes(currentPage())) && <Wrapper>
           <div>
             <TextEdit url={props.data.url} className="font-greatVibes text-4xl animate-fadeIn" name="title2">{detail.title2}</TextEdit>
             <div className="h-8" />
@@ -49,7 +49,7 @@ export default function(props: MainProps) {
           </div>
         </Wrapper>}
 
-        {(page == 2) && <Wrapper>
+        {(currentPage() === "BRIDE") && <Wrapper>
           <div className="w-full px-8 flex flex-col items-stretch gap-8">
             <div className="w-full flex justify-start items-center gap-4 animate-slideInLeft">
               <div className="relative w-28 h-28 max-w-28 max-h-28 animate-fadeIn">
@@ -83,12 +83,12 @@ export default function(props: MainProps) {
           </div>
         </Wrapper>}
 
-        {(page == 3) && <Wrapper>
+        {(pageActive("GALLERY") || props.edit) && (currentPage() === "GALLERY") && <Wrapper>
           <Gallery edit={props.edit} data={props.data.gallery} />
           {props.edit && <GalleryForm url={props.data.url} />}
         </Wrapper>}
 
-        {(page == 4) && <Wrapper>
+        {(currentPage() === "CONTRACT") && <Wrapper>
           <div className="p-2 border-2 border-gray-300 animate-fadeIn m-4">
             <div className="p-8 b border-8 border-gray-300 bg-white/50">
               <TextEdit url={props.data.url} name="title5" className="font-greatVibes text-4xl font-medium mb-16">{detail.title5}</TextEdit>
@@ -104,7 +104,7 @@ export default function(props: MainProps) {
           </div>
         </Wrapper>}
 
-        {(page == 5) && <Wrapper>
+        {(currentPage() === "RECEPTION") && <Wrapper>
           <div className="p-2 border-2 border-gray-300 animate-fadeIn m-4">
             <div className="p-8 b border-8 border-gray-300 bg-white/50">
               <TextEdit url={props.data.url} name="title4" className="font-greatVibes text-4xl font-medium mb-16">{detail.title4}</TextEdit>
@@ -120,12 +120,12 @@ export default function(props: MainProps) {
           </div>
         </Wrapper>}
 
-        {(page == 6) && <Wrapper>
+        {(pageActive("STORY") || props.edit) && (currentPage() === "STORY") && <Wrapper>
           <Story edit={props.edit} data={props.data.story} />
           {props.edit && <StoryForm url={props.data.url} />}
         </Wrapper>}
 
-        {(page == 7) && <Wrapper>
+        {(pageActive("VIDEO") || props.edit) && (currentPage() === "VIDEO") && <Wrapper>
           {detail.video && <div className="flex w-full justify-stretch">
             <ReactPlayer url={detail.video}/>
           </div>}
@@ -133,14 +133,14 @@ export default function(props: MainProps) {
           {props.edit && <VideoForm url={props.data.url} defaultValue={detail.video ?? undefined} />}
         </Wrapper>}
 
-        {(page == 8) && <Wrapper>
+        {(pageActive("GIFT") || props.edit) && (currentPage() === "GIFT") && <Wrapper>
           <TextEdit url={props.data.url} name="title6" className="animate-fadeIn font-greatVibes text-4xl font-medium mb-8">{detail.title6}</TextEdit>
           <GiftList gift={props.data.gift} edit={props.edit} />
           <TextareaEdit url={props.data.url} name="sentence3" className="px-8 text-sm animate-fadeIn mt-8">{detail.sentence3}</TextareaEdit>
           {props.edit && <GiftForm url={props.data.url} />}
         </Wrapper>}
 
-        {(page == 9) && <Wrapper>
+        {(currentPage() === "GREETING") && <Wrapper>
           <TextEdit url={props.data.url} name="title7" className="animate-fadeIn font-greatVibes text-4xl font-medium mb-8">{detail.title7}</TextEdit>
           <GreetingList greeting={props.data.greeting} />
           <GreetingForm url={props.data.url} />

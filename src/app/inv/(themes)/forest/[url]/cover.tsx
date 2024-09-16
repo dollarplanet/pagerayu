@@ -13,7 +13,7 @@ const CoverForm = dynamic(() => import("@/app/inv/components/cover-form"));
 export default function(props: MainProps) {
   const TextEdit = props.edit ? EditableText : BasicText;
   const {snowReady} = useContext(CoverContext)!;
-  const {page, openCover} = useContext(PageIndexContext)!;
+  const {currentPage, openCover} = useContext(PageIndexContext)!;
 
   return (
     <div className="z-50 md:z-10 relative h-full bg-white">
@@ -24,7 +24,7 @@ export default function(props: MainProps) {
       <div className="absolute bottom-0 h-[40vh] w-full bg-gradient-to-b from-transparent to-black" />
 
       <div className="absolute bottom-16 left-8 flex flex-col font-greatVibes text-4xl items-start text-start text-white z-10">
-        {(page === 0) && <div onClick={() => snowReady && openCover()} className="block font-albert mb-4 !rounded-full !bg-gray-600/70 text-base px-4 py-2 font-bold cursor-pointer">
+        {((currentPage() === "COVER")) && <div onClick={() => snowReady && openCover()} className="block font-albert mb-4 !rounded-full !bg-gray-600/70 text-base px-4 py-2 font-bold cursor-pointer">
           {snowReady && "Buka Undangan"}
           {!snowReady && <Spinner className="!max-h-6 !mx-10" />}
         </div>}
