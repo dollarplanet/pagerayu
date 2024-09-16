@@ -1,6 +1,7 @@
 "use client";
 
-import {TouchEvent, useRef, useState, WheelEvent, createContext, useCallback} from "react";
+import {TouchEvent, useRef, useState, WheelEvent, createContext, useCallback, useContext} from "react";
+import {MusicModalContext} from "./music-form-modal-context";
 
 export type PageType = "COVER" | "OPENING" | "BRIDE" | "GALLERY" | "CONTRACT" | "RECEPTION" | "STORY" | "VIDEO" | "GIFT" | "GREETING";
 
@@ -10,6 +11,7 @@ function usePageIndex() {
   const [pages, setPages] = useState<PageType[]>([]);
   const [pageIndex, setPageIndex] = useState(0);
   const lastScrollTime = useRef(Date.now());
+  const {setPlaying} = useContext(MusicModalContext)!;
 
   const minSwipeDistance = 50;
 
@@ -50,6 +52,7 @@ function usePageIndex() {
 
   const openCover = async () => {
     try {
+      setPlaying(true);
       await document.documentElement.requestFullscreen();
       await screen.orientation.lock("portrait");
     } finally {

@@ -1,10 +1,16 @@
-import {createContext} from "react";
+import {createContext, Dispatch, SetStateAction, useState} from "react";
 import useModal from "./use-modal";
 
-export const MusicModalContext = createContext<ReturnType<typeof useModal> | undefined>(undefined);
+type PlayerControl = {
+  playing: boolean,
+  setPlaying: Dispatch<SetStateAction<boolean>>,
+}
+
+export const MusicModalContext = createContext<(ReturnType<typeof useModal> & PlayerControl ) | undefined>(undefined);
 
 export function MusicModalContextProvider({children}: any) {
   const value = useModal();
+  const [playing, setPlaying] = useState(false);
 
-  return <MusicModalContext.Provider value={value}>{children}</MusicModalContext.Provider>;
+  return <MusicModalContext.Provider value={{...value, playing, setPlaying}}>{children}</MusicModalContext.Provider>;
 }
