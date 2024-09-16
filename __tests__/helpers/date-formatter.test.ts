@@ -1,4 +1,4 @@
-import {dateOnlyFormatted, dateOnlyFormattedShort, doubleNumber, indonesianFormat, indonesianFormatShort, timeHoursFromStamp, timeOnlyFormated, dayName} from "../../src/helpers/date-formatter";
+import {dateOnlyFormatted, dateOnlyFormattedShort, doubleNumber, indonesianFormat, indonesianFormatShort, timeHoursFromStamp, timeOnlyFormated, dayName, monthAndYear, inputDefaultValue} from "../../src/helpers/date-formatter";
 
 describe("Date Formatter", () => {
   it("should convert to two number format", () => {
@@ -86,5 +86,25 @@ describe("Date Formatter", () => {
     expect(dayName(new Date("2024-01-21 13:57"))).toBe("Minggu");
     expect(dayName(new Date("2024-01-22 13:57"))).toBe("Senin");
     expect(dayName(new Date("2024-01-23 13:57"))).toBe("Selasa");
+  });
+
+  it("should convert to month and year only format", () => {
+    expect(monthAndYear(new Date("2024-01-20"))).toBe("Januari 2024");
+    expect(monthAndYear(new Date("2025-02-03"))).toBe("Februari 2025");
+    expect(monthAndYear(new Date("2027-03-05"))).toBe("Maret 2027");
+    expect(monthAndYear(new Date("2011-04-17"))).toBe("April 2011");
+    expect(monthAndYear(new Date("2013-05-17"))).toBe("Mei 2013");
+    expect(monthAndYear(new Date("2024-06-17"))).toBe("Juni 2024");
+    expect(monthAndYear(new Date("2024-07-07"))).toBe("Juli 2024");
+    expect(monthAndYear(new Date("2024-08-17"))).toBe("Agustus 2024");
+    expect(monthAndYear(new Date("2024-09-17"))).toBe("September 2024");
+    expect(monthAndYear(new Date("2024-10-17"))).toBe("Oktober 2024");
+    expect(monthAndYear(new Date("2024-11-17"))).toBe("November 2024");
+    expect(monthAndYear(new Date("2024-12-26"))).toBe("Desember 2024");
+  });
+
+  it("should return input default value", () => {
+    expect(inputDefaultValue(new Date("2024-01-17 12:34"))).toBe("2024-01-17 12:34");
+    expect(inputDefaultValue(new Date("2024-01-17 13:12:34"))).toBe("2024-01-17 13:12");
   });
 });
