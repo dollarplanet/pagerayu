@@ -21,7 +21,7 @@ export default function(props: Props) {
             <div className="flex shadow-lg flex-col items-stretch rounded-xl w-full p-2 bg-gray-200 relative">
               <div className="flex flex-col items-start text-start">
                 <p className="h-6 font-semibold text-sm">{greeting.writer}</p>
-                <p className="h-6 text-xs italic">{dateOnlyFormatted(greeting.createdAt.getTime())}</p>
+                <p className="h-6 text-xs italic">{dateOnlyFormatted(greeting.createdAt)}</p>
                 <p className="text-lg mt-4">{greeting.description}</p>
                 {greeting.present && <div className="mt-8 flex items-center justify-start gap-2 px-4 py-1 border border-gray-300 rounded-full">
                   <BiSolidHandUp />
