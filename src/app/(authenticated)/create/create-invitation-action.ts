@@ -21,7 +21,7 @@ export default async function(data: InferInput<typeof createInvitationSchema>) {
     redirect("/");
   }
 
-  if (await isForbidden(session.role, "INVITATION_CREATE")) {
+  if(await isForbidden(session.role, "INVITATION_CREATE")) {
     redirect("/");
   }
 
@@ -70,8 +70,6 @@ export default async function(data: InferInput<typeof createInvitationSchema>) {
           sentence3: theme.sentence3,
           sentence4: theme.sentence4,
           sentence5: theme.sentence5,
-          sentence6: theme.sentence6,
-          sentence7: theme.sentence7,
           title1: theme.title1,
           title2: theme.title2,
           title3: theme.title3,
@@ -83,6 +81,7 @@ export default async function(data: InferInput<typeof createInvitationSchema>) {
           title9: theme.title9,
           title10: theme.title10,
           title11: theme.title11,
+          title12: theme.title12,
           manPhoto: theme.manPhoto,
           womanPhoto: theme.womanPhoto,
           cover: theme.cover,
