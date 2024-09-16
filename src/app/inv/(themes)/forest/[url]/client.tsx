@@ -19,6 +19,7 @@ import {GiftFormModalContext} from "@/app/inv/context/gift-form-modal-context";
 import GreetingForm from "@/app/inv/components/greeting-form";
 import GreetingList from "@/app/inv/components/greeting-list";
 import ReactPlayer from "react-player/youtube";
+import VideoForm from "@/app/inv/components/video-form";
 // import Button from "@/components/button";
 
 const EditableText = dynamic(() => import("@/app/inv/components/editable-text"));
@@ -129,8 +130,11 @@ export default function(props: MainProps) {
         </Wrapper>}
 
         {(page == 7) && <Wrapper>
-          {detail?.music && <ReactPlayer url={detail?.music}/>}
+          {detail?.video && <div className="flex w-full justify-stretch">
+            <ReactPlayer url={detail?.video}/>
+          </div>}
           <TextareaEdit url={props.data.url} name="sentence3" className="px-8 text-sm animate-fadeIn mt-8">{detail?.sentence3}</TextareaEdit>
+          {props.edit && <VideoForm url={props.data.url} defaultValue={detail?.video ?? undefined} />}
         </Wrapper>}
 
         {(page == 8) && <Wrapper>

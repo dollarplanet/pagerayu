@@ -7,6 +7,7 @@ import AutoTextarea from "@/components/auto-textarea";
 import Button from "@/components/button";
 import IconButton from "@/components/icon-button";
 import Spinner from "@/components/spinner";
+import {toast} from "react-hot-toast";
 
 export default function({children}: any) {
   const {modalOpen, modalProps, closeModal, loading, setLoading} = useContext(EditorModalContext)!;
@@ -25,7 +26,9 @@ export default function({children}: any) {
         key: modalProps.field,
         value: data.get("value"),
       });
-    } finally {
+    } catch {
+      toast.error("Terjadi kesalahan");
+    }finally {
       setLoading(false);
       closeModal();
     }
