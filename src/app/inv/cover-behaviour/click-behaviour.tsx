@@ -1,20 +1,21 @@
 "use client";
 
 import IconButton from "@/components/icon-button";
-import Image from "next/image";
-import {PiBirdDuotone, PiBirdFill, PiChatCircleDotsDuotone, PiChatCircleDotsFill, PiConfettiDuotone, PiConfettiFill, PiEnvelopeDuotone, PiEnvelopeFill, PiGiftDuotone, PiGiftFill, PiHandshakeDuotone, PiHandshakeFill, PiHeartDuotone, PiHeartFill, PiImageDuotone, PiImageFill, PiMusicNoteFill, PiShareFatDuotone, PiVideoDuotone, PiVideoFill, } from "react-icons/pi";
+import {PiBirdDuotone, PiBirdFill, PiChatCircleDotsDuotone, PiChatCircleDotsFill, PiConfettiDuotone, PiConfettiFill, PiEnvelopeDuotone, PiEnvelopeFill, PiGiftDuotone, PiGiftFill, PiHandshakeDuotone, PiHandshakeFill, PiHeartDuotone, PiHeartFill, PiImageDuotone, PiImageFill, PiVideoDuotone, PiVideoFill, } from "react-icons/pi";
 import Snow from "../components/snow";
 import {useContext} from "react";
 import {PageIndexContext} from "../context/page-index-context";
-import {BiEdit} from "react-icons/bi";
+import MusicPlayer from "../components/music-player";
 
 type Props = {
   children: React.ReactNode;
   edit?: boolean;
+  music: string;
+  url: string;
   Cover: () => React.ReactNode;
 }
 
-export default function({children, Cover, edit}: Props) {
+export default function({children, Cover, edit, music, url}: Props) {
   const {page, setPage} = useContext(PageIndexContext)!;
 
   return (
@@ -27,21 +28,7 @@ export default function({children, Cover, edit}: Props) {
       </div>
       <div className={`transition-all duration-[0.5s] relative bg-white h-view scroll-auto snap-mandatory snap-y w-full overflow-y-auto no-bar overflow-x-clip md:${(page > 0) ? "w-[500px]" : "w-0"} md:z-50 overflow-clip`}>
         <div className={`transition-all duration-[0.5s] flex flex-col fixed bottom-0 right-0 md:${(page > 0) ? "right-[500px]" : "right-0"} ${(page > 0) ? "opacity-100" : "opacity-0"} p-4 w-full md:w-20 md:h-view z-30 items-end gap-1`}>
-          <div className="relative flex flex-col md:flex-col-reverse items-end gap-3">
-            <IconButton className="!rounded-full !bg-white/20 backdrop-blur !min-h-8 !min-w-8 !max-h-8 !max-w-8"><PiShareFatDuotone className="w-full" /></IconButton>
-            <div className="flex items-center justify-end md:w-96">
-              {edit && <div className="bg-white cursor-pointer rounded-l-full py-1 px-4 pr-10 line-clamp-1 -mr-8 flex gap-2 items-center shadow">
-                <BiEdit size={18}/>
-                Ganti Musik
-              </div>}
-              <div className="relative flex justify-center items-center rounded-full bg-gray-100 shadow-md shadow-white w-10 h-10">
-                <Image src="/image/vinyl.png" alt="cover" fill className="object-cover animate-shakeSpin" />
-                <div className="absolute -top-1 -left-1 text-white rounded-full p-0.5 bg-red-500 animate-heartbeat shadow-md">
-                  <PiMusicNoteFill />
-                </div>
-              </div>
-            </div>
-          </div>
+          <MusicPlayer url={url} edit={edit} music={music} />
           <div className="flex-1" />
           <div className="relative flex items-center justify-center h-11 w-auto md:h-auto md:w-11 flex-row md:flex-col rounded-full bg-white/20 backdrop-blur shadow-md px-1 py-0 md:px-0 md:py-1">
             {/* <IconButton className={`!rounded-full transition-all ${(page === 0) ? "!bg-green-900/50" : "!bg-transparent"}`} onClick={() => setPage(0)}><BiEnvelope size={20} /></IconButton> */}
