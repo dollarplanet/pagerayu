@@ -167,24 +167,23 @@ model detail {
   womanMother        String     @default("Ibu Wanita")
   womanFather        String     @default("Ayah Wanita")
   ladiesFirst        Boolean    @default(true)
-  sentence1          String     @db.Text
-  sentence2          String     @db.Text
-  sentence3          String     @db.Text
-  sentence4          String     @db.Text
-  sentence5          String     @db.Text
-  sentence6          String     @db.Text
-  sentence7          String     @db.Text
-  title1             String
-  title2             String
-  title3             String
-  title4             String
-  title5             String
-  title6             String
-  title7             String
-  title8             String
-  title9             String
-  title10            String
-  title11            String
+  sentence1          String     @default("") @db.Text
+  sentence2          String     @default("") @db.Text
+  sentence3          String     @default("") @db.Text
+  sentence4          String     @default("") @db.Text
+  sentence5          String     @default("") @db.Text
+  title1             String     @default("")
+  title2             String     @default("")
+  title3             String     @default("")
+  title4             String     @default("")
+  title5             String     @default("")
+  title6             String     @default("")
+  title7             String     @default("")
+  title8             String     @default("")
+  title9             String     @default("")
+  title10            String     @default("")
+  title11            String     @default("")
+  title12            String     @default("")
   invitation         invitation @relation(fields: [invId], references: [id], onDelete: Cascade)
 }
 
@@ -330,8 +329,6 @@ model theme {
   sentence3  String   @default("Doa restu anda merupakan karunia yang sangat berarti bagi kami dan jika memberi adalah ungkapan tanda terimakasih anda, anda dapat memberi kado secara cashless.") @db.Text
   sentence4  String   @default("Kartu ucapan ini dapat dilihat oleh semua orang. Harap menjaga privasi dan tidak menulis informasi sensitif.") @db.Text
   sentence5  String   @default("Atas kehadiran dan doa restunya, kami ucapkan terimakasih.") @db.Text
-  sentence6  String   @default("") @db.Text
-  sentence7  String   @default("") @db.Text
   title1     String   @default("Undangan Pernikahan")
   title2     String   @default("We invite you to celebrate our wedding")
   title3     String   @default("Kisah Cinta")
@@ -343,6 +340,7 @@ model theme {
   title9     String   @default("Putra Pertama Dari")
   title10    String   @default("06.06.26")
   title11    String   @default("Save The Date")
+  title12    String   @default("&")
   manPhoto   String   @default("/dummy/man.jpg")
   womanPhoto String   @default("/dummy/woman.jpg")
   cover      String   @default("/dummy/one.jpg")
