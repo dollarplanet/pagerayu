@@ -29,7 +29,7 @@ export default function({status, expiredAt}: Props) {
   const TheText = () => {
     if(status == STATUS.PAID) {
       if(dayLeft > 7) {
-        return <p>Aktif sampai {dateOnlyFormatted(expiredAt.getTime())}</p>;
+        return <p>Aktif sampai {dateOnlyFormatted(expiredAt)}</p>;
       } else if((dayLeft > 1) && (dayLeft <= 7)) {
         return <p>Aktif sampai {dayLeft} hari kedepan</p>;
       } else if((dayLeft == 1) && (!sameDay)) {
