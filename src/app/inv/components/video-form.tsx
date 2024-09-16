@@ -1,6 +1,6 @@
 import {useContext} from "react";
-import {BiVideo} from "react-icons/bi";
 import {VideoModalContext} from "../context/video-modal-context";
+import {PiVideoCameraDuotone} from "react-icons/pi";
 
 type Props = {
   url: string,
@@ -14,8 +14,8 @@ export default function(props: Props) {
     <div onClick={() => openModal({
       url: props.url,
       defaultValue: props.defaultValue,
-    })} className="absolute cursor-pointer z-[5000] top-8 right-0 flex gap-2 items-center rounded-l-full px-4 py-2 bg-white shadow-sm">
-      <BiVideo size={18} />
+    })} className="absolute cursor-pointer z-[5000] top-8 right-0 flex gap-2 items-center rounded-l-full px-4 py-2 bg-white/50 backdrop-blur shadow-sm font-semibold">
+      <PiVideoCameraDuotone size={18} />
       <p>Ganti Video</p>
     </div>
   );

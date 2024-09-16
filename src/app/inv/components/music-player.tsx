@@ -2,8 +2,7 @@
 
 import Image from "next/image";
 import React, {useContext} from "react";
-import {BiEdit} from "react-icons/bi";
-import {PiMusicNoteFill} from "react-icons/pi";
+import {PiGuitarDuotone, PiMusicNoteFill} from "react-icons/pi";
 import {MusicModalContext} from "../context/music-form-modal-context";
 import ReactPlayer from "react-player/youtube";
 
@@ -25,8 +24,8 @@ export default function(props: Props) {
         {props.edit && <div onClick={() => openModal({
           url: props.url,
           defaultValue: props.music,
-        })} className="bg-white cursor-pointer rounded-l-full py-1 px-4 pr-10 line-clamp-1 -mr-8 flex gap-2 items-center shadow">
-          <BiEdit size={18} />
+        })} className="bg-white/50 backdrop-blur cursor-pointer font-semibold rounded-l-full py-1 px-4 pr-10 line-clamp-1 -mr-8 flex gap-2 items-center shadow">
+          <PiGuitarDuotone size={18} />
           Ganti Musik
         </div>}
         <div onClick={() => setPlaying(prev => !prev)} className="relative flex justify-center items-center rounded-full bg-gray-100 shadow-md shadow-white w-10 h-10">
