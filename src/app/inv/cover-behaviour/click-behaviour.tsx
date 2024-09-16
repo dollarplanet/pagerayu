@@ -38,10 +38,10 @@ export default function(props: Props) {
     ];
 
     if(props.data.detail?.video || props.edit) [
-      pages.splice(pages.indexOf("GREETING") - 1, 0, "VIDEO")
+      pages.splice(pages.indexOf("GREETING"), 0, "VIDEO")
     ];
 
-    if((props.data.greeting.length > 0) || props.edit) [
+    if((props.data.gift.length > 0) || props.edit) [
       pages.splice(pages.indexOf("GREETING") + 1, 0, "GIFT")
     ];
 
@@ -49,15 +49,15 @@ export default function(props: Props) {
   }, []);
 
   const navigatorMap = {
-    OPENING: <IconButton className={`!rounded-full transition-all ${(currentPage() === "OPENING") ? "!bg-white/20 backdrop-blur" : "!bg-transparent"}`} onClick={() => setPageIndex(indexOfPage("OPENING"))}>{(currentPage() === "OPENING") ? <PiEnvelopeFill size={20} /> : <PiEnvelopeDuotone size={20} />}</IconButton>,
-    BRIDE: <IconButton className={`!rounded-full transition-all ${(currentPage() === "BRIDE") ? "!bg-white/20 backdrop-blur" : "!bg-transparent"}`} onClick={() => setPageIndex(indexOfPage("BRIDE"))}>{(currentPage() === "BRIDE") ? <PiHeartFill size={20} /> : <PiHeartDuotone size={20} />}</IconButton>,
-    GALLERY: <>{(pageActive("GALLERY") || props.edit) && <IconButton className={`!rounded-full transition-all ${(currentPage() === "GALLERY") ? "!bg-white/20 backdrop-blur" : "!bg-transparent"}`} onClick={() => setPageIndex(indexOfPage("GALLERY"))}>{(currentPage() === "GALLERY") ? <PiImageFill size={20} /> : <PiImageDuotone size={20} />}</IconButton>}</>,
-    CONTRACT: <IconButton className={`!rounded-full transition-all ${(currentPage() === "CONTRACT") ? "!bg-white/20 backdrop-blur" : "!bg-transparent"}`} onClick={() => setPageIndex(indexOfPage("CONTRACT"))}>{(currentPage() === "CONTRACT") ? <PiHandshakeFill size={20} /> : <PiHandshakeDuotone size={20} />}</IconButton>,
-    RECEPTION: <IconButton className={`!rounded-full transition-all ${(currentPage() === "RECEPTION") ? "!bg-white/20 backdrop-blur" : "!bg-transparent"}`} onClick={() => setPageIndex(indexOfPage("RECEPTION"))}>{(currentPage() === "RECEPTION") ? <PiConfettiFill size={20} /> : <PiConfettiDuotone size={20} />}</IconButton>,
-    STORY: <>{(pageActive("STORY") || props.edit) && <IconButton className={`!rounded-full transition-all ${(currentPage() === "STORY") ? "!bg-white/20 backdrop-blur" : "!bg-transparent"}`} onClick={() => setPageIndex(indexOfPage("STORY"))}>{(currentPage() === "STORY") ? <PiBirdFill size={20} /> : <PiBirdDuotone size={20} />}</IconButton>}</>,
-    VIDEO: <>{(pageActive("VIDEO") || props.edit) && <IconButton className={`!rounded-full transition-all ${(currentPage() === "VIDEO") ? "!bg-white/20 backdrop-blur" : "!bg-transparent"}`} onClick={() => setPageIndex(indexOfPage("VIDEO"))}>{(currentPage() === "VIDEO") ? <PiVideoFill size={20} /> : <PiVideoDuotone size={20} />}</IconButton>}</>,
-    GIFT: <>{(pageActive("GIFT") || props.edit) && <IconButton className={`!rounded-full transition-all ${(currentPage() === "GIFT") ? "!bg-white/20 backdrop-blur" : "!bg-transparent"}`} onClick={() => setPageIndex(indexOfPage("GIFT"))}>{(currentPage() === "GIFT") ? <PiGiftFill size={20} /> : <PiGiftDuotone size={20} />}</IconButton>}</>,
-    GREETING: <> <IconButton className={`!rounded-full transition-all ${(currentPage() === "GREETING") ? "!bg-white/20 backdrop-blur" : "!bg-transparent"}`} onClick={() => setPageIndex(indexOfPage("GREETING"))}>{(currentPage() === "GREETING") ? <PiChatCircleDotsFill size={20} /> : <PiChatCircleDotsDuotone size={20} />}</IconButton></>,
+    OPENING: <IconButton className={`cursor-pointer !rounded-full transition-all ${(currentPage() === "OPENING") ? "!bg-white/20 backdrop-blur" : "!bg-transparent"}`} onClick={() => setPageIndex(indexOfPage("OPENING"))}>{(currentPage() === "OPENING") ? <PiEnvelopeFill size={20} /> : <PiEnvelopeDuotone size={20} />}</IconButton>,
+    BRIDE: <IconButton className={`cursor-pointer !rounded-full transition-all ${(currentPage() === "BRIDE") ? "!bg-white/20 backdrop-blur" : "!bg-transparent"}`} onClick={() => setPageIndex(indexOfPage("BRIDE"))}>{(currentPage() === "BRIDE") ? <PiHeartFill size={20} /> : <PiHeartDuotone size={20} />}</IconButton>,
+    GALLERY: <>{(pageActive("GALLERY") || props.edit) && <IconButton className={`cursor-pointer !rounded-full transition-all ${(currentPage() === "GALLERY") ? "!bg-white/20 backdrop-blur" : "!bg-transparent"}`} onClick={() => setPageIndex(indexOfPage("GALLERY"))}>{(currentPage() === "GALLERY") ? <PiImageFill size={20} /> : <PiImageDuotone size={20} />}</IconButton>}</>,
+    CONTRACT: <IconButton className={`cursor-pointer !rounded-full transition-all ${(currentPage() === "CONTRACT") ? "!bg-white/20 backdrop-blur" : "!bg-transparent"}`} onClick={() => setPageIndex(indexOfPage("CONTRACT"))}>{(currentPage() === "CONTRACT") ? <PiHandshakeFill size={20} /> : <PiHandshakeDuotone size={20} />}</IconButton>,
+    RECEPTION: <IconButton className={`cursor-pointer !rounded-full transition-all ${(currentPage() === "RECEPTION") ? "!bg-white/20 backdrop-blur" : "!bg-transparent"}`} onClick={() => setPageIndex(indexOfPage("RECEPTION"))}>{(currentPage() === "RECEPTION") ? <PiConfettiFill size={20} /> : <PiConfettiDuotone size={20} />}</IconButton>,
+    STORY: <>{(pageActive("STORY") || props.edit) && <IconButton className={`cursor-pointer !rounded-full transition-all ${(currentPage() === "STORY") ? "!bg-white/20 backdrop-blur" : "!bg-transparent"}`} onClick={() => setPageIndex(indexOfPage("STORY"))}>{(currentPage() === "STORY") ? <PiBirdFill size={20} /> : <PiBirdDuotone size={20} />}</IconButton>}</>,
+    VIDEO: <>{(pageActive("VIDEO") || props.edit) && <IconButton className={`cursor-pointer !rounded-full transition-all ${(currentPage() === "VIDEO") ? "!bg-white/20 backdrop-blur" : "!bg-transparent"}`} onClick={() => setPageIndex(indexOfPage("VIDEO"))}>{(currentPage() === "VIDEO") ? <PiVideoFill size={20} /> : <PiVideoDuotone size={20} />}</IconButton>}</>,
+    GIFT: <>{(pageActive("GIFT") || props.edit) && <IconButton className={`cursor-pointer !rounded-full transition-all ${(currentPage() === "GIFT") ? "!bg-white/20 backdrop-blur" : "!bg-transparent"}`} onClick={() => setPageIndex(indexOfPage("GIFT"))}>{(currentPage() === "GIFT") ? <PiGiftFill size={20} /> : <PiGiftDuotone size={20} />}</IconButton>}</>,
+    GREETING: <> <IconButton className={`cursor-pointer !rounded-full transition-all ${(currentPage() === "GREETING") ? "!bg-white/20 backdrop-blur" : "!bg-transparent"}`} onClick={() => setPageIndex(indexOfPage("GREETING"))}>{(currentPage() === "GREETING") ? <PiChatCircleDotsFill size={20} /> : <PiChatCircleDotsDuotone size={20} />}</IconButton></>,
   } as {[key in PageType]: React.ReactNode};
 
   return (
