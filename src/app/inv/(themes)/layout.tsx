@@ -22,52 +22,58 @@ import GreetingFormProvider from "../components/greeting-form-provider";
 import MusicFormProvider from "../components/music-form-provider";
 import GiftFormProvider from "../components/gift-form-provider";
 import StoryFormProvider from "../components/story-form-provider";
+import {DateModalContextProvider} from "../context/date-modal-context";
+import DateModalProvider from "../components/date-modal-provider";
 
 export default function({children}: {children: React.ReactNode}) {
   return (
-      <MusicModalContextProvider>
-        <MusicFormProvider>
-          <VideoModalContextProvider>
-            <VideoFormProvider>
-              <GreetingModalContextProvider>
-                <GreetingFormProvider>
-                  <GiftFormModalContextProvider>
-                    <GiftFormProvider>
-                      <StoryFormModalContextProvider>
-                        <StoryFormProvider>
-                          <BrideFormModalContextProvider>
-                            <BrideFormProvider>
-                              <GalleryFormModalContextProvider>
-                                <GalleryFormProvider>
-                                  <CoverFormModalContextProvider>
-                                    <CoverFormProvider>
-                                      <EditorModalContextProvider>
-                                        <EditorModalProvider>
-                                          <GalleryContextProvider>
-                                            <CoverContextProvider>
-                                              <PageIndexProvider>
-                                                <Toaster />
-                                                {children}
-                                              </PageIndexProvider>
-                                            </CoverContextProvider>
-                                          </GalleryContextProvider>
-                                        </EditorModalProvider>
-                                      </EditorModalContextProvider>
-                                    </CoverFormProvider>
-                                  </CoverFormModalContextProvider>
-                                </GalleryFormProvider>
-                              </GalleryFormModalContextProvider>
-                            </BrideFormProvider>
-                          </BrideFormModalContextProvider>
-                        </StoryFormProvider>
-                      </StoryFormModalContextProvider>
-                    </GiftFormProvider>
-                  </GiftFormModalContextProvider>
-                </GreetingFormProvider>
-              </GreetingModalContextProvider>
-            </VideoFormProvider>
-          </VideoModalContextProvider>
-        </MusicFormProvider>
-      </MusicModalContextProvider>
+      <DateModalContextProvider>
+        <DateModalProvider>
+          <MusicModalContextProvider>
+            <MusicFormProvider>
+              <VideoModalContextProvider>
+                <VideoFormProvider>
+                  <GreetingModalContextProvider>
+                    <GreetingFormProvider>
+                      <GiftFormModalContextProvider>
+                        <GiftFormProvider>
+                          <StoryFormModalContextProvider>
+                            <StoryFormProvider>
+                              <BrideFormModalContextProvider>
+                                <BrideFormProvider>
+                                  <GalleryFormModalContextProvider>
+                                    <GalleryFormProvider>
+                                      <CoverFormModalContextProvider>
+                                        <CoverFormProvider>
+                                          <EditorModalContextProvider>
+                                            <EditorModalProvider>
+                                              <GalleryContextProvider>
+                                                <CoverContextProvider>
+                                                  <PageIndexProvider>
+                                                    <Toaster />
+                                                    {children}
+                                                  </PageIndexProvider>
+                                                </CoverContextProvider>
+                                              </GalleryContextProvider>
+                                            </EditorModalProvider>
+                                          </EditorModalContextProvider>
+                                        </CoverFormProvider>
+                                      </CoverFormModalContextProvider>
+                                    </GalleryFormProvider>
+                                  </GalleryFormModalContextProvider>
+                                </BrideFormProvider>
+                              </BrideFormModalContextProvider>
+                            </StoryFormProvider>
+                          </StoryFormModalContextProvider>
+                        </GiftFormProvider>
+                      </GiftFormModalContextProvider>
+                    </GreetingFormProvider>
+                  </GreetingModalContextProvider>
+                </VideoFormProvider>
+              </VideoModalContextProvider>
+            </MusicFormProvider>
+          </MusicModalContextProvider>
+        </DateModalProvider>
+      </DateModalContextProvider>
   );
 }

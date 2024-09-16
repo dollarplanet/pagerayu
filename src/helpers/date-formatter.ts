@@ -62,3 +62,26 @@ export function timeHoursFromStamp(date: Date) {
 
   return `${hours} : ${minutes} : ${seconds}`;
 }
+
+export function monthAndYear(date: Date) {
+  const months = [
+    "Januari",
+    "Februari",
+    "Maret",
+    "April",
+    "Mei",
+    "Juni",
+    "Juli",
+    "Agustus",
+    "September",
+    "Oktober",
+    "November",
+    "Desember",
+  ];
+
+  return `${months[date.getMonth()]} ${date.getFullYear()}`;
+}
+
+export function inputDefaultValue(date: Date) {
+  return `${date.getFullYear()}-${doubleNumber(date.getMonth() + 1)}-${doubleNumber(date.getDate())} ${doubleNumber(date.getHours())}:${doubleNumber(date.getMinutes())}`;
+}

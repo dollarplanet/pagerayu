@@ -10,6 +10,8 @@ import Image from "next/image";
 import {GiftFormModalContext} from "@/app/inv/context/gift-form-modal-context";
 import GreetingList from "@/app/inv/components/greeting-list";
 import ReactPlayer from "react-player/youtube";
+import {dayName, monthAndYear, timeOnlyFormated} from "@/helpers/date-formatter";
+import DateForm from "@/app/inv/components/date-form";
 
 const EditableText = dynamic(() => import("@/app/inv/components/editable-text"));
 const EditableTextarea = dynamic(() => import("@/app/inv/components/editable-textarea"));
@@ -92,32 +94,34 @@ export default function(props: MainProps) {
           <div className="p-2 border-2 border-gray-300 animate-fadeIn m-4">
             <div className="p-8 b border-8 border-gray-300 bg-white/50">
               <TextEdit url={props.data.url} name="title5" className="font-greatVibes text-4xl font-medium mb-16">{detail.title5}</TextEdit>
-              <TextEdit url={props.data.url} name="contractThree" className="font-medium text-4xl">{detail.contractThree}</TextEdit>
-              <TextEdit url={props.data.url} name="contractFour" className="font-black text-8xl">{detail.contractFour}</TextEdit>
-              <TextEdit url={props.data.url} name="contractFive" className="font-medium text-4xl">{detail.contractFive}</TextEdit>
+              <p className="font-medium text-4xl">{dayName(detail.contract)}</p>
+              <p className="font-black text-8xl">{detail.contract.getDate()}</p>
+              <p className="font-medium text-4xl">{monthAndYear(detail.contract)}</p>
               <hr className="border-2 my-4" />
-              <TextEdit url={props.data.url} name="contractTwo">{detail.contractTwo}</TextEdit>
+              <p>Pukul {timeOnlyFormated(detail.contract)} s/d selesai</p>
               <hr className="border-2 my-4" />
               <p className="font-semibold text-lg">Alamat</p>
               <TextEdit {...(props.edit ? {textarea: true} : {})} url={props.data.url} name="contractAddress">{detail.contractAddress}</TextEdit>
             </div>
           </div>
+          {props.edit && <DateForm url={props.data.url} field="contract" defaultValue={detail.contract} />}
         </Wrapper>}
 
         {(currentPage() === "RECEPTION") && <Wrapper>
           <div className="p-2 border-2 border-gray-300 animate-fadeIn m-4">
             <div className="p-8 b border-8 border-gray-300 bg-white/50">
               <TextEdit url={props.data.url} name="title4" className="font-greatVibes text-4xl font-medium mb-16">{detail.title4}</TextEdit>
-              <TextEdit url={props.data.url} name="receptionThree" className="font-medium text-4xl">{detail.receptionThree}</TextEdit>
-              <TextEdit url={props.data.url} name="receptionFour" className="font-black text-8xl">{detail.receptionFour}</TextEdit>
-              <TextEdit url={props.data.url} name="receptionFive" className="font-medium text-4xl">{detail.receptionFive}</TextEdit>
+              <p className="font-medium text-4xl">{dayName(detail.reception)}</p>
+              <p className="font-black text-8xl">{detail.reception.getDate()}</p>
+              <p className="font-medium text-4xl">{monthAndYear(detail.reception)}</p>
               <hr className="border-2 my-4" />
-              <TextEdit url={props.data.url} name="receptionTwo">{detail.receptionTwo}</TextEdit>
+              <p>Pukul {timeOnlyFormated(detail.reception)} s/d selesai</p>
               <hr className="border-2 my-4" />
               <p className="font-semibold text-lg">Alamat</p>
               <TextEdit {...(props.edit ? {textarea: true} : {})} url={props.data.url} name="receptionAddress">{detail.receptionAddress}</TextEdit>
             </div>
           </div>
+          {props.edit && <DateForm url={props.data.url} field="reception" defaultValue={detail.reception} />}
         </Wrapper>}
 
         {(pageActive("STORY") || props.edit) && (currentPage() === "STORY") && <Wrapper>
