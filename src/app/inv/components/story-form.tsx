@@ -1,6 +1,6 @@
 import {useContext} from "react";
-import {BiBookAdd} from "react-icons/bi";
 import {StoryFormModalContext} from "../context/story-form-modal-context";
+import {PiBookDuotone} from "react-icons/pi";
 
 type Props = {
   url: string
@@ -12,8 +12,8 @@ export default function(props: Props) {
   return (
     <div onClick={() => openModal({
       url: props.url,
-    })} className="absolute cursor-pointer z-[5000] top-8 right-0 flex gap-2 items-center rounded-l-full px-4 py-2 bg-white shadow-sm">
-      <BiBookAdd size={18} />
+    })} className="absolute cursor-pointer z-[5000] top-8 right-0 flex gap-2 items-center rounded-l-full px-4 py-2 bg-white/50 backdrop-blur shadow-sm font-semibold">
+      <PiBookDuotone size={18} />
       <p>Tambah Story</p>
     </div>
   );
