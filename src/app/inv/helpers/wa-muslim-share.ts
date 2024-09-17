@@ -12,7 +12,7 @@ type Props = {
 export default function(props: Props) {
   return `
 Yth. Bapak/Ibu/Saudara/i
-${props.guestName}
+${props.guestName ?? ""}
 Di Tempat
 =============
 
@@ -31,7 +31,7 @@ ${props.man} & ${props.woman}
 =============
 
 Untuk detail acaranya, bisa kunjungi link berikut.👇
-https://pagerayu.com/inv/${props.url}?for=${props.guestName?.replace(" ", "%20")}
+https://pagerayu.com/inv/${props.url}${props.guestName ? `?for=${props.guestName?.replace(" ", "%20")}` : ""}
 =============
 
 Wassalamualaikum Wr. Wb,🙏
