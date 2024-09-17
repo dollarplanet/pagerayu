@@ -78,19 +78,19 @@ export default function() {
         <h1 className="font-black text-3xl">Q&A</h1>
 
         <div className="flex flex-col items-stretch mt-8 gap-8">
-          <FeatureCard title="Berapa harga 1 undangan">
+          <FeatureCard title="Berapa harga 1 undangan?">
             Hanya Rp. 70.000 sudah dapat semua fitur dan tema.
           </FeatureCard>
 
-          <FeatureCard title="Metode pembayaran">
+          <FeatureCard title="Metode pembayaran?">
             Mendukung berbagai macam transfer bank melalui Virtual Account dan E-Wallet di Indonesia.
           </FeatureCard>
 
-          <FeatureCard title="Berapa lama undangan jadi">
+          <FeatureCard title="Berapa lama undangan jadi?">
             Undangan dapat diakses langsung setelah klik tombol buat undangan.
           </FeatureCard>
 
-          <FeatureCard title="Apakah bisa menambahkan foto, musik, dan video">
+          <FeatureCard title="Apakah bisa menambahkan foto, musik, dan video?">
             Sangat bisa, gratis tanpa biaya tambahan.
           </FeatureCard>
         </div>
