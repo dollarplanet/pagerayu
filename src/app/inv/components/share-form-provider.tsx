@@ -50,11 +50,11 @@ export default function({children}: any) {
             <input name="value" type="text" id="value" defaultValue={modalProps?.defaultValue} placeholder="Nama tamu diundang" className="w-full bg-white pr-4 h-9 rounded border border-gray-400 outline-1 outline-gray-800 px-4" />
             <div className="flex gap-2 items-center mt-4">
               <input defaultChecked type="radio" id="muslim" name="religion" value="muslim" className="w-4 h-4 text-blue-600 bg-gray-100 border-gray-300 focus:ring-blue-500 dark:focus:ring-blue-600 dark:ring-offset-gray-800 focus:ring-2 dark:bg-gray-700 dark:border-gray-600 rounded-full" />
-              <label htmlFor="muslim" className="ms-2 text-sm font-medium text-gray-900 dark:text-gray-300">Muslim</label>
+              <label htmlFor="muslim" className="ms-2 text-sm font-medium">Muslim</label>
             </div>
             <div className="flex gap-2 items-center">
               <input type="radio" id="nonmuslim" name="religion" value="nonmuslim" className="w-4 h-4 text-blue-600 bg-gray-100 border-gray-300 focus:ring-blue-500 dark:focus:ring-blue-600 dark:ring-offset-gray-800 focus:ring-2 dark:bg-gray-700 dark:border-gray-600 rounded-full" />
-              <label htmlFor="nonmuslim" className="ms-2 text-sm font-medium text-gray-900 dark:text-gray-300">Non Muslim</label>
+              <label htmlFor="nonmuslim" className="ms-2 text-sm font-medium">Non Muslim</label>
             </div>
           </div>
 
