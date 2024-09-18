@@ -7,8 +7,7 @@ import {useContext, useEffect} from "react";
 import {PageIndexContext, PageType} from "../context/page-index-context";
 import {FullInvitation} from "../actions/get-full-invitation-action";
 import dynamic from "next/dynamic";
-import muslimShare from "../helpers/muslim-share";
-import {toast} from "react-hot-toast";
+import {ShareModalContext} from "../context/share-modal-context";
 
 const MusicPlayer = dynamic(() => import("../components/music-player"), {ssr: false});
 
@@ -22,6 +21,7 @@ type Props = {
 
 export default function(props: Props) {
   const {currentPage, setPageIndex, indexOfPage, pageActive, setPages, pages} = useContext(PageIndexContext)!;
+  const {openModal: share} = useContext(ShareModalContext)!;
 
   useEffect(() => {
     const pages = [
@@ -53,19 +53,16 @@ export default function(props: Props) {
   }, []);
 
   const copyShareText = async () => {
-    try {
-      await navigator.clipboard.writeText(muslimShare({
+    share({
+      url: props.url,
+      shareProps: {
         contractTitle: props.data.detail!.title5,
         contract: props.data.detail!.contract,
         man: props.data.man ?? "",
         woman: props.data.woman ?? "",
         url: props.url,
-      }));
-
-      toast.success("Teks disalin ke clipboard");
-    } catch {
-      toast.error("Gagal menyalin teks");
-    }
+      }
+    });
   };
 
   const navigatorMap = {
