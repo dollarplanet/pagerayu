@@ -1,4 +1,5 @@
 import {useState} from "react";
+import {ShareProps} from "../helpers/muslim-share";
 
 type ModalProps = {
   type?: "text" | "textarea",
@@ -6,6 +7,7 @@ type ModalProps = {
   url: string,
   defaultValue?: string,
   bride?: "man" | "woman",
+  shareProps?: ShareProps,
 }
 
 export default function() {
