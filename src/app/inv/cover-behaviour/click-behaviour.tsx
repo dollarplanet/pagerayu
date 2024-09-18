@@ -7,6 +7,8 @@ import {useContext, useEffect} from "react";
 import {PageIndexContext, PageType} from "../context/page-index-context";
 import {FullInvitation} from "../actions/get-full-invitation-action";
 import dynamic from "next/dynamic";
+import muslimShare from "../helpers/muslim-share";
+import {toast} from "react-hot-toast";
 
 const MusicPlayer = dynamic(() => import("../components/music-player"), {ssr: false});
 
@@ -50,6 +52,22 @@ export default function(props: Props) {
     setPages(pages);
   }, []);
 
+  const copyShareText = async () => {
+    try {
+      await navigator.clipboard.writeText(muslimShare({
+        contractTitle: props.data.detail!.title5,
+        contract: props.data.detail!.contract,
+        man: props.data.man ?? "",
+        woman: props.data.woman ?? "",
+        url: props.url,
+      }));
+
+      toast.success("Teks disalin ke clipboard");
+    } catch {
+      toast.error("Gagal menyalin teks");
+    }
+  };
+
   const navigatorMap = {
     OPENING: <IconButton className={`cursor-pointer !rounded-full transition-all ${(currentPage() === "OPENING") ? "!bg-white/20 backdrop-blur" : "!bg-transparent"}`} onClick={() => setPageIndex(indexOfPage("OPENING"))}>{(currentPage() === "OPENING") ? <PiEnvelopeFill size={20} /> : <PiEnvelopeDuotone size={20} />}</IconButton>,
     BRIDE: <IconButton className={`cursor-pointer !rounded-full transition-all ${(currentPage() === "BRIDE") ? "!bg-white/20 backdrop-blur" : "!bg-transparent"}`} onClick={() => setPageIndex(indexOfPage("BRIDE"))}>{(currentPage() === "BRIDE") ? <PiHeartFill size={20} /> : <PiHeartDuotone size={20} />}</IconButton>,
@@ -73,7 +91,7 @@ export default function(props: Props) {
       <div className={`transition-all duration-[0.5s] relative bg-white h-view scroll-auto snap-mandatory snap-y w-full overflow-y-auto no-bar overflow-x-clip md:${(currentPage() != "COVER") ? "w-[500px]" : "w-0"} md:z-50 overflow-clip`}>
         <div className={`transition-all duration-[0.5s] flex flex-col fixed bottom-0 right-0 md:${(currentPage() != "COVER") ? "right-[500px]" : "right-0"} ${(currentPage() != "COVER") ? "opacity-100" : "opacity-0"} p-4 w-full md:w-20 md:h-view z-30 items-end gap-1`}>
           <div className="relative flex flex-col md:flex-col-reverse items-end gap-3">
-            <IconButton className="!rounded-full !bg-white/40 backdrop-blur !min-h-8 !min-w-8 !max-h-8 !max-w-8"><PiShareFatDuotone className="w-full" /></IconButton>
+            <IconButton onClick={copyShareText} className="!rounded-full !bg-white/40 backdrop-blur !min-h-8 !min-w-8 !max-h-8 !max-w-8"><PiShareFatDuotone className="w-full" /></IconButton>
             <MusicPlayer url={props.url} edit={props.edit} music={props.data.detail!.music} />
           </div>
           <div className="flex-1" />

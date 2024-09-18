@@ -16,6 +16,6 @@ export default async function({params, searchParams}: any) {
   if(!data) return notFound();
 
   return (
-    <Client data={data} edit={edit ?? undefined} payments={payments} />
+    <Client data={data} edit={edit ?? undefined} payments={payments} guestName={searchParams.for} />
   );
 }
