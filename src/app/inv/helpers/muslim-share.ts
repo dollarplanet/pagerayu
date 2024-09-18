@@ -1,6 +1,6 @@
 import {dateOnlyFormatted, timeOnlyFormated} from "@/helpers/date-formatter";
 
-type Props = {
+export type ShareProps = {
   guestName?: string;
   contractTitle: string;
   url: string;
@@ -9,7 +9,7 @@ type Props = {
   woman: string;
 }
 
-export default function(props: Props) {
+export default function(props: ShareProps) {
   return `Yth. Bapak/Ibu/Saudara/i
 ${props.guestName ? `*${props.guestName}*` : ""}
 Di Tempat
