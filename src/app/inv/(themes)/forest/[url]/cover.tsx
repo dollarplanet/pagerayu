@@ -36,7 +36,7 @@ export default function(props: MainProps) {
         <TextEdit url={props.data.url} name="womanNickname">{props.data.detail?.womanNickname}</TextEdit>
         <TextEdit className="font-albert text-sm" url={props.data.url} name="title10">{props.data.detail?.title10}</TextEdit>
 
-        <p className="font-albert text-sm pt-4">Yth. Budi Rahmatuloh 12A1</p>
+        {props.guestName && <p className="font-albert text-sm pt-4">Yth. {props.guestName}</p>}
       </div>
     </div>
   );
