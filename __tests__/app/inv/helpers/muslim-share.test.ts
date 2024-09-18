@@ -1,8 +1,8 @@
-import waMuslimShare from "@/app/inv/helpers/muslim-share";
+import muslimShare from "@/app/inv/helpers/muslim-share";
 
 describe("Muslim Share", () => {
   it("should return string", () => {
-    const result = waMuslimShare({
+    const result = muslimShare({
       contract: new Date(),
       url: "forest/testing",
       guestName: "Guest Name",
@@ -15,7 +15,7 @@ describe("Muslim Share", () => {
   });
 
   it("1024 maximum char", () => {
-    const result = waMuslimShare({
+    const result = muslimShare({
       contract: new Date(),
       url: "forest/testing",
       guestName: "Guest Name",
@@ -28,7 +28,7 @@ describe("Muslim Share", () => {
   });
 
   it("should return expected string", () => {
-    const result = waMuslimShare({
+    const result = muslimShare({
       contract: new Date("2022-01-01 10:00"),
       url: "forest/didit",
       guestName: "Handoyo",
@@ -66,7 +66,7 @@ Hormat Kami,
   });
 
   it("should return expected string 2", () => {
-    const result = waMuslimShare({
+    const result = muslimShare({
       contract: new Date("2022-01-01 10:00"),
       url: "forest/didit",
       guestName: "Budi Dermawan",
@@ -104,7 +104,7 @@ Hormat Kami,
   });
 
   it("should return expected string 3", () => {
-    const result = waMuslimShare({
+    const result = muslimShare({
       contract: new Date("2022-01-01 10:00"),
       url: "forest/didit",
       contractTitle: "Ngunduh Mantu",
