@@ -1,0 +1,22 @@
+import currentSession from "@/current-session";
+import getFullInvitationAction from "../actions/get-full-invitation-action";
+import isAllowed from "@/helpers/is-allowed";
+import {prismaServer} from "@/helpers/db";
+import notFound from "@/app/not-found";
+
+export default async function(fullUrl: string, isEdit: boolean) {
+  const session = await currentSession();
+  const data = await getFullInvitationAction(fullUrl, isEdit);
+  const edit = isEdit && session && (await isAllowed(session.role, "INVITATION_EDIT")) && (data.creator === session?.id);
+  const payments = edit ? await prismaServer.payment.findMany() : undefined;
+
+  if(!data) {
+    notFound();
+  }
+
+  return {
+    data,
+    edit,
+    payments
+  };
+}
