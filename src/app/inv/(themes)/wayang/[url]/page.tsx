@@ -1,0 +1,12 @@
+import dynamic from "next/dynamic";
+import getPageData from "../../get-page-data";
+
+const Client = dynamic(() => import("./client"));
+
+export default async function({params, searchParams}: any) {
+  const {data, edit, payments} = await getPageData(`wayang/${params.url}`, searchParams.edit == "on");
+
+  return (
+    <Client data={data} edit={edit ?? undefined} payments={payments} guestName={searchParams.for} />
+  );
+}
