@@ -25,7 +25,7 @@ export default function(props: MainProps) {
         <Image onDragStart={e => e.preventDefault()} className="animate-slideInTop w-full" alt="decoration" width={0} height={0} src={awan4} />
       </div>}
 
-      {snowReady &&<div className="absolute w-full bottom-0 left-0 md:hidden">
+      {snowReady &&<div className="absolute w-full bottom-0 left-0">
         <Image onDragStart={e => e.preventDefault()} className="absolute animate-slideInBottom1 bottom-0 right-0 w-full" alt="decoration" width={0} height={0} src={awan3} />
         <Image onDragStart={e => e.preventDefault()} className="absolute animate-slideInBottom3 bottom-16 right-0 w-[40%]" alt="decoration" width={0} height={0} src={wayang} />
         <Image onDragStart={e => e.preventDefault()} className="absolute animate-slideInBottom3 bottom-10 left-0 w-[35%]" alt="decoration" width={0} height={0} src={rumah} />
@@ -46,7 +46,7 @@ export default function(props: MainProps) {
 
         {props.guestName && <p className="font-albert text-sm pt-4">Yth. {props.guestName}</p>}
 
-        {((currentPage() === "COVER")) && <div onClick={openCover} className="z-50 mt-8 block font-albert mb-4 !rounded-full !bg-gray-600/70 text-base px-4 py-2 font-bold cursor-pointer">
+        {((currentPage() === "COVER")) && <div onClick={openCover} className="z-50 mt-8 block font-albert mb-4 !rounded-full !bg-red-900/50 text-base px-4 py-2 font-bold cursor-pointer">
           Buka Undangan
         </div>}
       </div>
