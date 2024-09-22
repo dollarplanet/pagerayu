@@ -43,10 +43,8 @@ export default function(props: MainProps) {
       <div className="flex flex-col items-center justify-center w-full h-full font-greatVibes font-bold text-4xl text-start z-10">
         <TextEdit url={props.data.url} name="title4" className="font-albert text-2xl font-black mb-16">{props.data.detail?.title1}</TextEdit>
 
-        <div className="flex items-center justify-center gap-3">
-          <TextEdit url={props.data.url} name="manNickname">{props.data.detail?.manNickname}</TextEdit>
-          <span>&</span>
-        </div>
+        <TextEdit url={props.data.url} name="manNickname">{props.data.detail?.manNickname}</TextEdit>
+        <TextEdit url={props.data.url} name="title11">{props.data.detail?.title12}</TextEdit>
         <TextEdit url={props.data.url} name="womanNickname">{props.data.detail?.womanNickname}</TextEdit>
         <TextEdit className="font-albert text-sm" url={props.data.url} name="title10">{props.data.detail?.title10}</TextEdit>
 
