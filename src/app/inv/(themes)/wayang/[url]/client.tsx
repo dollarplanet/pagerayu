@@ -125,18 +125,19 @@ export default function(props: MainProps) {
         </Wrapper>}
 
         {(pageActive("VIDEO") || props.edit) && (currentPage() === "VIDEO") && <Wrapper>
-          {detail.video && <div className="flex w-full justify-stretch">
+          {detail.video && <div className="flex w-full justify-stretch pb-32">
             <ReactPlayer url={detail.video} />
           </div>}
-          <TextareaEdit url={props.data.url} name="sentence3" className="px-8 text-sm animate-fadeIn mt-8">{detail.sentence3}</TextareaEdit>
           {props.edit && <VideoForm url={props.data.url} defaultValue={detail.video ?? undefined} />}
         </Wrapper>}
 
         {(pageActive("GIFT") || props.edit) && (currentPage() === "GIFT") && <Wrapper>
-          <TextEdit url={props.data.url} name="title6" className="animate-fadeIn font-greatVibes text-4xl font-medium mb-8">{detail.title6}</TextEdit>
-          <GiftList gift={props.data.gift} edit={props.edit} />
-          <TextareaEdit url={props.data.url} name="sentence3" className="px-8 text-sm animate-fadeIn mt-8">{detail.sentence3}</TextareaEdit>
-          {props.edit && <GiftForm url={props.data.url} />}
+          <div className="w-full h-full flex flex-col items-stretch justify-start mt-32">
+            <TextEdit url={props.data.url} name="title6" className="animate-fadeIn font-greatVibes text-4xl font-medium mb-8">{detail.title6}</TextEdit>
+            <GiftList gift={props.data.gift} edit={props.edit} bg="bg-orange-950/50" fg="text-white/50"/>
+            <TextareaEdit url={props.data.url} name="sentence3" className="px-8 text-sm animate-fadeIn mt-1">{detail.sentence3}</TextareaEdit>
+            {props.edit && <GiftForm url={props.data.url} />}
+          </div>
         </Wrapper>}
 
         {(currentPage() === "GREETING") && <Wrapper>
