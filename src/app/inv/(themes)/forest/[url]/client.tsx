@@ -40,7 +40,7 @@ export default function(props: MainProps) {
   if(!detail) return null;
 
   return (
-    <ClickBehaviour url={props.data.url} data={props.data} edit={props.edit} Cover={() => <Cover {...props} />}>
+    <ClickBehaviour  navBg="bg-black/50" navFg="text-white/50" url={props.data.url} data={props.data} edit={props.edit} Cover={() => <Cover {...props} />}>
       <div className="font-albert flex flex-col items-stretch leading-8 w-full h-full text-center">
 
         {(["COVER", "OPENING"].includes(currentPage())) && <Wrapper>
