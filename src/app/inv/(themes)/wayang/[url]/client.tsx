@@ -44,7 +44,7 @@ export default function(props: MainProps) {
       <div className="font-albert flex flex-col items-stretch leading-8 w-full h-full text-center">
 
         {(["COVER", "OPENING"].includes(currentPage())) && <Wrapper>
-          <div>
+          <div className="p-4">
             <TextEdit url={props.data.url} className="font-greatVibes text-4xl animate-fadeIn" name="title2">{detail.title2}</TextEdit>
             <div className="h-8" />
             <TextareaEdit url={props.data.url} name="sentence1" className="px-8 text-sm animate-fadeIn">{detail.sentence1}</TextareaEdit>
@@ -52,11 +52,11 @@ export default function(props: MainProps) {
         </Wrapper>}
 
         {(currentPage() === "BRIDE") && <Wrapper>
-          <div className="w-full px-8 flex flex-col items-stretch gap-8">
+          <div className="w-full px-8 flex flex-col items-stretch gap-4 pb-32">
             <div className="w-full flex justify-start items-center gap-4 animate-slideInLeft">
-              <div className="relative w-28 h-28 max-w-28 max-h-28 animate-fadeIn">
+              <div className="relative w-36 h-36 max-w-36 max-h-36 animate-fadeIn z-[1000]">
                 {props.edit && <BrideForm url={props.data.url} bride="woman" />}
-                <Image onDragStart={e => e.preventDefault()} src={process.env.NEXT_PUBLIC_PHOTO_BASEURL + detail!.womanPhoto} alt="image1" className="w-28 h-28 max-w-28 max-h-28 object-cover rounded-full overflow-clip" width={0} height={0} />
+                <Image onDragStart={e => e.preventDefault()} src={process.env.NEXT_PUBLIC_PHOTO_BASEURL + detail!.womanPhoto} alt="image1" className="w-36 h-36 max-w-36 max-h-36 object-cover rounded-full overflow-clip" width={0} height={0} />
               </div>
               <div className="flex-1 flex-col items-start text-start">
                 <p className="font-greatVibes text-3xl font-semibold">{props.data.woman}</p>
@@ -65,11 +65,6 @@ export default function(props: MainProps) {
                 <TextEdit {...(props.edit ? {leftSide: true} : {})} url={props.data.url} name="womanMother" className="h-5 text-sm font-medium" >{detail.womanMother}</TextEdit>
               </div>
             </div>
-
-            <div className="self-center text-6xl font-greatVibes animate-fadeIn">
-              <p className="animate-shakeRotate">&</p>
-            </div>
-
             <div className="w-full flex justify-end items-center gap-4 animate-slideInRight">
               <div className="flex-1 flex-col items-end text-end">
                 <p className="font-greatVibes text-3xl font-semibold">{props.data.man}</p>
@@ -77,9 +72,9 @@ export default function(props: MainProps) {
                 <TextEdit url={props.data.url} name="manFather" className="h-5 text-sm font-medium" >{detail.manFather}</TextEdit>
                 <TextEdit url={props.data.url} name="manMother" className="h-5 text-sm font-medium" >{detail.manMother}</TextEdit>
               </div>
-              <div className="relative w-28 h-28 max-w-28 max-h-28 animate-fadeIn">
+              <div className="relative w-36 h-36 max-w-36 max-h-36 animate-fadeIn z-[1000]">
                 {props.edit && <BrideForm url={props.data.url} bride="man" />}
-                <Image onDragStart={e => e.preventDefault()} src={process.env.NEXT_PUBLIC_PHOTO_BASEURL + detail!.manPhoto} alt="image1" className="w-28 h-28 max-w-28 max-h-28 object-cover rounded-full overflow-clip" width={0} height={0} />
+                <Image onDragStart={e => e.preventDefault()} src={process.env.NEXT_PUBLIC_PHOTO_BASEURL + detail!.manPhoto} alt="image1" className="w-36 h-36 max-w-36 max-h-36 object-cover rounded-full overflow-clip" width={0} height={0} />
               </div>
             </div>
           </div>
@@ -91,34 +86,34 @@ export default function(props: MainProps) {
         </Wrapper>}
 
         {(currentPage() === "CONTRACT") && <Wrapper>
-          <div className="p-2 border-2 border-gray-300 animate-fadeIn m-4">
-            <div className="p-8 b border-8 border-gray-300 bg-white/50">
-              <TextEdit url={props.data.url} name="title5" className="font-greatVibes text-4xl font-medium mb-16">{detail.title5}</TextEdit>
-              <p className="font-medium text-4xl">{dayName(detail.contract)}</p>
-              <p className="font-black text-8xl">{detail.contract.getDate()}</p>
-              <p className="font-medium text-4xl">{monthAndYear(detail.contract)}</p>
-              <hr className="border-2 my-4" />
-              <p>Pukul {timeOnlyFormated(detail.contract)} s/d selesai</p>
-              <hr className="border-2 my-4" />
-              <p className="font-semibold text-lg">Alamat</p>
-              <TextEdit {...(props.edit ? {textarea: true} : {})} url={props.data.url} name="contractAddress">{detail.contractAddress}</TextEdit>
+          <div className="flex w-full h-full items-start justify-center p-8">
+            <div className="p-2 border-2 border-red-950 animate-fadeIn m-4">
+              <div className="p-8 b border-8 border-red-950 bg-red-950/50">
+                <TextEdit url={props.data.url} name="title5" className="font-greatVibes text-4xl font-medium">{detail.title5}</TextEdit>
+                <p className="font-medium text-4xl">{dayName(detail.contract)}</p>
+                <p className="font-black text-8xl">{detail.contract.getDate()}</p>
+                <p className="font-medium text-2xl">{monthAndYear(detail.contract)}</p>
+                <p>Pukul {timeOnlyFormated(detail.contract)} s/d selesai</p>
+                <p className="font-semibold text-lg">Alamat</p>
+                <TextEdit {...(props.edit ? {textarea: true} : {})} url={props.data.url} name="contractAddress">{detail.contractAddress}</TextEdit>
+              </div>
             </div>
           </div>
           {props.edit && <DateForm url={props.data.url} field="contract" defaultValue={detail.contract} />}
         </Wrapper>}
 
         {(currentPage() === "RECEPTION") && <Wrapper>
-          <div className="p-2 border-2 border-gray-300 animate-fadeIn m-4">
-            <div className="p-8 b border-8 border-gray-300 bg-white/50">
-              <TextEdit url={props.data.url} name="title4" className="font-greatVibes text-4xl font-medium mb-16">{detail.title4}</TextEdit>
-              <p className="font-medium text-4xl">{dayName(detail.reception)}</p>
-              <p className="font-black text-8xl">{detail.reception.getDate()}</p>
-              <p className="font-medium text-4xl">{monthAndYear(detail.reception)}</p>
-              <hr className="border-2 my-4" />
-              <p>Pukul {timeOnlyFormated(detail.reception)} s/d selesai</p>
-              <hr className="border-2 my-4" />
-              <p className="font-semibold text-lg">Alamat</p>
-              <TextEdit {...(props.edit ? {textarea: true} : {})} url={props.data.url} name="receptionAddress">{detail.receptionAddress}</TextEdit>
+          <div className="flex w-full h-full items-start justify-center p-8">
+            <div className="p-2 border-2 border-red-950 animate-fadeIn m-4">
+              <div className="p-8 b border-8 border-red-950 bg-red-950/50">
+                <TextEdit url={props.data.url} name="title4" className="font-greatVibes text-4xl font-medium">{detail.title4}</TextEdit>
+                <p className="font-medium text-4xl">{dayName(detail.reception)}</p>
+                <p className="font-black text-8xl">{detail.reception.getDate()}</p>
+                <p className="font-medium text-2xl">{monthAndYear(detail.reception)}</p>
+                <p>Pukul {timeOnlyFormated(detail.reception)} s/d selesai</p>
+                <p className="font-semibold text-lg">Alamat</p>
+                <TextEdit {...(props.edit ? {textarea: true} : {})} url={props.data.url} name="receptionAddress">{detail.receptionAddress}</TextEdit>
+              </div>
             </div>
           </div>
           {props.edit && <DateForm url={props.data.url} field="reception" defaultValue={detail.reception} />}
@@ -131,7 +126,7 @@ export default function(props: MainProps) {
 
         {(pageActive("VIDEO") || props.edit) && (currentPage() === "VIDEO") && <Wrapper>
           {detail.video && <div className="flex w-full justify-stretch">
-            <ReactPlayer url={detail.video}/>
+            <ReactPlayer url={detail.video} />
           </div>}
           <TextareaEdit url={props.data.url} name="sentence3" className="px-8 text-sm animate-fadeIn mt-8">{detail.sentence3}</TextareaEdit>
           {props.edit && <VideoForm url={props.data.url} defaultValue={detail.video ?? undefined} />}
@@ -147,7 +142,7 @@ export default function(props: MainProps) {
         {(currentPage() === "GREETING") && <Wrapper>
           <TextEdit url={props.data.url} name="title7" className="animate-fadeIn font-greatVibes text-4xl font-medium mb-8">{detail.title7}</TextEdit>
           <GreetingList greeting={props.data.greeting} />
-          <GreetingForm  bg="bg-black/50" fg="text-white/50" url={props.data.url} />
+          <GreetingForm bg="bg-black/50" fg="text-white/50" url={props.data.url} />
           <TextareaEdit url={props.data.url} name="sentence5" className="mt-8 px-8 text-sm animate-fadeIn">{detail.sentence5}</TextareaEdit>
         </Wrapper>}
 

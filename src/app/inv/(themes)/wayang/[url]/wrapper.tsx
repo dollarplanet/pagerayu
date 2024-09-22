@@ -18,7 +18,6 @@ export default function(props: Props) {
   return (
     <div onWheel={onWheel} onTouchEnd={onTouchEnd} onTouchMove={onTouchMove} onTouchStart={onTouchStart} className="relative overflow-hidden h-view bg-[radial-gradient(#FABE74,#EF9344,#9C6030)]">
       <div className="relative flex flex-col items-center justify-center h-full w-full">
-
         {props.children}
         <div className="absolute top-0 right-0 w-full opacity-20">
           <Image onDragStart={e => e.preventDefault()} className="animate-slideInTop w-full" alt="decoration" width={0} height={0} src={awan4} />
