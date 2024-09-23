@@ -49,7 +49,7 @@ export default function(props: Props) {
       <Slider className="w-full" centerMode={true} slidesToShow={1} adaptiveHeight={true} autoplay={true}>
         {props.gift.map((gift, index) => (
           <div key={index} className="px-2 pb-4">
-            <div onClick={() => onCopy(gift.accountNumber ?? "")} className={`flex shadow-lg items-center gap-4 rounded-xl w-full p-2 ${props.bg ?? "bg-gray-200"} relative h-full`}>
+            <div onClick={() => onCopy(gift.accountNumber ?? "")} className={`cursor-pointer flex shadow-lg items-center gap-4 rounded-xl w-full p-2 ${props.bg ?? "bg-gray-200"} relative h-full`}>
               {props.edit && <IconButton disabled={loading} onClick={() => onClick(gift.id)} className="absolute disabled:!bg-gray-400 -right-2 top-0 !bg-red-600 !rounded-full !text-white">
                 <BiTrash />
               </IconButton>}
