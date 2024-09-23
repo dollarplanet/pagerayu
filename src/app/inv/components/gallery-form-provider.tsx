@@ -53,12 +53,12 @@ export default function({children}: any) {
         toast.error(error);
       } else {
         galleryForm.reset();
+        closeModal();
+        setFileSize(0);
       }
 
     } finally {
       setLoading(false);
-      setFileSize(0);
-      closeModal();
     }
   };
 
