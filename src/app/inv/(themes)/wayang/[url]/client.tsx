@@ -8,8 +8,6 @@ import {useContext, useEffect} from "react";
 import {PageIndexContext} from "@/app/inv/context/page-index-context";
 import Image from "next/image";
 import {GiftFormModalContext} from "@/app/inv/context/gift-form-modal-context";
-import GreetingList from "@/app/inv/components/greeting-list";
-import ReactPlayer from "react-player/youtube";
 import {dayName, monthAndYear, timeOnlyFormated} from "@/helpers/date-formatter";
 import DateForm from "@/app/inv/components/date-form";
 import GreetingForm from "@/app/inv/components/greeting-form";
@@ -25,6 +23,8 @@ const VideoForm = dynamic(() => import("@/app/inv/components/video-form"));
 const Gallery = dynamic(() => import("@/app/inv/components/gallery"));
 const Story = dynamic(() => import("@/app/inv/components/story"));
 const GiftList = dynamic(() => import("@/app/inv/components/gift-list"));
+const GreetingList = dynamic(() => import("@/app/inv/components/greeting-list"));
+const ReactPlayer = dynamic(() => import("react-player/youtube"));
 
 export default function(props: MainProps) {
   const detail = props.data.detail;
@@ -101,7 +101,7 @@ export default function(props: MainProps) {
         </Wrapper>}
 
         {(pageActive("GALLERY") || props.edit) && (currentPage() === "GALLERY") && <Wrapper>
-          <Gallery edit={props.edit} data={props.data.gallery} />
+          {(props.data.gallery.length > 0)  && <Gallery edit={props.edit} data={props.data.gallery} />}
           {props.edit && <GalleryForm url={props.data.url} />}
         </Wrapper>}
 
@@ -140,7 +140,7 @@ export default function(props: MainProps) {
         </Wrapper>}
 
         {(pageActive("STORY") || props.edit) && (currentPage() === "STORY") && <Wrapper>
-          <Story edit={props.edit} data={props.data.story} />
+          {(props.data.story.length > 0) && <Story edit={props.edit} data={props.data.story} />}
           {props.edit && <StoryForm url={props.data.url} />}
         </Wrapper>}
 
@@ -154,7 +154,7 @@ export default function(props: MainProps) {
         {(pageActive("GIFT") || props.edit) && (currentPage() === "GIFT") && <Wrapper>
           <div className="w-full h-full flex flex-col items-stretch justify-start mt-32">
             <TextEdit url={props.data.url} name="title6" className="animate-fadeIn font-greatVibes text-4xl font-medium mb-8">{detail.title6}</TextEdit>
-            <GiftList gift={props.data.gift} edit={props.edit} bg="bg-orange-950/50" fg="text-white" />
+            {(props.data.gift.length > 0) && <GiftList gift={props.data.gift} edit={props.edit} bg="bg-orange-950/50" fg="text-white" />}
             <TextareaEdit url={props.data.url} name="sentence3" className="px-8 text-sm animate-fadeIn mt-1">{detail.sentence3}</TextareaEdit>
             {props.edit && <GiftForm url={props.data.url} />}
           </div>
@@ -162,7 +162,7 @@ export default function(props: MainProps) {
 
         {(currentPage() === "GREETING") && <Wrapper>
           <TextEdit url={props.data.url} name="title7" className="animate-fadeIn font-greatVibes text-4xl font-medium mb-8">{detail.title7}</TextEdit>
-          <GreetingList greeting={props.data.greeting} bg="bg-orange-950/50" fg="text-white" />
+          {(props.data.greeting.length > 0) && <GreetingList greeting={props.data.greeting} bg="bg-orange-950/50" fg="text-white" />}
           <GreetingForm bg="bg-black/50" fg="text-white/50" url={props.data.url} />
           <TextareaEdit url={props.data.url} name="sentence5" className="mt-8 px-8 text-sm animate-fadeIn">{detail.sentence5}</TextareaEdit>
         </Wrapper>}
