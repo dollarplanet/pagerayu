@@ -39,6 +39,42 @@ export default function(props: MainProps) {
 
   if(!detail) return null;
 
+  type BrideProps = {
+    leftSide?: boolean;
+  }
+
+  const Woman = (bProps: BrideProps) => (
+    <div className={`flex-1 flex-col ${bProps.leftSide ? "items-start text-start" : "items-end text-end"}`}>
+      <p className="font-greatVibes text-3xl font-semibold">{props.data.woman}</p>
+      <TextEdit {...(props.edit ? {leftSide: bProps.leftSide} : {})} url={props.data.url} name="title8" className="h-5 text-xs">{detail.title8}</TextEdit>
+      <TextEdit {...(props.edit ? {leftSide: bProps.leftSide} : {})} url={props.data.url} name="womanFather" className="h-5 text-sm font-medium" >{detail.womanFather}</TextEdit>
+      <TextEdit {...(props.edit ? {leftSide: bProps.leftSide} : {})} url={props.data.url} name="womanMother" className="h-5 text-sm font-medium" >{detail.womanMother}</TextEdit>
+    </div>
+  );
+
+  const Man = (bProps: BrideProps) => (
+    <div className={`flex-1 flex-col ${bProps.leftSide ? "items-start text-start" : "items-end text-end"}`}>
+      <p className="font-greatVibes text-3xl font-semibold">{props.data.man}</p>
+      <TextEdit {...(props.edit ? {leftSide: bProps.leftSide} : {})} url={props.data.url} name="title9" className="h-5 text-xs">{detail.title9}</TextEdit>
+      <TextEdit {...(props.edit ? {leftSide: bProps.leftSide} : {})} url={props.data.url} name="manFather" className="h-5 text-sm font-medium" >{detail.manFather}</TextEdit>
+      <TextEdit {...(props.edit ? {leftSide: bProps.leftSide} : {})} url={props.data.url} name="manMother" className="h-5 text-sm font-medium" >{detail.manMother}</TextEdit>
+    </div>
+  );
+
+  const WomanPhoto = () => (
+    <div className="relative w-36 h-36 max-w-36 max-h-36 animate-fadeIn z-[1000]">
+      {props.edit && <BrideForm url={props.data.url} bride="woman" />}
+      <Image onDragStart={e => e.preventDefault()} src={process.env.NEXT_PUBLIC_PHOTO_BASEURL + detail!.womanPhoto} alt="image1" className="w-36 h-36 max-w-36 max-h-36 object-cover rounded-full overflow-clip" width={0} height={0} />
+    </div>
+  );
+
+  const ManPhoto = () => (
+    <div className="relative w-36 h-36 max-w-36 max-h-36 animate-fadeIn z-[1000]">
+      {props.edit && <BrideForm url={props.data.url} bride="man" />}
+      <Image onDragStart={e => e.preventDefault()} src={process.env.NEXT_PUBLIC_PHOTO_BASEURL + detail!.manPhoto} alt="image1" className="w-36 h-36 max-w-36 max-h-36 object-cover rounded-full overflow-clip" width={0} height={0} />
+    </div>
+  );
+
   return (
     <ClickBehaviour navBg="bg-black/50" navFg="text-white/50" url={props.data.url} data={props.data} edit={props.edit} Cover={() => <Cover {...props} />}>
       <div className="font-albert flex flex-col items-stretch leading-8 w-full h-full text-center">
@@ -54,28 +90,12 @@ export default function(props: MainProps) {
         {(currentPage() === "BRIDE") && <Wrapper>
           <div className="w-full px-8 flex flex-col items-stretch gap-4 pb-32">
             <div className="w-full flex justify-start items-center gap-4 animate-slideInLeft">
-              <div className="relative w-36 h-36 max-w-36 max-h-36 animate-fadeIn z-[1000]">
-                {props.edit && <BrideForm url={props.data.url} bride="woman" />}
-                <Image onDragStart={e => e.preventDefault()} src={process.env.NEXT_PUBLIC_PHOTO_BASEURL + detail!.womanPhoto} alt="image1" className="w-36 h-36 max-w-36 max-h-36 object-cover rounded-full overflow-clip" width={0} height={0} />
-              </div>
-              <div className="flex-1 flex-col items-start text-start">
-                <p className="font-greatVibes text-3xl font-semibold">{props.data.woman}</p>
-                <TextEdit {...(props.edit ? {leftSide: true} : {})} url={props.data.url} name="title8" className="h-5 text-xs">{detail.title8}</TextEdit>
-                <TextEdit {...(props.edit ? {leftSide: true} : {})} url={props.data.url} name="womanFather" className="h-5 text-sm font-medium" >{detail.womanFather}</TextEdit>
-                <TextEdit {...(props.edit ? {leftSide: true} : {})} url={props.data.url} name="womanMother" className="h-5 text-sm font-medium" >{detail.womanMother}</TextEdit>
-              </div>
+              {detail.ladiesFirst ? <WomanPhoto /> : <ManPhoto />}
+              {detail.ladiesFirst ? <Woman leftSide /> : <Man leftSide />}
             </div>
             <div className="w-full flex justify-end items-center gap-4 animate-slideInRight">
-              <div className="flex-1 flex-col items-end text-end">
-                <p className="font-greatVibes text-3xl font-semibold">{props.data.man}</p>
-                <TextEdit url={props.data.url} name="title9" className="h-5 text-xs">{detail.title9}</TextEdit>
-                <TextEdit url={props.data.url} name="manFather" className="h-5 text-sm font-medium" >{detail.manFather}</TextEdit>
-                <TextEdit url={props.data.url} name="manMother" className="h-5 text-sm font-medium" >{detail.manMother}</TextEdit>
-              </div>
-              <div className="relative w-36 h-36 max-w-36 max-h-36 animate-fadeIn z-[1000]">
-                {props.edit && <BrideForm url={props.data.url} bride="man" />}
-                <Image onDragStart={e => e.preventDefault()} src={process.env.NEXT_PUBLIC_PHOTO_BASEURL + detail!.manPhoto} alt="image1" className="w-36 h-36 max-w-36 max-h-36 object-cover rounded-full overflow-clip" width={0} height={0} />
-              </div>
+              {detail.ladiesFirst ? <Man /> : <Woman />}
+              {detail.ladiesFirst ? <ManPhoto /> : <WomanPhoto />}
             </div>
           </div>
         </Wrapper>}
@@ -134,7 +154,7 @@ export default function(props: MainProps) {
         {(pageActive("GIFT") || props.edit) && (currentPage() === "GIFT") && <Wrapper>
           <div className="w-full h-full flex flex-col items-stretch justify-start mt-32">
             <TextEdit url={props.data.url} name="title6" className="animate-fadeIn font-greatVibes text-4xl font-medium mb-8">{detail.title6}</TextEdit>
-            <GiftList gift={props.data.gift} edit={props.edit} bg="bg-orange-950/50" fg="text-white/50"/>
+            <GiftList gift={props.data.gift} edit={props.edit} bg="bg-orange-950/50" fg="text-white/50" />
             <TextareaEdit url={props.data.url} name="sentence3" className="px-8 text-sm animate-fadeIn mt-1">{detail.sentence3}</TextareaEdit>
             {props.edit && <GiftForm url={props.data.url} />}
           </div>
