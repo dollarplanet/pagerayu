@@ -9,16 +9,18 @@ import {dateOnlyFormatted} from "@/helpers/date-formatter";
 
 
 type Props = {
-  greeting: Pick<FullInvitation, "greeting">["greeting"],
+  greeting: Pick<FullInvitation, "greeting">["greeting"],  
+  bg?: string,
+  fg?: string,
 }
 
 export default function(props: Props) {
   return (
-    <div className="w-full self-stretch relative animate-fadeIn">
+    <div className={`w-full self-stretch relative animate-fadeIn ${props.fg ?? "text-black"}`}>
       <Slider className="w-full" centerMode={true} slidesToShow={1} autoplay={true} adaptiveHeight={true}>
         {props.greeting.map((greeting, index) => (
           <div key={index} className="px-2 pb-4">
-            <div className="flex shadow-lg flex-col items-stretch rounded-xl w-full p-2 bg-gray-200 relative">
+            <div className={`flex shadow-lg flex-col items-stretch rounded-xl w-full p-2 ${props.bg ??"bg-gray-200"} relative`}>
               <div className="flex flex-col items-start text-start">
                 <p className="h-6 font-semibold text-sm">{greeting.writer}</p>
                 <p className="h-6 text-xs italic">{dateOnlyFormatted(greeting.createdAt)}</p>
