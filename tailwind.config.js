@@ -16,7 +16,9 @@ module.exports = {
         irish: ['IrishGrover', 'sans-serif'],
         greatVibes: ['GreatVibes', 'sans-serif'],
       },
-
+      fontSize: {
+        "xxs": ["0.4rem", "0.5rem"],
+      },
       keyframes: {
         heartbeat: {
           '0%': {

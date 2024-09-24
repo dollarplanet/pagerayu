@@ -11,6 +11,7 @@ import {GiftFormModalContext} from "@/app/inv/context/gift-form-modal-context";
 import {dayName, monthAndYear, timeOnlyFormated} from "@/helpers/date-formatter";
 import DateForm from "@/app/inv/components/date-form";
 import GreetingForm from "@/app/inv/components/greeting-form";
+import Attribution from "@/app/inv/components/attribution";
 
 const EditableText = dynamic(() => import("@/app/inv/components/editable-text"));
 const EditableTextarea = dynamic(() => import("@/app/inv/components/editable-textarea"));
@@ -165,6 +166,7 @@ export default function(props: MainProps) {
             <TextEdit url={props.data.url} name="title7" className="animate-fadeIn font-greatVibes text-4xl font-medium mb-8">{detail.title7}</TextEdit>
             {(props.data.greeting.length > 0) && <GreetingList url={props.data.url} greeting={props.data.greeting} bg="bg-orange-950/50" fg="text-white" />}
             <GreetingForm bg="bg-black/50" fg="text-white/50" url={props.data.url} />
+            <Attribution source="https://www.freepik.com/free-vector/wayang-kulit-background_10296853.htm" bg="bg-black/50" fg="text-white/50" />
             <TextareaEdit url={props.data.url} name="sentence5" className="mt-8 px-8 text-sm animate-fadeIn">{detail.sentence5}</TextareaEdit>
           </div>
         </Wrapper>}
