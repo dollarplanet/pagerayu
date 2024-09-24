@@ -28,7 +28,7 @@ export default function(props: Props) {
           <PiGuitarDuotone size={18} />
           Ganti Musik
         </div>}
-        <div onClick={() => setPlaying(prev => !prev)} className="relative flex justify-center items-center rounded-full bg-gray-100 w-10 h-10">
+        <div onClick={() => setPlaying(prev => !prev)} className="relative flex justify-center items-center rounded-full w-10 h-10">
           <Image src="/image/vinyl.png" alt="cover" fill className={`"object-cover ${playing && "animate-rotateFast"}`} />
           <div className={`absolute -top-1 -left-1 text-white rounded-full p-0.5 ${playing ? "animate-heartbeat bg-green-600" : "bg-red-500"} shadow-md`}>
             <PiMusicNoteFill />
