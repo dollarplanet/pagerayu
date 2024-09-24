@@ -101,7 +101,7 @@ export default function(props: MainProps) {
         </Wrapper>}
 
         {(pageActive("GALLERY") || props.edit) && (currentPage() === "GALLERY") && <Wrapper>
-          {(props.data.gallery.length > 0)  && <Gallery edit={props.edit} data={props.data.gallery} />}
+          {(props.data.gallery.length > 0) && <Gallery edit={props.edit} data={props.data.gallery} />}
           {props.edit && <GalleryForm url={props.data.url} />}
         </Wrapper>}
 
@@ -161,10 +161,12 @@ export default function(props: MainProps) {
         </Wrapper>}
 
         {(currentPage() === "GREETING") && <Wrapper>
-          <TextEdit url={props.data.url} name="title7" className="animate-fadeIn font-greatVibes text-4xl font-medium mb-8">{detail.title7}</TextEdit>
-          {(props.data.greeting.length > 0) && <GreetingList url={props.data.url} greeting={props.data.greeting} bg="bg-orange-950/50" fg="text-white" />}
-          <GreetingForm bg="bg-black/50" fg="text-white/50" url={props.data.url} />
-          <TextareaEdit url={props.data.url} name="sentence5" className="mt-8 px-8 text-sm animate-fadeIn">{detail.sentence5}</TextareaEdit>
+          <div className="w-full h-full flex flex-col items-stretch justify-start mt-32">
+            <TextEdit url={props.data.url} name="title7" className="animate-fadeIn font-greatVibes text-4xl font-medium mb-8">{detail.title7}</TextEdit>
+            {(props.data.greeting.length > 0) && <GreetingList url={props.data.url} greeting={props.data.greeting} bg="bg-orange-950/50" fg="text-white" />}
+            <GreetingForm bg="bg-black/50" fg="text-white/50" url={props.data.url} />
+            <TextareaEdit url={props.data.url} name="sentence5" className="mt-8 px-8 text-sm animate-fadeIn">{detail.sentence5}</TextareaEdit>
+          </div>
         </Wrapper>}
 
       </div>
