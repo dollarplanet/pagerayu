@@ -61,14 +61,14 @@ export default function(props: MainProps) {
     </div>
   );
 
-  const WomanPhoto = () => (
+  const womanPhoto = (
     <div className="relative w-36 h-36 max-w-36 max-h-36 animate-fadeIn z-[1000]">
       {props.edit && <BrideForm url={props.data.url} bride="woman" />}
       <Image onDragStart={e => e.preventDefault()} src={process.env.NEXT_PUBLIC_PHOTO_BASEURL + detail!.womanPhoto} alt="image1" className="w-36 h-36 max-w-36 max-h-36 object-cover rounded-full overflow-clip" width={0} height={0} />
     </div>
   );
 
-  const ManPhoto = () => (
+  const manPhoto = (
     <div className="relative w-36 h-36 max-w-36 max-h-36 animate-fadeIn z-[1000]">
       {props.edit && <BrideForm url={props.data.url} bride="man" />}
       <Image onDragStart={e => e.preventDefault()} src={process.env.NEXT_PUBLIC_PHOTO_BASEURL + detail!.manPhoto} alt="image1" className="w-36 h-36 max-w-36 max-h-36 object-cover rounded-full overflow-clip" width={0} height={0} />
@@ -90,12 +90,12 @@ export default function(props: MainProps) {
         {(currentPage() === "BRIDE") && <Wrapper>
           <div className="w-full px-8 flex flex-col items-stretch gap-4 pb-32">
             <div className="w-full flex justify-start items-center gap-4 animate-slideInLeft">
-              {detail.ladiesFirst ? <WomanPhoto /> : <ManPhoto />}
+              {detail.ladiesFirst ? womanPhoto : manPhoto}
               {detail.ladiesFirst ? <Woman leftSide /> : <Man leftSide />}
             </div>
             <div className="w-full flex justify-end items-center gap-4 animate-slideInRight">
               {detail.ladiesFirst ? <Man /> : <Woman />}
-              {detail.ladiesFirst ? <ManPhoto /> : <WomanPhoto />}
+              {detail.ladiesFirst ? manPhoto : womanPhoto}
             </div>
           </div>
         </Wrapper>}
