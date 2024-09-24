@@ -11,6 +11,7 @@ import {GiftFormModalContext} from "@/app/inv/context/gift-form-modal-context";
 import {dayName, monthAndYear, timeOnlyFormated} from "@/helpers/date-formatter";
 import DateForm from "@/app/inv/components/date-form";
 import GreetingForm from "@/app/inv/components/greeting-form";
+import Attribution from "@/app/inv/components/attribution";
 
 const EditableText = dynamic(() => import("@/app/inv/components/editable-text"));
 const EditableTextarea = dynamic(() => import("@/app/inv/components/editable-textarea"));
@@ -61,14 +62,14 @@ export default function(props: MainProps) {
     </div>
   );
 
-  const WomanPhoto = () => (
+  const womanPhoto = (
     <div className="relative w-36 h-36 max-w-36 max-h-36 animate-fadeIn z-[1000]">
       {props.edit && <BrideForm url={props.data.url} bride="woman" />}
       <Image onDragStart={e => e.preventDefault()} src={process.env.NEXT_PUBLIC_PHOTO_BASEURL + detail!.womanPhoto} alt="image1" className="w-36 h-36 max-w-36 max-h-36 object-cover rounded-full overflow-clip" width={0} height={0} />
     </div>
   );
 
-  const ManPhoto = () => (
+  const manPhoto = (
     <div className="relative w-36 h-36 max-w-36 max-h-36 animate-fadeIn z-[1000]">
       {props.edit && <BrideForm url={props.data.url} bride="man" />}
       <Image onDragStart={e => e.preventDefault()} src={process.env.NEXT_PUBLIC_PHOTO_BASEURL + detail!.manPhoto} alt="image1" className="w-36 h-36 max-w-36 max-h-36 object-cover rounded-full overflow-clip" width={0} height={0} />
@@ -90,18 +91,18 @@ export default function(props: MainProps) {
         {(currentPage() === "BRIDE") && <Wrapper>
           <div className="w-full px-8 flex flex-col items-stretch gap-4 pb-32">
             <div className="w-full flex justify-start items-center gap-4 animate-slideInLeft">
-              {detail.ladiesFirst ? <WomanPhoto /> : <ManPhoto />}
+              {detail.ladiesFirst ? womanPhoto : manPhoto}
               {detail.ladiesFirst ? <Woman leftSide /> : <Man leftSide />}
             </div>
             <div className="w-full flex justify-end items-center gap-4 animate-slideInRight">
               {detail.ladiesFirst ? <Man /> : <Woman />}
-              {detail.ladiesFirst ? <ManPhoto /> : <WomanPhoto />}
+              {detail.ladiesFirst ? manPhoto : womanPhoto}
             </div>
           </div>
         </Wrapper>}
 
         {(pageActive("GALLERY") || props.edit) && (currentPage() === "GALLERY") && <Wrapper>
-          {(props.data.gallery.length > 0)  && <Gallery edit={props.edit} data={props.data.gallery} />}
+          {(props.data.gallery.length > 0) && <Gallery edit={props.edit} data={props.data.gallery} />}
           {props.edit && <GalleryForm url={props.data.url} />}
         </Wrapper>}
 
@@ -161,10 +162,13 @@ export default function(props: MainProps) {
         </Wrapper>}
 
         {(currentPage() === "GREETING") && <Wrapper>
-          <TextEdit url={props.data.url} name="title7" className="animate-fadeIn font-greatVibes text-4xl font-medium mb-8">{detail.title7}</TextEdit>
-          {(props.data.greeting.length > 0) && <GreetingList greeting={props.data.greeting} bg="bg-orange-950/50" fg="text-white" />}
-          <GreetingForm bg="bg-black/50" fg="text-white/50" url={props.data.url} />
-          <TextareaEdit url={props.data.url} name="sentence5" className="mt-8 px-8 text-sm animate-fadeIn">{detail.sentence5}</TextareaEdit>
+          <div className="w-full h-full flex flex-col items-stretch justify-start mt-32">
+            <TextEdit url={props.data.url} name="title7" className="animate-fadeIn font-greatVibes text-4xl font-medium mb-8">{detail.title7}</TextEdit>
+            {(props.data.greeting.length > 0) && <GreetingList url={props.data.url} greeting={props.data.greeting} bg="bg-orange-950/50" fg="text-white" />}
+            <GreetingForm bg="bg-black/50" fg="text-white/50" url={props.data.url} />
+            <Attribution source="https://www.freepik.com/free-vector/wayang-kulit-background_10296853.htm" bg="bg-black/50" fg="text-white/50" />
+            <TextareaEdit url={props.data.url} name="sentence5" className="mt-8 px-8 text-sm animate-fadeIn">{detail.sentence5}</TextareaEdit>
+          </div>
         </Wrapper>}
 
       </div>
