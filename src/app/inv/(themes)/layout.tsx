@@ -85,7 +85,9 @@ export default function({children}: {children: React.ReactNode}) {
       </div>
 
       <div className="z-[500000] relative">
-        <Toaster/>
+        <Toaster toastOptions={{
+          className: "!bg-black !text-white !p-1 !text-sm",
+        }}/>
       </div>
     </div>
   );

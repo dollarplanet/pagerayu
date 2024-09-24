@@ -6,20 +6,41 @@ import "slick-carousel/slick/slick.css";
 import "slick-carousel/slick/slick-theme.css";
 import {BiSolidHandUp} from "react-icons/bi";
 import {dateOnlyFormatted} from "@/helpers/date-formatter";
+import deleteGreetingAction from "../actions/delete-greeting-action";
+import {toast} from "react-hot-toast";
 
 
 type Props = {
+  url: string,
   greeting: Pick<FullInvitation, "greeting">["greeting"],  
   bg?: string,
   fg?: string,
 }
 
 export default function(props: Props) {
+  const onDelete = async (greetingId: number) => {
+    const answer =  prompt("Masukan password untuk menghapus");
+    if (!answer) return;
+
+    const error = await deleteGreetingAction(greetingId, answer, props.url);
+
+    if (error) {
+      toast.error(error);
+    }
+  };  
+
+  const onClick = () => {
+    toast("Klik 2x untuk menghapus", {
+      className: "!bg-black !text-white !p-0.5 !text-xs",
+      duration: 1000,
+    });
+  };
+
   return (
     <div className={`w-full self-stretch relative animate-fadeIn ${props.fg ?? "text-black"}`}>
       <Slider className="w-full" centerMode={true} slidesToShow={1} autoplay={true} adaptiveHeight={true}>
         {props.greeting.map((greeting, index) => (
-          <div key={index} className="px-2 pb-4">
+          <div key={index} className="px-2 pb-4" onDoubleClick={() => onDelete(greeting.id)} onClick={onClick}>
             <div className={`flex shadow-lg flex-col items-stretch rounded-xl w-full p-2 ${props.bg ??"bg-gray-200"} relative`}>
               <div className="flex flex-col items-start text-start">
                 <p className="h-6 font-semibold text-sm">{greeting.writer}</p>
