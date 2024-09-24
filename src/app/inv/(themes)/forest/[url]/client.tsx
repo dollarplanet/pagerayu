@@ -146,7 +146,7 @@ export default function(props: MainProps) {
 
         {(currentPage() === "GREETING") && <Wrapper>
           <TextEdit url={props.data.url} name="title7" className="animate-fadeIn font-greatVibes text-4xl font-medium mb-8">{detail.title7}</TextEdit>
-          <GreetingList greeting={props.data.greeting} />
+          <GreetingList url={props.data.url} greeting={props.data.greeting} />
           <GreetingForm url={props.data.url} />
           <TextareaEdit url={props.data.url} name="sentence5" className="mt-8 px-8 text-sm animate-fadeIn">{detail.sentence5}</TextareaEdit>
         </Wrapper>}
