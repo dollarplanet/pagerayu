@@ -29,11 +29,24 @@ export default function(props: Props) {
     }
   };
 
+  const onClick = () => {
+    toast("Double click untuk menghapus", {
+      className: `${props.bg ?? "bg-gray-300"} ${props.fg ?? "text-black"}`,
+      duration: 1000,
+      style: {
+        backgroundColor: "black",
+        color: "gray",
+        fontSize: "12px",
+        padding: "2px",
+      }
+    });
+  };
+
   return (
     <div className={`w-full self-stretch relative animate-fadeIn ${props.fg ?? "text-black"}`}>
       <Slider className="w-full" centerMode={true} slidesToShow={1} autoplay={true} adaptiveHeight={true}>
         {props.greeting.map((greeting, index) => (
-          <div key={index} className="px-2 pb-4" onDoubleClick={() => onDelete(greeting.id)}>
+          <div key={index} className="px-2 pb-4" onDoubleClick={() => onDelete(greeting.id)} onClick={onClick}>
             <div className={`flex shadow-lg flex-col items-stretch rounded-xl w-full p-2 ${props.bg ??"bg-gray-200"} relative`}>
               <div className="flex flex-col items-start text-start">
                 <p className="h-6 font-semibold text-sm">{greeting.writer}</p>
