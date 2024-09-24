@@ -21,52 +21,58 @@ export type FullInvitation = {
   visitor?: number;
 };
 
-export default async function action(url: string, edit: boolean) {
+export default async function(url: string, edit: boolean) {
   let temp = undefined as FullInvitation | undefined;
 
-  await prismaServer.$transaction(async (trs) => {
-    const res = await trs.invitation.findFirstOrThrow({
-      where: {
-        url: url,
-        status: {
-          lte: STATUS.PAID,
-        }
-      },
-      select: {
-        creator: true,
-        visitor: true,
-        expiredAt: true,
-        man: true,
-        themeId: true,
-        woman: true,
-        greeting: true,
-        detail: true,
-        gift: {
-          include: {
-            payment: true,
-          }
-        },
-        story: true,
-        gallery: true,
-        url: true,
-      },
-    });
-
-    if(!edit) {
-      await trs.invitation.update({
+  try {
+    await prismaServer.$transaction(async (trs) => {
+      const res = await trs.invitation.findFirstOrThrow({
         where: {
           url: url,
+          status: {
+            lte: STATUS.PAID,
+          }
         },
-        data: {
-          visitor: res.visitor + 1,
-        }
+        select: {
+          creator: true,
+          visitor: true,
+          expiredAt: true,
+          man: true,
+          themeId: true,
+          woman: true,
+          greeting: true,
+          detail: true,
+          gift: {
+            include: {
+              payment: true,
+            }
+          },
+          story: true,
+          gallery: true,
+          url: true,
+        },
       });
-    }
 
-    temp = res;
-  });
+      if(!edit) {
+        await trs.invitation.update({
+          where: {
+            url: url,
+          },
+          data: {
+            visitor: res.visitor + 1,
+          }
+        });
+      }
 
-  if(!temp) throw new Error();
-  delete temp.visitor;
+      temp = res;
+    });
+  } catch {
+    return undefined;
+  }
+
+  if(temp) {
+    delete temp.visitor;
+  }
+  
   return temp;
 }
