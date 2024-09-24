@@ -27,18 +27,12 @@ export default function(props: Props) {
     if (error) {
       toast.error(error);
     }
-  };
+  };  
 
   const onClick = () => {
-    toast("Double click untuk menghapus", {
-      className: `${props.bg ?? "bg-gray-300"} ${props.fg ?? "text-black"}`,
+    toast("Klik 2x untuk menghapus", {
+      className: "!bg-black !text-white !p-0.5 !text-xs",
       duration: 1000,
-      style: {
-        backgroundColor: "black",
-        color: "gray",
-        fontSize: "12px",
-        padding: "2px",
-      }
     });
   };
 
