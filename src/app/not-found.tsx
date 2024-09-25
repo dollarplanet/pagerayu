@@ -4,7 +4,7 @@ import Link from "next/link";
 
 export default function() {
   return (
-    <div className="flex flex-col h-screen p-8">
+    <div className="flex flex-col h-view p-8">
       <Pagerayu />
       <div className="flex flex-1 flex-col md:flex-row gap-12 justify-center items-center">
         <div className="flex flex-col text-[0.5rem] items-start">

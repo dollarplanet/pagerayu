@@ -28,7 +28,7 @@ export default function({session, data}: Props) {
 
   return (
     <>
-      <div className="min-h-screen bg-gray-50 px-4 md:px-12 lg:px-20 py-8">
+      <div className="min-h-view bg-gray-50 px-4 md:px-12 lg:px-20 py-8">
         <div className="flex flex-col justify-center items-center w-full">
           <PageTitle>Katalog Undangan Digital</PageTitle>
           <div className="flex mb-4">
