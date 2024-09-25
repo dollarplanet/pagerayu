@@ -3,7 +3,7 @@
 import {Pagerayu} from "@/components/pagerayu";
 import Image from "next/image";
 import Link from "next/link";
-import png500 from "@/assets/common/500.png";
+import png500 from "@/assets/exception/500.png";
 
 export default function() {
   return (

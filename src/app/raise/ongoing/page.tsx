@@ -1,7 +1,7 @@
 import {Pagerayu} from "@/components/pagerayu";
 import Image from "next/image";
 import Link from "next/link";
-import ongoing from "@/assets/common/ongoing.png";
+import ongoing from "@/assets/exception/ongoing.png";
 
 export default function() {
   return (
