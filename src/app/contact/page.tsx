@@ -13,7 +13,7 @@ export default function() {
         </Link>
       </div>
 
-      <div className="grid grid-cols-1 md:grid-cols-2  p-10 pt-6 md:p-32 md:pt-6 min-h-screen">
+      <div className="grid grid-cols-1 md:grid-cols-2  p-10 pt-6 md:p-32 md:pt-6 min-h-view">
         <div className="flex flex-col gap-10 items-start">
           <Pagerayu />
           <h1 className="font-black text-3xl">Terhubung Dengan Kami</h1>
