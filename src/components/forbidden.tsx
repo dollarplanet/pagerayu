@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import png403 from "@/assets/common/403.png";
+import png403 from "@/assets/exception/403.png";
 
 export default function() {
   return (

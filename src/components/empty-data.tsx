@@ -1,6 +1,6 @@
 import Link from "next/link";
 import Image from "next/image";
-import empty from "@/assets/common/empty.png";
+import empty from "@/assets/exception/empty.png";
 
 export function EmptyData() {
   return (
