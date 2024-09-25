@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import png403 from "@/assets/common/403.png";
 
 export default function() {
   return (
@@ -10,7 +11,7 @@ export default function() {
           alt="Error Image"
           width={0}
           height={0}
-          src="/image/403.png" />
+          src={png403} />
         <Link prefetch={false} href="https://www.freepik.com/free-vector/403-error-forbidden-concept-illustration_13416125.htm">Image by storyset on Freepik</Link>
       </div>
       <div className="flex flex-col text-center items-center md:text-start md:items-start text-gray-600">
