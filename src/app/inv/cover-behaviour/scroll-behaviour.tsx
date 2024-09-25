@@ -15,14 +15,14 @@ export default function({children, Cover}: Props) {
   const [coverShown, setCoverShown] = useState(true);
 
   return (
-    <div className="flex h-screen">
+    <div className="flex h-view">
 
       <div className="hidden md:block w-full md:w-0 h-full flex-1">
         <Cover />
       </div>
 
       <div className={`scroll-auto snap-mandatory bg-white h-full w-full md:w-[500px] overflow-x-clip overflow-y-scroll ${coverShown ? "snap-y" : "snap-none"}`}>
-        <div className="flex flex-row md:flex-col fixed bottom-0 right-0 md:right-[500px] p-4 w-full md:w-20 h-20 md:h-screen z-30 items-center">
+        <div className="flex flex-row md:flex-col fixed bottom-0 right-0 md:right-[500px] p-4 w-full md:w-20 h-20 md:h-view z-30 items-center">
           <div className="flex justify-center items-center rounded-full bg-orange-800 w-10 h-10">
             <IconButton className="bg-transparent hover:bg-transparent max-h-2 text-[1rem]"><BiBook /></IconButton>
           </div>
