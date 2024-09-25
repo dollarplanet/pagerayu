@@ -42,7 +42,7 @@ export function ManagementClientLayout({children, userData}: Props) {
 
   return (
     <SessionProvider>
-      <div className="overflow-clip h-screen w-full flex flex-1">
+      <div className="overflow-clip h-view w-full flex flex-1">
         {/* Sidebar */}
         <div className="hidden md:block">
           <Sidebar title={title} badges={badges} user={userData} />
@@ -71,8 +71,8 @@ export function ManagementClientLayout({children, userData}: Props) {
             </div>
           </div>
 
-          <div className={`md:hidden transition-all delay-300 duration-0 w-full h-screen z-30 fixed ${drawerOpen ? 'right-0' : '-right-full'}`}>
-            <div onClick={() => setDrawerOpen(false)} className={`transition-all ease-in-out duration-1000 bg-gray-600 w-full h-screen ${drawerOpen ? 'opacity-50' : 'opacity-0'}`} />
+          <div className={`md:hidden transition-all delay-300 duration-0 w-full h-view z-30 fixed ${drawerOpen ? 'right-0' : '-right-full'}`}>
+            <div onClick={() => setDrawerOpen(false)} className={`transition-all ease-in-out duration-1000 bg-gray-600 w-full h-view ${drawerOpen ? 'opacity-50' : 'opacity-0'}`} />
           </div>
           <div className={`md:hidden transition-all ease-in-out duration-300 w-full max-w-72 fixed ${drawerOpen ? 'right-0' : '-right-full'} overflow-x-hidden h-full top-0 bg-white z-40 p-4 pt-8`}>
             <Sidebar title={title} badges={badges} onClose={() => setDrawerOpen(false)} user={userData} />
