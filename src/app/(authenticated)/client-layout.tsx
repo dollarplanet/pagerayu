@@ -12,6 +12,7 @@ import IconButton from "@/components/icon-button";
 import Badge from "@/components/badge";
 import {useEffect, useState} from "react";
 import Image from "next/image";
+import logo from "@/assets/common/logo.png";
 
 type Props = {
   children: any,
@@ -84,7 +85,7 @@ export function ManagementClientLayout({children, userData}: Props) {
                 alt="logo"
                 width={0}
                 height={0}
-                src="/logo-b.png" />
+                src={logo} />
               <span>pagerayu</span>
               {pathname.split('/').slice(1).map((path, index) => {
                 return (

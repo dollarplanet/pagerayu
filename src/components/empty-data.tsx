@@ -1,5 +1,6 @@
 import Link from "next/link";
 import Image from "next/image";
+import empty from "@/assets/common/empty.png";
 
 export function EmptyData() {
   return (
@@ -10,7 +11,7 @@ export function EmptyData() {
           alt="Error Image"
           width={0}
           height={0}
-          src="/image/empty.png" />
+          src={empty} />
         <Link prefetch={false} href="https://www.freepik.com/free-vector/empty-concept-illustration_18840616.htm">Image by storyset on Freepik</Link>
       </div>
       <div className="flex flex-col text-center items-center md:text-start md:items-start text-gray-600">
