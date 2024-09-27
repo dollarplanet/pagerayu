@@ -1,5 +1,5 @@
 "use server";
-import {mkdir, writeFile} from "fs/promises";
+import {mkdir, unlink, writeFile} from "fs/promises";
 import path from "path";
 import sizeOf from "image-size";
 import currentSession from "@/current-session";
@@ -7,6 +7,7 @@ import {redirect} from "next/navigation";
 import {prismaServer} from "@/helpers/db";
 import {revalidatePath} from "next/cache";
 import {maxPhotoSize} from "@/helpers/utils";
+import {existsSync} from "fs";
 
 export default async function(formData: FormData, url: string) {
   // check session
@@ -23,6 +24,11 @@ export default async function(formData: FormData, url: string) {
     select: {
       id: true,
       creator: true,
+      detail: {
+        select: {
+          cover: true,
+        },
+      }
     },
   });
 
@@ -57,16 +63,31 @@ export default async function(formData: FormData, url: string) {
         },
       });
 
+      // create folder
       try {
         await mkdir(`${process.env.PHOTO_PATH}/${url.replace("/", "_")}`);
       } catch {
         // do nothing
       }
 
+      // save image
       await writeFile(
         path.join(process.env.PHOTO_PATH!, fileName),
         Uint8Array.from(buffer),
       );
+
+      // delete old cover
+      if(invitation.detail?.cover && (invitation.detail?.cover !== null)) {
+        const filePath = path.join(process.env.PHOTO_PATH!, invitation.detail?.cover);
+
+        // check file exist
+        const exist = existsSync(filePath);
+
+        // delete file if exist
+        if(exist) {
+          await unlink(filePath);
+        }
+      }
     });
   } catch(err: any) {
     // eslint-disable-next-line no-console
