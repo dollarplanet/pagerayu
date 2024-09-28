@@ -14,6 +14,6 @@ export function middleware(request: NextRequest) {
 
 export const config = {
   matcher: [
-    '/((?!raise/ongoing|image|fonts|infitation-thumb|payments|templates|logo-b.png|_next|favicon.ico).*)',
+    '/((?!raise/ongoing|image|fonts|infitation-thumb|payments|templates|_next|favicon.ico).*)',
   ],
 };
