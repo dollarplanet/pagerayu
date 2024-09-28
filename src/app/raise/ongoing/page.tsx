@@ -1,6 +1,7 @@
 import {Pagerayu} from "@/components/pagerayu";
 import Image from "next/image";
 import Link from "next/link";
+import ongoing from "@/assets/exception/ongoing.png";
 
 export default function() {
   return (
@@ -13,7 +14,7 @@ export default function() {
             alt="Ongoing Image"
             width={0}
             height={0}
-            src="/image/ongoing.png" />
+            src={ongoing} />
           <Link prefetch={false} href="https://www.freepik.com/free-vector/construction-architect-concept-illustration_25182840.htm">Image by storyset on Freepik</Link>
         </div>
         <div className="flex flex-col text-center items-center md:text-start md:items-start text-gray-600">

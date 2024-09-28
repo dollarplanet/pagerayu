@@ -137,7 +137,7 @@ model detail {
   createdAt          DateTime   @default(now()) @db.Timestamp
   updatedAt          DateTime   @default(now()) @db.Timestamp
   countdownDate      DateTime
-  cover              String
+  cover              String?
   contractAddress    String     @default("Jalan pelaminan raya")
   contractOne        String     @default("25 Januari 2050")
   contractTwo        String     @default("Jam 9 Pagi s/d Selesai")
