@@ -1,5 +1,5 @@
 "use client";
-import {indonesianFormatShort} from "@/helpers/date-formatter";
+import {indonesianFormat} from "@/helpers/date-formatter";
 import {money} from "@/helpers/utils";
 import getTransactionDataAction, {GetTransactionAction} from "./get-transaction-data-action";
 import {useState, useRef} from "react";
@@ -62,7 +62,7 @@ export default function(props: GetTransactionAction & {query?: string}) {
                   <h3 className="font-bold">
                     {val.orderId}
                   </h3>
-                  <p className="text-xs font-bold text-gray-600">{indonesianFormatShort(val.createdAt)}</p>
+                  <p className="text-xs font-bold text-gray-600">{indonesianFormat(val.createdAt)}</p>
                   <p>{money(val.price ?? 0)}</p>
                 </label>
                 <BiChevronDown className="accordion-icon" />
@@ -77,7 +77,7 @@ export default function(props: GetTransactionAction & {query?: string}) {
                     </div>
                     <div className="mt-4 flex flex-col gap-0 text-end items-end">
                       <p className="text-xs">Tanggal</p>
-                      <h3 className="text-xs font-bold">{indonesianFormatShort(val.createdAt)}</h3>
+                      <h3 className="text-xs font-bold">{indonesianFormat(val.createdAt)}</h3>
                     </div>
                   </div>
                   <div className="mb-4 text-xs flex flex-col mt-4 gap-0 text-start items-start">

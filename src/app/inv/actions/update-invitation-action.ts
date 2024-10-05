@@ -46,8 +46,6 @@ export default async function(data: {url: string, key: string, value: any}) {
     "sentence3",
     "sentence4",
     "sentence5",
-    "sentence6",
-    "sentence7",
     "title1",
     "title2",
     "title3",
@@ -59,6 +57,7 @@ export default async function(data: {url: string, key: string, value: any}) {
     "title9",
     "title10",
     "title11",
+    "title12",
   ];
   if(!allowedKeys.includes(data.key)) {
     redirect("/raise/forbidden");

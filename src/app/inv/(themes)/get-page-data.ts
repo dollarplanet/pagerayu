@@ -2,7 +2,7 @@ import currentSession from "@/current-session";
 import getFullInvitationAction from "../actions/get-full-invitation-action";
 import isAllowed from "@/helpers/is-allowed";
 import {prismaServer} from "@/helpers/db";
-import {notFound} from "next/navigation";
+import {notFound, redirect} from "next/navigation";
 
 export default async function(fullUrl: string, isEdit: boolean) {
   const session = await currentSession();
@@ -14,6 +14,10 @@ export default async function(fullUrl: string, isEdit: boolean) {
 
   const edit = isEdit && session && (await isAllowed(session.role, "INVITATION_EDIT")) && (data.creator === session?.id);
   const payments = edit ? await prismaServer.payment.findMany() : undefined;
+
+  if(!edit && data.expiredAt && (data.expiredAt < new Date())) {
+    redirect("/raise/expired");
+  }
 
 
   return {
