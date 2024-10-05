@@ -3,7 +3,7 @@
 import {TouchEvent, useRef, useState, WheelEvent, createContext, useCallback, useContext} from "react";
 import {MusicModalContext} from "./music-form-modal-context";
 
-export type PageType = "COVER" | "OPENING" | "BRIDE" | "GALLERY" | "CONTRACT" | "RECEPTION" | "STORY" | "VIDEO" | "GIFT" | "GREETING";
+export type PageType = "COVER" | "OPENING" | "MAN" | "WOMAN" | "GALLERY" | "CONTRACT" | "RECEPTION" | "STORY" | "VIDEO" | "GIFT" | "GREETING";
 
 function usePageIndex() {
   const [touchStart, setTouchStart] = useState(null as number | null);

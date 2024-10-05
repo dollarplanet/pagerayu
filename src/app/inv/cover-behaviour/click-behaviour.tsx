@@ -1,7 +1,7 @@
 "use client";
 
 import IconButton from "@/components/icon-button";
-import {PiBirdDuotone, PiBirdFill, PiChatCircleDotsDuotone, PiChatCircleDotsFill, PiConfettiDuotone, PiConfettiFill, PiEnvelopeDuotone, PiEnvelopeFill, PiGiftDuotone, PiGiftFill, PiHandshakeDuotone, PiHandshakeFill, PiHeartDuotone, PiHeartFill, PiImageDuotone, PiImageFill, PiShareFatDuotone, PiVideoDuotone, PiVideoFill, } from "react-icons/pi";
+import {PiBirdDuotone, PiBirdFill, PiChatCircleDotsDuotone, PiChatCircleDotsFill, PiConfettiDuotone, PiConfettiFill, PiEnvelopeDuotone, PiEnvelopeFill, PiGiftDuotone, PiGiftFill, PiHandshakeDuotone, PiHandshakeFill, PiHeartDuotone, PiHeartFill, PiImageDuotone, PiImageFill, PiShareFatDuotone, PiSpadeDuotone, PiSpadeFill, PiVideoDuotone, PiVideoFill, } from "react-icons/pi";
 import Snow from "../components/snow";
 import {useContext, useEffect} from "react";
 import {PageIndexContext, PageType} from "../context/page-index-context";
@@ -29,14 +29,15 @@ export default function(props: Props) {
     const pages = [
       "COVER",
       "OPENING",
-      "BRIDE",
+      "MAN",
+      "WOMAN",
       "CONTRACT",
       "RECEPTION",
       "GREETING",
     ] as PageType[];
 
     if((props.data.gallery.length > 0) || props.edit) [
-      pages.splice(pages.indexOf("BRIDE") + 1, 0, "GALLERY")
+      pages.splice(pages.indexOf("WOMAN") + 1, 0, "GALLERY")
     ];
 
     if((props.data.story.length > 0) || props.edit) [
@@ -74,7 +75,8 @@ export default function(props: Props) {
 
   const navigatorMap = {
     OPENING: <IconButton className={iconClassname(currentPage() == "OPENING")} onClick={() => setPageIndex(indexOfPage("OPENING"))}>{(currentPage() === "OPENING") ? <PiEnvelopeFill size={20} /> : <PiEnvelopeDuotone size={20} />}</IconButton>,
-    BRIDE: <IconButton className={iconClassname(currentPage() == "BRIDE")} onClick={() => setPageIndex(indexOfPage("BRIDE"))}>{(currentPage() === "BRIDE") ? <PiHeartFill size={20} /> : <PiHeartDuotone size={20} />}</IconButton>,
+    MAN: <IconButton className={iconClassname(currentPage() == "MAN")} onClick={() => setPageIndex(indexOfPage("MAN"))}>{(currentPage() === "MAN") ? <PiSpadeFill size={20} /> : <PiSpadeDuotone size={20} />}</IconButton>,
+    WOMAN: <IconButton className={iconClassname(currentPage() == "WOMAN")} onClick={() => setPageIndex(indexOfPage("WOMAN"))}>{(currentPage() === "WOMAN") ? <PiHeartFill size={20} /> : <PiHeartDuotone size={20} />}</IconButton>,
     GALLERY: <div>{(pageActive("GALLERY") || props.edit) && <IconButton className={iconClassname(currentPage() == "GALLERY")} onClick={() => setPageIndex(indexOfPage("GALLERY"))}>{(currentPage() === "GALLERY") ? <PiImageFill size={20} /> : <PiImageDuotone size={20} />}</IconButton>}</div>,
     CONTRACT: <IconButton className={iconClassname(currentPage() == "CONTRACT")} onClick={() => setPageIndex(indexOfPage("CONTRACT"))}>{(currentPage() === "CONTRACT") ? <PiHandshakeFill size={20} /> : <PiHandshakeDuotone size={20} />}</IconButton>,
     RECEPTION: <IconButton className={iconClassname(currentPage() == "RECEPTION")} onClick={() => setPageIndex(indexOfPage("RECEPTION"))}>{(currentPage() === "RECEPTION") ? <PiConfettiFill size={20} /> : <PiConfettiDuotone size={20} />}</IconButton>,
