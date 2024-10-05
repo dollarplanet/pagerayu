@@ -4,8 +4,9 @@ import currentSession from "@/current-session";
 import {prismaServer} from "@/helpers/db";
 import {redirect} from "next/navigation";
 import {revalidatePath} from "next/cache";
+import {Timezone} from "@prisma/client";
 
-export default async function(data: {url: string, key: string, value: Date}) {
+export default async function(data: {url: string, key: string, value: Date, timezone: Timezone}) {
   // check session
   const session = await currentSession();
   if(!session || !["SELLER", "CONSUMER"].includes(session.role)) {
@@ -34,6 +35,8 @@ export default async function(data: {url: string, key: string, value: Date}) {
 
   if(invitation.creator !== session.id) return redirect("/raise/forbidden");
 
+  const timezoneKey = data.key + "Timezone";
+
   // update invitation
   await prismaServer.detail.update({
     where: {
@@ -41,6 +44,7 @@ export default async function(data: {url: string, key: string, value: Date}) {
     },
     data: {
       [data.key]: data.value,
+      [timezoneKey]: data.timezone,
       updatedAt: new Date(),
     },
   });

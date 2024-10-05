@@ -63,6 +63,7 @@ export default function(props: Props) {
         man: props.data.man ?? "",
         woman: props.data.woman ?? "",
         url: props.url,
+        contractTimezone: props.data.detail!.contractTimezone,
       }
     });
   };
@@ -74,13 +75,13 @@ export default function(props: Props) {
   const navigatorMap = {
     OPENING: <IconButton className={iconClassname(currentPage() == "OPENING")} onClick={() => setPageIndex(indexOfPage("OPENING"))}>{(currentPage() === "OPENING") ? <PiEnvelopeFill size={20} /> : <PiEnvelopeDuotone size={20} />}</IconButton>,
     BRIDE: <IconButton className={iconClassname(currentPage() == "BRIDE")} onClick={() => setPageIndex(indexOfPage("BRIDE"))}>{(currentPage() === "BRIDE") ? <PiHeartFill size={20} /> : <PiHeartDuotone size={20} />}</IconButton>,
-    GALLERY: <>{(pageActive("GALLERY") || props.edit) && <IconButton className={iconClassname(currentPage() == "GALLERY")} onClick={() => setPageIndex(indexOfPage("GALLERY"))}>{(currentPage() === "GALLERY") ? <PiImageFill size={20} /> : <PiImageDuotone size={20} />}</IconButton>}</>,
+    GALLERY: <div>{(pageActive("GALLERY") || props.edit) && <IconButton className={iconClassname(currentPage() == "GALLERY")} onClick={() => setPageIndex(indexOfPage("GALLERY"))}>{(currentPage() === "GALLERY") ? <PiImageFill size={20} /> : <PiImageDuotone size={20} />}</IconButton>}</div>,
     CONTRACT: <IconButton className={iconClassname(currentPage() == "CONTRACT")} onClick={() => setPageIndex(indexOfPage("CONTRACT"))}>{(currentPage() === "CONTRACT") ? <PiHandshakeFill size={20} /> : <PiHandshakeDuotone size={20} />}</IconButton>,
     RECEPTION: <IconButton className={iconClassname(currentPage() == "RECEPTION")} onClick={() => setPageIndex(indexOfPage("RECEPTION"))}>{(currentPage() === "RECEPTION") ? <PiConfettiFill size={20} /> : <PiConfettiDuotone size={20} />}</IconButton>,
-    STORY: <>{(pageActive("STORY") || props.edit) && <IconButton className={iconClassname(currentPage() == "STORY")} onClick={() => setPageIndex(indexOfPage("STORY"))}>{(currentPage() === "STORY") ? <PiBirdFill size={20} /> : <PiBirdDuotone size={20} />}</IconButton>}</>,
-    VIDEO: <>{(pageActive("VIDEO") || props.edit) && <IconButton className={iconClassname(currentPage() == "VIDEO")} onClick={() => setPageIndex(indexOfPage("VIDEO"))}>{(currentPage() === "VIDEO") ? <PiVideoFill size={20} /> : <PiVideoDuotone size={20} />}</IconButton>}</>,
-    GIFT: <>{(pageActive("GIFT") || props.edit) && <IconButton className={iconClassname(currentPage() == "GIFT")} onClick={() => setPageIndex(indexOfPage("GIFT"))}>{(currentPage() === "GIFT") ? <PiGiftFill size={20} /> : <PiGiftDuotone size={20} />}</IconButton>}</>,
-    GREETING: <> <IconButton className={iconClassname(currentPage() == "GREETING")} onClick={() => setPageIndex(indexOfPage("GREETING"))}>{(currentPage() === "GREETING") ? <PiChatCircleDotsFill size={20} /> : <PiChatCircleDotsDuotone size={20} />}</IconButton></>,
+    STORY: <div>{(pageActive("STORY") || props.edit) && <IconButton className={iconClassname(currentPage() == "STORY")} onClick={() => setPageIndex(indexOfPage("STORY"))}>{(currentPage() === "STORY") ? <PiBirdFill size={20} /> : <PiBirdDuotone size={20} />}</IconButton>}</div>,
+    VIDEO: <div>{(pageActive("VIDEO") || props.edit) && <IconButton className={iconClassname(currentPage() == "VIDEO")} onClick={() => setPageIndex(indexOfPage("VIDEO"))}>{(currentPage() === "VIDEO") ? <PiVideoFill size={20} /> : <PiVideoDuotone size={20} />}</IconButton>}</div>,
+    GIFT: <div>{(pageActive("GIFT") || props.edit) && <IconButton className={iconClassname(currentPage() == "GIFT")} onClick={() => setPageIndex(indexOfPage("GIFT"))}>{(currentPage() === "GIFT") ? <PiGiftFill size={20} /> : <PiGiftDuotone size={20} />}</IconButton>}</div>,
+    GREETING: <div> <IconButton className={iconClassname(currentPage() == "GREETING")} onClick={() => setPageIndex(indexOfPage("GREETING"))}>{(currentPage() === "GREETING") ? <PiChatCircleDotsFill size={20} /> : <PiChatCircleDotsDuotone size={20} />}</IconButton></div>,
   } as {[key in PageType]: React.ReactNode};
 
   return (
