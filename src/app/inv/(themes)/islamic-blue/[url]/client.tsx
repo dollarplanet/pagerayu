@@ -166,7 +166,7 @@ export default function(props: MainProps) {
             <TextEdit url={props.data.url} name="title7" className="animate-fadeIn font-luckiestGuy text-2xl font-medium mb-8">{detail.title7}</TextEdit>
             {(props.data.greeting.length > 0) && <GreetingList url={props.data.url} greeting={props.data.greeting} bg="bg-blue-950/50" fg="text-white" />}
             <GreetingForm bg="bg-black/50" fg="text-white/50" url={props.data.url} />
-            <Attribution source="https://www.freepik.com/free-vector/wayang-kulit-background_10296853.htm" bg="bg-black/50" fg="text-white/50" />
+            <Attribution source="https://www.freepik.com/free-vector/realistic-vertical-poster-template-islamic-ramadan-celebration_37570786.htm" bg="bg-black/50" fg="text-white/50" />
             <TextareaEdit url={props.data.url} name="sentence5" className="mt-8 px-8 text-sm animate-fadeIn">{detail.sentence5}</TextareaEdit>
           </div>
         </Wrapper>}
