@@ -29,6 +29,7 @@ module.exports = {
         albert: ['AlbertSans', 'sans-serif'],
         irish: ['IrishGrover', 'sans-serif'],
         greatVibes: ['GreatVibes', 'sans-serif'],
+        luckiestGuy: ['LuckiestGuy', 'sans-serif'],
       },
       fontSize: {
         "xxs": ["0.4rem", "0.5rem"],
