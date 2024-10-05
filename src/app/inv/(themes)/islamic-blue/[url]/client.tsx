@@ -92,7 +92,7 @@ export default function(props: MainProps) {
           </div>
         </Wrapper>}
 
-        {(currentPage() === "BRIDE") && <Wrapper>
+        {(currentPage() === "MAN") && <Wrapper>
           <div className="w-full flex flex-col items-stretch gap-4 pb-32">
             <div className="w-full flex justify-start items-center gap-4 animate-slideInLeft">
               {detail.ladiesFirst ? womanPhoto : manPhoto}
