@@ -1,11 +1,13 @@
 import {useState} from "react";
 import {ShareProps} from "../helpers/muslim-share";
+import {Timezone} from "@prisma/client";
 
 type ModalProps = {
   type?: "text" | "textarea",
   field?: string,
   url: string,
   defaultValue?: string,
+  defaultTimezone?: Timezone,
   bride?: "man" | "woman",
   shareProps?: ShareProps,
 }

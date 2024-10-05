@@ -131,12 +131,17 @@ model invitation {
   @@fulltext(query)
 }
 
+enum Timezone {
+  WIB
+  WITA
+  WIT
+}
+
 model detail {
   id                 Int        @id @default(autoincrement())
   invId              Int        @unique
   createdAt          DateTime   @default(now()) @db.Timestamp
   updatedAt          DateTime   @default(now()) @db.Timestamp
-  countdownDate      DateTime
   cover              String?
   contractAddress    String     @default("Jalan pelaminan raya")
   contractOne        String     @default("25 Januari 2050")
@@ -145,6 +150,7 @@ model detail {
   contractFour       String     @default("12")
   contractFive       String     @default("Januari 2024")
   contract           DateTime   @default(now())
+  contractTimezone   Timezone   @default(WIB)
   contractLatitude   Float      @default(0)
   contractLongitude  Float      @default(0)
   receptionAddress   String     @default("Hotel permata indah")
@@ -154,6 +160,7 @@ model detail {
   receptionFour      String     @default("12")
   receptionFive      String     @default("Januari 2024")
   reception          DateTime   @default(now())
+  receptionTimezone  Timezone   @default(WIB)
   receptionLatitude  Float      @default(0)
   receptionLongitude Float      @default(0)
   music              String     @default("https://www.youtube.com/watch?v=3JXCj6RK2B4")
