@@ -121,3 +121,11 @@ export function compressOption(onProgress: (p: number) => void): CompressOption 
 export const maxPhotoSize = 500 * 1024;
 
 export const oneDay = 24 * 60 * 60 * 1000;
+
+export type TimezoneCode = "Asia/Jakarta" | "Asia/Jayapura" | "Asia/Makassar";
+
+export const timezoneCode: Record<string, TimezoneCode> = {
+  "WIB": "Asia/Jakarta",
+  "WITA": "Asia/Makassar",
+  "WIT": "Asia/Jayapura",
+};

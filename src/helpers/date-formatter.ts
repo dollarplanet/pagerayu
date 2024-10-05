@@ -1,87 +1,38 @@
+import {Timezone} from "@prisma/client";
+import {timezoneCode} from "./utils";
+
 export function doubleNumber(value: number) {
   return value.toString().length == 1 ? `0${value}` : value.toString();
 }
 
-export function dayName(date: Date) {
-  const days = ["Minggu", "Senin", "Selasa", "Rabu", "Kamis", "Jum'at", "Sabtu"];
-
-  return days[date.getDay()];
+export function dayNameRel(date: Date, timezone: Timezone) {
+  return Intl.DateTimeFormat("id-ID", {timeZone: timezoneCode[timezone], dateStyle: "full"}).format(date).split(",")[0].trim();
 }
 
 export function dateOnlyFormatted(date: Date) {
-  const day = date.getDate();
-  const month = date.getMonth();
-  const year = date.getFullYear();
-  const months = [
-    "Januari",
-    "Februari",
-    "Maret",
-    "April",
-    "Mei",
-    "Juni",
-    "Juli",
-    "Agustus",
-    "September",
-    "Oktober",
-    "November",
-    "Desember",
-  ];
-
-  return `${dayName(date)}, ${day} ${months[month]} ${year}`;
+  return Intl.DateTimeFormat("id-ID", {dateStyle: "full"}).format(date);
 }
 
-export function dateOnlyFormattedShort(date: Date) {
-  const dayOfWeek = date.getDay();
-  const month = date.getMonth();
-  const day = date.getDate();
-  const year = date.getFullYear();
-  const days = ["Min", "Sen", "Sel", "Rab", "Kam", "Jum", "Sab"];
-  const months = ["Jan", "Feb", "Mar", "Apr", "Mei", "Jun", "Jul", "Agu", "Sep", "Okt", "Nov", "Des"];
-
-  return `${days[dayOfWeek]}, ${day} ${months[month]} ${year}`;
+export function dateOnlyFormattedRel(date: Date, timezone: Timezone) {
+  return Intl.DateTimeFormat("id-ID", {timeZone: timezoneCode[timezone], dateStyle: "full"}).format(date);
 }
 
-export function timeOnlyFormated(date: Date) {
-  const jam = doubleNumber(date.getHours());
-  const menit = doubleNumber(date.getMinutes());
-  return jam + ":" + menit;
+export function timeOnlyRel(date: Date, timezone: Timezone) {
+  return Intl.DateTimeFormat("id-ID", {timeZone: timezoneCode[timezone], timeStyle: "short"}).format(date);
 }
 
 export function indonesianFormat(date: Date) {
-  return dateOnlyFormatted(date) + " " + timeOnlyFormated(date);
+  return Intl.DateTimeFormat("id-ID", {dateStyle: "medium", timeStyle: "short"}).format(date);
 }
 
-export function indonesianFormatShort(date: Date) {
-  return dateOnlyFormattedShort(date) + " " + timeOnlyFormated(date);
-}
-
-export function timeHoursFromStamp(date: Date) {
-  const hours = doubleNumber(date.getHours());
-  const minutes = doubleNumber(date.getMinutes());
-  const seconds = doubleNumber(date.getSeconds());
-
-  return `${hours} : ${minutes} : ${seconds}`;
-}
-
-export function monthAndYear(date: Date) {
-  const months = [
-    "Januari",
-    "Februari",
-    "Maret",
-    "April",
-    "Mei",
-    "Juni",
-    "Juli",
-    "Agustus",
-    "September",
-    "Oktober",
-    "November",
-    "Desember",
-  ];
-
-  return `${months[date.getMonth()]} ${date.getFullYear()}`;
+export function monthAndYearRel(date: Date, timezone: Timezone) {
+  return Intl.DateTimeFormat("id-ID", {timeZone: timezoneCode[timezone], dateStyle: "long"}).format(date).split(" ").splice(1, 3).join(" ");
 }
 
 export function inputDefaultValue(date: Date) {
   return `${date.getFullYear()}-${doubleNumber(date.getMonth() + 1)}-${doubleNumber(date.getDate())} ${doubleNumber(date.getHours())}:${doubleNumber(date.getMinutes())}`;
+}
+
+export function dateRel(date: Date, timezone: Timezone) {
+  return Intl.DateTimeFormat("id-ID", {timeZone: timezoneCode[timezone], day: "numeric"}).format(date);
 }

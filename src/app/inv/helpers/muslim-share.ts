@@ -1,4 +1,5 @@
-import {dateOnlyFormatted, timeOnlyFormated} from "@/helpers/date-formatter";
+import {dateOnlyFormattedRel, timeOnlyRel} from "@/helpers/date-formatter";
+import {Timezone} from "@prisma/client";
 
 export type ShareProps = {
   guestName?: string;
@@ -7,6 +8,7 @@ export type ShareProps = {
   contract: Date;
   man: string;
   woman: string;
+  contractTimezone: Timezone;
 }
 
 export default function(props: ShareProps) {
@@ -25,8 +27,8 @@ Pernikahan kami
 ---------------
 
 ♥ ${props.contractTitle} ♥
-📅 Tanggal : *${dateOnlyFormatted(props.contract)}*
-🕘 Pukul : ${timeOnlyFormated(props.contract)} s/d Selesai
+📅 Tanggal : *${dateOnlyFormattedRel(props.contract, props.contractTimezone)}*
+🕘 Pukul : ${timeOnlyRel(props.contract, props.contractTimezone)} ${props.contractTimezone}
 ---------------
 
 Untuk detail acaranya, bisa kunjungi link berikut.👇
