@@ -108,8 +108,8 @@ export default function(props: MainProps) {
 
         {(currentPage() === "CONTRACT") && <Wrapper>
           <div className="flex w-full h-full items-start justify-center p-8">
-            <div className="p-2 border-2 border-red-950 animate-fadeIn m-4">
-              <div className="p-8 b border-8 border-red-950 bg-red-950/50">
+            <div className="p-2 border-2 border-blue-950 animate-fadeIn m-4">
+              <div className="p-8 b border-8 border-blue-950 bg-blue-950/50">
                 <TextEdit url={props.data.url} name="title5" className="font-luckiestGuy text-2xl font-medium">{detail.title5}</TextEdit>
                 <p className="font-medium text-4xl">{dayNameRel(detail.contract, detail.contractTimezone)}</p>
                 <p className="font-black text-8xl">{dateRel(detail.contract, detail.contractTimezone)}</p>
@@ -125,8 +125,8 @@ export default function(props: MainProps) {
 
         {(currentPage() === "RECEPTION") && <Wrapper>
           <div className="flex w-full h-full items-start justify-center p-8">
-            <div className="p-2 border-2 border-red-950 animate-fadeIn m-4">
-              <div className="p-8 b border-8 border-red-950 bg-red-950/50">
+            <div className="p-2 border-2 border-blue-950 animate-fadeIn m-4">
+              <div className="p-8 b border-8 border-blue-950 bg-blue-950/50">
                 <TextEdit url={props.data.url} name="title4" className="font-luckiestGuy text-2xl font-medium">{detail.title4}</TextEdit>
                 <p className="font-medium text-4xl">{dayNameRel(detail.reception, detail.receptionTimezone)}</p>
                 <p className="font-black text-8xl">{dateRel(detail.reception, detail.receptionTimezone)}</p>
@@ -155,7 +155,7 @@ export default function(props: MainProps) {
         {(pageActive("GIFT") || props.edit) && (currentPage() === "GIFT") && <Wrapper>
           <div className="w-full h-full flex flex-col items-stretch justify-start mt-32">
             <TextEdit url={props.data.url} name="title6" className="animate-fadeIn font-luckiestGuy text-2xl font-medium mb-8">{detail.title6}</TextEdit>
-            {(props.data.gift.length > 0) && <GiftList gift={props.data.gift} edit={props.edit} bg="bg-orange-950/50" fg="text-white" />}
+            {(props.data.gift.length > 0) && <GiftList gift={props.data.gift} edit={props.edit} bg="bg-blue-950/50" fg="text-white" />}
             <TextareaEdit url={props.data.url} name="sentence3" className="px-8 text-sm animate-fadeIn mt-1">{detail.sentence3}</TextareaEdit>
             {props.edit && <GiftForm url={props.data.url} />}
           </div>
@@ -164,7 +164,7 @@ export default function(props: MainProps) {
         {(currentPage() === "GREETING") && <Wrapper>
           <div className="w-full h-full flex flex-col items-stretch justify-start mt-32">
             <TextEdit url={props.data.url} name="title7" className="animate-fadeIn font-luckiestGuy text-2xl font-medium mb-8">{detail.title7}</TextEdit>
-            {(props.data.greeting.length > 0) && <GreetingList url={props.data.url} greeting={props.data.greeting} bg="bg-orange-950/50" fg="text-white" />}
+            {(props.data.greeting.length > 0) && <GreetingList url={props.data.url} greeting={props.data.greeting} bg="bg-blue-950/50" fg="text-white" />}
             <GreetingForm bg="bg-black/50" fg="text-white/50" url={props.data.url} />
             <Attribution source="https://www.freepik.com/free-vector/wayang-kulit-background_10296853.htm" bg="bg-black/50" fg="text-white/50" />
             <TextareaEdit url={props.data.url} name="sentence5" className="mt-8 px-8 text-sm animate-fadeIn">{detail.sentence5}</TextareaEdit>
