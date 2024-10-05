@@ -62,17 +62,21 @@ export default function(props: MainProps) {
     </div>
   );
 
+  const imageSize = "w-36 h-52 max-w-36 max-h-52";
+  const imageClass = `object-cover overflow-clip ${imageSize}`;
+  const imageContainerClass = `relative animate-fadeIn z-[1000] ${imageSize}`;
+
   const womanPhoto = (
-    <div className="relative w-36 h-36 max-w-36 max-h-36 animate-fadeIn z-[1000]">
+    <div className={imageContainerClass}>
       {props.edit && <BrideForm url={props.data.url} bride="woman" />}
-      <Image onDragStart={e => e.preventDefault()} src={process.env.NEXT_PUBLIC_PHOTO_BASEURL + detail!.womanPhoto} alt="image1" className="w-36 h-36 max-w-36 max-h-36 object-cover rounded-full overflow-clip" width={0} height={0} />
+      <Image onDragStart={e => e.preventDefault()} src={process.env.NEXT_PUBLIC_PHOTO_BASEURL + detail!.womanPhoto} alt="image1" className={imageClass} width={0} height={0} />
     </div>
   );
 
   const manPhoto = (
-    <div className="relative w-36 h-36 max-w-36 max-h-36 animate-fadeIn z-[1000]">
+    <div className={imageContainerClass}>
       {props.edit && <BrideForm url={props.data.url} bride="man" />}
-      <Image onDragStart={e => e.preventDefault()} src={process.env.NEXT_PUBLIC_PHOTO_BASEURL + detail!.manPhoto} alt="image1" className="w-36 h-36 max-w-36 max-h-36 object-cover rounded-full overflow-clip" width={0} height={0} />
+      <Image onDragStart={e => e.preventDefault()} src={process.env.NEXT_PUBLIC_PHOTO_BASEURL + detail!.manPhoto} alt="image1" className={imageClass} width={0} height={0} />
     </div>
   );
 
@@ -89,7 +93,7 @@ export default function(props: MainProps) {
         </Wrapper>}
 
         {(currentPage() === "BRIDE") && <Wrapper>
-          <div className="w-full px-8 flex flex-col items-stretch gap-4 pb-32">
+          <div className="w-full flex flex-col items-stretch gap-4 pb-32">
             <div className="w-full flex justify-start items-center gap-4 animate-slideInLeft">
               {detail.ladiesFirst ? womanPhoto : manPhoto}
               {detail.ladiesFirst ? <Woman leftSide /> : <Man leftSide />}
