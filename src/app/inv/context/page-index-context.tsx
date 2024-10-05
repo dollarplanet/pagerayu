@@ -1,6 +1,6 @@
 "use client";
 
-import {TouchEvent, useRef, useState, WheelEvent, createContext, useCallback, useContext} from "react";
+import {TouchEvent, useRef, useState, WheelEvent, createContext, useCallback, useContext, useEffect} from "react";
 import {MusicModalContext} from "./music-form-modal-context";
 
 export type PageType = "COVER" | "OPENING" | "MAN" | "WOMAN" | "GALLERY" | "CONTRACT" | "RECEPTION" | "STORY" | "VIDEO" | "GIFT" | "GREETING";
@@ -12,6 +12,13 @@ function usePageIndex() {
   const [pageIndex, setPageIndex] = useState(0);
   const lastScrollTime = useRef(Date.now());
   const {setPlaying} = useContext(MusicModalContext)!;
+  const [isLast, setIsLast] = useState(false);
+  const [isFirst, setIsFirst] = useState(false);
+
+  useEffect(() => {
+    setIsLast((pages.length - 1) === pageIndex);
+    setIsFirst(pageIndex === 1);
+  }, [pageIndex, pages]);
 
   const minSwipeDistance = 50;
 
@@ -85,6 +92,8 @@ function usePageIndex() {
     indexOfPage,
     pageActive,
     pages,
+    isLast,
+    isFirst,
   };
 }
 
