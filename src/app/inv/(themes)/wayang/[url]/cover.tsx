@@ -9,7 +9,6 @@ import awan3 from "./assets/awan3.svg";
 import awan4 from "./assets/awan4.svg";
 import wayang from "./assets/wayang.svg";
 import rumah from "./assets/rumah.svg";
-import {CoverContext} from "@/app/inv/context/cover-context";
 import LadiesFirstForm from "@/app/inv/components/ladies-first-form";
 import CoverForm from "@/app/inv/components/cover-form";
 
@@ -19,7 +18,6 @@ const BasicText = dynamic(() => import("@/app/inv/components/basic-text"));
 export default function(props: MainProps) {
   const TextEdit = props.edit ? EditableText : BasicText;
   const {currentPage, openCover} = useContext(PageIndexContext)!;
-  const {snowReady} = useContext(CoverContext)!;
 
   const Man = () => <TextEdit url={props.data.url} name="manNickname">{props.data.detail?.manNickname}</TextEdit>;
   const Woman = () => <TextEdit url={props.data.url} name="womanNickname">{props.data.detail?.womanNickname}</TextEdit>;
@@ -31,17 +29,17 @@ export default function(props: MainProps) {
       {props.edit && <CoverForm url={props.data.url} />}
       {props.edit && <LadiesFirstForm url={props.data.url} defaultChecked={props.data.detail?.ladiesFirst} />}
 
-      {snowReady && <div className="absolute top-0 left-0 w-full opacity-20  max-w-[500px]">
+      <div className="absolute top-0 left-0 w-full opacity-20  max-w-[500px]">
         <Image onDragStart={e => e.preventDefault()} className="animate-slideInTop w-full" alt="decoration" width={0} height={0} src={awan4} />
-      </div>}
+      </div>
 
-      {snowReady && <div className="absolute w-full bottom-0 left-0">
+      <div className="absolute w-full bottom-0 left-0">
         <Image onDragStart={e => e.preventDefault()} className="absolute animate-slideInBottom1 bottom-0 right-0 w-full" alt="decoration" width={0} height={0} src={awan3} />
         <Image onDragStart={e => e.preventDefault()} className="absolute animate-slideInBottom3 bottom-16 right-0 w-[40%]" alt="decoration" width={0} height={0} src={wayang} />
         <Image onDragStart={e => e.preventDefault()} className="absolute animate-slideInBottom3 bottom-10 left-0 w-[35%]" alt="decoration" width={0} height={0} src={rumah} />
         <Image onDragStart={e => e.preventDefault()} className="absolute animate-slideInBottom2 -bottom-1 right-0 w-full" alt="decoration" width={0} height={0} src={awan2} />
         <Image onDragStart={e => e.preventDefault()} className="absolute animate-slideInBottom -bottom-5 right-0 w-full" alt="decoration" width={0} height={0} src={awan1} />
-      </div>}
+      </div>
 
       <div className="absolute top-0 h-[20vh] w-full" />
       <div className="absolute bottom-0 h-[40vh] w-full bg-gradient-to-b from-transparent to-black hidden md:block" />
