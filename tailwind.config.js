@@ -151,6 +151,22 @@ module.exports = {
             transform: 'rotate(2deg)',
           },
         },
+        upDown: {
+          '0%, 100%': {
+            transform: 'translateY(0)',
+          },
+          '50%': {
+            transform: 'translateY(12px)',
+          },
+        },
+        leftRight: {
+          '0%, 100%': {
+            transform: 'translateX(0)',
+          },
+          '50%': {
+            transform: 'translateX(12px)',
+          },
+        },
       },
 
       animation: {
@@ -171,6 +187,16 @@ module.exports = {
         fadeIn: "fadeIn 2s ease 0s 1 normal forwards",
         fadeInFast: "fadeIn 1s ease 0s 1 normal forwards",
         shakeRotate: "shakeRotate 50s ease 0s infinite normal forwards",
+        upDown1: "upDown 5s ease 0s infinite normal forwards",
+        upDown2: "upDown 8s ease 0s infinite normal forwards",
+        upDown3: "upDown 13s ease 0s infinite normal forwards",
+        upDown4: "upDown 17s ease 0s infinite normal forwards",
+        upDown5: "upDown 21s ease 0s infinite normal forwards",
+        leftRight1: "leftRight 5s ease 0s infinite normal forwards",
+        leftRight2: "leftRight 8s ease 0s infinite normal forwards",
+        leftRight3: "leftRight 13s ease 0s infinite normal forwards",
+        leftRight4: "leftRight 17s ease 0s infinite normal forwards",
+        leftRight5: "leftRight 21s ease 0s infinite normal forwards",
       }
     },
   },
