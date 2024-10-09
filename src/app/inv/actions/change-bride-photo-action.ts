@@ -68,9 +68,13 @@ export default async function(formData: FormData, url: string, bride: "man" | "w
         data: data,
       });
       const oldSource = ((bride == "man" ? invitation.detail?.manPhoto : invitation.detail?.womanPhoto) ?? "");
-      const oldPath = path.join(process.env.PHOTO_PATH!, oldSource);
-      if(existsSync(oldPath)) {
-        await unlink(oldPath);
+
+      // delete old photo if possible
+      if(oldSource) {
+        const oldPath = path.join(process.env.PHOTO_PATH!, oldSource);
+        if(existsSync(oldPath)) {
+          await unlink(oldPath);
+        }
       }
 
       try {
