@@ -13,6 +13,7 @@ import DateForm from "@/app/inv/components/date-form";
 import GreetingForm from "@/app/inv/components/greeting-form";
 import Attribution from "@/app/inv/components/attribution";
 import BrideWrapper from "./bride-wrapper";
+import Lentera from "./lentera";
 
 const EditableText = dynamic(() => import("@/app/inv/components/editable-text"));
 const EditableTextarea = dynamic(() => import("@/app/inv/components/editable-textarea"));
@@ -83,10 +84,10 @@ export default function(props: MainProps) {
           {props.edit && <BrideForm url={props.data.url} bride="woman" />}
         </Wrapper>}
 
-        {(pageActive("GALLERY") || props.edit) && (currentPage() === "GALLERY") && <Wrapper>
+        {(pageActive("GALLERY") || props.edit) && (currentPage() === "GALLERY") && <Lentera>
           {(props.data.gallery.length > 0) && <Gallery edit={props.edit} data={props.data.gallery} />}
           {props.edit && <GalleryForm url={props.data.url} />}
-        </Wrapper>}
+        </Lentera>}
 
         {(currentPage() === "CONTRACT") && <Wrapper>
           <div className="w-full h-full relative">
@@ -136,10 +137,10 @@ export default function(props: MainProps) {
           {props.edit && <DateForm url={props.data.url} field="reception" defaultValue={detail.reception} defaultTimezone={detail.receptionTimezone} />}
         </Wrapper>}
 
-        {(pageActive("STORY") || props.edit) && (currentPage() === "STORY") && <Wrapper>
+        {(pageActive("STORY") || props.edit) && (currentPage() === "STORY") && <Lentera>
           {(props.data.story.length > 0) && <Story edit={props.edit} data={props.data.story} />}
           {props.edit && <StoryForm url={props.data.url} />}
-        </Wrapper>}
+        </Lentera>}
 
         {(pageActive("VIDEO") || props.edit) && (currentPage() === "VIDEO") && <Wrapper>
           {detail.video && <div className="flex w-full justify-stretch pb-32">
