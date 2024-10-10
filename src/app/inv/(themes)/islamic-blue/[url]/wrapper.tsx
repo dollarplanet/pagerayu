@@ -22,13 +22,21 @@ export default function(props: Props) {
         <Image onDragStart={e => e.preventDefault()} className="absolute animate-slideInTop top-0 -right-0 w-10%" alt="decoration" width={0} height={0} src={lentera} />
         <Image onDragStart={e => e.preventDefault()} className="absolute animate-slideInTop2 top-0 right-0 w-20%" alt="decoration" width={0} height={0} src={lentera} />
         <Image onDragStart={e => e.preventDefault()} className="absolute animate-slideInTop3 -top-28 left-0 w-30%" alt="decoration" width={0} height={0} src={lentera} />        
-        <Image onDragStart={e => e.preventDefault()} className="absolute animate-slideInBottom2 -bottom-0 right-0 w-40%" alt="decoration" width={0} height={0} src={awan2} />
-        <Image onDragStart={e => e.preventDefault()} className="absolute animate-slideInBottom2 -bottom-0 left-0 w-40%" alt="decoration" width={0} height={0} src={awan4} />
+        <div className="absolute animate-slideInBottom2 -bottom-0 right-0 w-40%">
+          <Image onDragStart={e => e.preventDefault()} className="w-full animate-upDown2" alt="decoration" width={0} height={0} src={awan2} />
+        </div>
+        <div className="absolute animate-slideInBottom2 -bottom-0 left-0 w-40%">
+          <Image onDragStart={e => e.preventDefault()} className="w-full animate-upDown5" alt="decoration" width={0} height={0} src={awan4} />
+        </div>
         <div className="flex justify-center absolute animate-slideInBottom4 -bottom-8 right-0 w-full">
           <Image onDragStart={e => e.preventDefault()} className="w-60%" alt="decoration" width={0} height={0} src={masjid} />
         </div>
-        <Image onDragStart={e => e.preventDefault()} className="absolute animate-slideInBottom -bottom-8 right-0 w-40%" alt="decoration" width={0} height={0} src={awan1} />
-        <Image onDragStart={e => e.preventDefault()} className="absolute animate-slideInBottom -bottom-8 left-0 w-40%" alt="decoration" width={0} height={0} src={awan3} />
+        <div className="absolute animate-slideInBottom -bottom-8 right-0 w-40%">
+          <Image onDragStart={e => e.preventDefault()} className="w-full animate-upDown3" alt="decoration" width={0} height={0} src={awan1} />
+        </div>
+        <div className="absolute animate-slideInBottom -bottom-8 left-0 w-40%">
+          <Image onDragStart={e => e.preventDefault()} className="w-full animate-upDown4" alt="decoration" width={0} height={0} src={awan3} />
+        </div>
       </div>
     </div>
   );
