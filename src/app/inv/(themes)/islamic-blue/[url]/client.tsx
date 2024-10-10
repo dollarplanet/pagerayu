@@ -89,9 +89,16 @@ export default function(props: MainProps) {
         </Wrapper>}
 
         {(currentPage() === "CONTRACT") && <Wrapper>
-          <div className="flex w-full h-full items-start justify-center p-8">
-            <div className="p-2 border-2 border-blue-950 animate-fadeIn m-4">
-              <div className="p-8 b border-8 border-blue-950 bg-blue-950/50">
+          <div className="w-full h-full relative">
+            <div className="absolute animate-slideInBottom top-4 left-2 p-20% box-border bg-blue-50/30 blur rounded-full overflow-clip" />
+            <div className="absolute animate-slideInLeft top-52 right-8 p-15% box-border bg-blue-50/30 blur-lg rounded-full overflow-clip" />
+            <div className="absolute animate-slideInTop3 top-2 right-1 p-15% box-border bg-blue-50/20 blur backdrop-blur rounded-full overflow-clip" />
+            <div className="absolute animate-slideInLeft bottom-1 left-32 p-10% box-border bg-blue-50/20 blur backdrop-blur rounded-full overflow-clip" />
+            <div className="absolute animate-slideInTop4 top-24 left-2 p-5% box-border bg-blue-50 blur-sm backdrop-blur rounded-full overflow-clip" />
+            <div className="absolute animate-slideInBottom2 bottom-48 right-4 w-4 h-4 box-border bg-blue-50 blur-sm rounded-full overflow-clip" />
+
+            <div className="absolute animate-fadeIn top-0 left-0 flex w-full h-full items-start justify-center p-8">
+              <div className="p-4 py-16 b border-8 border-blue-50 text-white rounded-full bg-blue-950/50">
                 <TextEdit url={props.data.url} name="title5" className="font-luckiestGuy text-2xl font-medium">{detail.title5}</TextEdit>
                 <p className="font-medium text-4xl">{dayNameRel(detail.contract, detail.contractTimezone)}</p>
                 <p className="font-black text-8xl">{dateRel(detail.contract, detail.contractTimezone)}</p>
@@ -106,9 +113,16 @@ export default function(props: MainProps) {
         </Wrapper>}
 
         {(currentPage() === "RECEPTION") && <Wrapper>
-          <div className="flex w-full h-full items-start justify-center p-8">
-            <div className="p-2 border-2 border-blue-950 animate-fadeIn m-4">
-              <div className="p-8 b border-8 border-blue-950 bg-blue-950/50">
+          <div className="w-full h-full relative">
+            <div className="absolute animate-slideInBottom top-4 left-2 p-20% box-border bg-blue-50/30 blur rounded-full overflow-clip" />
+            <div className="absolute animate-slideInLeft top-52 right-8 p-15% box-border bg-blue-50/30 blur-lg rounded-full overflow-clip" />
+            <div className="absolute animate-slideInTop3 top-2 right-1 p-15% box-border bg-blue-50/20 blur backdrop-blur rounded-full overflow-clip" />
+            <div className="absolute animate-slideInLeft bottom-1 left-32 p-10% box-border bg-blue-50/20 blur backdrop-blur rounded-full overflow-clip" />
+            <div className="absolute animate-slideInTop4 top-24 left-2 p-5% box-border bg-blue-50 blur-sm backdrop-blur rounded-full overflow-clip" />
+            <div className="absolute animate-slideInBottom2 bottom-48 right-4 w-4 h-4 box-border bg-blue-50 blur-sm rounded-full overflow-clip" />
+
+            <div className="absolute animate-fadeIn top-0 left-0 flex w-full h-full items-start justify-center p-8">
+              <div className="p-4 py-16 b border-8 border-blue-50 text-white rounded-full bg-blue-950/50">
                 <TextEdit url={props.data.url} name="title4" className="font-luckiestGuy text-2xl font-medium">{detail.title4}</TextEdit>
                 <p className="font-medium text-4xl">{dayNameRel(detail.reception, detail.receptionTimezone)}</p>
                 <p className="font-black text-8xl">{dateRel(detail.reception, detail.receptionTimezone)}</p>
