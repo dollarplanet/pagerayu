@@ -12,6 +12,7 @@ import {dateRel, dayNameRel, monthAndYearRel, timeOnlyRel} from "@/helpers/date-
 import DateForm from "@/app/inv/components/date-form";
 import GreetingForm from "@/app/inv/components/greeting-form";
 import Attribution from "@/app/inv/components/attribution";
+import BrideWrapper from "./bride-wrapper";
 
 const EditableText = dynamic(() => import("@/app/inv/components/editable-text"));
 const EditableTextarea = dynamic(() => import("@/app/inv/components/editable-textarea"));
@@ -40,46 +41,6 @@ export default function(props: MainProps) {
 
   if(!detail) return null;
 
-  type BrideProps = {
-    leftSide?: boolean;
-  }
-
-  const Woman = (bProps: BrideProps) => (
-    <div className={`flex-1 flex-col ${bProps.leftSide ? "items-start text-start" : "items-end text-end"}`}>
-      <p className="font-luckiestGuy text-xl font-semibold">{props.data.woman}</p>
-      <TextEdit {...(props.edit ? {leftSide: bProps.leftSide} : {})} url={props.data.url} name="title8" className="h-5 text-xs">{detail.title8}</TextEdit>
-      <TextEdit {...(props.edit ? {leftSide: bProps.leftSide} : {})} url={props.data.url} name="womanFather" className="h-5 text-sm font-medium" >{detail.womanFather}</TextEdit>
-      <TextEdit {...(props.edit ? {leftSide: bProps.leftSide} : {})} url={props.data.url} name="womanMother" className="h-5 text-sm font-medium" >{detail.womanMother}</TextEdit>
-    </div>
-  );
-
-  const Man = (bProps: BrideProps) => (
-    <div className={`flex-1 flex-col ${bProps.leftSide ? "items-start text-start" : "items-end text-end"}`}>
-      <p className="font-luckiestGuy text-xl font-semibold">{props.data.man}</p>
-      <TextEdit {...(props.edit ? {leftSide: bProps.leftSide} : {})} url={props.data.url} name="title9" className="h-5 text-xs">{detail.title9}</TextEdit>
-      <TextEdit {...(props.edit ? {leftSide: bProps.leftSide} : {})} url={props.data.url} name="manFather" className="h-5 text-sm font-medium" >{detail.manFather}</TextEdit>
-      <TextEdit {...(props.edit ? {leftSide: bProps.leftSide} : {})} url={props.data.url} name="manMother" className="h-5 text-sm font-medium" >{detail.manMother}</TextEdit>
-    </div>
-  );
-
-  const imageSize = "w-36 h-52 max-w-36 max-h-52";
-  const imageClass = `object-cover overflow-clip ${imageSize}`;
-  const imageContainerClass = `relative animate-fadeIn z-[1000] ${imageSize}`;
-
-  const womanPhoto = (
-    <div className={imageContainerClass}>
-      {props.edit && <BrideForm url={props.data.url} bride="woman" />}
-      <Image onDragStart={e => e.preventDefault()} src={process.env.NEXT_PUBLIC_PHOTO_BASEURL + detail!.womanPhoto} alt="image1" className={imageClass} width={0} height={0} />
-    </div>
-  );
-
-  const manPhoto = (
-    <div className={imageContainerClass}>
-      {props.edit && <BrideForm url={props.data.url} bride="man" />}
-      <Image onDragStart={e => e.preventDefault()} src={process.env.NEXT_PUBLIC_PHOTO_BASEURL + detail!.manPhoto} alt="image1" className={imageClass} width={0} height={0} />
-    </div>
-  );
-
   return (
     <ClickBehaviour navBg="bg-black/50" navFg="text-white/50" url={props.data.url} data={props.data} edit={props.edit} Cover={() => <Cover {...props} />}>
       <div className="font-albert flex flex-col items-stretch leading-8 w-full h-full text-center">
@@ -93,16 +54,33 @@ export default function(props: MainProps) {
         </Wrapper>}
 
         {(currentPage() === "MAN") && <Wrapper>
-          <div className="w-full flex flex-col items-stretch gap-4 pb-32">
-            <div className="w-full flex justify-start items-center gap-4 animate-slideInLeft">
-              {detail.ladiesFirst ? womanPhoto : manPhoto}
-              {detail.ladiesFirst ? <Woman leftSide /> : <Man leftSide />}
-            </div>
-            <div className="w-full flex justify-end items-center gap-4 animate-slideInRight">
-              {detail.ladiesFirst ? <Man /> : <Woman />}
-              {detail.ladiesFirst ? manPhoto : womanPhoto}
-            </div>
+          <BrideWrapper>
+            {detail.manPhoto && <Image onDragStart={e => e.preventDefault()} fill alt="cover" className="object-cover object-center" src={process.env.NEXT_PUBLIC_PHOTO_BASEURL + detail.manPhoto} />}
+          </BrideWrapper>
+
+          <div className="flex flex-col mt-8 animate-fadeIn">
+            <p className="font-luckiestGuy text-xl font-semibold">{props.data.man}</p>
+            <TextEdit url={props.data.url} name="title9" className="h-5 text-xs">{detail.title9}</TextEdit>
+            <TextEdit url={props.data.url} name="manFather" className="h-5 text-sm font-medium" >{detail.manFather}</TextEdit>
+            <TextEdit url={props.data.url} name="manMother" className="h-5 text-sm font-medium" >{detail.manMother}</TextEdit>
           </div>
+
+          {props.edit && <BrideForm url={props.data.url} bride="man" />}
+        </Wrapper>}
+
+        {(currentPage() === "WOMAN") && <Wrapper>
+          <BrideWrapper>
+            {detail.womanPhoto && <Image onDragStart={e => e.preventDefault()} fill alt="cover" className="object-cover object-center" src={process.env.NEXT_PUBLIC_PHOTO_BASEURL + detail.womanPhoto} />}
+          </BrideWrapper>
+
+          <div className="flex flex-col mt-8 animate-fadeIn">
+            <p className="font-luckiestGuy text-xl font-semibold">{props.data.woman}</p>
+            <TextEdit url={props.data.url} name="title8" className="h-5 text-xs">{detail.title8}</TextEdit>
+            <TextEdit url={props.data.url} name="womanFather" className="h-5 text-sm font-medium" >{detail.womanFather}</TextEdit>
+            <TextEdit url={props.data.url} name="womanMother" className="h-5 text-sm font-medium" >{detail.womanMother}</TextEdit>
+          </div>
+
+          {props.edit && <BrideForm url={props.data.url} bride="woman" />}
         </Wrapper>}
 
         {(pageActive("GALLERY") || props.edit) && (currentPage() === "GALLERY") && <Wrapper>
@@ -124,7 +102,7 @@ export default function(props: MainProps) {
               </div>
             </div>
           </div>
-          {props.edit && <DateForm url={props.data.url} field="contract" defaultValue={detail.contract} defaultTimezone={detail.contractTimezone}/>}
+          {props.edit && <DateForm url={props.data.url} field="contract" defaultValue={detail.contract} defaultTimezone={detail.contractTimezone} />}
         </Wrapper>}
 
         {(currentPage() === "RECEPTION") && <Wrapper>
