@@ -61,34 +61,30 @@ export default function(props: MainProps) {
         </FlatWrapper>}
 
         {(currentPage() === "CONTRACT") && <Wrapper>
-          <div className="flex w-full h-full items-start justify-center p-8">
-            <div className="p-2 border-2 border-red-950 animate-fadeIn m-4">
-              <div className="p-8 b border-8 border-red-950 bg-red-950/50">
-                <TextEdit url={props.data.url} name="title5" className="font-greatVibes text-4xl font-medium">{detail.title5}</TextEdit>
-                <p className="font-medium text-4xl">{dayNameRel(detail.contract, detail.contractTimezone)}</p>
-                <p className="font-black text-8xl">{dateRel(detail.contract, detail.contractTimezone)}</p>
-                <p className="font-medium text-2xl">{monthAndYearRel(detail.contract, detail.contractTimezone)}</p>
-                <p>Pukul {timeOnlyRel(detail.contract, detail.contractTimezone)} {detail.contractTimezone}</p>
-                <p className="font-semibold text-lg">Alamat</p>
-                <TextEdit {...(props.edit ? {textarea: true} : {})} url={props.data.url} name="contractAddress">{detail.contractAddress}</TextEdit>
-              </div>
+          <div className="flex w-full h-full items-start pt-24 justify-center p-8">
+            <div className="p-8 border-8 text-white border-[#2B1C12] bg-[#110B08] animate-fadeIn">
+              <TextEdit url={props.data.url} name="title5" className="font-greatVibes text-4xl font-medium">{detail.title5}</TextEdit>
+              <p className="font-medium text-4xl">{dayNameRel(detail.contract, detail.contractTimezone)}</p>
+              <p className="font-black text-8xl">{dateRel(detail.contract, detail.contractTimezone)}</p>
+              <p className="font-medium text-2xl">{monthAndYearRel(detail.contract, detail.contractTimezone)}</p>
+              <p>Pukul {timeOnlyRel(detail.contract, detail.contractTimezone)} {detail.contractTimezone}</p>
+              <p className="font-semibold text-lg">Alamat</p>
+              <TextEdit {...(props.edit ? {textarea: true} : {})} url={props.data.url} name="contractAddress">{detail.contractAddress}</TextEdit>
             </div>
           </div>
           {props.edit && <DateForm url={props.data.url} field="contract" defaultValue={detail.contract} defaultTimezone={detail.contractTimezone} />}
         </Wrapper>}
 
         {(currentPage() === "RECEPTION") && <Wrapper>
-          <div className="flex w-full h-full items-start justify-center p-8">
-            <div className="p-2 border-2 border-red-950 animate-fadeIn m-4">
-              <div className="p-8 b border-8 border-red-950 bg-red-950/50">
-                <TextEdit url={props.data.url} name="title4" className="font-greatVibes text-4xl font-medium">{detail.title4}</TextEdit>
-                <p className="font-medium text-4xl">{dayNameRel(detail.reception, detail.receptionTimezone)}</p>
-                <p className="font-black text-8xl">{dateRel(detail.reception, detail.receptionTimezone)}</p>
-                <p className="font-medium text-2xl">{monthAndYearRel(detail.reception, detail.receptionTimezone)}</p>
-                <p>Pukul {timeOnlyRel(detail.reception, detail.receptionTimezone)} {detail.receptionTimezone}</p>
-                <p className="font-semibold text-lg">Alamat</p>
-                <TextEdit {...(props.edit ? {textarea: true} : {})} url={props.data.url} name="receptionAddress">{detail.receptionAddress}</TextEdit>
-              </div>
+          <div className="flex w-full h-full items-start pt-24 justify-center p-8">
+            <div className="p-8 border-8 text-white border-[#2B1C12] bg-[#110B08] animate-fadeIn">
+              <TextEdit url={props.data.url} name="title4" className="font-greatVibes text-4xl font-medium">{detail.title4}</TextEdit>
+              <p className="font-medium text-4xl">{dayNameRel(detail.reception, detail.receptionTimezone)}</p>
+              <p className="font-black text-8xl">{dateRel(detail.reception, detail.receptionTimezone)}</p>
+              <p className="font-medium text-2xl">{monthAndYearRel(detail.reception, detail.receptionTimezone)}</p>
+              <p>Pukul {timeOnlyRel(detail.reception, detail.receptionTimezone)} {detail.receptionTimezone}</p>
+              <p className="font-semibold text-lg">Alamat</p>
+              <TextEdit {...(props.edit ? {textarea: true} : {})} url={props.data.url} name="receptionAddress">{detail.receptionAddress}</TextEdit>
             </div>
           </div>
           {props.edit && <DateForm url={props.data.url} field="reception" defaultValue={detail.reception} defaultTimezone={detail.receptionTimezone} />}
