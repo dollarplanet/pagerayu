@@ -48,7 +48,6 @@ export default function(props: Props) {
         </div>
 
         <div className="w-full h-full py-28">
-          <p className="font-albert px-8 text-left text-xl font-black animate-slideInTop">Pengantin {(props.bride === "man") ? "Pria" : "Wanita"}</p>
           <div className="relative w-full h-full px-8 md:px-12">
             <div className="w-full h-full animate-slideInBottom p-2 rounded-3xl overflow-clip bg-gradient-to-b from-[#110B08] via-red-900/70 to-[#110B08]/50">
               <div className="relative w-full h-full bg-[#110B08] rounded-3xl overflow-clip">
