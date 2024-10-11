@@ -43,6 +43,7 @@ module.exports = {
       width: percentage,
       borderRadius: percentage,
       padding: percentage,
+      spacing: percentage,
       zIndex: {
         '1': '1',
       },
