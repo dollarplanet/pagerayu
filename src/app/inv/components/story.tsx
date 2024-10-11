@@ -39,7 +39,7 @@ export default function(props: Props) {
         ))}
       </Carousel>
 
-      <div className="fixed bottom-20% left-0 pr-4">
+      <div className="absolute bottom-20% left-0 pr-4">
         <div className="bg-white p-8 text-left font-medium leading-6">
           <p>{props.data[index].description}</p>
         </div>
