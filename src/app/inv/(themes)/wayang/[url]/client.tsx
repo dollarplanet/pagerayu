@@ -12,6 +12,7 @@ import DateForm from "@/app/inv/components/date-form";
 import GreetingForm from "@/app/inv/components/greeting-form";
 import Attribution from "@/app/inv/components/attribution";
 import BrideWrapper from "./bride-wrapper";
+import FlatWrapper from "./flat-wrapper";
 
 const EditableText = dynamic(() => import("@/app/inv/components/editable-text"));
 const EditableTextarea = dynamic(() => import("@/app/inv/components/editable-textarea"));
@@ -54,24 +55,10 @@ export default function(props: MainProps) {
         {(currentPage() === "MAN") && <BrideWrapper relationKey="title9" bride="man" father={detail.manFather} mother={detail.manMother} name={props.data.man!} relation={detail.title9} photo={detail.manPhoto} url={props.data.url} edit={props.edit} />}
         {(currentPage() === "WOMAN") && <BrideWrapper relationKey="title8" bride="woman" father={detail.womanFather} mother={detail.womanMother} name={props.data.woman!} relation={detail.title8} photo={detail.womanPhoto} url={props.data.url} edit={props.edit} />}
 
-        {/* 
-        {(currentPage() === "MAN") && <Wrapper>
-          <div className="w-full px-8 flex flex-col items-stretch gap-4 pb-32">
-            <div className="w-full flex justify-start items-center gap-4 animate-slideInLeft">
-              {detail.ladiesFirst ? womanPhoto : manPhoto}
-              {detail.ladiesFirst ? <Woman leftSide /> : <Man leftSide />}
-            </div>
-            <div className="w-full flex justify-end items-center gap-4 animate-slideInRight">
-              {detail.ladiesFirst ? <Man /> : <Woman />}
-              {detail.ladiesFirst ? manPhoto : womanPhoto}
-            </div>
-          </div>
-        </Wrapper>} */}
-
-        {(pageActive("GALLERY") || props.edit) && (currentPage() === "GALLERY") && <Wrapper>
+        {(pageActive("GALLERY") || props.edit) && (currentPage() === "GALLERY") && <FlatWrapper>
           {(props.data.gallery.length > 0) && <Gallery edit={props.edit} data={props.data.gallery} />}
           {props.edit && <GalleryForm url={props.data.url} />}
-        </Wrapper>}
+        </FlatWrapper>}
 
         {(currentPage() === "CONTRACT") && <Wrapper>
           <div className="flex w-full h-full items-start justify-center p-8">
@@ -107,10 +94,10 @@ export default function(props: MainProps) {
           {props.edit && <DateForm url={props.data.url} field="reception" defaultValue={detail.reception} defaultTimezone={detail.receptionTimezone} />}
         </Wrapper>}
 
-        {(pageActive("STORY") || props.edit) && (currentPage() === "STORY") && <Wrapper>
+        {(pageActive("STORY") || props.edit) && (currentPage() === "STORY") && <FlatWrapper>
           {(props.data.story.length > 0) && <Story edit={props.edit} data={props.data.story} />}
           {props.edit && <StoryForm url={props.data.url} />}
-        </Wrapper>}
+        </FlatWrapper>}
 
         {(pageActive("VIDEO") || props.edit) && (currentPage() === "VIDEO") && <Wrapper>
           {detail.video && <div className="flex w-full justify-stretch pb-32">
