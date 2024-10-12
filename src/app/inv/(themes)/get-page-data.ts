@@ -13,7 +13,11 @@ export default async function(fullUrl: string, isEdit: boolean) {
   }
 
   const edit = isEdit && session && (await isAllowed(session.role, "INVITATION_EDIT")) && (data.creator === session?.id);
-  const payments = edit ? await prismaServer.payment.findMany() : undefined;
+  const payments = edit ? await prismaServer.payment.findMany({
+    orderBy: {
+      score: "desc",
+    },
+  }) : undefined;
 
   if(!edit && data.expiredAt && (data.expiredAt < new Date())) {
     redirect("/raise/expired");

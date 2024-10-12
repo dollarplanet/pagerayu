@@ -2,7 +2,6 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import png500 from "@/assets/exception/500.png";
 
 export default function() {
   return (
@@ -13,7 +12,7 @@ export default function() {
           alt="Error Image"
           width={0}
           height={0}
-          src={png500} />
+          src="/exception/500.png" />
         <Link prefetch={false} href="https://www.freepik.com/free-vector/500-internal-server-error-concept-illustration_13416109.htm">Image by storyset on Freepik</Link>
       </div>
       <div className="flex flex-col text-center items-center md:text-start md:items-start text-gray-600">

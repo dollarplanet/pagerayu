@@ -1,0 +1,15 @@
+import paymentSeed from "./payment-seed";
+import permissionSeed from "./permission-seed";
+import rolePermissionSeed from "./role-permission-seed";
+import roleSeed from "./role-seed";
+import themeSeed from "./theme-seed";
+
+async function main() {
+  await paymentSeed();
+  await themeSeed();
+  await roleSeed();
+  await permissionSeed();
+  await rolePermissionSeed();
+}
+
+main();
