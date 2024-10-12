@@ -2,7 +2,6 @@
 
 import IconButton from "@/components/icon-button";
 import {PiBirdDuotone, PiBirdFill, PiChatCircleDotsDuotone, PiChatCircleDotsFill, PiConfettiDuotone, PiConfettiFill, PiEnvelopeDuotone, PiEnvelopeFill, PiGiftDuotone, PiGiftFill, PiHandshakeDuotone, PiHandshakeFill, PiHeartDuotone, PiHeartFill, PiImageDuotone, PiImageFill, PiShareFatDuotone, PiSpadeDuotone, PiSpadeFill, PiVideoDuotone, PiVideoFill, } from "react-icons/pi";
-import Snow from "../components/snow";
 import {useContext, useEffect, useState} from "react";
 import {PageIndexContext, PageType} from "../context/page-index-context";
 import {FullInvitation} from "../actions/get-full-invitation-action";
@@ -108,9 +107,6 @@ export default function(props: Props) {
     <div className="flex h-view relative bg-white">
       <div className={`transition-all duration-[2s] ${(currentPage() != "COVER") && "-mt-[3000px]"} md:mt-0 overflow-clip h-full w-full flex-1 fixed md:relative top-0 left-0 z-50`}>
         <props.Cover />
-        <div className={`${(currentPage() != "COVER") && "hidden"} md:block fixed h-full w-full z-[100]`}>
-          <Snow />
-        </div>
       </div>
       <div className={`transition-all duration-[0.5s] relative bg-white h-view scroll-auto snap-mandatory snap-y w-full overflow-y-auto no-bar overflow-x-clip md:${(currentPage() != "COVER") ? "w-[500px]" : "w-0"} md:z-50 overflow-clip`}>
         <div className={`transition-all duration-[1s] fixed bottom-2 md:bottom-[unset] md:top-8 right-2 md:right-[510px] ${(currentPage() != "COVER") ? "opacity-100" : "opacity-0"} z-30 flex flex-col md:flex-col-reverse items-end gap-3`} >

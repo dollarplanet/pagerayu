@@ -1,3 +1,32 @@
+const percentage = {
+  "5%": "5%",
+  "10%": "10%",
+  "15%": "15%",
+  "20%": "20%",
+  "25%": "25%",
+  "30%": "30%",
+  "35%": "35%",
+  "40%": "40%",
+  "45%": "45%",
+  "50%": "50%",
+  "55%": "55%",
+  "60%": "60%",
+  "65%": "65%",
+  "70%": "70%",
+  "75%": "75%",
+  "80%": "80%",
+  "85%": "85%",
+  "90%": "90%",
+  "95%": "95%",
+  "105%": "105%",
+  "110%": "110%",
+  "115%": "115%",
+  "120%": "120%",
+  "125%": "125%",
+  "130%": "130%",
+  "135%": "135%",
+}
+
 module.exports = {
   content: [
     "./src/**/*.{js,ts,jsx,tsx,mdx}",
@@ -6,21 +35,15 @@ module.exports = {
     extend: {
       height: {
         "view": ["100vh", "100dvh"],
+        ...percentage,
       },
       scale: {
         flip: '-1',
       },
-      width: {
-        "10%": "10%",
-        "20%": "20%",
-        "30%": "30%",
-        "40%": "40%",
-        "50%": "50%",
-        "60%": "60%",
-        "70%": "70%",
-        "80%": "80%",
-        "90%": "90%",
-      },
+      width: percentage,
+      borderRadius: percentage,
+      padding: percentage,
+      spacing: percentage,
       zIndex: {
         '1': '1',
       },
@@ -151,6 +174,22 @@ module.exports = {
             transform: 'rotate(2deg)',
           },
         },
+        upDown: {
+          '0%, 100%': {
+            transform: 'translateY(0)',
+          },
+          '50%': {
+            transform: 'translateY(12px)',
+          },
+        },
+        leftRight: {
+          '0%, 100%': {
+            transform: 'translateX(0)',
+          },
+          '50%': {
+            transform: 'translateX(12px)',
+          },
+        },
       },
 
       animation: {
@@ -171,6 +210,16 @@ module.exports = {
         fadeIn: "fadeIn 2s ease 0s 1 normal forwards",
         fadeInFast: "fadeIn 1s ease 0s 1 normal forwards",
         shakeRotate: "shakeRotate 50s ease 0s infinite normal forwards",
+        upDown1: "upDown 5s ease 0s infinite normal forwards",
+        upDown2: "upDown 8s ease 0s infinite normal forwards",
+        upDown3: "upDown 13s ease 0s infinite normal forwards",
+        upDown4: "upDown 17s ease 0s infinite normal forwards",
+        upDown5: "upDown 21s ease 0s infinite normal forwards",
+        leftRight1: "leftRight 5s ease 0s infinite normal forwards",
+        leftRight2: "leftRight 8s ease 0s infinite normal forwards",
+        leftRight3: "leftRight 13s ease 0s infinite normal forwards",
+        leftRight4: "leftRight 17s ease 0s infinite normal forwards",
+        leftRight5: "leftRight 21s ease 0s infinite normal forwards",
       }
     },
   },
