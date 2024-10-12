@@ -771,6 +771,44 @@ async function main() {
       permissionId: permissionEnum.TRASH_DELETE,
     }
   });
+
+
+  // THEME
+  await prismaServer.theme.upsert({
+    where: {
+      id: 1,
+    },
+    update: {},
+    create: {
+      id: 1,
+      name: "Wayang",
+      url: "wayang",
+    }
+  });
+
+  await prismaServer.theme.upsert({
+    where: {
+      id: 2,
+    },
+    update: {},
+    create: {
+      id: 2,
+      name: "Islamic Blue",
+      url: "islamic-blue",
+    }
+  });
+
+  await prismaServer.theme.upsert({
+    where: {
+      id: 3,
+    },
+    update: {},
+    create: {
+      id: 3,
+      name: "Cherry Blossom",
+      url: "cherry-blossom",
+    }
+  });
   
 }
 
