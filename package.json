@@ -3,7 +3,8 @@
   "version": "0.1.0",
   "private": true,
   "prisma": {
-    "schema": "src/prisma/schema.prisma"
+    "schema": "src/prisma/schema.prisma",
+    "seed": "tsx src/prisma/seed.ts"
   },
   "scripts": {
     "dev": "cross-env NODE_OPTIONS='--inspect' next dev -p 4000",
@@ -14,6 +15,7 @@
     "test": "jest",
     "prisma-pull": "dotenv -e .env.local -- npx prisma db pull",
     "prisma-push": "dotenv -e .env.local -- npx prisma db push",
+    "prisma-seed": "dotenv -e .env.local -- npx prisma db seed",
     "prisma-generate": "dotenv -e .env.local -- npx prisma generate",
     "prisma-studio": "dotenv -e .env.local -- npx prisma studio",
     "cron": "dotenv -e .env.local -- npx tsx ./src/cron/runner.ts"

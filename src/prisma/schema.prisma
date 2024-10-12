@@ -320,6 +320,7 @@ model payment {
   createdAt DateTime @default(now()) @db.Timestamp
   name      String?
   logo      String?
+  score     Int      @default(1)
   updatedAt DateTime @default(now()) @db.Timestamp
   gift      gift[]
 }
