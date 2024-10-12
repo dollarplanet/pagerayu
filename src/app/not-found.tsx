@@ -1,7 +1,6 @@
 import {Pagerayu} from "@/components/pagerayu";
 import Image from "next/image";
 import Link from "next/link";
-import png404 from "@/assets/exception/404.png";
 
 export default function() {
   return (
@@ -14,7 +13,7 @@ export default function() {
             alt="Error Image"
             width={0}
             height={0}
-            src={png404} />
+            src="/exception/404.png" />
           <Link prefetch={false} href="https://www.freepik.com/free-vector/404-error-with-portals-concept-illustration_20602753.htm">Image by storyset on Freepik</Link>
         </div>
         <div className="flex flex-col text-center items-center md:text-start md:items-start text-gray-600">

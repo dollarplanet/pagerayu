@@ -1,12 +1,13 @@
 import {PageIndexContext} from "@/app/inv/context/page-index-context";
 import Image from "next/image";
 import {useContext} from "react";
-import awan1 from "./assets/awan1.svg";
-import awan2 from "./assets/awan2.svg";
-import awan3 from "./assets/awan3.svg";
-import rumah from "./assets/rumah.svg";
 import BrideForm from "@/app/inv/components/bride-form";
 import dynamic from "next/dynamic";
+
+const rumah = "/themes/wayang/rumah.svg";
+const awan1 = "/themes/wayang/awan1.svg";
+const awan2 = "/themes/wayang/awan2.svg";
+const awan3 = "/themes/wayang/awan3.svg";
 
 const EditableText = dynamic(() => import("@/app/inv/components/editable-text"));
 const BasicText = dynamic(() => import("@/app/inv/components/basic-text"));
