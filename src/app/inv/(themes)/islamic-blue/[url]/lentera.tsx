@@ -1,7 +1,8 @@
 import {PageIndexContext} from "@/app/inv/context/page-index-context";
 import Image from "next/image";
 import {useContext} from "react";
-import lentera from "./assets/lentera.svg";
+
+const lentera = "/themes/islamic-blue/lentera.svg";
 
 type Props = {
   children: React.ReactNode;

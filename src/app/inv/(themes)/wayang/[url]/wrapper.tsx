@@ -1,12 +1,13 @@
 import {PageIndexContext} from "@/app/inv/context/page-index-context";
 import Image from "next/image";
 import {useContext} from "react";
-import awan1 from "./assets/awan1.svg";
-import awan2 from "./assets/awan2.svg";
-import awan3 from "./assets/awan3.svg";
-import awan4 from "./assets/awan4.svg";
-import wayang from "./assets/wayang.svg";
-import rumah from "./assets/rumah.svg";
+
+const rumah = "/themes/wayang/rumah.svg";
+const wayang = "/themes/wayang/wayang.svg";
+const awan1 = "/themes/wayang/awan1.svg";
+const awan2 = "/themes/wayang/awan2.svg";
+const awan3 = "/themes/wayang/awan3.svg";
+const awan4 = "/themes/wayang/awan4.svg";
 
 type Props = {
   children: React.ReactNode;
