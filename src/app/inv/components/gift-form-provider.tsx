@@ -45,7 +45,7 @@ export default function({children}: any) {
           <div className="flex flex-col items-sterch w-full gap-2">
             <div className="flex items-center rounded border border-gray-400 outline-1 outline-gray-800">
               <label className="bg-gray-600 text-white rounded-l h-full p-2.5 text-xs font-bold">Metode</label>
-              <select {...register("paymentId", {valueAsNumber: true})} defaultValue={6} className="bg-white flex-1 text-black w-full px-4 h-9 rounded-r">
+              <select {...register("paymentId", {valueAsNumber: true})} className="bg-white flex-1 text-black w-full px-4 h-9 rounded-r">
                 {payment.map((pay) => (
                   <option key={pay.id} value={pay.id}>{pay.name}</option>
                 ))}

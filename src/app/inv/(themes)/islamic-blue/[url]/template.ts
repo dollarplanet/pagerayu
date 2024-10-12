@@ -1,1 +1,1 @@
-export {default} from "../layout-template";
+export {default} from "../../layout-template";
