@@ -4,7 +4,7 @@
   "private": true,
   "prisma": {
     "schema": "src/prisma/schema.prisma",
-    "seed": "tsx src/prisma/seed.ts"
+    "seed": "tsx src/prisma/seeds/seed.ts"
   },
   "scripts": {
     "dev": "cross-env NODE_OPTIONS='--inspect' next dev -p 4000",
