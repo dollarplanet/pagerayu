@@ -1,7 +1,8 @@
 import { prismaServer } from "@/helpers/db";
+import {permissionEnum, roleEnum} from "@prisma/client";
 
 async function main() {
-  // PAYMENTS
+  // PAYMENT
   await prismaServer.payment.upsert({
     where: {
       id: 1
@@ -490,6 +491,287 @@ async function main() {
       name: "UOB",
     }
   });
+
+
+  // PERMISSION
+  for(const permission of Object.values(permissionEnum)) {
+    await prismaServer.permission.upsert({
+      where: {
+        id: permission
+      },
+      update: {},
+      create: {
+        id: permission,
+      }
+    });
+  }
+
+
+  // ROLE
+  for(const role of Object.values(roleEnum)) {
+    await prismaServer.role.upsert({
+      where: {
+        id: role
+      },
+      update: {},
+      create: {
+        id: role,
+      }
+    });
+  }
+
+  // ROLE PERMISSION
+  await prismaServer.rolePermission.upsert({
+    where: {
+      id: 1,
+    },
+    update: {},
+    create: {
+      id: 1,
+      roleId: roleEnum.CONSUMER,
+      permissionId: permissionEnum.INVITATION_VIEW,
+    }
+  });
+
+  await prismaServer.rolePermission.upsert({
+    where: {
+      id: 2,
+    },
+    update: {},
+    create: {
+      id: 2,
+      roleId: roleEnum.CONSUMER,
+      permissionId: permissionEnum.INVITATION_CREATE,
+    }
+  });
+
+  await prismaServer.rolePermission.upsert({
+    where: {
+      id: 3,
+    },
+    update: {},
+    create: {
+      id: 3,
+      roleId: roleEnum.CONSUMER,
+      permissionId: permissionEnum.INVITATION_DELETE,
+    }
+  });
+
+  await prismaServer.rolePermission.upsert({
+    where: {
+      id: 4,
+    },
+    update: {},
+    create: {
+      id: 4,
+      roleId: roleEnum.CONSUMER,
+      permissionId: permissionEnum.INVITATION_EDIT,
+    }
+  });
+
+  await prismaServer.rolePermission.upsert({
+    where: {
+      id: 5,
+    },
+    update: {},
+    create: {
+      id: 5,
+      roleId: roleEnum.CONSUMER,
+      permissionId: permissionEnum.CHECKOUT_VIEW,
+    }
+  });
+
+  await prismaServer.rolePermission.upsert({
+    where: {
+      id: 6,
+    },
+    update: {},
+    create: {
+      id: 6,
+      roleId: roleEnum.CONSUMER,
+      permissionId: permissionEnum.CHECKOUT_PROCESS,
+    }
+  });
+
+  await prismaServer.rolePermission.upsert({
+    where: {
+      id: 7,
+    },
+    update: {},
+    create: {
+      id: 7,
+      roleId: roleEnum.CONSUMER,
+      permissionId: permissionEnum.TRANSACTION_VIEW,
+    }
+  });
+
+  await prismaServer.rolePermission.upsert({
+    where: {
+      id: 8,
+    },
+    update: {},
+    create: {
+      id: 8,
+      roleId: roleEnum.CONSUMER,
+      permissionId: permissionEnum.TRASH_VIEW,
+    }
+  });
+
+  await prismaServer.rolePermission.upsert({
+    where: {
+      id: 9,
+    },
+    update: {},
+    create: {
+      id: 9,
+      roleId: roleEnum.CONSUMER,
+      permissionId: permissionEnum.TRASH_RESTORE,
+    }
+  });
+
+  await prismaServer.rolePermission.upsert({
+    where: {
+      id: 10,
+    },
+    update: {},
+    create: {
+      id: 10,
+      roleId: roleEnum.CONSUMER,
+      permissionId: permissionEnum.TRASH_DELETE,
+    }
+  });
+  await prismaServer.rolePermission.upsert({
+    where: {
+      id: 11,
+    },
+    update: {},
+    create: {
+      id: 11,
+      roleId: roleEnum.SELLER,
+      permissionId: permissionEnum.INVITATION_VIEW,
+    }
+  });
+
+  await prismaServer.rolePermission.upsert({
+    where: {
+      id: 12,
+    },
+    update: {},
+    create: {
+      id: 12,
+      roleId: roleEnum.SELLER,
+      permissionId: permissionEnum.INVITATION_CREATE,
+    }
+  });
+
+  await prismaServer.rolePermission.upsert({
+    where: {
+      id: 13,
+    },
+    update: {},
+    create: {
+      id: 13,
+      roleId: roleEnum.SELLER,
+      permissionId: permissionEnum.INVITATION_DELETE,
+    }
+  });
+
+  await prismaServer.rolePermission.upsert({
+    where: {
+      id: 14,
+    },
+    update: {},
+    create: {
+      id: 14,
+      roleId: roleEnum.SELLER,
+      permissionId: permissionEnum.INVITATION_EDIT,
+    }
+  });
+
+  await prismaServer.rolePermission.upsert({
+    where: {
+      id: 15,
+    },
+    update: {},
+    create: {
+      id: 15,
+      roleId: roleEnum.SELLER,
+      permissionId: permissionEnum.CHECKOUT_VIEW,
+    }
+  });
+
+  await prismaServer.rolePermission.upsert({
+    where: {
+      id: 16,
+    },
+    update: {},
+    create: {
+      id: 16,
+      roleId: roleEnum.SELLER,
+      permissionId: permissionEnum.CHECKOUT_PROCESS,
+    }
+  });
+
+  await prismaServer.rolePermission.upsert({
+    where: {
+      id: 17,
+    },
+    update: {},
+    create: {
+      id: 17,
+      roleId: roleEnum.SELLER,
+      permissionId: permissionEnum.CHECKOUT_VOUCHER,
+    }
+  });
+
+  await prismaServer.rolePermission.upsert({
+    where: {
+      id: 18,
+    },
+    update: {},
+    create: {
+      id: 18,
+      roleId: roleEnum.SELLER,
+      permissionId: permissionEnum.TRANSACTION_VIEW,
+    }
+  });
+
+  await prismaServer.rolePermission.upsert({
+    where: {
+      id: 19,
+    },
+    update: {},
+    create: {
+      id: 19,
+      roleId: roleEnum.SELLER,
+      permissionId: permissionEnum.TRASH_VIEW,
+    }
+  });
+
+  await prismaServer.rolePermission.upsert({
+    where: {
+      id: 20,
+    },
+    update: {},
+    create: {
+      id: 20,
+      roleId: roleEnum.SELLER,
+      permissionId: permissionEnum.TRASH_RESTORE,
+    }
+  });
+
+  await prismaServer.rolePermission.upsert({
+    where: {
+      id: 21,
+    },
+    update: {},
+    create: {
+      id: 21,
+      roleId: roleEnum.SELLER,
+      permissionId: permissionEnum.TRASH_DELETE,
+    }
+  });
+  
 }
 
 main();
