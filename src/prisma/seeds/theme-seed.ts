@@ -1,0 +1,31 @@
+import {prismaServer} from "@/helpers/db";
+
+const themes: {id: number, name: string, url: string}[] = [
+  {
+    id: 1,
+    name: "Wayang",
+    url: "wayang",
+  },
+  {
+    id: 2,
+    name: "Islamic Blue",
+    url: "islamic-blue",
+  },
+  {
+    id: 3,
+    name: "Cherry Blossom",
+    url: "cherry-blossom",
+  },
+];
+
+export default async function() {
+  for(const theme of themes) {
+    await prismaServer.theme.upsert({
+      where: {
+        id: theme.id,
+      },
+      update: {},
+      create: theme,
+    });
+  }
+}
