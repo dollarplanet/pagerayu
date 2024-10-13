@@ -59,7 +59,7 @@ export default function(props: MainProps) {
             {detail.manPhoto && <Image onDragStart={e => e.preventDefault()} fill alt="cover" className="object-cover object-center" src={process.env.NEXT_PUBLIC_PHOTO_BASEURL + detail.manPhoto} />}
           </BrideWrapper>
 
-          <div className="flex flex-col mt-8 animate-fadeIn">
+          <div className="flex flex-col mt-8 items-center animate-fadeIn">
             <p className="font-luckiestGuy text-xl font-semibold">{props.data.man}</p>
             <TextEdit url={props.data.url} name="title9" className="h-5 text-xs">{detail.title9}</TextEdit>
             <TextEdit url={props.data.url} name="manFather" className="h-5 text-sm font-medium" >{detail.manFather}</TextEdit>
@@ -74,7 +74,7 @@ export default function(props: MainProps) {
             {detail.womanPhoto && <Image onDragStart={e => e.preventDefault()} fill alt="cover" className="object-cover object-center" src={process.env.NEXT_PUBLIC_PHOTO_BASEURL + detail.womanPhoto} />}
           </BrideWrapper>
 
-          <div className="flex flex-col mt-8 animate-fadeIn">
+          <div className="flex flex-col mt-8 items-center animate-fadeIn">
             <p className="font-luckiestGuy text-xl font-semibold">{props.data.woman}</p>
             <TextEdit url={props.data.url} name="title8" className="h-5 text-xs">{detail.title8}</TextEdit>
             <TextEdit url={props.data.url} name="womanFather" className="h-5 text-sm font-medium" >{detail.womanFather}</TextEdit>
