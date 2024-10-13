@@ -49,7 +49,7 @@ export default function(props: MainProps) {
         <TextEdit url={props.data.url} name="title4" className="font-albert text-2xl font-black mb-16">{props.data.detail?.title1}</TextEdit>
 
         {props.data.detail?.ladiesFirst ? <Woman /> : <Man />}
-        <TextEdit url={props.data.url} name="title11">{props.data.detail?.title12}</TextEdit>
+        <TextEdit url={props.data.url} name="title12">{props.data.detail?.title12}</TextEdit>
         {props.data.detail?.ladiesFirst ? <Man /> : <Woman />}
         <TextEdit className="font-albert text-sm" url={props.data.url} name="title10">{props.data.detail?.title10}</TextEdit>
 

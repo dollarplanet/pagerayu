@@ -82,7 +82,7 @@ module.exports = {
           },
         },
 
-        rotateFast: {
+        rotate: {
           '0%': {
             transform: 'rotate(0deg)',
           },
@@ -174,6 +174,29 @@ module.exports = {
             transform: 'rotate(2deg)',
           },
         },
+
+        shakeRotateRight: {
+          '0%': {
+            transform: 'rotate(0deg)',
+            transformOrigin: 'bottom right',
+          },
+          '10%': {
+            transform: 'rotate(2deg)',
+          },
+          '20%, 40%, 60%': {
+            transform: 'rotate(-5deg)',
+          },
+          '30%, 50%, 70%': {
+            transform: 'rotate(5deg)',
+          },
+          '80%': {
+            transform: 'rotate(-2deg)',
+          },
+          '90%': {
+            transform: 'rotate(2deg)',
+          },
+        },
+
         upDown: {
           '0%, 100%': {
             transform: 'translateY(0)',
@@ -193,7 +216,11 @@ module.exports = {
       },
 
       animation: {
-        rotateFast: "rotateFast 1s linear 0s infinite normal forwards",
+        rotateFast: "rotate 1s linear 0s infinite normal forwards",
+        rotate1: "rotate 5s linear 0s infinite normal forwards",
+        rotate2: "rotate 8s linear 0s infinite normal forwards",
+        rotate3: "rotate 10s linear 0s infinite normal forwards",
+        rotate4: "rotate 15s linear 0s infinite normal forwards",
         heartbeat: "heartbeat 3s ease-in-out 0s infinite",
         slideInTop: "slideInTop 2s ease 0s 1 normal forwards",
         slideInTop1: "slideInTop 3s ease 0s 1 normal forwards",
@@ -206,10 +233,13 @@ module.exports = {
         slideInBottom3: "slideInBottom 5s ease 0s 1 normal forwards",
         slideInBottom4: "slideInBottom 6s ease 0s 1 normal forwards",
         slideInLeft: "slideInLeft 2s ease 0s 1 normal forwards",
+        slideInLeft2: "slideInLeft 3s ease 0s 1 normal forwards",
         slideInRight: "slideInRight 2s ease 0s 1 normal forwards",
         fadeIn: "fadeIn 2s ease 0s 1 normal forwards",
         fadeInFast: "fadeIn 1s ease 0s 1 normal forwards",
         shakeRotate: "shakeRotate 50s ease 0s infinite normal forwards",
+        shakeRotateRight: "shakeRotateRight 50s ease 0s infinite normal forwards",
+        shakeRotateRight2: "shakeRotateRight 75s ease 0s infinite normal forwards",
         upDown1: "upDown 5s ease 0s infinite normal forwards",
         upDown2: "upDown 8s ease 0s infinite normal forwards",
         upDown3: "upDown 13s ease 0s infinite normal forwards",
