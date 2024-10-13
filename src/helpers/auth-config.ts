@@ -1,6 +1,6 @@
 import Auth from "next-auth";
 import Google from "next-auth/providers/google";
-import {prismaServer} from "./helpers/db";
+import {prismaServer} from "./db";
 
 export const {auth, handlers, signIn, signOut} = Auth({
   providers: [

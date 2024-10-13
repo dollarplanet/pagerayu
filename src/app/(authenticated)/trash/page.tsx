@@ -1,4 +1,4 @@
-import currentSession from '@/current-session';
+import currentSession from '@/helpers/current-session';
 import {redirect} from 'next/navigation';
 import Link from 'next/link';
 import IconButton from '@/components/icon-button';
