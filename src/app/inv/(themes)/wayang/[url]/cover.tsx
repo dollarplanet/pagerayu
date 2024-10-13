@@ -53,7 +53,7 @@ export default function(props: MainProps) {
         {props.data.detail?.ladiesFirst ? <Man /> : <Woman />}
         <TextEdit className="font-albert text-sm" url={props.data.url} name="title10">{props.data.detail?.title10}</TextEdit>
 
-        {props.guestName && <p className="font-albert text-sm pt-4">Yth. {props.guestName}</p>}
+        {props.guestName && <p className="relative font-albert text-sm pt-4">Yth. {props.guestName}</p>}
 
         {((currentPage() === "COVER")) && <div onClick={openCover} className="z-50 mt-8 block font-albert mb-4 !rounded-full !bg-red-900/50 text-base px-4 py-2 font-bold cursor-pointer">
           Buka Undangan
