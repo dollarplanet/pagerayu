@@ -1,6 +1,6 @@
 "use server";
 
-import {auth} from "@/auth-config";
+import {auth} from "@/helpers/auth-config";
 import {prismaServer} from "@/helpers/db";
 
 export async function getUserDataAction() {

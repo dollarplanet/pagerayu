@@ -1,7 +1,7 @@
 "use server";
 
 import {auth} from "./auth-config";
-import {prismaServer} from "./helpers/db";
+import {prismaServer} from "./db";
 
 export default async function() {
   const session = await auth();

@@ -1,5 +1,5 @@
 import Forbidden from "@/components/forbidden";
-import currentSession from "@/current-session";
+import currentSession from "@/helpers/current-session";
 import isForbidden from "@/helpers/is-forbidden";
 import dynamic from "next/dynamic";
 import {redirect} from "next/navigation";

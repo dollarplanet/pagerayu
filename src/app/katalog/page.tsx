@@ -1,6 +1,6 @@
 import dynamic from "next/dynamic";
 import getKatalogAction from "./get-katalog-action";
-import currentSession from "@/current-session";
+import currentSession from "@/helpers/current-session";
 
 const Client = dynamic(() => import("./client"));
 

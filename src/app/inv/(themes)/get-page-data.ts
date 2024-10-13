@@ -1,4 +1,4 @@
-import currentSession from "@/current-session";
+import currentSession from "@/helpers/current-session";
 import getFullInvitationAction from "../actions/get-full-invitation-action";
 import isAllowed from "@/helpers/is-allowed";
 import {prismaServer} from "@/helpers/db";
