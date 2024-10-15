@@ -3,7 +3,7 @@ import Image from "next/image";
 import {BiHelpCircle, BiSolidEnvelope} from "react-icons/bi";
 import {money} from "@/helpers/utils";
 import {useRouter} from "next/navigation";
-import currentSession from "@/current-session";
+import currentSession from "@/helpers/current-session";
 import getKatalogAction from "./get-katalog-action";
 import {signIn} from "next-auth/react";
 import PageTitle from "@/components/page-title";

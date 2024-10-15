@@ -11,8 +11,9 @@ import {dateRel, dayNameRel, monthAndYearRel, timeOnlyRel} from "@/helpers/date-
 import DateForm from "@/app/inv/components/date-form";
 import GreetingForm from "@/app/inv/components/greeting-form";
 import Attribution from "@/app/inv/components/attribution";
-import BrideWrapper from "./bride-wrapper";
 import FlatWrapper from "./flat-wrapper";
+import Image from "next/image";
+import BrideForm from "@/app/inv/components/bride-form";
 
 const EditableText = dynamic(() => import("@/app/inv/components/editable-text"));
 const EditableTextarea = dynamic(() => import("@/app/inv/components/editable-textarea"));
@@ -41,7 +42,7 @@ export default function(props: MainProps) {
   if(!detail) return null;
 
   return (
-    <ClickBehaviour navBg="bg-black/50" navFg="text-white/50" url={props.data.url} data={props.data} edit={props.edit} Cover={() => <Cover {...props} />}>
+    <ClickBehaviour navBg="bg-red-900/50" navFg="text-white/50" url={props.data.url} data={props.data} edit={props.edit} Cover={() => <Cover {...props} />}>
       <div className="font-albert flex flex-col items-stretch leading-8 w-full h-full text-center">
 
         {(["COVER", "OPENING"].includes(currentPage())) && <Wrapper>
@@ -52,8 +53,35 @@ export default function(props: MainProps) {
           </div>
         </Wrapper>}
 
-        {(currentPage() === "MAN") && <BrideWrapper relationKey="title9" bride="man" father={detail.manFather} mother={detail.manMother} name={props.data.man!} relation={detail.title9} photo={detail.manPhoto} url={props.data.url} edit={props.edit} />}
-        {(currentPage() === "WOMAN") && <BrideWrapper relationKey="title8" bride="woman" father={detail.womanFather} mother={detail.womanMother} name={props.data.woman!} relation={detail.title8} photo={detail.womanPhoto} url={props.data.url} edit={props.edit} />}
+        {(currentPage() === "MAN") && <Wrapper>
+          {detail.manPhoto && <div className="animate-fadeIn border-8 border-red-200 shadow-2xl shadow-black/30 backdrop-blur p-35% rounded-full bg-[radial-gradient(white,pink,red)] overflow-clip">
+            <Image onDragStart={e => e.preventDefault()} fill alt="cover" className="object-cover object-center" src={process.env.NEXT_PUBLIC_PHOTO_BASEURL + detail.manPhoto} />
+          </div>}
+
+          <div className="flex flex-col items-center mt-8 animate-fadeIn">
+            <p className="font-luckiestGuy text-xl font-semibold">{props.data.man}</p>
+            <TextEdit url={props.data.url} name="title9" className="h-5 text-xs">{detail.title9}</TextEdit>
+            <TextEdit url={props.data.url} name="manFather" className="h-5 text-sm font-medium" >{detail.manFather}</TextEdit>
+            <TextEdit url={props.data.url} name="manMother" className="h-5 text-sm font-medium" >{detail.manMother}</TextEdit>
+          </div>
+
+          {props.edit && <BrideForm bride="man" url={props.data.url} />}
+        </Wrapper>}
+
+        {(currentPage() === "WOMAN") && <Wrapper>
+          {detail.manPhoto && <div className="animate-fadeIn border-8 border-red-200 shadow-2xl shadow-black/30 backdrop-blur p-35% rounded-full bg-[radial-gradient(white,pink,red)] overflow-clip">
+            <Image onDragStart={e => e.preventDefault()} fill alt="cover" className="object-cover object-center" src={process.env.NEXT_PUBLIC_PHOTO_BASEURL + detail.womanPhoto} />
+          </div>}
+
+          <div className="flex flex-col items-center mt-8 animate-fadeIn">
+            <p className="font-luckiestGuy text-xl font-semibold">{props.data.woman}</p>
+            <TextEdit url={props.data.url} name="title9" className="h-5 text-xs">{detail.title9}</TextEdit>
+            <TextEdit url={props.data.url} name="womanFather" className="h-5 text-sm font-medium" >{detail.womanFather}</TextEdit>
+            <TextEdit url={props.data.url} name="womanMother" className="h-5 text-sm font-medium" >{detail.womanMother}</TextEdit>
+          </div>
+
+          {props.edit && <BrideForm bride="woman" url={props.data.url} />}
+        </Wrapper>}
 
         {(pageActive("GALLERY") || props.edit) && (currentPage() === "GALLERY") && <FlatWrapper>
           {(props.data.gallery.length > 0) && <Gallery edit={props.edit} data={props.data.gallery} />}
@@ -61,8 +89,8 @@ export default function(props: MainProps) {
         </FlatWrapper>}
 
         {(currentPage() === "CONTRACT") && <Wrapper>
-          <div className="flex w-full h-full items-start pt-24 justify-center p-8">
-            <div className="p-8 border-8 text-white border-[#2B1C12] bg-[#110B08] animate-fadeIn">
+          <div className="flex w-full h-full items-end pb-24 justify-center p-8">
+            <div className="p-8 border-8 text-white border-red-400 rounded-3xl backdrop-blur bg-red-600 animate-fadeIn">
               <TextEdit url={props.data.url} name="title5" className="font-greatVibes text-4xl font-medium">{detail.title5}</TextEdit>
               <p className="font-medium text-4xl">{dayNameRel(detail.contract, detail.contractTimezone)}</p>
               <p className="font-black text-8xl">{dateRel(detail.contract, detail.contractTimezone)}</p>
@@ -76,8 +104,8 @@ export default function(props: MainProps) {
         </Wrapper>}
 
         {(currentPage() === "RECEPTION") && <Wrapper>
-          <div className="flex w-full h-full items-start pt-24 justify-center p-8">
-            <div className="p-8 border-8 text-white border-[#2B1C12] bg-[#110B08] animate-fadeIn">
+          <div className="flex w-full h-full items-end pb-24 justify-center p-8">
+            <div className="p-8 border-8 text-white border-red-400 rounded-3xl backdrop-blur bg-red-600 animate-fadeIn">
               <TextEdit url={props.data.url} name="title4" className="font-greatVibes text-4xl font-medium">{detail.title4}</TextEdit>
               <p className="font-medium text-4xl">{dayNameRel(detail.reception, detail.receptionTimezone)}</p>
               <p className="font-black text-8xl">{dateRel(detail.reception, detail.receptionTimezone)}</p>
@@ -96,27 +124,27 @@ export default function(props: MainProps) {
         </FlatWrapper>}
 
         {(pageActive("VIDEO") || props.edit) && (currentPage() === "VIDEO") && <Wrapper>
-          {detail.video && <div className="flex w-full justify-stretch pb-32">
+          {detail.video && <div className="relative flex w-full h-full justify-stretch items-center mt-12">
             <ReactPlayer url={detail.video} />
           </div>}
           {props.edit && <VideoForm url={props.data.url} defaultValue={detail.video ?? undefined} />}
         </Wrapper>}
 
         {(pageActive("GIFT") || props.edit) && (currentPage() === "GIFT") && <Wrapper>
-          <div className="w-full h-full flex flex-col items-stretch justify-start mt-32">
+          <div className="w-full h-full flex flex-col justify-center items-stretch mt-12">
             <TextEdit url={props.data.url} name="title6" className="animate-fadeIn font-greatVibes text-4xl font-medium mb-8">{detail.title6}</TextEdit>
-            {(props.data.gift.length > 0) && <GiftList gift={props.data.gift} edit={props.edit} bg="bg-orange-950/50" fg="text-white" />}
+            {(props.data.gift.length > 0) && <GiftList gift={props.data.gift} edit={props.edit} bg="bg-red-900/50" fg="text-white" />}
             <TextareaEdit url={props.data.url} name="sentence3" className="px-8 text-sm animate-fadeIn mt-1">{detail.sentence3}</TextareaEdit>
             {props.edit && <GiftForm url={props.data.url} />}
           </div>
         </Wrapper>}
 
         {(currentPage() === "GREETING") && <Wrapper>
-          <div className="w-full h-full flex flex-col items-stretch justify-start mt-32">
+          <div className="w-full h-full flex flex-col justify-center items-stretch mt-12">
             <TextEdit url={props.data.url} name="title7" className="animate-fadeIn font-greatVibes text-4xl font-medium mb-8">{detail.title7}</TextEdit>
-            {(props.data.greeting.length > 0) && <GreetingList url={props.data.url} greeting={props.data.greeting} bg="bg-orange-950/50" fg="text-white" />}
-            <GreetingForm bg="bg-black/50" fg="text-white/50" url={props.data.url} />
-            <Attribution source="https://www.freepik.com/free-vector/wayang-kulit-background_10296853.htm" bg="bg-black/50" fg="text-white/50" />
+            {(props.data.greeting.length > 0) && <GreetingList url={props.data.url} greeting={props.data.greeting} bg="bg-red-900/50" fg="text-white" />}
+            <GreetingForm bg="bg-red-900/50" fg="text-white/50" url={props.data.url} />
+            <Attribution source="https://www.freepik.com/free-vector/red-cherry-blossom-background_841727.htm" bg="bg-red-900/50" fg="text-white/50" />
             <TextareaEdit url={props.data.url} name="sentence5" className="mt-8 px-8 text-sm animate-fadeIn">{detail.sentence5}</TextareaEdit>
           </div>
         </Wrapper>}

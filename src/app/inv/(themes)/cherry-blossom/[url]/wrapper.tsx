@@ -2,13 +2,6 @@ import {PageIndexContext} from "@/app/inv/context/page-index-context";
 import Image from "next/image";
 import {useContext} from "react";
 
-const rumah = "/themes/wayang/rumah.svg";
-const wayang = "/themes/wayang/wayang.svg";
-const awan1 = "/themes/wayang/awan1.svg";
-const awan2 = "/themes/wayang/awan2.svg";
-const awan3 = "/themes/wayang/awan3.svg";
-const awan4 = "/themes/wayang/awan4.svg";
-
 type Props = {
   children: React.ReactNode;
 }
@@ -17,30 +10,43 @@ export default function(props: Props) {
   const {onTouchEnd, onTouchMove, onTouchStart, onWheel} = useContext(PageIndexContext)!;
 
   return (
-    <div onWheel={onWheel} onTouchEnd={onTouchEnd} onTouchMove={onTouchMove} onTouchStart={onTouchStart} className="relative overflow-hidden h-view bg-[radial-gradient(#FABE74,#EF9344,#9C6030)]">
+    <div onWheel={onWheel} onTouchEnd={onTouchEnd} onTouchMove={onTouchMove} onTouchStart={onTouchStart} className="relative overflow-hidden h-view bg-white">
       <div className="relative flex flex-col items-center justify-center h-full w-full">
+        <Image onDragStart={e => e.preventDefault()} fill alt="cover" className="object-cover object-center" src="/themes/cherry-blossom/bg.png" />
+
+        <div className="absolute top-4 left-2 animate-upDown1">
+          <Image onDragStart={e => e.preventDefault()} className="w-4 animate-rotate1 opacity-50" alt="decoration" width={0} height={0} src="/themes/cherry-blossom/flower1.svg" />
+        </div>
+        <div className="absolute animate-upDown2 top-40% left-12 ">
+          <Image onDragStart={e => e.preventDefault()} className="w-6 animate-rotate2 opacity-20" alt="decoration" width={0} height={0} src="/themes/cherry-blossom/flower1.svg" />
+        </div>
+        <div className="absolute animate-upDown3 top-70% right-10">
+          <Image onDragStart={e => e.preventDefault()} className="w-5 animate-rotate3 opacity-30" alt="decoration" width={0} height={0} src="/themes/cherry-blossom/flower1.svg" />
+        </div>
+
+        <div className="absolute top-8 left-32 animate-upDown2">
+          <Image onDragStart={e => e.preventDefault()} className="w-8 animate-rotate4 opacity-50" alt="decoration" width={0} height={0} src="/themes/cherry-blossom/flower2.svg" />
+        </div>
+        <div className="absolute animate-upDown1 top-25% left-10% ">
+          <Image onDragStart={e => e.preventDefault()} className="w-10 animate-rotate1 opacity-20" alt="decoration" width={0} height={0} src="/themes/cherry-blossom/flower2.svg" />
+        </div>
+        <div className="absolute animate-upDown4 top-80% left-30%">
+          <Image onDragStart={e => e.preventDefault()} className="w-7 animate-rotate2 opacity-30" alt="decoration" width={0} height={0} src="/themes/cherry-blossom/flower2.svg" />
+        </div>
+        <div className="absolute top-70% left-50% animate-upDown2">
+          <Image onDragStart={e => e.preventDefault()} className="w-8 animate-rotate3 opacity-50" alt="decoration" width={0} height={0} src="/themes/cherry-blossom/flower2.svg" />
+        </div>
+
         {props.children}
-        <div className="absolute animate-leftRight2 top-0 right-0 w-full opacity-20">
-          <div className="animate-upDown3 w-full">
-            <Image onDragStart={e => e.preventDefault()} className="animate-slideInTop w-full" alt="decoration" width={0} height={0} src={awan4} />
+        <div className="absolute top-0 -right-4 w-80% animate-slideInLeft">
+          <div className="w-full animate-shakeRotateRight">
+            <Image onDragStart={e => e.preventDefault()} className="w-full scale-x-flip" alt="decoration" width={0} height={0} src="/themes/cherry-blossom/tree1.png" />
           </div>
         </div>
-        <div className="absolute animate-slideInBottom1 bottom-0 right-0 w-full">
-          <Image onDragStart={e => e.preventDefault()} className="animate-upDown1 w-full" alt="decoration" width={0} height={0} src={awan3} />
-        </div>
-        <div className="absolute animate-slideInBottom3 bottom-16 right-0 w-[40%]">
-          <Image onDragStart={e => e.preventDefault()} className="animate-leftRight2 w-full" alt="decoration" width={0} height={0} src={wayang} />
-        </div>
-        <div className="absolute animate-slideInBottom3 bottom-4 left-0 w-[35%]">
-          <div className="w-full animate-upDown4">
-            <Image onDragStart={e => e.preventDefault()} className="w-full animate-leftRight3" alt="decoration" width={0} height={0} src={rumah} />
+        <div className="absolute top-36 -right-4 w-50% animate-slideInLeft2">
+          <div className="w-full animate-shakeRotateRight2">
+            <Image onDragStart={e => e.preventDefault()} className="w-full scale-x-flip" alt="decoration" width={0} height={0} src="/themes/cherry-blossom/tree2.png" />
           </div>
-        </div>
-        <div className="absolute animate-slideInBottom2 -bottom-1 right-0 w-full">
-          <Image onDragStart={e => e.preventDefault()} className="w-full animate-upDown4" alt="decoration" width={0} height={0} src={awan2} />
-        </div>
-        <div className="absolute animate-slideInBottom -bottom-5 right-0 w-full">
-          <Image onDragStart={e => e.preventDefault()} className="w-full animate-upDown3" alt="decoration" width={0} height={0} src={awan1} />
         </div>
       </div>
     </div>

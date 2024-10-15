@@ -1,6 +1,6 @@
 import {Suspense} from "react";
 import DataLoad from "./data-load";
-import currentSession from "@/current-session";
+import currentSession from "@/helpers/current-session";
 import {redirect} from "next/navigation";
 import Fallback from "./fallback";
 import isForbidden from "@/helpers/is-forbidden";
