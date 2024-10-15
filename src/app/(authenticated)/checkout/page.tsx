@@ -1,5 +1,5 @@
 import {redirect} from 'next/navigation';
-import currentSession from '@/current-session';
+import currentSession from '@/helpers/current-session';
 import {STATUS} from "@/helpers/status";
 import {prismaServer} from "@/helpers/db";
 import Client from "./client";

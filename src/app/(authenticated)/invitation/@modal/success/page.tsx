@@ -1,4 +1,4 @@
-import currentSession from "@/current-session";
+import currentSession from "@/helpers/current-session";
 import {prismaServer} from "@/helpers/db";
 import isForbidden from "@/helpers/is-forbidden";
 import dynamic from "next/dynamic";

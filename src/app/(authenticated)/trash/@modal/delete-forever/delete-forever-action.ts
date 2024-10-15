@@ -1,6 +1,6 @@
 "use server";
 
-import currentSession from "@/current-session";
+import currentSession from "@/helpers/current-session";
 import {prismaServer} from "@/helpers/db";
 import {revalidatePath} from "next/cache";
 import {rm} from "fs/promises";

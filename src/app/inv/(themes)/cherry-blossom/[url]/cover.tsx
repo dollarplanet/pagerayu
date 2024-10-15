@@ -9,13 +9,6 @@ import CoverForm from "@/app/inv/components/cover-form";
 const EditableText = dynamic(() => import("@/app/inv/components/editable-text"));
 const BasicText = dynamic(() => import("@/app/inv/components/basic-text"));
 
-const rumah = "/themes/wayang/rumah.svg";
-const wayang = "/themes/wayang/wayang.svg";
-const awan1 = "/themes/wayang/awan1.svg";
-const awan2 = "/themes/wayang/awan2.svg";
-const awan3 = "/themes/wayang/awan3.svg";
-const awan4 = "/themes/wayang/awan4.svg";
-
 export default function(props: MainProps) {
   const TextEdit = props.edit ? EditableText : BasicText;
   const {currentPage, openCover} = useContext(PageIndexContext)!;
@@ -24,38 +17,26 @@ export default function(props: MainProps) {
   const Woman = () => <TextEdit url={props.data.url} name="womanNickname">{props.data.detail?.womanNickname}</TextEdit>;
 
   return (
-    <div className="z-50 md:z-10 relative h-full bg-[radial-gradient(#FABE74,#EF9344,#9C6030)]">
+    <div className="z-50 md:z-10 relative h-full bg-white">
       {props.data.detail?.cover && <Image onDragStart={e => e.preventDefault()} fill alt="cover" className="object-cover object-center" src={process.env.NEXT_PUBLIC_PHOTO_BASEURL + props.data.detail!.cover} />}
+      {!props.data.detail?.cover && <Image onDragStart={e => e.preventDefault()} fill alt="cover" className="object-cover object-center" src="/themes/cherry-blossom/bg.png" />}
 
       {props.edit && <CoverForm url={props.data.url} />}
       {props.edit && <LadiesFirstForm url={props.data.url} defaultChecked={props.data.detail?.ladiesFirst} />}
 
-      <div className="absolute top-0 left-0 w-full opacity-20  max-w-[500px]">
-        <Image onDragStart={e => e.preventDefault()} className="animate-slideInTop w-full" alt="decoration" width={0} height={0} src={awan4} />
-      </div>
-
-      <div className="absolute w-full bottom-0 left-0">
-        <Image onDragStart={e => e.preventDefault()} className="absolute animate-slideInBottom1 bottom-0 right-0 w-full" alt="decoration" width={0} height={0} src={awan3} />
-        <Image onDragStart={e => e.preventDefault()} className="absolute animate-slideInBottom3 bottom-16 right-0 w-[40%]" alt="decoration" width={0} height={0} src={wayang} />
-        <Image onDragStart={e => e.preventDefault()} className="absolute animate-slideInBottom3 bottom-10 left-0 w-[35%]" alt="decoration" width={0} height={0} src={rumah} />
-        <Image onDragStart={e => e.preventDefault()} className="absolute animate-slideInBottom2 -bottom-1 right-0 w-full" alt="decoration" width={0} height={0} src={awan2} />
-        <Image onDragStart={e => e.preventDefault()} className="absolute animate-slideInBottom -bottom-5 right-0 w-full" alt="decoration" width={0} height={0} src={awan1} />
-      </div>
-
-      <div className="absolute top-0 h-[20vh] w-full" />
-      <div className="absolute bottom-0 h-[40vh] w-full bg-gradient-to-b from-transparent to-black hidden md:block" />
+      <Image onDragStart={e => e.preventDefault()} className="absolute top-0 -left-4 w-full md:w-40% animate-slideInRight" alt="decoration" width={0} height={0} src="/themes/cherry-blossom/tree1.png" />
 
       <div className="flex flex-col items-center justify-center w-full h-full font-greatVibes font-bold text-4xl text-start z-10">
-        <TextEdit url={props.data.url} name="title4" className="font-albert text-2xl font-black mb-16">{props.data.detail?.title1}</TextEdit>
+        <TextEdit url={props.data.url} name="title4" className="font-albert text-2xl font-black mb-8">{props.data.detail?.title1}</TextEdit>
 
         {props.data.detail?.ladiesFirst ? <Woman /> : <Man />}
-        <TextEdit url={props.data.url} name="title11">{props.data.detail?.title12}</TextEdit>
+        <TextEdit url={props.data.url} name="title12">{props.data.detail?.title12}</TextEdit>
         {props.data.detail?.ladiesFirst ? <Man /> : <Woman />}
         <TextEdit className="font-albert text-sm" url={props.data.url} name="title10">{props.data.detail?.title10}</TextEdit>
 
-        {props.guestName && <p className="font-albert text-sm pt-4">Yth. {props.guestName}</p>}
+        {props.guestName && <p className="relative font-albert text-sm pt-4">Yth. {props.guestName}</p>}
 
-        {((currentPage() === "COVER")) && <div onClick={openCover} className="z-50 mt-8 block font-albert mb-4 !rounded-full !bg-red-900/50 text-base px-4 py-2 font-bold cursor-pointer">
+        {((currentPage() === "COVER")) && <div onClick={openCover} className="z-50 mt-8 block font-albert mb-4 !rounded-full !bg-red-600 text-white text-base px-4 py-2 font-bold cursor-pointer">
           Buka Undangan
         </div>}
       </div>

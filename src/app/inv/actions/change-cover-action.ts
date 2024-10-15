@@ -2,7 +2,7 @@
 import {mkdir, unlink, writeFile} from "fs/promises";
 import path from "path";
 import sizeOf from "image-size";
-import currentSession from "@/current-session";
+import currentSession from "@/helpers/current-session";
 import {redirect} from "next/navigation";
 import {prismaServer} from "@/helpers/db";
 import {revalidatePath} from "next/cache";
