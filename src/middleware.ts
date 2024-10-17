@@ -7,7 +7,7 @@ function relativeURL(req: NextRequest, pathname: string) {
 }
 
 export function middleware(request: NextRequest) {
-  if(process.env.SITE_STATUS == "DEVELOPMENT") {
+  if((process.env.SITE_STATUS == "DEVELOPMENT") && !["/", "/contact"].includes(request.nextUrl.pathname)) {
     return NextResponse.redirect(relativeURL(request, "/raise/ongoing"));
   }
 }
