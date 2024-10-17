@@ -1,6 +1,5 @@
 User-agent: AdsBot-Google
 User-agent: *
-Allow: /
 Disallow: /checkout
 Disallow: /create
 Disallow: /invitation
@@ -28,3 +27,5 @@ Disallow: /exception/
 Disallow: /fonts/
 Disallow: /payments/
 Disallow: /themes/
+
+Sitemap: https://www.pagerayu.com/sitemap.xml
