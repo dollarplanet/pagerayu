@@ -5,6 +5,16 @@ import Link from "next/link";
 import GoogleLogin from "@/components/google-login";
 import Button from "@/components/button";
 import Footer from "@/components/footer";
+import { metaCreator, metaDescription, metaKeywords, metaRobots } from "@/helpers/metadata";
+import { Metadata } from "next";
+
+export const metadata: Metadata = {
+  title: "Pagerayu",
+  description: metaDescription,
+  keywords: metaKeywords,
+  creator: metaCreator,
+  robots: metaRobots,
+};
 
 export default function() {
   return (

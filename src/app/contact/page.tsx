@@ -2,6 +2,16 @@ import Footer from "@/components/footer";
 import {Pagerayu} from "@/components/pagerayu";
 import Link from "next/link";
 import {BiHomeAlt} from "react-icons/bi";
+import { metaCreator, metaDescription, metaKeywords, metaRobots } from "@/helpers/metadata";
+import { Metadata } from "next";
+
+export const metadata: Metadata = {
+  title: "Wahyu Future Tech",
+  description: metaDescription,
+  keywords: metaKeywords,
+  creator: metaCreator,
+  robots: metaRobots,
+};
 
 export default function() {
   return (
