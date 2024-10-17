@@ -2,7 +2,6 @@ import { Metadata } from "next";
 
 export const metaKeywords: Metadata["keywords"] = [
     "pagerayu",
-    "wahyu future tech",
     "undangan",
     "pernikahan",
     "undangan pernikahan",
@@ -30,6 +29,8 @@ export const metaKeywords: Metadata["keywords"] = [
     "undangan digital elegan",
     "undangan digital gratis",
     "undangan website",
+    "wahyu future tech",
+    "pt wahyu future tech",
 ];
 
 export const metaRobots: Metadata["robots"] = {
