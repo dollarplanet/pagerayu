@@ -5,6 +5,15 @@ export const metadata: Metadata = {
   title: "Pagerayu Undangan Digital",
   description: "Pagerayu undangan digital online. Pagerayu digital online invitation.",
   creator: "Pagerayu labs",
+  robots: {
+    follow: true,
+    index: true,
+    googleBot: {
+      index: true,
+      follow: true,      
+      nositelinkssearchbox: true,
+    },
+  }
 };
 
 type Props = {
