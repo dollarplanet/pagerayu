@@ -84,7 +84,7 @@ export function ManagementClientLayout({children, userData}: Props) {
                 alt="logo"
                 width={0}
                 height={0}
-                src="/common/logo.png" />
+                src="/common/logo.svg" />
               <span>pagerayu</span>
               {pathname.split('/').slice(1).map((path, index) => {
                 return (
