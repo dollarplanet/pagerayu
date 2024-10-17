@@ -101,10 +101,10 @@ export default function(props: Props) {
           </div>
           <div className="md:mr-64">
             <p className="text-[0.5rem] text-end mb-1 text-white">Maksimal 10</p>
-            <Button onClick={onCheckout} disabled={loading} className="flex items-center gap-2 !bg-teal-700 ">
+            <Button onClick={onCheckout} disabled={loading} className="flex items-center gap-2 !bg-amber-600 ">
               {loading && <Spinner className="!max-h-4 !max-w-4" />}
               Bayar
-              <Badge>{selected.length}</Badge>
+              <Badge className="!bg-orange-700 !text-white !font-black">{selected.length}</Badge>
             </Button>
           </div>
         </div>
