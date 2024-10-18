@@ -24,7 +24,7 @@ export default function(props: MainProps) {
       {props.edit && <CoverForm url={props.data.url} />}
       {props.edit && <LadiesFirstForm url={props.data.url} defaultChecked={props.data.detail?.ladiesFirst} />}
 
-      <Image onDragStart={e => e.preventDefault()} className="absolute top-0 -left-4 w-full md:w-40% animate-slideInRight" alt="decoration" width={0} height={0} src="/themes/cherry-blossom/tree1.png" />
+      <Image onDragStart={e => e.preventDefault()} className="absolute top-0 -left-4 w-full animate-slideInRight" alt="decoration" width={0} height={0} src="/themes/cherry-blossom/tree1.png" />
 
       <div className="flex flex-col items-center justify-center w-full h-full font-greatVibes font-bold text-4xl text-start z-10">
         <TextEdit url={props.data.url} name="title4" className="font-albert text-2xl font-black mb-8">{props.data.detail?.title1}</TextEdit>
