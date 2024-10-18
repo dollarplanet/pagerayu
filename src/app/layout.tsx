@@ -8,7 +8,7 @@ export default async function RootLayout(props: Props) {
   return (
     <html lang="en">
       <body className="font-albert">
-        <link rel="icon" href="/favicon.ico?v=2" sizes="any" />
+        <link rel="icon" href="/common/favicon.ico" sizes="32x32" />
 
         {props.children}
       </body>
