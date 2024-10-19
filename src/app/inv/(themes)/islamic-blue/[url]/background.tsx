@@ -1,6 +1,6 @@
 import Image from "next/image";
 
-const lentera = "/themes/islamic-blue/lentera.svg";
+const lentera = "/themes/islamic-blue/lentera.png";
 
 export default function () {
   return (

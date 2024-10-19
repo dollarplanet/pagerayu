@@ -14,7 +14,7 @@ export function Pagerayu(props: Props) {
           alt="logo"
           width={0}
           height={0}
-          src="/common/logo.svg" />
+          src="/common/logo.png" />
       </Link>
       <h1 className="text-lg font-medium line-clamp-1">{props.title ?? "Pagerayu"}</h1>
     </div>
