@@ -15,26 +15,26 @@ export default function(props: Props) {
         <Image onDragStart={e => e.preventDefault()} fill alt="cover" className="object-cover object-center" src="/themes/cherry-blossom/bg.png" />
 
         <div className="absolute top-4 left-2 animate-upDown1">
-          <Image onDragStart={e => e.preventDefault()} className="w-4 animate-rotate1 opacity-50" alt="decoration" width={0} height={0} src="/themes/cherry-blossom/flower1.svg" />
+          <Image onDragStart={e => e.preventDefault()} className="w-4 animate-rotate1 opacity-50" alt="decoration" width={0} height={0} src="/themes/cherry-blossom/flower1.png" />
         </div>
         <div className="absolute animate-upDown2 top-40% left-12 ">
-          <Image onDragStart={e => e.preventDefault()} className="w-6 animate-rotate2 opacity-20" alt="decoration" width={0} height={0} src="/themes/cherry-blossom/flower1.svg" />
+          <Image onDragStart={e => e.preventDefault()} className="w-6 animate-rotate2 opacity-20" alt="decoration" width={0} height={0} src="/themes/cherry-blossom/flower1.png" />
         </div>
         <div className="absolute animate-upDown3 top-70% right-10">
-          <Image onDragStart={e => e.preventDefault()} className="w-5 animate-rotate3 opacity-30" alt="decoration" width={0} height={0} src="/themes/cherry-blossom/flower1.svg" />
+          <Image onDragStart={e => e.preventDefault()} className="w-5 animate-rotate3 opacity-30" alt="decoration" width={0} height={0} src="/themes/cherry-blossom/flower1.png" />
         </div>
 
         <div className="absolute top-8 left-32 animate-upDown2">
-          <Image onDragStart={e => e.preventDefault()} className="w-8 animate-rotate4 opacity-50" alt="decoration" width={0} height={0} src="/themes/cherry-blossom/flower2.svg" />
+          <Image onDragStart={e => e.preventDefault()} className="w-8 animate-rotate4 opacity-50" alt="decoration" width={0} height={0} src="/themes/cherry-blossom/flower2.png" />
         </div>
         <div className="absolute animate-upDown1 top-25% left-10% ">
-          <Image onDragStart={e => e.preventDefault()} className="w-10 animate-rotate1 opacity-20" alt="decoration" width={0} height={0} src="/themes/cherry-blossom/flower2.svg" />
+          <Image onDragStart={e => e.preventDefault()} className="w-10 animate-rotate1 opacity-20" alt="decoration" width={0} height={0} src="/themes/cherry-blossom/flower2.png" />
         </div>
         <div className="absolute animate-upDown4 top-80% left-30%">
-          <Image onDragStart={e => e.preventDefault()} className="w-7 animate-rotate2 opacity-30" alt="decoration" width={0} height={0} src="/themes/cherry-blossom/flower2.svg" />
+          <Image onDragStart={e => e.preventDefault()} className="w-7 animate-rotate2 opacity-30" alt="decoration" width={0} height={0} src="/themes/cherry-blossom/flower2.png" />
         </div>
         <div className="absolute top-70% left-50% animate-upDown2">
-          <Image onDragStart={e => e.preventDefault()} className="w-8 animate-rotate3 opacity-50" alt="decoration" width={0} height={0} src="/themes/cherry-blossom/flower2.svg" />
+          <Image onDragStart={e => e.preventDefault()} className="w-8 animate-rotate3 opacity-50" alt="decoration" width={0} height={0} src="/themes/cherry-blossom/flower2.png" />
         </div>
 
         {props.children}
