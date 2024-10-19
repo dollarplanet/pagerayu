@@ -1,6 +1,5 @@
 "use client";
 import dynamic from "next/dynamic";
-import ClickBehaviour from "@/app/inv/cover-behaviour/click-behaviour";
 import {MainProps} from "../../main-prop";
 import Cover from "./cover";
 import Wrapper from "./wrapper";
@@ -14,6 +13,8 @@ import Attribution from "@/app/inv/components/attribution";
 import FlatWrapper from "./flat-wrapper";
 import Image from "next/image";
 import BrideForm from "@/app/inv/components/bride-form";
+import PhoneBehaviour from "@/app/inv/cover-behaviour/phone-behaviour";
+import background from "./background";
 
 const EditableText = dynamic(() => import("@/app/inv/components/editable-text"));
 const EditableTextarea = dynamic(() => import("@/app/inv/components/editable-textarea"));
@@ -42,7 +43,7 @@ export default function(props: MainProps) {
   if(!detail) return null;
 
   return (
-    <ClickBehaviour navBg="bg-red-900/50" navFg="text-white/50" url={props.data.url} data={props.data} edit={props.edit} Cover={() => <Cover {...props} />}>
+    <PhoneBehaviour bg="bg-red-600" navBg="bg-red-900/50" navFg="text-white/50" url={props.data.url} data={props.data} edit={props.edit} Cover={() => <Cover {...props} />} Background={background}>
       <div className="font-albert flex flex-col items-stretch leading-8 w-full h-full text-center">
 
         {(["COVER", "OPENING"].includes(currentPage())) && <Wrapper>
@@ -54,7 +55,7 @@ export default function(props: MainProps) {
         </Wrapper>}
 
         {(currentPage() === "MAN") && <Wrapper>
-          {detail.manPhoto && <div className="animate-fadeIn border-8 border-red-200 shadow-2xl shadow-black/30 backdrop-blur p-35% rounded-full bg-[radial-gradient(white,pink,red)] overflow-clip">
+          {detail.manPhoto && <div className="animate-fadeIn border-8 mt-16 border-red-200 shadow-2xl shadow-black/30 backdrop-blur p-25% rounded-full bg-[radial-gradient(white,pink,red)] overflow-clip">
             <Image onDragStart={e => e.preventDefault()} fill alt="cover" className="object-cover object-center" src={process.env.NEXT_PUBLIC_PHOTO_BASEURL + detail.manPhoto} />
           </div>}
 
@@ -69,7 +70,7 @@ export default function(props: MainProps) {
         </Wrapper>}
 
         {(currentPage() === "WOMAN") && <Wrapper>
-          {detail.manPhoto && <div className="animate-fadeIn border-8 border-red-200 shadow-2xl shadow-black/30 backdrop-blur p-35% rounded-full bg-[radial-gradient(white,pink,red)] overflow-clip">
+          {detail.manPhoto && <div className="animate-fadeIn border-8 mt-16 border-red-200 shadow-2xl shadow-black/30 backdrop-blur p-25% rounded-full bg-[radial-gradient(white,pink,red)] overflow-clip">
             <Image onDragStart={e => e.preventDefault()} fill alt="cover" className="object-cover object-center" src={process.env.NEXT_PUBLIC_PHOTO_BASEURL + detail.womanPhoto} />
           </div>}
 
@@ -150,6 +151,6 @@ export default function(props: MainProps) {
         </Wrapper>}
 
       </div>
-    </ClickBehaviour >
+    </PhoneBehaviour >
   );
 }

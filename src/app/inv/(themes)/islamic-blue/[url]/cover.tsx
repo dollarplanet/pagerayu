@@ -1,24 +1,22 @@
 import Image from "next/image";
-import {MainProps} from "../../main-prop";
+import { MainProps } from "../../main-prop";
 import dynamic from "next/dynamic";
-import {useContext} from "react";
-import {PageIndexContext} from "@/app/inv/context/page-index-context";
+import { useContext } from "react";
+import { PageIndexContext } from "@/app/inv/context/page-index-context";
 import LadiesFirstForm from "@/app/inv/components/ladies-first-form";
 import CoverForm from "@/app/inv/components/cover-form";
 
 const EditableText = dynamic(() => import("@/app/inv/components/editable-text"));
 const BasicText = dynamic(() => import("@/app/inv/components/basic-text"));
 
-const lentera = "/themes/islamic-blue/lentera.svg";
-const masjid = "/themes/islamic-blue/masjid.svg";
-const awan1 = "/themes/islamic-blue/awan1.svg";
-const awan2 = "/themes/islamic-blue/awan2.svg";
-const awan3 = "/themes/islamic-blue/awan3.svg";
-const awan4 = "/themes/islamic-blue/awan4.svg";
+const lentera = "/themes/islamic-blue/lentera.png";
+const masjid = "/themes/islamic-blue/masjid.png";
+const awan1 = "/themes/islamic-blue/awan1.png";
+const awan2 = "/themes/islamic-blue/awan2.png";
 
-export default function(props: MainProps) {
+export default function (props: MainProps) {
   const TextEdit = props.edit ? EditableText : BasicText;
-  const {currentPage, openCover} = useContext(PageIndexContext)!;
+  const { currentPage, openCover } = useContext(PageIndexContext)!;
 
   const Man = () => <TextEdit url={props.data.url} name="manNickname">{props.data.detail?.manNickname}</TextEdit>;
   const Woman = () => <TextEdit url={props.data.url} name="womanNickname">{props.data.detail?.womanNickname}</TextEdit>;
@@ -36,19 +34,22 @@ export default function(props: MainProps) {
         <Image onDragStart={e => e.preventDefault()} className="absolute animate-slideInTop3 -top-28 left-0 w-30%" alt="decoration" width={0} height={0} src={lentera} />
       </div>
 
-      <div className="absolute w-full bottom-0 left-0">
+      <div className="absolute w-full bottom-0 left-0 z-50">
         <Image onDragStart={e => e.preventDefault()} className="absolute animate-slideInBottom2 -bottom-0 right-0 w-20%" alt="decoration" width={0} height={0} src={awan2} />
-        <Image onDragStart={e => e.preventDefault()} className="absolute animate-slideInBottom2 -bottom-0 left-0 w-20%" alt="decoration" width={0} height={0} src={awan4} />
+        <div className="absolute animate-slideInBottom2 -bottom-0 left-0 w-20%">
+          <Image onDragStart={e => e.preventDefault()} className="w-full scale-x-flip" alt="decoration" width={0} height={0} src={awan1} />
+        </div>
         <div className="flex justify-center absolute animate-slideInBottom4 -bottom-8 right-0 w-full">
           <Image onDragStart={e => e.preventDefault()} className="w-30%" alt="decoration" width={0} height={0} src={masjid} />
         </div>
         <Image onDragStart={e => e.preventDefault()} className="absolute animate-slideInBottom -bottom-8 right-0 w-20%" alt="decoration" width={0} height={0} src={awan1} />
-        <Image onDragStart={e => e.preventDefault()} className="absolute animate-slideInBottom -bottom-8 left-0 w-20%" alt="decoration" width={0} height={0} src={awan3} />
+        <div className="absolute animate-slideInBottom -bottom-8 left-0 w-20%">
+          <Image onDragStart={e => e.preventDefault()} className="w-full scale-x-flip" alt="decoration" width={0} height={0} src={awan2} />
+        </div>
       </div>
 
       <div className="absolute top-0 h-[20vh] w-full" />
       <div className="absolute top-0 h-[20vh] w-full bg-gradient-to-t from-transparent to-black/50 hidden md:block" />
-      <div className="absolute bottom-0 h-[40vh] w-full bg-gradient-to-b from-transparent to-black hidden md:block" />
 
       <div className="flex flex-col items-center justify-center w-full h-full font-greatVibes font-bold text-4xl text-start z-10">
         <TextEdit url={props.data.url} name="title4" className="font-albert text-2xl font-black mb-16">{props.data.detail?.title1}</TextEdit>
