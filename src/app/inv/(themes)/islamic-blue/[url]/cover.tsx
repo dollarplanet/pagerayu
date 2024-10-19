@@ -48,7 +48,6 @@ export default function(props: MainProps) {
 
       <div className="absolute top-0 h-[20vh] w-full" />
       <div className="absolute top-0 h-[20vh] w-full bg-gradient-to-t from-transparent to-black/50 hidden md:block" />
-      <div className="absolute bottom-0 h-[40vh] w-full bg-gradient-to-b from-transparent to-black hidden md:block" />
 
       <div className="flex flex-col items-center justify-center w-full h-full font-greatVibes font-bold text-4xl text-start z-10">
         <TextEdit url={props.data.url} name="title4" className="font-albert text-2xl font-black mb-16">{props.data.detail?.title1}</TextEdit>
