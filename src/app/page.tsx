@@ -1,12 +1,16 @@
-import {BiCategoryAlt, BiNavigation} from "react-icons/bi";
-import {FeatureCard} from "@/components/feature-card";
-import {Pagerayu} from "@/components/pagerayu";
+import { BiCategoryAlt, BiNavigation } from "react-icons/bi";
+import { FeatureCard } from "@/components/feature-card";
+import { Pagerayu } from "@/components/pagerayu";
 import Link from "next/link";
 import GoogleLogin from "@/components/google-login";
 import Button from "@/components/button";
 import Footer from "@/components/footer";
 import { metaCreator, metaDescription, metaKeywords, metaRobots } from "@/helpers/metadata";
 import { Metadata } from "next";
+import currentSession from "@/helpers/current-session";
+import { GoogleLogo } from "@/components/google-logo";
+import { prismaServer } from "@/helpers/db";
+import Avatar from "@/components/avatar";
 
 export const metadata: Metadata = {
   title: "Pagerayu",
@@ -16,7 +20,21 @@ export const metadata: Metadata = {
   robots: metaRobots,
 };
 
-export default function() {
+export default async function () {
+  const session = await currentSession();
+  let image: string | null | undefined = undefined;
+
+  if(session) {
+    image = (await prismaServer.user.findUnique({
+      where: {
+        id: session.id,
+      },
+      select: {
+        image: true,
+      },
+    }))?.image;
+  }
+
   return (
     <div>
       <div className="py-4 px-8 flex justify-end font-bold w-full">
@@ -32,6 +50,13 @@ export default function() {
           <h1 className="font-black text-3xl">Undangan Pernikahan Digital</h1>
           <p className="text-gray-600">Sebarkan momen bahagia anda dengan undangan yang istimewa hanya <span className="font-bold">Rp 70k</span> (1 harga untuk semua tema), masuk dan buat sekarang!</p>
           <div className="flex flex-col items-center md:items-start w-full gap-2">
+            {session && <Link href="/invitation" className="border h-10 border-gray-300 flex gap-2 rounded p-2 font-medium">
+              {image ? <Avatar alt="avatar" src={image} className="!w-6 !h-6"/> : <GoogleLogo />}
+              <div className="flex flex-col items-start gap-0">
+                <p className="text-[0.5rem] font-bold h-1.5">Lanjutkan sebagai</p>
+                <p className="text-sm">{session.email}</p>
+              </div>
+            </Link>}
             <div className="flex flex-col flex-wrap md:flex-row w-full items-center gap-2">
               <GoogleLogin />
               <Link prefetch={false} href="/katalog">
