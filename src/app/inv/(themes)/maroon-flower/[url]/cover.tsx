@@ -11,10 +11,10 @@ const BasicText = dynamic(() => import("@/app/inv/components/basic-text"));
 
 const lentera = "/themes/islamic-blue/lentera.svg";
 const masjid = "/themes/islamic-blue/masjid.svg";
-const awan1 = "/themes/islamic-blue/awan1.svg";
-const awan2 = "/themes/islamic-blue/awan2.svg";
-const awan3 = "/themes/islamic-blue/awan3.svg";
-const awan4 = "/themes/islamic-blue/awan4.svg";
+const awan1 = "/themes/islamic-blue/awan1.png";
+const awan2 = "/themes/islamic-blue/awan2.png";
+const awan3 = "/themes/islamic-blue/awan3.png";
+const awan4 = "/themes/islamic-blue/awan4.png";
 
 export default function(props: MainProps) {
   const TextEdit = props.edit ? EditableText : BasicText;

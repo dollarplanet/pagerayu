@@ -2,12 +2,12 @@ import {PageIndexContext} from "@/app/inv/context/page-index-context";
 import Image from "next/image";
 import {useContext} from "react";
 
-const rumah = "/themes/wayang/rumah.svg";
-const wayang = "/themes/wayang/wayang.svg";
-const awan1 = "/themes/wayang/awan1.svg";
-const awan2 = "/themes/wayang/awan2.svg";
-const awan3 = "/themes/wayang/awan3.svg";
-const awan4 = "/themes/wayang/awan4.svg";
+const rumah = "/themes/wayang/rumah.png";
+const wayang = "/themes/wayang/wayang.png";
+const awan1 = "/themes/wayang/awan1.png";
+const awan2 = "/themes/wayang/awan2.png";
+const awan3 = "/themes/wayang/awan3.png";
+const awan4 = "/themes/wayang/awan4.png";
 
 type Props = {
   children: React.ReactNode;
