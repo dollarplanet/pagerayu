@@ -9,12 +9,12 @@ import CoverForm from "@/app/inv/components/cover-form";
 const EditableText = dynamic(() => import("@/app/inv/components/editable-text"));
 const BasicText = dynamic(() => import("@/app/inv/components/basic-text"));
 
-const rumah = "/themes/wayang/rumah.svg";
-const wayang = "/themes/wayang/wayang.svg";
-const awan1 = "/themes/wayang/awan1.svg";
-const awan2 = "/themes/wayang/awan2.svg";
-const awan3 = "/themes/wayang/awan3.svg";
-const awan4 = "/themes/wayang/awan4.svg";
+const rumah = "/themes/wayang/rumah.png";
+const wayang = "/themes/wayang/wayang.png";
+const awan1 = "/themes/wayang/awan1.png";
+const awan2 = "/themes/wayang/awan2.png";
+const awan3 = "/themes/wayang/awan3.png";
+const awan4 = "/themes/wayang/awan4.png";
 
 export default function(props: MainProps) {
   const TextEdit = props.edit ? EditableText : BasicText;
@@ -43,7 +43,6 @@ export default function(props: MainProps) {
       </div>
 
       <div className="absolute top-0 h-[20vh] w-full" />
-      <div className="absolute bottom-0 h-[40vh] w-full bg-gradient-to-b from-transparent to-black hidden md:block" />
 
       <div className="flex flex-col items-center justify-center w-full h-full font-greatVibes font-bold text-4xl text-start z-10">
         <TextEdit url={props.data.url} name="title4" className="font-albert text-2xl font-black mb-16">{props.data.detail?.title1}</TextEdit>
