@@ -55,7 +55,7 @@ export default function(props: MainProps) {
         </Wrapper>}
 
         {(currentPage() === "MAN") && <Wrapper>
-          {detail.manPhoto && <div className="animate-fadeIn border-8 border-red-200 shadow-2xl shadow-black/30 backdrop-blur p-35% rounded-full bg-[radial-gradient(white,pink,red)] overflow-clip">
+          {detail.manPhoto && <div className="animate-fadeIn border-8 mt-16 border-red-200 shadow-2xl shadow-black/30 backdrop-blur p-25% rounded-full bg-[radial-gradient(white,pink,red)] overflow-clip">
             <Image onDragStart={e => e.preventDefault()} fill alt="cover" className="object-cover object-center" src={process.env.NEXT_PUBLIC_PHOTO_BASEURL + detail.manPhoto} />
           </div>}
 
@@ -70,7 +70,7 @@ export default function(props: MainProps) {
         </Wrapper>}
 
         {(currentPage() === "WOMAN") && <Wrapper>
-          {detail.manPhoto && <div className="animate-fadeIn border-8 border-red-200 shadow-2xl shadow-black/30 backdrop-blur p-35% rounded-full bg-[radial-gradient(white,pink,red)] overflow-clip">
+          {detail.manPhoto && <div className="animate-fadeIn border-8 mt-16 border-red-200 shadow-2xl shadow-black/30 backdrop-blur p-25% rounded-full bg-[radial-gradient(white,pink,red)] overflow-clip">
             <Image onDragStart={e => e.preventDefault()} fill alt="cover" className="object-cover object-center" src={process.env.NEXT_PUBLIC_PHOTO_BASEURL + detail.womanPhoto} />
           </div>}
 
