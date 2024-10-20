@@ -55,7 +55,7 @@ export default function(props: MainProps) {
           </div>
         </Wrapper>}
 
-        {(currentPage() === "MAN") && <Wrapper>
+        {(currentPage() === "MAN") && <Wrapper noFlower>
           <BrideWrapper>
             {detail.manPhoto && <Image onDragStart={e => e.preventDefault()} fill alt="cover" className="object-cover object-center" src={process.env.NEXT_PUBLIC_PHOTO_BASEURL + detail.manPhoto} />}
           </BrideWrapper>
@@ -70,7 +70,7 @@ export default function(props: MainProps) {
           {props.edit && <BrideForm url={props.data.url} bride="man" />}
         </Wrapper>}
 
-        {(currentPage() === "WOMAN") && <Wrapper>
+        {(currentPage() === "WOMAN") && <Wrapper noFlower>
           <BrideWrapper>
             {detail.womanPhoto && <Image onDragStart={e => e.preventDefault()} fill alt="cover" className="object-cover object-center" src={process.env.NEXT_PUBLIC_PHOTO_BASEURL + detail.womanPhoto} />}
           </BrideWrapper>
