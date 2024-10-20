@@ -12,9 +12,9 @@ import DateForm from "@/app/inv/components/date-form";
 import GreetingForm from "@/app/inv/components/greeting-form";
 import Attribution from "@/app/inv/components/attribution";
 import BrideWrapper from "./bride-wrapper";
-import Lentera from "./lentera";
 import PhoneBehaviour from "@/app/inv/cover-behaviour/phone-behaviour";
 import background from "./background";
+import FlatWrapper from "./flat-wrapper";
 
 const EditableText = dynamic(() => import("@/app/inv/components/editable-text"));
 const EditableTextarea = dynamic(() => import("@/app/inv/components/editable-textarea"));
@@ -85,22 +85,22 @@ export default function(props: MainProps) {
           {props.edit && <BrideForm url={props.data.url} bride="woman" />}
         </Wrapper>}
 
-        {(pageActive("GALLERY") || props.edit) && (currentPage() === "GALLERY") && <Lentera>
+        {(pageActive("GALLERY") || props.edit) && (currentPage() === "GALLERY") && <FlatWrapper>
           {(props.data.gallery.length > 0) && <Gallery edit={props.edit} data={props.data.gallery} />}
           {props.edit && <GalleryForm url={props.data.url} />}
-        </Lentera>}
+        </FlatWrapper>}
 
         {(currentPage() === "CONTRACT") && <Wrapper>
           <div className="w-full h-full relative">
-            <div className="absolute animate-slideInBottom top-4 left-2 p-20% box-border bg-blue-50/30 blur rounded-full overflow-clip" />
-            <div className="absolute animate-slideInLeft top-52 right-8 p-15% box-border bg-blue-50/30 blur-lg rounded-full overflow-clip" />
-            <div className="absolute animate-slideInTop3 top-2 right-1 p-15% box-border bg-blue-50/20 blur backdrop-blur rounded-full overflow-clip" />
-            <div className="absolute animate-slideInLeft bottom-1 left-32 p-10% box-border bg-blue-50/20 blur backdrop-blur rounded-full overflow-clip" />
-            <div className="absolute animate-slideInTop4 top-24 left-2 p-5% box-border bg-blue-50 blur-sm backdrop-blur rounded-full overflow-clip" />
-            <div className="absolute animate-slideInBottom2 bottom-48 right-4 w-4 h-4 box-border bg-blue-50 blur-sm rounded-full overflow-clip" />
+            <div className="absolute animate-slideInBottom top-4 left-2 p-20% box-border bg-red-50/30 blur rounded-full overflow-clip" />
+            <div className="absolute animate-slideInLeft top-52 right-8 p-15% box-border bg-red-50/30 blur-lg rounded-full overflow-clip" />
+            <div className="absolute animate-slideInTop3 top-2 right-1 p-15% box-border bg-red-50/20 blur backdrop-blur rounded-full overflow-clip" />
+            <div className="absolute animate-slideInLeft bottom-1 left-32 p-10% box-border bg-red-50/20 blur backdrop-blur rounded-full overflow-clip" />
+            <div className="absolute animate-slideInTop4 top-24 left-2 p-5% box-border bg-red-50 blur-sm backdrop-blur rounded-full overflow-clip" />
+            <div className="absolute animate-slideInBottom2 bottom-48 right-4 w-4 h-4 box-border bg-red-50 blur-sm rounded-full overflow-clip" />
 
-            <div className="absolute animate-fadeIn top-0 left-0 flex w-full h-full items-start justify-center p-8">
-              <div className="p-4 py-16 b border-8 border-blue-50 text-white rounded-full bg-blue-950/50">
+            <div className="absolute animate-fadeIn top-0 left-0 flex w-full h-full items-start justify-center p-8 pt-16">
+              <div className="p-8 py-16 text-white bg-[#A82841]">
                 <TextEdit url={props.data.url} name="title5" className="font-luckiestGuy text-2xl font-medium">{detail.title5}</TextEdit>
                 <p className="font-medium text-4xl">{dayNameRel(detail.contract, detail.contractTimezone)}</p>
                 <p className="font-black text-8xl">{dateRel(detail.contract, detail.contractTimezone)}</p>
@@ -116,15 +116,15 @@ export default function(props: MainProps) {
 
         {(currentPage() === "RECEPTION") && <Wrapper>
           <div className="w-full h-full relative">
-            <div className="absolute animate-slideInBottom top-4 left-2 p-20% box-border bg-blue-50/30 blur rounded-full overflow-clip" />
-            <div className="absolute animate-slideInLeft top-52 right-8 p-15% box-border bg-blue-50/30 blur-lg rounded-full overflow-clip" />
-            <div className="absolute animate-slideInTop3 top-2 right-1 p-15% box-border bg-blue-50/20 blur backdrop-blur rounded-full overflow-clip" />
-            <div className="absolute animate-slideInLeft bottom-1 left-32 p-10% box-border bg-blue-50/20 blur backdrop-blur rounded-full overflow-clip" />
-            <div className="absolute animate-slideInTop4 top-24 left-2 p-5% box-border bg-blue-50 blur-sm backdrop-blur rounded-full overflow-clip" />
-            <div className="absolute animate-slideInBottom2 bottom-48 right-4 w-4 h-4 box-border bg-blue-50 blur-sm rounded-full overflow-clip" />
+            <div className="absolute animate-slideInBottom top-4 left-2 p-20% box-border bg-red-50/30 blur rounded-full overflow-clip" />
+            <div className="absolute animate-slideInLeft top-52 right-8 p-15% box-border bg-red-50/30 blur-lg rounded-full overflow-clip" />
+            <div className="absolute animate-slideInTop3 top-2 right-1 p-15% box-border bg-red-50/20 blur backdrop-blur rounded-full overflow-clip" />
+            <div className="absolute animate-slideInLeft bottom-1 left-32 p-10% box-border bg-red-50/20 blur backdrop-blur rounded-full overflow-clip" />
+            <div className="absolute animate-slideInTop4 top-24 left-2 p-5% box-border bg-red-50 blur-sm backdrop-blur rounded-full overflow-clip" />
+            <div className="absolute animate-slideInBottom2 bottom-48 right-4 w-4 h-4 box-border bg-red-50 blur-sm rounded-full overflow-clip" />
 
-            <div className="absolute animate-fadeIn top-0 left-0 flex w-full h-full items-start justify-center p-8">
-              <div className="p-4 py-16 b border-8 border-blue-50 text-white rounded-full bg-blue-950/50">
+            <div className="absolute animate-fadeIn top-0 left-0 flex w-full h-full items-start justify-center p-8 pt-16">
+              <div className="p-8 py-16 text-white bg-[#A82841]">
                 <TextEdit url={props.data.url} name="title4" className="font-luckiestGuy text-2xl font-medium">{detail.title4}</TextEdit>
                 <p className="font-medium text-4xl">{dayNameRel(detail.reception, detail.receptionTimezone)}</p>
                 <p className="font-black text-8xl">{dateRel(detail.reception, detail.receptionTimezone)}</p>
@@ -138,13 +138,13 @@ export default function(props: MainProps) {
           {props.edit && <DateForm url={props.data.url} field="reception" defaultValue={detail.reception} defaultTimezone={detail.receptionTimezone} />}
         </Wrapper>}
 
-        {(pageActive("STORY") || props.edit) && (currentPage() === "STORY") && <Lentera>
+        {(pageActive("STORY") || props.edit) && (currentPage() === "STORY") && <FlatWrapper>
           {(props.data.story.length > 0) && <Story edit={props.edit} data={props.data.story} />}
           {props.edit && <StoryForm url={props.data.url} />}
-        </Lentera>}
+        </FlatWrapper>}
 
         {(pageActive("VIDEO") || props.edit) && (currentPage() === "VIDEO") && <Wrapper>
-          {detail.video && <div className="flex w-full justify-stretch pb-32">
+          {detail.video && <div className="realtive z-10 flex w-full justify-stretch pb-32">
             <ReactPlayer url={detail.video} />
           </div>}
           {props.edit && <VideoForm url={props.data.url} defaultValue={detail.video ?? undefined} />}
@@ -153,7 +153,7 @@ export default function(props: MainProps) {
         {(pageActive("GIFT") || props.edit) && (currentPage() === "GIFT") && <Wrapper>
           <div className="w-full h-full flex flex-col items-stretch justify-start mt-32">
             <TextEdit url={props.data.url} name="title6" className="animate-fadeIn font-luckiestGuy text-2xl font-medium mb-8">{detail.title6}</TextEdit>
-            {(props.data.gift.length > 0) && <GiftList gift={props.data.gift} edit={props.edit} bg="bg-blue-950/50" fg="text-white" />}
+            {(props.data.gift.length > 0) && <GiftList gift={props.data.gift} edit={props.edit} bg="bg-red-950/50" fg="text-white" />}
             <TextareaEdit url={props.data.url} name="sentence3" className="px-8 text-sm animate-fadeIn mt-1">{detail.sentence3}</TextareaEdit>
             {props.edit && <GiftForm url={props.data.url} />}
           </div>
@@ -162,9 +162,9 @@ export default function(props: MainProps) {
         {(currentPage() === "GREETING") && <Wrapper>
           <div className="w-full h-full flex flex-col items-stretch justify-start mt-32">
             <TextEdit url={props.data.url} name="title7" className="animate-fadeIn font-luckiestGuy text-2xl font-medium mb-8">{detail.title7}</TextEdit>
-            {(props.data.greeting.length > 0) && <GreetingList url={props.data.url} greeting={props.data.greeting} bg="bg-blue-950/50" fg="text-white" />}
+            {(props.data.greeting.length > 0) && <GreetingList url={props.data.url} greeting={props.data.greeting} bg="bg-red-950/50" fg="text-white" />}
             <GreetingForm bg="bg-black/50" fg="text-white/50" url={props.data.url} />
-            <Attribution source="https://www.freepik.com/free-vector/realistic-vertical-poster-template-islamic-ramadan-celebration_37570786.htm" bg="bg-black/50" fg="text-white/50" />
+            <Attribution source="https://www.freepik.com/free-vector/elegant-wedding-card-template-set-with-maroon-floral-leaves_7058710.htm" bg="bg-black/50" fg="text-white/50" />
             <TextareaEdit url={props.data.url} name="sentence5" className="mt-8 px-8 text-sm animate-fadeIn">{detail.sentence5}</TextareaEdit>
           </div>
         </Wrapper>}
