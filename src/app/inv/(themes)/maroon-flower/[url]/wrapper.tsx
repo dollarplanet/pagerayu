@@ -17,7 +17,8 @@ export default function (props: Props) {
 
         <Image priority onDragStart={e => e.preventDefault()} className="absolute blur-sm opacity-70 top-50% right-40 w-8" alt="decoration" width={0} height={0} src="/themes/maroon-flower/leaf1.png" />
         <Image priority onDragStart={e => e.preventDefault()} className="absolute blur-sm opacity-70 top-30% left-32 w-12" alt="decoration" width={0} height={0} src="/themes/maroon-flower/leaf3.png" />
-        <Image priority onDragStart={e => e.preventDefault()} className="absolute blur-sm opacity-70 top-10% left-10 w-12" alt="decoration" width={0} height={0} src="/themes/maroon-flower/leaf2.png" />
+        <Image priority onDragStart={e => e.preventDefault()} className="absolute blur-sm opacity-70 top-10% right-10 w-12" alt="decoration" width={0} height={0} src="/themes/maroon-flower/leaf2.png" />
+        <Image priority onDragStart={e => e.preventDefault()} className="absolute blur-sm opacity-70 top-0 left-0 w-50%" alt="decoration" width={0} height={0} src="/themes/maroon-flower/flower2.png" />
 
         {props.children}
 
