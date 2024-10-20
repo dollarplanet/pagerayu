@@ -22,29 +22,29 @@ export default function (props: MainProps) {
   const Woman = () => <TextEdit url={props.data.url} name="womanNickname">{props.data.detail?.womanNickname}</TextEdit>;
 
   return (
-    <div className="z-50 md:z-10 relative h-full bg-[radial-gradient(#43aade,#2a8cbd,#0d63d4)]">
+    <div className="z-50 relative h-full bg-[radial-gradient(#43aade,#2a8cbd,#0d63d4)]">
       {props.data.detail?.cover && <Image onDragStart={e => e.preventDefault()} fill alt="cover" className="object-cover object-center" src={process.env.NEXT_PUBLIC_PHOTO_BASEURL + props.data.detail!.cover} />}
 
       {props.edit && <CoverForm url={props.data.url} />}
       {props.edit && <LadiesFirstForm url={props.data.url} defaultChecked={props.data.detail?.ladiesFirst} />}
 
       <div className="absolute top-0 left-0 w-full">
-        <Image onDragStart={e => e.preventDefault()} className="absolute animate-slideInTop top-0 -right-0 w-10%" alt="decoration" width={0} height={0} src={lentera} />
-        <Image onDragStart={e => e.preventDefault()} className="absolute animate-slideInTop2 top-0 right-0 w-20%" alt="decoration" width={0} height={0} src={lentera} />
-        <Image onDragStart={e => e.preventDefault()} className="absolute animate-slideInTop3 -top-28 left-0 w-30%" alt="decoration" width={0} height={0} src={lentera} />
+        <Image priority onDragStart={e => e.preventDefault()} className="absolute animate-slideInTop top-0 -right-0 w-10%" alt="decoration" width={0} height={0} src={lentera} />
+        <Image priority onDragStart={e => e.preventDefault()} className="absolute animate-slideInTop2 top-0 right-0 w-20%" alt="decoration" width={0} height={0} src={lentera} />
+        <Image priority onDragStart={e => e.preventDefault()} className="absolute animate-slideInTop3 -top-28 left-0 w-30%" alt="decoration" width={0} height={0} src={lentera} />
       </div>
 
       <div className="absolute w-full bottom-0 left-0 z-50">
-        <Image onDragStart={e => e.preventDefault()} className="absolute animate-slideInBottom2 -bottom-0 right-0 w-20%" alt="decoration" width={0} height={0} src={awan2} />
+        <Image priority onDragStart={e => e.preventDefault()} className="absolute animate-slideInBottom2 -bottom-0 right-0 w-20%" alt="decoration" width={0} height={0} src={awan2} />
         <div className="absolute animate-slideInBottom2 -bottom-0 left-0 w-20%">
-          <Image onDragStart={e => e.preventDefault()} className="w-full scale-x-flip" alt="decoration" width={0} height={0} src={awan1} />
+          <Image priority onDragStart={e => e.preventDefault()} className="w-full scale-x-flip" alt="decoration" width={0} height={0} src={awan1} />
         </div>
         <div className="flex justify-center absolute animate-slideInBottom4 -bottom-8 right-0 w-full">
-          <Image onDragStart={e => e.preventDefault()} className="w-30%" alt="decoration" width={0} height={0} src={masjid} />
+          <Image priority onDragStart={e => e.preventDefault()} className="w-30%" alt="decoration" width={0} height={0} src={masjid} />
         </div>
-        <Image onDragStart={e => e.preventDefault()} className="absolute animate-slideInBottom -bottom-8 right-0 w-20%" alt="decoration" width={0} height={0} src={awan1} />
+        <Image priority onDragStart={e => e.preventDefault()} className="absolute animate-slideInBottom -bottom-8 right-0 w-20%" alt="decoration" width={0} height={0} src={awan1} />
         <div className="absolute animate-slideInBottom -bottom-8 left-0 w-20%">
-          <Image onDragStart={e => e.preventDefault()} className="w-full scale-x-flip" alt="decoration" width={0} height={0} src={awan2} />
+          <Image priority onDragStart={e => e.preventDefault()} className="w-full scale-x-flip" alt="decoration" width={0} height={0} src={awan2} />
         </div>
       </div>
 

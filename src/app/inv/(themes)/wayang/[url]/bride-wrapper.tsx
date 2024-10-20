@@ -44,7 +44,7 @@ export default function(props: Props) {
       <div className="relative flex flex-col items-center justify-center h-full w-full">
         <div className="absolute animate-slideInBottom3 top-8 right-0 w-52">
           <div className="w-full animate-upDown4">
-            <Image onDragStart={e => e.preventDefault()} className="w-full animate-leftRight3" alt="decoration" width={0} height={0} src={rumah} />
+            <Image priority onDragStart={e => e.preventDefault()} className="w-full animate-leftRight3" alt="decoration" width={0} height={0} src={rumah} />
           </div>
         </div>
 
@@ -64,13 +64,13 @@ export default function(props: Props) {
         </div>
 
         <div className="absolute animate-slideInBottom1 -bottom-5 right-0 w-full">
-          <Image onDragStart={e => e.preventDefault()} className="animate-upDown1 w-full" alt="decoration" width={0} height={0} src={awan3} />
+          <Image priority onDragStart={e => e.preventDefault()} className="animate-upDown1 w-full" alt="decoration" width={0} height={0} src={awan3} />
         </div>
         <div className="absolute animate-slideInBottom2 -bottom-6 right-0 w-full">
-          <Image onDragStart={e => e.preventDefault()} className="w-full animate-upDown4" alt="decoration" width={0} height={0} src={awan2} />
+          <Image priority onDragStart={e => e.preventDefault()} className="w-full animate-upDown4" alt="decoration" width={0} height={0} src={awan2} />
         </div>
         <div className="absolute animate-slideInBottom -bottom-10 right-0 w-full">
-          <Image onDragStart={e => e.preventDefault()} className="w-full animate-upDown3" alt="decoration" width={0} height={0} src={awan1} />
+          <Image priority onDragStart={e => e.preventDefault()} className="w-full animate-upDown3" alt="decoration" width={0} height={0} src={awan1} />
         </div>
       </div>
     </div>
