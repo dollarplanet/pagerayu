@@ -40,7 +40,7 @@ export default function (props: MainProps) {
       <Image priority onDragStart={e => e.preventDefault()} className="absolute blur-sm opacity-70 bottom-10% right-10 w-12" alt="decoration" width={0} height={0} src="/themes/maroon-flower/leaf2.png" />
 
       <div className="flex text-white flex-col items-center justify-center w-full h-full font-greatVibes font-bold text-4xl text-start z-10">
-        <TextEdit url={props.data.url} name="title4" className="font-albert text-2xl font-semibold mb-16">{props.data.detail?.title1}</TextEdit>
+        <TextEdit url={props.data.url} name="title1" className="font-albert text-2xl font-semibold mb-16">{props.data.detail?.title1}</TextEdit>
 
         <div className="flex gap-2 font-islandMoments font-normal text-8xl tracking-[-2rem]">
           {props.data.detail?.ladiesFirst ? <WomanChar /> : <ManChar />}

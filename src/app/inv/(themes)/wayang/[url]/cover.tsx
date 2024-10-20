@@ -45,7 +45,7 @@ export default function(props: MainProps) {
       <div className="absolute top-0 h-[20vh] w-full" />
 
       <div className="flex flex-col items-center justify-center w-full h-full font-greatVibes font-bold text-4xl text-start z-10">
-        <TextEdit url={props.data.url} name="title4" className="font-albert text-2xl font-black mb-16">{props.data.detail?.title1}</TextEdit>
+        <TextEdit url={props.data.url} name="title1" className="font-albert text-2xl font-black mb-16">{props.data.detail?.title1}</TextEdit>
 
         {props.data.detail?.ladiesFirst ? <Woman /> : <Man />}
         <TextEdit url={props.data.url} name="title12">{props.data.detail?.title12}</TextEdit>

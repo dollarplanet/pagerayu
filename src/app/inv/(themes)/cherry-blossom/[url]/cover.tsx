@@ -27,7 +27,7 @@ export default function(props: MainProps) {
       <Image priority onDragStart={e => e.preventDefault()} className="absolute top-0 -left-4 w-full animate-slideInRight" alt="decoration" width={0} height={0} src="/themes/cherry-blossom/tree1.png" />
 
       <div className="flex flex-col items-center justify-center w-full h-full font-greatVibes font-bold text-4xl text-start z-10">
-        <TextEdit url={props.data.url} name="title4" className="font-albert text-2xl font-black mb-8">{props.data.detail?.title1}</TextEdit>
+        <TextEdit url={props.data.url} name="title1" className="font-albert text-2xl font-black mb-8">{props.data.detail?.title1}</TextEdit>
 
         {props.data.detail?.ladiesFirst ? <Woman /> : <Man />}
         <TextEdit url={props.data.url} name="title12">{props.data.detail?.title12}</TextEdit>
