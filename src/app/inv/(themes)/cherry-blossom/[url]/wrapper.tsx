@@ -40,12 +40,12 @@ export default function(props: Props) {
         {props.children}
         <div className="absolute top-0 -right-4 w-80% animate-slideInLeft">
           <div className="w-full animate-shakeRotateRight">
-            <Image onDragStart={e => e.preventDefault()} className="w-full scale-x-flip" alt="decoration" width={0} height={0} src="/themes/cherry-blossom/tree1.png" />
+            <Image priority onDragStart={e => e.preventDefault()} className="w-full scale-x-flip" alt="decoration" width={0} height={0} src="/themes/cherry-blossom/tree1.png" />
           </div>
         </div>
         <div className="absolute top-36 -right-4 w-50% animate-slideInLeft2">
           <div className="w-full animate-shakeRotateRight2">
-            <Image onDragStart={e => e.preventDefault()} className="w-full scale-x-flip" alt="decoration" width={0} height={0} src="/themes/cherry-blossom/tree2.png" />
+            <Image priority onDragStart={e => e.preventDefault()} className="w-full scale-x-flip" alt="decoration" width={0} height={0} src="/themes/cherry-blossom/tree2.png" />
           </div>
         </div>
       </div>
