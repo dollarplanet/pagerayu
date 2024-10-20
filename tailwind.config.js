@@ -53,6 +53,7 @@ module.exports = {
         irish: ['IrishGrover', 'sans-serif'],
         greatVibes: ['GreatVibes', 'sans-serif'],
         luckiestGuy: ['LuckiestGuy', 'sans-serif'],
+        islandMoments: ['IslandMoments', 'sans-serif'],
       },
       fontSize: {
         "xxs": ["0.4rem", "0.5rem"],
