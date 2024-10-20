@@ -162,3 +162,10 @@
   font-weight: 400;
   font-style: normal;
 }
+
+@font-face {
+  font-family: 'IslandMoments';
+  src: url('/fonts/IslandMoments-Regular.ttf') format('truetype');
+  font-weight: 400;
+  font-style: normal;
+}
