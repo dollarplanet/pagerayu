@@ -31,6 +31,11 @@ const themes: {id: number, name: string, url: string}[] = [
     name: "Lily",
     url: "lily",
   },
+  {
+    id: 7,
+    name: "Lavender",
+    url: "lavender",
+  },
 ];
 
 export default async function() {
