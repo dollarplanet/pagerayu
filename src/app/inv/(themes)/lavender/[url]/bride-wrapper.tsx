@@ -8,7 +8,7 @@ export default function({children}: {children: React.ReactNode}) {
       <div className="absolute animate-slideInTop4 top-0 right-0 w-10% h-10% box-border bg-white blur-sm backdrop-blur rounded-full overflow-clip" />
       <div className="absolute animate-slideInBottom2 bottom-8 left-4 w-5% h-5% box-border bg-white blur-sm rounded-full overflow-clip" />
 
-      <div className="absolute animate-fadeIn border-8 border-white-300/30 backdrop-blur top-0 left-0 w-full h-full rounded-full bg-[radial-gradient(#808720,#3D410B)] overflow-clip">
+      <div className="absolute animate-fadeIn border-8 border-white-300/30 backdrop-blur top-0 left-0 w-full h-full rounded-full bg-[radial-gradient(#AB95FF,#452081)] overflow-clip">
         {children}
       </div>
     </div>
