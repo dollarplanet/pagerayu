@@ -32,13 +32,13 @@ export default function (props: MainProps) {
       <div className="absolute bottom-10% left-8 w-20% p-10% bg-purple-300/20 rounded-full blur" />
       <div className="absolute top-10% left-16 w-30% p-15% bg-purple-300/20 rounded-full blur" />
 
-      {<Image priority onDragStart={e => e.preventDefault()} className="absolute -bottom-10% right-0 h-90%" alt="decoration" width={0} height={0} src="/themes/lavender/lavender1.png" />}
-      {<Image priority onDragStart={e => e.preventDefault()} className="absolute -bottom-50% right-10% h-90%" alt="decoration" width={0} height={0} src="/themes/lavender/lavender1.png" />}
+      <Image priority onDragStart={e => e.preventDefault()} className="absolute -bottom-10% right-0 h-90%" alt="decoration" width={0} height={0} src="/themes/lavender/lavender1.png" />
+      <Image priority onDragStart={e => e.preventDefault()} className="absolute -bottom-50% right-10% h-90%" alt="decoration" width={0} height={0} src="/themes/lavender/lavender1.png" />
 
       <Image priority onDragStart={e => e.preventDefault()} className="absolute blur-sm opacity-70 top-5% left-40% w-16" alt="decoration" width={0} height={0} src="/themes/lavender/lavender2.png" />
       <Image priority onDragStart={e => e.preventDefault()} className="absolute blur-sm opacity-70 top-10% right-16 w-16" alt="decoration" width={0} height={0} src="/themes/lavender/lavender3.png" />
-      <Image priority onDragStart={e => e.preventDefault()} className="absolute blur-sm opacity-70 bottom-50% left-4 w-16" alt="decoration" width={0} height={0} src="/themes/lavender/lavender4.png" /> 
-      <Image priority onDragStart={e => e.preventDefault()} className="absolute blur-sm opacity-70 bottom-10% left-30% w-12" alt="decoration" width={0} height={0} src="/themes/lavender/lavender3.png" /> 
+      <Image priority onDragStart={e => e.preventDefault()} className="absolute blur-sm opacity-70 bottom-50% left-4 w-16" alt="decoration" width={0} height={0} src="/themes/lavender/lavender4.png" />
+      <Image priority onDragStart={e => e.preventDefault()} className="absolute blur-sm opacity-70 bottom-10% left-30% w-12" alt="decoration" width={0} height={0} src="/themes/lavender/lavender3.png" />
 
       <div className="flex text-white flex-col items-center justify-start py-16 pr-32 pt-32 w-full h-full font-greatVibes font-bold text-4xl text-start z-10">
         <div className="flex gap-2 font-islandMoments font-normal text-8xl tracking-[-2rem]">
