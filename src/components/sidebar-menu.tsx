@@ -5,7 +5,7 @@ import Link from "next/link";
 import {usePathname} from "next/navigation";
 import {useEffect, useState} from "react";
 import {IconType} from "react-icons";
-import Badge from "./badge";
+import {Badge} from "./badge";
 
 type Props = {
   icon: IconType,

@@ -8,7 +8,7 @@ type Props = {
   children: React.ReactNode;
 }
 
-export default function(props: Props) {
+export function Lentera(props: Props) {
   const {onTouchEnd, onTouchMove, onTouchStart, onWheel} = useContext(PageIndexContext)!;
 
   return (

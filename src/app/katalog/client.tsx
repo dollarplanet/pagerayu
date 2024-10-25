@@ -6,16 +6,16 @@ import {useRouter} from "next/navigation";
 import {currentSession} from "@/helpers/current-session";
 import {getKatalogAction} from "./get-katalog-action";
 import {signIn} from "next-auth/react";
-import PageTitle from "@/components/page-title";
-import Button from "@/components/button";
-import GoogleLogin from "@/components/google-login";
+import {PageTitle} from "@/components/page-title";
+import {Button} from "@/components/button";
+import {GoogleLogin} from "@/components/google-login";
 
 type Props = {
   session: Awaited<ReturnType<typeof currentSession>>,
   data: Awaited<ReturnType<typeof getKatalogAction>>,
 };
 
-export default function({session, data}: Props) {
+export function Client({session, data}: Props) {
   const router = useRouter();
 
   const onCreate = (using: number) => {

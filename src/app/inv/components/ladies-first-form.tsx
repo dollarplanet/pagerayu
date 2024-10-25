@@ -7,7 +7,7 @@ type Props = {
   defaultChecked?: boolean;
 }
 
-export default function(props: Props) {
+export function LadiesFirstForm(props: Props) {
 
   const onChange = async (e: ChangeEvent<HTMLInputElement>) => {
     try {

@@ -12,7 +12,7 @@ type Props = {
   url: string;
 }
 
-export default function(props: Props) {
+export function MusicPlayer(props: Props) {
   const {openModal, playing, setPlaying} = useContext(MusicModalContext)!;
 
   return (    

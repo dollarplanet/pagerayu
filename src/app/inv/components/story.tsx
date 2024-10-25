@@ -13,7 +13,7 @@ type Props = {
   edit?: boolean,
 }
 
-export default function(props: Props) {
+export function Story(props: Props) {
   const {index, setIndex} = useContext(StoryContext)!;
 
   const handleDelete = async (id: number) => {

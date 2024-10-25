@@ -1,5 +1,5 @@
 import {createContext} from "react";
-import useModal from "./use-modal";
+import {useModal} from "./use-modal";
 
 export const ShareModalContext = createContext<ReturnType<typeof useModal> | undefined>(undefined);
 

@@ -1,5 +1,5 @@
 "use client";
-import Button from "@/components/button";
+import {Button} from "@/components/button";
 import {useRouter} from "next/navigation";
 import {restoreAction} from "./restore-action";
 import {toast, Toaster} from "react-hot-toast";
@@ -9,7 +9,7 @@ type Props = {
   url: string
 }
 
-export default function(props: Props) {
+export function Modal(props: Props) {
   const router = useRouter();
   const [loading, setLoading] = useState(false);
 

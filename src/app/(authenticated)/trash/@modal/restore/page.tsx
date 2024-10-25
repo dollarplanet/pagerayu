@@ -1,10 +1,10 @@
-import Forbidden from "@/components/forbidden";
+import {Forbidden} from "@/components/forbidden";
 import {currentSession} from "@/helpers/current-session";
 import {isForbidden} from "@/helpers/is-forbidden";
 import dynamic from "next/dynamic";
 import {redirect} from "next/navigation";
 
-const Modal = dynamic(() => import("@/app/(authenticated)/trash/@modal/restore/modal"));
+const Modal = dynamic(() => import("@/app/(authenticated)/trash/@modal/restore/modal").then(mod => mod.Modal));
 
 export default async function Page({searchParams}: any) {
   const session = await currentSession();

@@ -7,7 +7,7 @@ type Props = {
   modal: any,
 }
 
-export default function(props: Props) {
+export default function Layout(props: Props) {
   const pathname = usePathname();
 
   return (

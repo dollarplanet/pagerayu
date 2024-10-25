@@ -3,13 +3,13 @@ import {MainProps} from "../../main-prop";
 import dynamic from "next/dynamic";
 import {useContext} from "react";
 import {PageIndexContext} from "@/app/inv/context/page-index-context";
-import LadiesFirstForm from "@/app/inv/components/ladies-first-form";
-import CoverForm from "@/app/inv/components/cover-form";
+import {LadiesFirstForm} from "@/app/inv/components/ladies-first-form";
+import {CoverForm} from "@/app/inv/components/cover-form";
 
-const EditableText = dynamic(() => import("@/app/inv/components/editable-text"));
-const BasicText = dynamic(() => import("@/app/inv/components/basic-text"));
+const EditableText = dynamic(() => import("@/app/inv/components/editable-text").then(mod => mod.EditableText));
+const BasicText = dynamic(() => import("@/app/inv/components/basic-text").then(mod => mod.BasicText));
 
-export default function(props: MainProps) {
+export function Cover(props: MainProps) {
   const TextEdit = props.edit ? EditableText : BasicText;
   const {currentPage, openCover} = useContext(PageIndexContext)!;
 

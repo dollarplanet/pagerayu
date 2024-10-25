@@ -1,6 +1,6 @@
 import {SkeletonRect} from "@/components/skeleton-rect";
 
-export default function(): JSX.Element {
+export default function Loading(): JSX.Element {
   return (
     <div className="w-full p-4">
       <SkeletonRect className="h-8 max-w-60 mb-4" />

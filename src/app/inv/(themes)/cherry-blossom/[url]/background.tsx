@@ -1,6 +1,6 @@
 import Image from "next/image";
 
-export default function () {
+export function Background() {
   return (
     <div className="w-full h-full relative">
       <Image onDragStart={e => e.preventDefault()} className="absolute top-0 -left-4 w-30% blur" alt="decoration" width={0} height={0} src="/themes/cherry-blossom/tree1.png" />

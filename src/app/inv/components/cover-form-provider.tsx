@@ -1,17 +1,17 @@
 import {useForm} from "react-hook-form";
 import {toast} from "react-hot-toast";
-import Button from "@/components/button";
+import {Button} from "@/components/button";
 import {ChangeEvent, useCallback, useContext, useState} from "react";
 import imageCompression from "browser-image-compression";
 import {changeCoverAction} from "@/app/inv/actions/change-cover-action";
 import {compressOption, maxPhotoSize} from "@/helpers/utils";
 import {CoverFormModalContext} from "../context/cover-form-modal-context";
-import IconButton from "@/components/icon-button";
-import Spinner from "@/components/spinner";
+import {IconButton} from "@/components/icon-button";
+import {Spinner} from "@/components/spinner";
 import {deleteCoverAction} from "../actions/delete-cover-action";
 
 
-export default function({children}: any) {
+export function CoverFormProvider({children}: any) {
   const coverForm = useForm();
   const [fileSize, setFileSize] = useState(0);
   const {loading, setLoading, modalOpen, modalProps, closeModal} = useContext(CoverFormModalContext)!;

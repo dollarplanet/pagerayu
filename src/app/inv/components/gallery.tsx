@@ -13,7 +13,7 @@ type Props = {
   edit?: boolean,
 }
 
-export default function Gallery(props: Props) {
+export function Gallery(props: Props) {
   const {index, setIndex} = useContext(GalleryContext)!;
 
   const handleDelete = async (id: number) => {

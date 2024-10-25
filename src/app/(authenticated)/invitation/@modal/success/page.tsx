@@ -4,7 +4,7 @@ import {isForbidden} from "@/helpers/is-forbidden";
 import dynamic from "next/dynamic";
 import {redirect} from "next/navigation";
 
-const Modal = dynamic(() => import("./modal"));
+const Modal = dynamic(() => import("./modal").then(mod => mod.Modal));
 
 export default async function Page({searchParams}: any) {
   const session = await currentSession();

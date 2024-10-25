@@ -11,7 +11,7 @@ type Props = {
   defaultTimezone: Timezone;
 }
 
-export default function(props: Props) {
+export function DateForm(props: Props) {
   const {openModal} = useContext(DateModalContext)!;
 
   return (

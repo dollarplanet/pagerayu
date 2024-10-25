@@ -1,15 +1,15 @@
 "use client";
 
 import {FormEvent, useContext} from "react";
-import Button from "@/components/button";
-import IconButton from "@/components/icon-button";
-import Spinner from "@/components/spinner";
+import {Button} from "@/components/button";
+import {IconButton} from "@/components/icon-button";
+import {Spinner} from "@/components/spinner";
 import {toast} from "react-hot-toast";
 import {DateModalContext} from "../context/date-modal-context";
 import {updateDateAction} from "../actions/update-date-action";
 import {Timezone} from "@prisma/client";
 
-export default function({children}: any) {
+export function DateModalProvider({children}: any) {
   const {modalOpen, modalProps, closeModal, loading, setLoading} = useContext(DateModalContext)!;
 
   const onSubmit = async (e: FormEvent<HTMLFormElement>) => {

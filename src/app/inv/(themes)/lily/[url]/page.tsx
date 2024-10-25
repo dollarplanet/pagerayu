@@ -1,7 +1,7 @@
 import dynamic from "next/dynamic";
 import {getPageData} from "../../get-page-data";
 
-const Client = dynamic(() => import("./client"));
+const Client = dynamic(() => import("./client").then(mod => mod.Client));
 
 export default async function Page({params, searchParams}: any) {
   const {data, edit, payments} = await getPageData(`lily/${params.url}`, searchParams.edit == "on");

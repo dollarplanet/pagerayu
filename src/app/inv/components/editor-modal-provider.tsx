@@ -3,13 +3,13 @@
 import {FormEvent, useContext} from "react";
 import {EditorModalContext} from "../context/editor-modal-context";
 import {updateInvitationAction} from "../actions/update-invitation-action";
-import AutoTextarea from "@/components/auto-textarea";
-import Button from "@/components/button";
-import IconButton from "@/components/icon-button";
-import Spinner from "@/components/spinner";
+import {AutoTextarea} from "@/components/auto-textarea";
+import {Button} from "@/components/button";
+import {IconButton} from "@/components/icon-button";
+import {Spinner} from "@/components/spinner";
 import {toast} from "react-hot-toast";
 
-export default function({children}: any) {
+export function EditorModalProvider({children}: any) {
   const {modalOpen, modalProps, closeModal, loading, setLoading} = useContext(EditorModalContext)!;
 
   const onSubmit = async (e: FormEvent<HTMLFormElement>) => {

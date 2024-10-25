@@ -12,7 +12,7 @@ export function DataFallback() {
   );
 }
 
-export default function() {
+export function Fallback() {
   return (
     <div>
       <div className="flex gap-4 mb-4">

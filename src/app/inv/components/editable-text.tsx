@@ -1,7 +1,7 @@
 'use client';
 
 import {useContext} from "react";
-import IconButton from "@/components/icon-button";
+import {IconButton} from "@/components/icon-button";
 import {EditorModalContext} from "../context/editor-modal-context";
 import {PiPenNibDuotone} from "react-icons/pi";
 
@@ -15,7 +15,7 @@ export type EditableProps = {
   leftSide?: boolean,
 }
 
-export default function(props: EditableProps) {
+export function EditableText(props: EditableProps) {
   const {openModal} = useContext(EditorModalContext)!;
 
   const openEditor = () => {
