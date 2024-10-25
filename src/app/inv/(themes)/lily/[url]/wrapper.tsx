@@ -7,7 +7,7 @@ type Props = {
   noFlower?: boolean;
 }
 
-export default function (props: Props) {
+export function Wrapper(props: Props) {
   const { onTouchEnd, onTouchMove, onTouchStart, onWheel } = useContext(PageIndexContext)!;
 
   return (

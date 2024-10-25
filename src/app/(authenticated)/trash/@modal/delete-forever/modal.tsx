@@ -1,19 +1,19 @@
 "use client";
-import Button from "@/components/button";
+import {Button} from "@/components/button";
 import {useRouter} from "next/navigation";
 import {toast, Toaster} from "react-hot-toast";
 import {useState} from "react";
 import {useForm} from "react-hook-form";
 import {deleteForeverFormSchema} from "@/schemas/delete-forever-schema";
 import {valibotResolver} from "@hookform/resolvers/valibot";
-import InputError from "@/components/input-error";
+import {InputError} from "@/components/input-error";
 import {deleteForeverAction} from "./delete-forever-action";
 
 type Props = {
   url: string
 }
 
-export default function(props: Props) {
+export function Modal(props: Props) {
   const router = useRouter();
   const [loading, setLoading] = useState(false);
   const {register, getValues, formState: {errors, isValid}, resetField, trigger} = useForm({

@@ -6,7 +6,7 @@ type Props = {
   url: string
 }
 
-export default function(props: Props) {
+export function GiftForm(props: Props) {
   const {openModal} = useContext(GiftFormModalContext)!;
 
   return (

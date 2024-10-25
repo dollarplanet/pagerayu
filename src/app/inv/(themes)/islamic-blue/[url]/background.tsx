@@ -2,7 +2,7 @@ import Image from "next/image";
 
 const lentera = "/themes/islamic-blue/lentera.png";
 
-export default function () {
+export function Background() {
   return (
     <div className="w-full h-full relative">
       <Image onDragStart={e => e.preventDefault()} className="absolute blur opacity-30 top-0 -right-0 w-10%" alt="decoration" width={0} height={0} src={lentera} />

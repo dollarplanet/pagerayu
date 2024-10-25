@@ -1,1 +1,3 @@
-export {default} from "../../layout-template";
+import {LayoutTemplate} from "../../layout-template";
+ 
+export default LayoutTemplate;

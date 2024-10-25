@@ -7,7 +7,7 @@ type Props = {
   bride: "man" | "woman";
 }
 
-export default function(props: Props) {
+export function BrideForm(props: Props) {
   const {openModal} = useContext(BrideFormModalContext)!;
 
   return (

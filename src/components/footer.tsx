@@ -1,6 +1,6 @@
 import Link from "next/link";
 
-export default function() {
+export function Footer() {
   return (
     <footer className="text-white bg-gray-800 py-8 px-8 md:px-32">
       <div className="flex flex-col gap-1 text-sm">

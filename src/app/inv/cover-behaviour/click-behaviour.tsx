@@ -1,6 +1,6 @@
 "use client";
 
-import IconButton from "@/components/icon-button";
+import {IconButton} from "@/components/icon-button";
 import {PiBirdDuotone, PiBirdFill, PiChatCircleDotsDuotone, PiChatCircleDotsFill, PiConfettiDuotone, PiConfettiFill, PiEnvelopeDuotone, PiEnvelopeFill, PiGiftDuotone, PiGiftFill, PiHandshakeDuotone, PiHandshakeFill, PiHeartDuotone, PiHeartFill, PiImageDuotone, PiImageFill, PiShareFatDuotone, PiSpadeDuotone, PiSpadeFill, PiVideoDuotone, PiVideoFill, } from "react-icons/pi";
 import {useContext, useEffect, useState} from "react";
 import {PageIndexContext, PageType} from "../context/page-index-context";
@@ -9,7 +9,7 @@ import dynamic from "next/dynamic";
 import {ShareModalContext} from "../context/share-modal-context";
 import {useStopwatch} from "react-timer-hook";
 
-const MusicPlayer = dynamic(() => import("../components/music-player"), {ssr: false});
+const MusicPlayer = dynamic(() => import("../components/music-player").then((mod) => mod.MusicPlayer), {ssr: false});
 
 type Props = {
   children: React.ReactNode;
@@ -21,7 +21,7 @@ type Props = {
   navFg: string;
 }
 
-export default function(props: Props) {
+export function ClickBehaviour(props: Props) {
   const {currentPage, setPageIndex, indexOfPage, pageActive, setPages, pages, isLast, isFirst} = useContext(PageIndexContext)!;
   const {openModal: share} = useContext(ShareModalContext)!;
   const [navShow, setNavShow] = useState(false);

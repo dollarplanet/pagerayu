@@ -1,6 +1,6 @@
 import Image from "next/image";
 
-export default function () {
+export function Background() {
   return (
     <div className="w-full h-full relative">
       <Image onDragStart={e => e.preventDefault()} className="absolute blur opacity-30 top-50% right-24 w-52" alt="decoration" width={0} height={0} src="/themes/lavender/lavender4.png" />

@@ -1,5 +1,5 @@
-import EditableText, {EditableProps} from "./editable-text";
+import {EditableProps, EditableText} from "./editable-text";
 
-export default function(props: EditableProps) {
+export function EditableTextarea(props: EditableProps) {
   return <EditableText {...props} textarea />;
 }

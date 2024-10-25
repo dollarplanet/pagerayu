@@ -4,12 +4,12 @@ import {Pagerayu} from "@/components/pagerayu";
 import {BiCart, BiCategory, BiSolidChevronRight} from "react-icons/bi";
 import {VerticalLine} from "@/components/line";
 import {SessionProvider} from "next-auth/react";
-import useBadges from "./use-badges";
+import {useBadges} from "./use-badges";
 import {GetUserDataAction} from "./get-user-data-action";
 import Link from "next/link";
 import {usePathname} from "next/navigation";
-import IconButton from "@/components/icon-button";
-import Badge from "@/components/badge";
+import {IconButton} from "@/components/icon-button";
+import {Badge} from "@/components/badge";
 import {useEffect, useState} from "react";
 import Image from "next/image";
 

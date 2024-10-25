@@ -1,19 +1,19 @@
 "use client";
 
 import {useContext} from "react";
-import Button from "@/components/button";
-import IconButton from "@/components/icon-button";
-import Spinner from "@/components/spinner";
+import {Button} from "@/components/button";
+import {IconButton} from "@/components/icon-button";
+import {Spinner} from "@/components/spinner";
 import {GreetingModalContext} from "../context/greeting-modal-context";
 import {useForm} from "react-hook-form";
 import {valibotResolver} from "@hookform/resolvers/valibot";
 import {addGreetingFormSchema} from "@/schemas/add-greeting-schema";
 import {addGreetingAction} from "../actions/add-greeting-action";
 import {toast} from "react-hot-toast";
-import InputError from "@/components/input-error";
+import {InputError} from "@/components/input-error";
 import {BiCheckCircle, BiCircle} from "react-icons/bi";
 
-export default function({children}: any) {
+export function GreetingFormProvider({children}: any) {
   const {modalOpen, closeModal, modalProps, loading, setLoading} = useContext(GreetingModalContext)!;
   const {register, handleSubmit, formState: {errors}, reset} = useForm({
     resolver: valibotResolver(addGreetingFormSchema),

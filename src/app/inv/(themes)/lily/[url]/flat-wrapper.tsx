@@ -5,7 +5,7 @@ type Props = {
   children: React.ReactNode;
 }
 
-export default function(props: Props) {
+export function FlatWrapper(props: Props) {
   const {onTouchEnd, onTouchMove, onTouchStart, onWheel} = useContext(PageIndexContext)!;
 
   return (

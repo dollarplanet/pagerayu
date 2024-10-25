@@ -1,4 +1,4 @@
-export default function({children}: {children: React.ReactNode}) {
+export function BrideWrapper({children}: {children: React.ReactNode}) {
   return (
     <div className="relative px-30% py-30% box-border">
       <div className="absolute animate-slideInBottom top-4 left-2 w-full h-full box-border bg-white/50 blur rounded-full overflow-clip" />

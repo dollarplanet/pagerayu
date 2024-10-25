@@ -2,15 +2,15 @@ import { BiCategoryAlt, BiNavigation } from "react-icons/bi";
 import { FeatureCard } from "@/components/feature-card";
 import { Pagerayu } from "@/components/pagerayu";
 import Link from "next/link";
-import GoogleLogin from "@/components/google-login";
-import Button from "@/components/button";
-import Footer from "@/components/footer";
+import {GoogleLogin} from "@/components/google-login";
+import {Button} from "@/components/button";
+import {Footer} from "@/components/footer";
 import { metaCreator, metaDescription, metaKeywords, metaRobots } from "@/helpers/metadata";
 import { Metadata } from "next";
 import {currentSession} from "@/helpers/current-session";
 import { GoogleLogo } from "@/components/google-logo";
 import { prismaServer } from "@/helpers/db";
-import Avatar from "@/components/avatar";
+import {Avatar} from "@/components/avatar";
 
 export const metadata: Metadata = {
   title: "Pagerayu",

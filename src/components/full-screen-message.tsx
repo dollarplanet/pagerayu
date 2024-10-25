@@ -2,7 +2,7 @@
 
 import {ReactNode} from "react";
 import {BiError} from "react-icons/bi";
-import Spinner from "./spinner";
+import {Spinner} from "./spinner";
 
 type Props = {
   children?: ReactNode,

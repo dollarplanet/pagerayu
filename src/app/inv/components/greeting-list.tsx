@@ -17,7 +17,7 @@ type Props = {
   fg?: string,
 }
 
-export default function(props: Props) {
+export function GreetingList(props: Props) {
   const onDelete = async (greetingId: number) => {
     const answer =  prompt("Masukan password untuk menghapus");
     if (!answer) return;

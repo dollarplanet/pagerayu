@@ -1,13 +1,13 @@
 "use client";
 import {useRouter} from "next/navigation";
 import {toast, Toaster} from "react-hot-toast";
-import Button from "@/components/button";
+import {Button} from "@/components/button";
 
 type Props = {
   message: string,
 }
 
-export default function(props: Props) {
+export function Modal(props: Props) {
   const router = useRouter();
 
   const goBack = () => {

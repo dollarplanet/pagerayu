@@ -5,7 +5,7 @@ import Link from "next/link";
 import {HorizontalLine} from "@/components/line";
 import {getBadge} from "@/app/(authenticated)/get-badge-action";
 import {GetUserDataAction} from "@/app/(authenticated)/get-user-data-action";
-import Avatar from "./avatar";
+import {Avatar} from "./avatar";
 
 type Props = {
   onClose?: () => void,

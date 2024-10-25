@@ -1,14 +1,14 @@
 "use client";
 
 import {FormEvent, useContext} from "react";
-import Button from "@/components/button";
-import IconButton from "@/components/icon-button";
-import Spinner from "@/components/spinner";
+import {Button} from "@/components/button";
+import {IconButton} from "@/components/icon-button";
+import {Spinner} from "@/components/spinner";
 import {toast} from "react-hot-toast";
 import {updateInvitationAction} from "../actions/update-invitation-action";
 import {MusicModalContext} from "../context/music-form-modal-context";
 
-export default function({children}: any) {
+export function MusicFormProvider({children}: any) {
   const {modalOpen, closeModal, modalProps, loading, setLoading} = useContext(MusicModalContext)!;
 
   const onSubmit = async (e: FormEvent<HTMLFormElement>) => {

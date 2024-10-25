@@ -1,16 +1,16 @@
 import {currentSession} from '@/helpers/current-session';
 import {redirect} from 'next/navigation';
 import Link from 'next/link';
-import IconButton from '@/components/icon-button';
+import {IconButton} from '@/components/icon-button';
 import {BiCloudUpload, BiEnvelope, BiTrashAlt} from 'react-icons/bi';
-import Badge from '@/components/badge';
+import {Badge} from '@/components/badge';
 import {EmptyData} from '@/components/empty-data';
-import Button from '@/components/button';
+import {Button} from '@/components/button';
 import {getTrashedAction} from './get-trashed-action';
 import {STATUS} from '@/helpers/status';
 import {oneDay} from "@/helpers/utils";
 import {isForbidden} from "@/helpers/is-forbidden";
-import Forbidden from "@/components/forbidden";
+import {Forbidden} from "@/components/forbidden";
 
 export default async function Page() {
   const session = await currentSession();

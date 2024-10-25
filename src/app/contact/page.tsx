@@ -1,4 +1,4 @@
-import Footer from "@/components/footer";
+import {Footer} from "@/components/footer";
 import {Pagerayu} from "@/components/pagerayu";
 import Link from "next/link";
 import {BiHomeAlt} from "react-icons/bi";
@@ -13,7 +13,7 @@ export const metadata: Metadata = {
   robots: metaRobots,
 };
 
-export default function() {
+export default function Page() {
   return (
     <div>
       <div className="py-4 px-8 flex justify-end font-bold w-full">

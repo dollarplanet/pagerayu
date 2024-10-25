@@ -7,7 +7,7 @@ type Props = {
   defaultValue?: string,
 }
 
-export default function(props: Props) {
+export function VideoForm(props: Props) {
   const {openModal} = useContext(VideoModalContext)!;
 
   return (

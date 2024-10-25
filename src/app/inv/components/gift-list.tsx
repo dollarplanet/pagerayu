@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import {FullInvitation} from "../actions/get-full-invitation-action";
-import IconButton from "@/components/icon-button";
+import {IconButton} from "@/components/icon-button";
 import {BiTrash} from "react-icons/bi";
 import {useState} from "react";
 import {deleteGiftAction} from "../actions/delete-gift-action";
@@ -19,7 +19,7 @@ type Props = {
   fg?: string,
 }
 
-export default function(props: Props) {
+export function GiftList(props: Props) {
   const [loading, setLoading] = useState(false);
 
   const onClick = async (id: number) => {

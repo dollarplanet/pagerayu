@@ -1,7 +1,7 @@
 "use client";
 
-import Button from "@/components/button";
-import InputError from "@/components/input-error";
+import {Button} from "@/components/button";
+import {InputError} from "@/components/input-error";
 import {createInvitationFormSchema} from "@/schemas/create-invitation-schema";
 import {valibotResolver} from "@hookform/resolvers/valibot";
 import {useState} from "react";
@@ -14,7 +14,7 @@ type Props = {
   theme: string,
 }
 
-export default function(props: Props) {
+export function Form(props: Props) {
   const [loading, setLoading] = useState(false);
   const {register, handleSubmit, formState: {errors}, reset} = useForm({
     resolver: valibotResolver(createInvitationFormSchema),

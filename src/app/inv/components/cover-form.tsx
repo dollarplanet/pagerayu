@@ -6,7 +6,7 @@ type Props ={
   url: string
 }
 
-export default function(props: Props) {
+export function CoverForm(props: Props) {
   const {openModal} = useContext(CoverFormModalContext)!;
 
   return (

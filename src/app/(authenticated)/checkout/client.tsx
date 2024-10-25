@@ -4,11 +4,11 @@ import {BiSolidCheckCircle, BiSolidPurchaseTag, BiAddToQueue} from "react-icons/
 import {invitationCardDecoration, money} from "@/helpers/utils";
 import {checkoutAction} from "./checkout-action";
 import {EmptyData} from "@/components/empty-data";
-import Button from "@/components/button";
-import Badge from "@/components/badge";
+import {Button} from "@/components/button";
+import {Badge} from "@/components/badge";
 import Link from "next/link";
 import {GetUnpaid} from "./get-unpaid";
-import Spinner from "@/components/spinner";
+import {Spinner} from "@/components/spinner";
 import {voucherAction} from "./voucher-action";
 
 export function closeJokul() {
@@ -20,7 +20,7 @@ type Props = {
   hasVoucher: boolean;
 }
 
-export default function(props: Props) {
+export function Client(props: Props) {
   const [selected, setSelected] = useState<number[]>([]);
   const [loading, setLoading] = useState(false);
 

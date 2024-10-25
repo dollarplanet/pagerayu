@@ -3,7 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 
-export default function() {
+export default function Error() {
   return (
     <div className="flex flex-1 h-full flex-col md:flex-row gap-12 justify-center items-center">
       <div className="flex flex-col text-[0.5rem] items-start">

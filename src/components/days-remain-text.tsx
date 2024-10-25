@@ -7,7 +7,7 @@ type Props = {
   expiredAt: Date,
 }
 
-export default function({status, expiredAt}: Props) {
+export function DaysRemainText({status, expiredAt}: Props) {
   const timeDiff = expiredAt.getTime() - (new Date()).getTime();
   const dayLeft = Math.ceil(timeDiff / oneDay);
   const sameDay = expiredAt.getDate() == ((new Date()).getDate());
