@@ -2,13 +2,13 @@
 import {writeFile, mkdir} from "fs/promises";
 import path from "path";
 import sizeOf from "image-size";
-import currentSession from "@/helpers/current-session";
+import {currentSession} from "@/helpers/current-session";
 import {redirect} from "next/navigation";
 import {prismaServer} from "@/helpers/db";
 import {revalidatePath} from "next/cache";
 import {maxPhotoSize} from "@/helpers/utils";
 
-export default async function(formData: FormData, url: string, description: string) {
+export async function addStoryAction(formData: FormData, url: string, description: string) {
   // body check
   const file = formData.get("file") as File | null | undefined;
 

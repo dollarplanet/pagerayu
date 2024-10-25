@@ -5,7 +5,7 @@ import Button from "@/components/button";
 import IconButton from "@/components/icon-button";
 import Spinner from "@/components/spinner";
 import {toast} from "react-hot-toast";
-import updateInvitationAction from "../actions/update-invitation-action";
+import {updateInvitationAction} from "../actions/update-invitation-action";
 import {MusicModalContext} from "../context/music-form-modal-context";
 
 export default function({children}: any) {

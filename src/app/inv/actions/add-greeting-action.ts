@@ -5,7 +5,7 @@ import {addGreetingSchema} from "@/schemas/add-greeting-schema";
 import {revalidatePath} from "next/cache";
 import {safeParseAsync, InferInput} from "valibot";
 
-export default async function(data: InferInput<typeof addGreetingSchema>) {
+export async function addGreetingAction(data: InferInput<typeof addGreetingSchema>) {
   // check request
   const {success} = await safeParseAsync(addGreetingSchema ,data);
   if (!success) return "Data tidak valid";

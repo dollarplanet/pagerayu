@@ -1,12 +1,12 @@
 "use server";
 
-import currentSession from "@/helpers/current-session";
+import {currentSession} from "@/helpers/current-session";
 import {prismaServer} from "@/helpers/db";
-import isForbidden from "@/helpers/is-forbidden";
+import {isForbidden} from "@/helpers/is-forbidden";
 import {STATUS} from "@/helpers/status";
 import {revalidatePath} from "next/cache";
 
-export default async function(url: string) {
+export async function restoreAction(url: string) {
   const session = await currentSession();
 
   if(!session) {

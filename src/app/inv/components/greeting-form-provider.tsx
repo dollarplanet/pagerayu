@@ -8,7 +8,7 @@ import {GreetingModalContext} from "../context/greeting-modal-context";
 import {useForm} from "react-hook-form";
 import {valibotResolver} from "@hookform/resolvers/valibot";
 import {addGreetingFormSchema} from "@/schemas/add-greeting-schema";
-import addGreetingAction from "../actions/add-greeting-action";
+import {addGreetingAction} from "../actions/add-greeting-action";
 import {toast} from "react-hot-toast";
 import InputError from "@/components/input-error";
 import {BiCheckCircle, BiCircle} from "react-icons/bi";

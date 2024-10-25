@@ -1,4 +1,4 @@
-import getByCreatorAction from "./get-by-creator-action";
+import {getByCreatorAction} from "./get-by-creator-action";
 import dynamic from "next/dynamic";
 
 const DataView = dynamic(() => import("./data-view"));

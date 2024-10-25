@@ -43,7 +43,7 @@ const themes: {id: number, name: string, url: string}[] = [
   },
 ];
 
-export default async function() {
+export async function themeSeed() {
   for(const theme of themes) {
     await prismaServer.theme.upsert({
       where: {

@@ -1,5 +1,5 @@
 "use client";
-import getByCreatorAction, {GetByCreatorAction} from "./get-by-creator-action";
+import {getByCreatorAction, GetByCreatorAction} from "./get-by-creator-action";
 import {useState, useRef, useEffect} from "react";
 import Fallback from "./fallback";
 import IconButton from "@/components/icon-button";

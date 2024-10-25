@@ -1,7 +1,7 @@
 "use client";
 import {indonesianFormat} from "@/helpers/date-formatter";
 import {money} from "@/helpers/utils";
-import getTransactionDataAction, {GetTransactionAction} from "./get-transaction-data-action";
+import {GetTransactionAction, getTransactionDataAction} from "./get-transaction-data-action";
 import {useState, useRef} from "react";
 import {EmptyData} from "@/components/empty-data";
 import {BiChevronDown, BiSolidCreditCardAlt} from "react-icons/bi";

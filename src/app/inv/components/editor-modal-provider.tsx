@@ -2,7 +2,7 @@
 
 import {FormEvent, useContext} from "react";
 import {EditorModalContext} from "../context/editor-modal-context";
-import updateInvitationAction from "../actions/update-invitation-action";
+import {updateInvitationAction} from "../actions/update-invitation-action";
 import AutoTextarea from "@/components/auto-textarea";
 import Button from "@/components/button";
 import IconButton from "@/components/icon-button";

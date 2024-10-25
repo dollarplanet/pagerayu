@@ -6,7 +6,7 @@ import IconButton from "@/components/icon-button";
 import Spinner from "@/components/spinner";
 import {toast} from "react-hot-toast";
 import {VideoModalContext} from "../context/video-modal-context";
-import updateInvitationAction from "../actions/update-invitation-action";
+import {updateInvitationAction} from "../actions/update-invitation-action";
 
 export default function({children}: any) {
   const {modalOpen, closeModal, modalProps, loading, setLoading} = useContext(VideoModalContext)!;

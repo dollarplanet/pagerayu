@@ -6,7 +6,7 @@ import {createInvitationFormSchema} from "@/schemas/create-invitation-schema";
 import {valibotResolver} from "@hookform/resolvers/valibot";
 import {useState} from "react";
 import {useForm} from "react-hook-form";
-import createInvitationAction from "./create-invitation-action";
+import {createInvitationAction} from "./create-invitation-action";
 import {toast, Toaster} from "react-hot-toast";
 
 

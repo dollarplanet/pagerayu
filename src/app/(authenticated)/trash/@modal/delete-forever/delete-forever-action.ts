@@ -1,13 +1,13 @@
 "use server";
 
-import currentSession from "@/helpers/current-session";
+import {currentSession} from "@/helpers/current-session";
 import {prismaServer} from "@/helpers/db";
 import {revalidatePath} from "next/cache";
 import {rm} from "fs/promises";
 import path from "path";
-import isForbidden from "@/helpers/is-forbidden";
+import {isForbidden} from "@/helpers/is-forbidden";
 
-export default async function(url: string) {
+export async function deleteForeverAction(url: string) {
   const session = await currentSession();
 
   if(!session) {

@@ -1,9 +1,9 @@
 import dynamic from "next/dynamic";
-import getPageData from "../../get-page-data";
+import {getPageData} from "../../get-page-data";
 
 const Client = dynamic(() => import("./client"));
 
-export default async function({params, searchParams}: any) {
+export default async function Page({params, searchParams}: any) {
   const {data, edit, payments} = await getPageData(`sakura/${params.url}`, searchParams.edit == "on");
 
   return (

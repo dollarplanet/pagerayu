@@ -6,12 +6,12 @@ import Fallback from './fallback';
 import {FloatingActionButton} from '@/components/floating-action-button';
 import Link from 'next/link';
 import {BiAddToQueue} from 'react-icons/bi';
-import currentSession from '@/helpers/current-session';
+import {currentSession} from '@/helpers/current-session';
 import {redirect} from 'next/navigation';
-import isForbidden from "@/helpers/is-forbidden";
+import {isForbidden} from "@/helpers/is-forbidden";
 import Forbidden from "@/components/forbidden";
 
-export default async function({searchParams}: any) {
+export default async function Page({searchParams}: any) {
   const session = await currentSession();
 
   if(!session) {

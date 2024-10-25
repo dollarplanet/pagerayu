@@ -7,7 +7,7 @@ import {useForm} from "react-hook-form";
 import {deleteForeverFormSchema} from "@/schemas/delete-forever-schema";
 import {valibotResolver} from "@hookform/resolvers/valibot";
 import InputError from "@/components/input-error";
-import deleteForeverAction from "./delete-forever-action";
+import {deleteForeverAction} from "./delete-forever-action";
 
 type Props = {
   url: string

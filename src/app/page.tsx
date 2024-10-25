@@ -7,7 +7,7 @@ import Button from "@/components/button";
 import Footer from "@/components/footer";
 import { metaCreator, metaDescription, metaKeywords, metaRobots } from "@/helpers/metadata";
 import { Metadata } from "next";
-import currentSession from "@/helpers/current-session";
+import {currentSession} from "@/helpers/current-session";
 import { GoogleLogo } from "@/components/google-logo";
 import { prismaServer } from "@/helpers/db";
 import Avatar from "@/components/avatar";
@@ -20,7 +20,7 @@ export const metadata: Metadata = {
   robots: metaRobots,
 };
 
-export default async function () {
+export default async function Page() {
   const session = await currentSession();
   let image: string | null | undefined = undefined;
 

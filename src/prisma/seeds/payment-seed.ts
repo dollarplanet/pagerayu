@@ -43,7 +43,7 @@ const payments: {id: number, logo: string, name: string, score?: number}[] = [
   {id: 40, logo: "/payments/uob.png", name: "UOB"},
 ];
 
-export default async function() {
+export async function paymentSeed() {
   for(const payment of payments) {
     await prismaServer.payment.upsert({
       where: {

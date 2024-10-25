@@ -6,9 +6,9 @@ import imageCompression from "browser-image-compression";
 import {compressOption, maxPhotoSize} from "@/helpers/utils";
 import IconButton from "@/components/icon-button";
 import Spinner from "@/components/spinner";
-import changeBridePhotoAction from "../actions/change-bride-photo-action";
+import {changeBridePhotoAction} from "../actions/change-bride-photo-action";
 import {BrideFormModalContext} from "../context/bride-form-modal-context";
-import deleteBridePhotoAction from "../actions/delete-bride-photo-action";
+import {deleteBridePhotoAction} from "../actions/delete-bride-photo-action";
 
 
 export default function({children}: any) {

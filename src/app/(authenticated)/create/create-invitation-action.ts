@@ -1,13 +1,13 @@
 "use server";
-import currentSession from "@/helpers/current-session";
+import {currentSession} from "@/helpers/current-session";
 import {prismaServer} from "@/helpers/db";
-import isForbidden from "@/helpers/is-forbidden";
+import {isForbidden} from "@/helpers/is-forbidden";
 import {STATUS} from "@/helpers/status";
 import {createInvitationSchema} from "@/schemas/create-invitation-schema";
 import {redirect} from "next/navigation";
 import {InferInput, safeParseAsync} from "valibot";
 
-export default async function(data: InferInput<typeof createInvitationSchema>) {
+export async function createInvitationAction(data: InferInput<typeof createInvitationSchema>) {
   // check body
   const {success} = await safeParseAsync(createInvitationSchema, data);
   if(!success) return "Data tidak valid";

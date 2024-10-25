@@ -1,4 +1,4 @@
-import getTransactionDataAction from "./get-transaction-data-action";
+import {getTransactionDataAction} from "./get-transaction-data-action";
 import dynamic from "next/dynamic";
 
 const DataView = dynamic(() => import("./data-view"));
