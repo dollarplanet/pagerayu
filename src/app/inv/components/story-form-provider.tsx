@@ -7,7 +7,7 @@ import {compressOption, maxPhotoSize} from "@/helpers/utils";
 import IconButton from "@/components/icon-button";
 import Spinner from "@/components/spinner";
 import {StoryFormModalContext} from "../context/story-form-modal-context";
-import addStoryAction from "../actions/add-story-action";
+import {addStoryAction} from "../actions/add-story-action";
 
 
 export default function({children}: any) {

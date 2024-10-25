@@ -1,12 +1,12 @@
-import currentSession from "@/helpers/current-session";
+import {currentSession} from "@/helpers/current-session";
 import {prismaServer} from "@/helpers/db";
-import isForbidden from "@/helpers/is-forbidden";
+import {isForbidden} from "@/helpers/is-forbidden";
 import dynamic from "next/dynamic";
 import {redirect} from "next/navigation";
 
 const Modal = dynamic(() => import("./modal"));
 
-export default async function({searchParams}: any) {
+export default async function Page({searchParams}: any) {
   const session = await currentSession();
 
   if(!session) {

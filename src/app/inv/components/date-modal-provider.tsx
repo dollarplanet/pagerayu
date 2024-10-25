@@ -6,7 +6,7 @@ import IconButton from "@/components/icon-button";
 import Spinner from "@/components/spinner";
 import {toast} from "react-hot-toast";
 import {DateModalContext} from "../context/date-modal-context";
-import updateDateAction from "../actions/update-date-action";
+import {updateDateAction} from "../actions/update-date-action";
 import {Timezone} from "@prisma/client";
 
 export default function({children}: any) {

@@ -21,7 +21,7 @@ export type FullInvitation = {
   visitor?: number;
 };
 
-export default async function(url: string, edit: boolean) {
+export async function getFullInvitationAction(url: string, edit: boolean) {
   let temp = undefined as FullInvitation | undefined;
 
   try {

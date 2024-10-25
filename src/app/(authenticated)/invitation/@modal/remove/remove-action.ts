@@ -1,14 +1,14 @@
 "use server";
 
-import currentSession from "@/helpers/current-session";
+import {currentSession} from "@/helpers/current-session";
 import {prismaServer} from "@/helpers/db";
-import isForbidden from "@/helpers/is-forbidden";
+import {isForbidden} from "@/helpers/is-forbidden";
 import {STATUS} from "@/helpers/status";
 import {oneDay} from "@/helpers/utils";
 import {revalidatePath} from "next/cache";
 import {redirect} from "next/navigation";
 
-export default async function(url: string) {
+export async function removeAction(url: string) {
   const session = await currentSession();
   if(!session || (await isForbidden(session.role, "INVITATION_DELETE"))) {
     redirect("/raise/forbidden");

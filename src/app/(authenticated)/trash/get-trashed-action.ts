@@ -1,10 +1,10 @@
 "use server";
-import currentSession from "@/helpers/current-session";
+import {currentSession} from "@/helpers/current-session";
 import {prismaServer} from "@/helpers/db";
-import isForbidden from "@/helpers/is-forbidden";
+import {isForbidden} from "@/helpers/is-forbidden";
 import {STATUS} from "@/helpers/status";
 
-export default async function() {
+export async function getTrashedAction() {
 
   // check caller access
   const session = await currentSession();

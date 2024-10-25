@@ -1,12 +1,12 @@
 import {prismaServer} from "@/helpers/db";
 import Image from "next/image";
 import Form from "./form";
-import currentSession from "@/helpers/current-session";
+import {currentSession} from "@/helpers/current-session";
 import {redirect} from "next/navigation";
-import isForbidden from "@/helpers/is-forbidden";
+import {isForbidden} from "@/helpers/is-forbidden";
 import Forbidden from "@/components/forbidden";
 
-export default async function({searchParams}: any) {
+export default async function Page({searchParams}: any) {
   const session = await currentSession();
 
   if(!session) {

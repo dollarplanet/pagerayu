@@ -1,10 +1,10 @@
-import currentSession from "@/helpers/current-session";
-import getFullInvitationAction from "../actions/get-full-invitation-action";
-import isAllowed from "@/helpers/is-allowed";
+import {currentSession} from "@/helpers/current-session";
+import {getFullInvitationAction} from "../actions/get-full-invitation-action";
+import {isAllowed} from "@/helpers/is-allowed";
 import {prismaServer} from "@/helpers/db";
 import {notFound, redirect} from "next/navigation";
 
-export default async function(fullUrl: string, isEdit: boolean) {
+export async function getPageData(fullUrl: string, isEdit: boolean) {
   const session = await currentSession();
   const data = await getFullInvitationAction(fullUrl, isEdit);
 

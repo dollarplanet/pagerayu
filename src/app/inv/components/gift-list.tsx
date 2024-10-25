@@ -5,7 +5,7 @@ import {FullInvitation} from "../actions/get-full-invitation-action";
 import IconButton from "@/components/icon-button";
 import {BiTrash} from "react-icons/bi";
 import {useState} from "react";
-import deleteGiftAction from "../actions/delete-gift-action";
+import {deleteGiftAction} from "../actions/delete-gift-action";
 import {toast} from "react-hot-toast";
 import Slider from "react-slick";
 import "slick-carousel/slick/slick.css";

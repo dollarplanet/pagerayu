@@ -6,7 +6,7 @@ import imageCompression from "browser-image-compression";
 import {compressOption, maxPhotoSize} from "@/helpers/utils";
 import IconButton from "@/components/icon-button";
 import Spinner from "@/components/spinner";
-import galleryUploadAction from "../actions/gallery-upload-action";
+import {galleryUploadAction} from "../actions/gallery-upload-action";
 import {GalleryFormModalContext} from "../context/gallery-form-modal-context";
 
 

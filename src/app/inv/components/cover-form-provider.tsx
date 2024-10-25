@@ -3,12 +3,12 @@ import {toast} from "react-hot-toast";
 import Button from "@/components/button";
 import {ChangeEvent, useCallback, useContext, useState} from "react";
 import imageCompression from "browser-image-compression";
-import changeCoverAction from "@/app/inv/actions/change-cover-action";
+import {changeCoverAction} from "@/app/inv/actions/change-cover-action";
 import {compressOption, maxPhotoSize} from "@/helpers/utils";
 import {CoverFormModalContext} from "../context/cover-form-modal-context";
 import IconButton from "@/components/icon-button";
 import Spinner from "@/components/spinner";
-import deleteCoverAction from "../actions/delete-cover-action";
+import {deleteCoverAction} from "../actions/delete-cover-action";
 
 
 export default function({children}: any) {

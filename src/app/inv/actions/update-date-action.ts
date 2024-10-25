@@ -1,12 +1,12 @@
 "use server";
 
-import currentSession from "@/helpers/current-session";
+import {currentSession} from "@/helpers/current-session";
 import {prismaServer} from "@/helpers/db";
 import {redirect} from "next/navigation";
 import {revalidatePath} from "next/cache";
 import {Timezone} from "@prisma/client";
 
-export default async function(data: {url: string, key: string, value: Date, timezone: Timezone}) {
+export async function updateDateAction(data: {url: string, key: string, value: Date, timezone: Timezone}) {
   // check session
   const session = await currentSession();
   if(!session || !["SELLER", "CONSUMER"].includes(session.role)) {

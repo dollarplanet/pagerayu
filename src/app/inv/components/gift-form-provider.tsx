@@ -6,7 +6,7 @@ import {valibotResolver} from "@hookform/resolvers/valibot";
 import {addGiftFormSchema} from "@/schemas/add-gift-schema";
 import InputError from "@/components/input-error";
 import {GiftFormModalContext} from "../context/gift-form-modal-context";
-import addGiftAction from "../actions/add-gift-action";
+import {addGiftAction} from "../actions/add-gift-action";
 import IconButton from "@/components/icon-button";
 import Spinner from "@/components/spinner";
 

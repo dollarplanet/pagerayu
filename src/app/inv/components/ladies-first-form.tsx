@@ -1,5 +1,5 @@
 import {toast} from "react-hot-toast";
-import updateInvitationAction from "../actions/update-invitation-action";
+import {updateInvitationAction} from "../actions/update-invitation-action";
 import {ChangeEvent} from "react";
 
 type Props = {

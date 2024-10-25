@@ -26,7 +26,7 @@ const rolePermissions: {id: number, roleId: roleEnum, permissionId: permissionEn
 ];
 
 
-export default async function() {
+export async function rolePermissionSeed() {
   for(const rolePermission of rolePermissions) {
     await prismaServer.rolePermission.upsert({
       where: {

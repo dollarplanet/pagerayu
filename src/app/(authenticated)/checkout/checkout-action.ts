@@ -1,14 +1,14 @@
 "use server";
-import currentSession from "@/helpers/current-session";
+import {currentSession} from "@/helpers/current-session";
 import {prismaServer} from "@/helpers/db";
-import isForbidden from "@/helpers/is-forbidden";
+import {isForbidden} from "@/helpers/is-forbidden";
 import {cancelSnap, createSnap} from "@/helpers/midtrans";
 import {STATUS} from "@/helpers/status";
 import {checkoutSchema} from "@/schemas/checkout-schema";
 import {redirect} from "next/navigation";
 import {parseAsync} from "valibot";
 
-export default async function(data: number[]) {
+export async function checkoutAction(data: number[]) {
   try {
     await parseAsync(checkoutSchema, data);
   } catch (err: any) {

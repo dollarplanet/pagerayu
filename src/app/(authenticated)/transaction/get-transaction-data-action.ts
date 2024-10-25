@@ -1,7 +1,7 @@
 "use server";
-import currentSession from "@/helpers/current-session";
+import {currentSession} from "@/helpers/current-session";
 import {prismaServer} from "@/helpers/db";
-import isForbidden from "@/helpers/is-forbidden";
+import {isForbidden} from "@/helpers/is-forbidden";
 
 const pageLimit = 10;
 
@@ -50,7 +50,7 @@ type Props = {
   query?: string,
 }
 
-export default async function({cursor, query}: Props): Promise<GetTransactionAction> {
+export async function getTransactionDataAction({cursor, query}: Props): Promise<GetTransactionAction> {
 
   // check caller access
   const session = await currentSession();
