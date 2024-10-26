@@ -41,6 +41,11 @@ const themes: {id: number, name: string, url: string}[] = [
     name: "Sakura",
     url: "sakura",
   },
+  {
+    id: 9,
+    name: "Daisy",
+    url: "daisy",
+  },
 ];
 
 export async function themeSeed() {
