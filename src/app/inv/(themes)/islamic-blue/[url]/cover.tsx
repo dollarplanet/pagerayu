@@ -55,7 +55,7 @@ export function Cover(props: MainProps) {
         <TextEdit url={props.data.url} name="title1" className="font-albert text-2xl font-black mb-16">{props.data.detail?.title1}</TextEdit>
 
         {props.data.detail?.ladiesFirst ? <Woman /> : <Man />}
-        <TextEdit className="font-luckiestGuy text-xl" url={props.data.url} name="title12">{props.data.detail?.title12}</TextEdit>
+        <TextEdit url={props.data.url} name="title12">{props.data.detail?.title12}</TextEdit>
         {props.data.detail?.ladiesFirst ? <Man /> : <Woman />}
         <TextEdit className="font-albert text-sm" url={props.data.url} name="title10">{props.data.detail?.title10}</TextEdit>
 
