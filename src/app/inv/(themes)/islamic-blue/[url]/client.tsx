@@ -61,7 +61,7 @@ export function Client(props: MainProps) {
           </BrideWrapper>
 
           <div className="flex flex-col mt-8 items-center animate-fadeIn">
-            <p className="font-luckiestGuy text-xl font-semibold">{props.data.man}</p>
+            <p className="font-greatVibes text-3xl font-semibold">{props.data.man}</p>
             <TextEdit url={props.data.url} name="title9" className="h-5 text-xs">{detail.title9}</TextEdit>
             <TextEdit url={props.data.url} name="manFather" className="h-5 text-sm font-medium" >{detail.manFather}</TextEdit>
             <TextEdit url={props.data.url} name="manMother" className="h-5 text-sm font-medium" >{detail.manMother}</TextEdit>
@@ -76,7 +76,7 @@ export function Client(props: MainProps) {
           </BrideWrapper>
 
           <div className="flex flex-col mt-8 items-center animate-fadeIn">
-            <p className="font-luckiestGuy text-xl font-semibold">{props.data.woman}</p>
+            <p className="font-greatVibes text-3xl font-semibold">{props.data.woman}</p>
             <TextEdit url={props.data.url} name="title8" className="h-5 text-xs">{detail.title8}</TextEdit>
             <TextEdit url={props.data.url} name="womanFather" className="h-5 text-sm font-medium" >{detail.womanFather}</TextEdit>
             <TextEdit url={props.data.url} name="womanMother" className="h-5 text-sm font-medium" >{detail.womanMother}</TextEdit>
