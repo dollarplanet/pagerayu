@@ -13,7 +13,7 @@ const EditableText = dynamic(() => import("@/app/inv/components/editable-text").
 const BasicText = dynamic(() => import("@/app/inv/components/basic-text").then(mod => mod.BasicText));
 
 type Props = {
-  photo?: string;
+  photo?: string | null;
   bride: "man" | "woman";
   name: string;
   mother: string;

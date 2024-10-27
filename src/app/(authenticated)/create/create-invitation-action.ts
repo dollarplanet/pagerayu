@@ -80,9 +80,6 @@ export async function createInvitationAction(data: InferInput<typeof createInvit
           title10: theme.title10,
           title11: theme.title11,
           title12: theme.title12,
-          manPhoto: theme.manPhoto,
-          womanPhoto: theme.womanPhoto,
-          cover: theme.cover,
         }
       },
     },

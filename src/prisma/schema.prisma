@@ -11,6 +11,7 @@ datasource db {
 enum roleEnum {
   CONSUMER
   SELLER
+  ADMIN
 }
 
 enum permissionEnum {
@@ -25,6 +26,9 @@ enum permissionEnum {
   TRASH_VIEW
   TRASH_RESTORE
   TRASH_DELETE
+  SELLER_VIEW
+  SELLER_ADD
+  SELLER_DELETE
 }
 
 model role {
@@ -166,11 +170,11 @@ model detail {
   music              String     @default("https://www.youtube.com/watch?v=3JXCj6RK2B4")
   video              String?
   manNickname        String     @default("Pria")
-  manPhoto           String
+  manPhoto           String?
   manMother          String     @default("Ibu Pria")
   manFather          String     @default("Ayah Pria")
   womanNickname      String     @default("Wanita")
-  womanPhoto         String
+  womanPhoto         String?
   womanMother        String     @default("Ibu Wanita")
   womanFather        String     @default("Ayah Wanita")
   ladiesFirst        Boolean    @default(true)
@@ -349,9 +353,6 @@ model theme {
   title10    String   @default("06.06.26")
   title11    String   @default("Save The Date")
   title12    String   @default("&")
-  manPhoto   String   @default("/dummy/man.jpg")
-  womanPhoto String   @default("/dummy/woman.jpg")
-  cover      String   @default("/dummy/one.jpg")
   seller     Int      @default(35000)
   consumer   Int      @default(70000)
   galleryOn  Boolean  @default(true)
