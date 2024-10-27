@@ -42,8 +42,8 @@ export async function deleteBridePhotoAction(url: string, bride: "man" | "woman"
           invId: invitation.id,
         },
         data: {
-          manPhoto: (bride == "man") ? "" : invitation.detail?.manPhoto,
-          womanPhoto: (bride == "woman") ? "" : invitation.detail?.womanPhoto,
+          manPhoto: (bride == "man") ? undefined : invitation.detail?.manPhoto,
+          womanPhoto: (bride == "woman") ? undefined : invitation.detail?.womanPhoto,
           updatedAt: new Date(),
         },
       });
