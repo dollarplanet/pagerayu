@@ -57,7 +57,7 @@ export function Client(props: MainProps) {
 
         {(currentPage() === "MAN") && <Wrapper noFlower>
           <BrideWrapper>
-            {detail.manPhoto && <Image onDragStart={e => e.preventDefault()} fill alt="cover" className="object-cover object-center" src={process.env.NEXT_PUBLIC_PHOTO_BASEURL + detail.manPhoto} />}
+            {detail.manPhoto && <Image onDragStart={e => e.preventDefault()} fill alt="image" className="object-cover object-center" src={process.env.NEXT_PUBLIC_PHOTO_BASEURL + detail.manPhoto} />}
           </BrideWrapper>
 
           <div className="flex flex-col mt-8 items-center animate-fadeIn">
@@ -72,7 +72,7 @@ export function Client(props: MainProps) {
 
         {(currentPage() === "WOMAN") && <Wrapper noFlower>
           <BrideWrapper>
-            {detail.womanPhoto && <Image onDragStart={e => e.preventDefault()} fill alt="cover" className="object-cover object-center" src={process.env.NEXT_PUBLIC_PHOTO_BASEURL + detail.womanPhoto} />}
+            {detail.womanPhoto && <Image onDragStart={e => e.preventDefault()} fill alt="image" className="object-cover object-center" src={process.env.NEXT_PUBLIC_PHOTO_BASEURL + detail.womanPhoto} />}
           </BrideWrapper>
 
           <div className="flex flex-col mt-8 items-center animate-fadeIn">
@@ -164,7 +164,7 @@ export function Client(props: MainProps) {
             <TextEdit url={props.data.url} name="title7" className="animate-fadeIn font-luckiestGuy text-2xl font-medium mb-8">{detail.title7}</TextEdit>
             {(props.data.greeting.length > 0) && <GreetingList url={props.data.url} greeting={props.data.greeting} bg="bg-lime-950/50" fg="text-white" />}
             <GreetingForm bg="bg-lime-950/50" fg="text-white/50" url={props.data.url} />
-            <Attribution source="https://www.freepik.com/free-vector/elegant-wedding-card-template-set-with-maroon-floral-leaves_7058710.htm" bg="bg-lime-950/50" fg="text-white/50" />
+            <Attribution source="https://www.freepik.com/free-vector/elegant-hand-drawn-lily-invitation-card_12102460.htm" bg="bg-lime-950/50" fg="text-white/50" />
             <TextareaEdit url={props.data.url} name="sentence5" className="mt-8 px-8 text-sm animate-fadeIn">{detail.sentence5}</TextareaEdit>
           </div>
         </Wrapper>}
