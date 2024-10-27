@@ -12,7 +12,7 @@ export function Wrapper(props: Props) {
   return (
     <div onWheel={onWheel} onTouchEnd={onTouchEnd} onTouchMove={onTouchMove} onTouchStart={onTouchStart} className="relative overflow-hidden h-view bg-white">
       <div className="relative flex flex-col items-center justify-center h-full w-full">
-        <Image onDragStart={e => e.preventDefault()} fill alt="cover" className="object-cover object-center" src="/themes/cherry-blossom/bg.png" />
+        <Image onDragStart={e => e.preventDefault()} fill alt="image" className="object-cover object-center" src="/themes/cherry-blossom/bg.png" />
 
         <div className="absolute top-4 left-2 animate-upDown1">
           <Image onDragStart={e => e.preventDefault()} className="w-4 animate-rotate1 opacity-50" alt="decoration" width={0} height={0} src="/themes/cherry-blossom/flower1.png" />

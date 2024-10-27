@@ -3,6 +3,7 @@ import {currentSession} from "@/helpers/current-session";
 import {prismaServer} from "@/helpers/db";
 import {isForbidden} from "@/helpers/is-forbidden";
 import {STATUS} from "@/helpers/status";
+import { oneDay } from "@/helpers/utils";
 import {createInvitationSchema} from "@/schemas/create-invitation-schema";
 import {redirect} from "next/navigation";
 import {InferInput, safeParseAsync} from "valibot";
@@ -23,10 +24,6 @@ export async function createInvitationAction(data: InferInput<typeof createInvit
   if(await isForbidden(session.role, "INVITATION_CREATE")) {
     redirect("/");
   }
-
-  // set expired
-  const expiredDate = new Date();
-  expiredDate.setDate(expiredDate.getDate() + 2);
 
   // get theme
   const theme = await prismaServer.theme.findFirstOrThrow({
@@ -58,7 +55,7 @@ export async function createInvitationAction(data: InferInput<typeof createInvit
       themeId: data.theme,
       thumb: theme.thumb,
       tag: session.role == "SELLER" ? theme.seller : theme.consumer,
-      expiredAt: expiredDate,
+      expiredAt: new Date((new Date()).getTime() + (oneDay * 2)),
       galleryOn: theme.galleryOn,
       storyOn: theme.storyOn,
       detail: {

@@ -56,7 +56,7 @@ export function Client(props: MainProps) {
 
         {(currentPage() === "MAN") && <Wrapper>
           {detail.manPhoto && <div className="animate-fadeIn border-8 mt-16 border-red-200 shadow-2xl shadow-black/30 backdrop-blur p-25% rounded-full bg-[radial-gradient(white,pink,red)] overflow-clip">
-            <Image onDragStart={e => e.preventDefault()} fill alt="cover" className="object-cover object-center" src={process.env.NEXT_PUBLIC_PHOTO_BASEURL + detail.manPhoto} />
+            <Image onDragStart={e => e.preventDefault()} fill alt="image" className="object-cover object-center" src={process.env.NEXT_PUBLIC_PHOTO_BASEURL + detail.manPhoto} />
           </div>}
 
           <div className="flex flex-col items-center mt-8 animate-fadeIn">
@@ -71,7 +71,7 @@ export function Client(props: MainProps) {
 
         {(currentPage() === "WOMAN") && <Wrapper>
           {detail.manPhoto && <div className="animate-fadeIn border-8 mt-16 border-red-200 shadow-2xl shadow-black/30 backdrop-blur p-25% rounded-full bg-[radial-gradient(white,pink,red)] overflow-clip">
-            <Image onDragStart={e => e.preventDefault()} fill alt="cover" className="object-cover object-center" src={process.env.NEXT_PUBLIC_PHOTO_BASEURL! + detail.womanPhoto} />
+            <Image onDragStart={e => e.preventDefault()} fill alt="image" className="object-cover object-center" src={process.env.NEXT_PUBLIC_PHOTO_BASEURL! + detail.womanPhoto} />
           </div>}
 
           <div className="flex flex-col items-center mt-8 animate-fadeIn">
