@@ -51,7 +51,7 @@ export const {auth, handlers, signIn, signOut} = Auth({
           update: {},
         });
       }
-      return (user.email != null) && (user.email != undefined);
+      return (user.email !== null) && (user.email !== undefined);
     },
   },
 });

@@ -70,7 +70,7 @@ export function Client(props: Props) {
   };
 
   const checkoutType = useCallback(() => {
-    if(selected.length == 1) {
+    if(selected.length === 1) {
       if(props.hasVoucher) {
         return "voucher";
       } else {

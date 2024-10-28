@@ -13,7 +13,7 @@ type Props = {
 export function FullScreenMessage(props: Props) {
   let icon = <Spinner />;
 
-  if(props.messageType == "warning") {
+  if(props.messageType === "warning") {
     icon = <BiError size={30} />;
   }
 

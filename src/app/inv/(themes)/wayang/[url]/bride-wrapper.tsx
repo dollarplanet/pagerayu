@@ -57,7 +57,7 @@ export function BrideWrapper(props: Props) {
               </div>
             </div>
 
-            {props.photo && (props.photo != "") && <div className="absolute bottom-10 md:bottom-16 left-0 w-full animate-slideInBottom py-4 px-2 bg-[#110b08]/70">
+            {props.photo && (props.photo !== "") && <div className="absolute bottom-10 md:bottom-16 left-0 w-full animate-slideInBottom py-4 px-2 bg-[#110b08]/70">
               {text}
             </div>}
           </div>

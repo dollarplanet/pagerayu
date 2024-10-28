@@ -36,7 +36,7 @@ export function CoverFormProvider({children}: any) {
 
           toast.dismiss(compression);
         } catch(err: any) {
-          if(err.message == "MAX") {
+          if(err.message === "MAX") {
             toast.error("Ukuran foto masih terlalu besar setelah dikompresi, silahkan untuk kompress foto secara manual", {id: compression});
           }
           toast.error("Gagal mengkompresi foto", {id: compression});
@@ -100,7 +100,7 @@ export function CoverFormProvider({children}: any) {
           <input id="file" {...coverForm.register("file")} onChange={onChange} type="file" accept="image/*" className="bg-white file:text-white w-full pr-4 h-9 rounded border border-gray-400 outline-1 outline-gray-800 file:bg-teal-600 file:border-0 file:text-xs file:p-2.5 file:font-bold file:h-full" />
           {fileOversize() && <p className="text-orange-600 text-sm self-start text-left">Foto anda berukuran {(fileSize / 1024).toFixed(0)}KB, ukuran ini melebihi batas maksimum 500KB. Kami akan mengkompresi foto anda hingga memenuhi batas maksimum.</p>}
           <div className="flex gap-2">
-            {!loading && <Button disabled={fileSize == 0} className={`!self-start ${fileOversize() && "!bg-orange-600 hover:!bg-orange-400 disabled:!bg-gray-400"}`} type="submit">{(fileOversize() ? "Kompres & Upload" : "Upload Foto")}</Button>}
+            {!loading && <Button disabled={fileSize === 0} className={`!self-start ${fileOversize() && "!bg-orange-600 hover:!bg-orange-400 disabled:!bg-gray-400"}`} type="submit">{(fileOversize() ? "Kompres & Upload" : "Upload Foto")}</Button>}
             {!loading && <Button onClick={() => onDelete()} className="self-start !bg-red-600 hover:!bg-red-400" type="button">Hapus</Button>}
             {loading && <IconButton type="submit" className="bg-gray-400 z-20">
               <Spinner className="p-2" />

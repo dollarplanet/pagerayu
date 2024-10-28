@@ -53,7 +53,7 @@ export async function changeBridePhotoAction(formData: FormData, url: string, br
   const folderName = url.replace("/", "_");
   const fileName = `${folderName}/${dimension.width}x${dimension.height}_-${Date.now()}.webp`;
 
-  const data = bride == "man" ? {
+  const data = bride === "man" ? {
     manPhoto: fileName,
   } : {
     womanPhoto: fileName,
@@ -67,7 +67,7 @@ export async function changeBridePhotoAction(formData: FormData, url: string, br
         },
         data: data,
       });
-      const oldSource = ((bride == "man" ? invitation.detail?.manPhoto : invitation.detail?.womanPhoto) ?? "");
+      const oldSource = ((bride === "man" ? invitation.detail?.manPhoto : invitation.detail?.womanPhoto) ?? "");
 
       // delete old photo if possible
       if(oldSource) {

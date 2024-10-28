@@ -21,7 +21,7 @@ export function ShareFormProvider({children}: any) {
     const guestName = data.get("value") as string | null | undefined;
     const religion = data.get("religion") as string;
 
-    const shareFunction = (religion == "muslim") ? muslimShare : nonMuslimShare;
+    const shareFunction = (religion === "muslim") ? muslimShare : nonMuslimShare;
 
     if(guestName && !/^[a-zA-Z0-9\s]*$/.test(guestName)) {
       toast.error("Nama tamu hanya boleh berisi huruf, angka, dan spasi");

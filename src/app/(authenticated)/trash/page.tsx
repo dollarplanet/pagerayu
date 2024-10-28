@@ -54,7 +54,7 @@ export default async function Page() {
           
           const timeDiff = added - (new Date()).getTime();
           const dayLeft = Math.ceil(timeDiff / oneDay);
-          const sameDay = (new Date(added)).getDate() == ((new Date()).getDate());
+          const sameDay = (new Date(added)).getDate() === ((new Date()).getDate());
 
           const Action = () => {
             return (
@@ -76,7 +76,7 @@ export default async function Page() {
           const DayRemains = () => {
             if(dayLeft > 1) {
               return <p>Otomatis dihapus {dayLeft} hari lagi</p>;
-            } else if((dayLeft == 1) && (!sameDay)) {
+            } else if((dayLeft === 1) && (!sameDay)) {
               return <p>Otomatis dihapus besok</p>;
             } else {
               return <p>Otomatis dihapus hari ini</p>;

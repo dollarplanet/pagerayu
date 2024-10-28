@@ -42,13 +42,13 @@ export async function deleteBridePhotoAction(url: string, bride: "man" | "woman"
           invId: invitation.id,
         },
         data: {
-          manPhoto: (bride == "man") ? undefined : invitation.detail?.manPhoto,
-          womanPhoto: (bride == "woman") ? undefined : invitation.detail?.womanPhoto,
+          manPhoto: (bride === "man") ? undefined : invitation.detail?.manPhoto,
+          womanPhoto: (bride === "woman") ? undefined : invitation.detail?.womanPhoto,
           updatedAt: new Date(),
         },
       });
 
-      const photoPath = (bride == "man") ? invitation.detail?.manPhoto : invitation.detail?.womanPhoto;
+      const photoPath = (bride === "man") ? invitation.detail?.manPhoto : invitation.detail?.womanPhoto;
 
       if(photoPath && (photoPath !== null)) {
         const filePath = path.join(process.env.PHOTO_PATH!, photoPath);

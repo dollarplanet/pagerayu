@@ -79,7 +79,7 @@ export async function getByCreatorAction(props: Props): Promise<GetByCreatorActi
 
   return {
     data: data,
-    done: (data.length < pageLimit) || (data.length == 0),
+    done: (data.length < pageLimit) || (data.length === 0),
     cursor: data.length > 0 ? data[data.length - 1].id : 0,
   };
 

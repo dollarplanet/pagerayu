@@ -72,7 +72,7 @@ export async function getTransactionDataAction({cursor, query}: Props): Promise<
   return {
     success: res.success,
     cursor: res.success.length > 0 ? res.success[res.success.length - 1].id : 0,
-    done: (res.success.length < pageLimit) || (res.success.length == 0),
+    done: (res.success.length < pageLimit) || (res.success.length === 0),
   };
 
 }

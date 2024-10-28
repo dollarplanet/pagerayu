@@ -26,7 +26,7 @@ export async function voucherAction(invitationId: number) {
     }
   });
 
-  if(activeVoucherCount == 0) throw new Error();
+  if(activeVoucherCount === 0) throw new Error();
 
   // check invitation valid
   const invData = await prismaServer.invitation.findFirst({
