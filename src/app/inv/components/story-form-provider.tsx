@@ -35,7 +35,7 @@ export function StoryFormProvider({children}: any) {
 
           toast.dismiss(compression);
         } catch(err: any) {
-          if(err.message == "MAX") {
+          if(err.message === "MAX") {
             toast.error("Ukuran foto masih terlalu besar setelah dikompresi, silahkan untuk kompress foto secara manual", {id: compression});
           }
           toast.error("Gagal mengkompresi foto", {id: compression});
@@ -84,7 +84,7 @@ export function StoryFormProvider({children}: any) {
           <label htmlFor="description" className="font-bold text-sm">Keterangan</label>
           <textarea id="description" {...storyForm.register("description")} className="bg-white w-full pr-4 h-9 rounded border border-gray-400 outline-1 outline-gray-800 px-4 pt-2 min-h-32" />
           <div className="flex gap-2">
-            {!loading && <Button disabled={fileSize == 0} className={`!self-start ${fileOversize() && "!bg-orange-600 hover:!bg-orange-400 disabled:!bg-gray-400"}`} type="submit">{loading ? "Loading..." : (fileOversize() ? "Kompres & Upload" : "Upload Foto")}</Button>}
+            {!loading && <Button disabled={fileSize === 0} className={`!self-start ${fileOversize() && "!bg-orange-600 hover:!bg-orange-400 disabled:!bg-gray-400"}`} type="submit">{loading ? "Loading..." : (fileOversize() ? "Kompres & Upload" : "Upload Foto")}</Button>}
             {loading && <IconButton type="submit" className="bg-gray-400 z-20">
               <Spinner className="p-2" />
             </IconButton>}

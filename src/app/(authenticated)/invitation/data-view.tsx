@@ -66,20 +66,20 @@ export function DataView(props: GetByCreatorAction & Props) {
         const Action = () => {
           return (
             <div className="flex gap-1 items-stretch max-h-6">
-              {(value.status == STATUS.UNPAID) && <Link prefetch={false} href="/checkout">
+              {(value.status === STATUS.UNPAID) && <Link prefetch={false} href="/checkout">
                 <IconButton className="!max-h-6 !min-h-6 !text-red-600">
                   <BiCart />
                 </IconButton>
               </Link>}
-              {(value.status == STATUS.WAITPAYMENT) && <Link prefetch={false} href="/transaction">
+              {(value.status === STATUS.WAITPAYMENT) && <Link prefetch={false} href="/transaction">
                 <IconButton className="!max-h-6 !min-h-6 !text-orange-600">
                   <BiSolidCreditCardAlt />
                 </IconButton>
               </Link>}
-              {(value.status == STATUS.PAID) && <IconButton className="!max-h-6 !min-h-6 !text-green-600">
+              {(value.status === STATUS.PAID) && <IconButton className="!max-h-6 !min-h-6 !text-green-600">
                 <BiCheckCircle />
               </IconButton>}
-              {(value.status != STATUS.WAITPAYMENT) && <Link scroll={false} prefetch={false} href={`/invitation/remove?url=${value.url}`}>
+              {(value.status !== STATUS.WAITPAYMENT) && <Link scroll={false} prefetch={false} href={`/invitation/remove?url=${value.url}`}>
                 <IconButton className="!max-h-6 !min-h-6">
                   <BiTrash />
                 </IconButton>

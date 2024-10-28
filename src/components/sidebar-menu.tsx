@@ -21,7 +21,7 @@ export function SidebarMenu(props: Props) {
   const [selected, setSelected] = useState(false);
 
   useEffect(() => {
-    setSelected(pathname == props.path);
+    setSelected(pathname === props.path);
   }, [pathname]);
 
   const access = accessLibrary.get(props.path);

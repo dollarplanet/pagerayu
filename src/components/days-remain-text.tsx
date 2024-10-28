@@ -10,7 +10,7 @@ type Props = {
 export function DaysRemainText({status, expiredAt}: Props) {
   const timeDiff = expiredAt.getTime() - (new Date()).getTime();
   const dayLeft = Math.ceil(timeDiff / oneDay);
-  const sameDay = expiredAt.getDate() == ((new Date()).getDate());
+  const sameDay = expiredAt.getDate() === ((new Date()).getDate());
 
   let color = "text-orange-600";
 
@@ -27,12 +27,12 @@ export function DaysRemainText({status, expiredAt}: Props) {
   }
 
   const TheText = () => {
-    if(status == STATUS.PAID) {
+    if(status === STATUS.PAID) {
       if(dayLeft > 7) {
         return <p>Aktif sampai {dateOnlyFormatted(expiredAt)}</p>;
       } else if((dayLeft > 1) && (dayLeft <= 7)) {
         return <p>Aktif sampai {dayLeft} hari kedepan</p>;
-      } else if((dayLeft == 1) && (!sameDay)) {
+      } else if((dayLeft === 1) && (!sameDay)) {
         return <p>Aktif sampai besok</p>;
       } else {
         return <p>Masa aktif berakhir hari ini</p>;
@@ -40,13 +40,13 @@ export function DaysRemainText({status, expiredAt}: Props) {
     } else {
       if(dayLeft > 1) {
         return <p>Kadaluarsa {dayLeft} hari lagi</p>;
-      } else if((dayLeft == 1) && (!sameDay)) {
+      } else if((dayLeft === 1) && (!sameDay)) {
         return <p>Kadaluarsa besok</p>;
-      } else if((dayLeft == 1) && sameDay) {
+      } else if((dayLeft === 1) && sameDay) {
         return <p>Kadaluarsa hari ini</p>;
       } else if((dayLeft < 1) && (dayLeft >= -5)) {
         return <p>Otomatis dihapus dalam {dayLeft + 7} hari</p>;
-      } else if(dayLeft == -6) {
+      } else if(dayLeft === -6) {
         return <p>Otomatis dihapus besok</p>;
       } else {
         return <p>Otomatis dihapus hari ini</p>;

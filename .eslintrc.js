@@ -46,6 +46,10 @@ module.exports = {
       "error",
       "always",
     ],
+    "eqeqeq": [
+      "error",
+      "always",
+    ],
     "@typescript-eslint/no-explicit-any": ["off"],
     "react/react-in-jsx-scope": ["off"],
     "max-len": ["off"],

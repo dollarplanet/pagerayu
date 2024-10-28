@@ -54,7 +54,7 @@ export async function createInvitationAction(data: InferInput<typeof createInvit
       creator: session.id,
       themeId: data.theme,
       thumb: theme.thumb,
-      tag: session.role == "SELLER" ? theme.seller : theme.consumer,
+      tag: session.role === "SELLER" ? theme.seller : theme.consumer,
       expiredAt: new Date((new Date()).getTime() + (oneDay * 2)),
       galleryOn: theme.galleryOn,
       storyOn: theme.storyOn,

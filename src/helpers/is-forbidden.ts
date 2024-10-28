@@ -9,5 +9,5 @@ export async function isForbidden(role: roleEnum, permission: permissionEnum) {
     }
   });
 
-  return res == 0;
+  return res === 0;
 }

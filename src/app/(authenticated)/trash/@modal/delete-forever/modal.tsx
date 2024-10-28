@@ -35,7 +35,7 @@ export function Modal(props: Props) {
     }
 
     const value = getValues();
-    if(value.key != props.url.split("/")[1]) {
+    if(value.key !== props.url.split("/")[1]) {
       resetField("key", {defaultValue: ""});
       setLoading(false);
       return;
