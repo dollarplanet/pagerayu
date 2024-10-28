@@ -4,7 +4,7 @@ import {getPageData} from "../../get-page-data";
 const Client = dynamic(() => import("./client").then(mod => mod.Client));
 
 export default async function Page({params, searchParams}: any) {
-  const {data, edit, payments} = await getPageData(`blue-flower/${params.url}`, searchParams.edit == "on");
+  const {data, edit, payments} = await getPageData(`blue-flower/${params.url}`, searchParams.edit == "on", params.url);
 
   return (
     <Client data={data} edit={edit ?? undefined} payments={payments} guestName={searchParams.for} />

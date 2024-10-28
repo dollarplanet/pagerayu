@@ -8,7 +8,7 @@ export async function invitationSeed() {
   for (const theme of themes) {
     await prismaServer.$transaction(async (tr) => {
       // create invitation
-      await tr.invitation.upsert({
+      await tr.invitationSample.upsert({
         where: {
           id: theme.id,
         },
@@ -32,7 +32,7 @@ export async function invitationSeed() {
       });
 
       // create detail
-      await tr.detail.upsert({
+      await tr.detailSample.upsert({
         where: {
           id: theme.id
         },
@@ -71,7 +71,7 @@ export async function invitationSeed() {
 
       // create gifts
       for (let i = 0; i < 3; i++) {
-        await tr.gift.upsert({
+        await tr.giftSample.upsert({
           where: {
             id: (3 * (theme.id - 1)) + (i + 1)
           },
@@ -87,7 +87,7 @@ export async function invitationSeed() {
       }
 
       // create greetings
-      await tr.greeting.upsert({
+      await tr.greetingSample.upsert({
         where: {
           id: (3 * (theme.id - 1)) + 1
         },
@@ -100,7 +100,7 @@ export async function invitationSeed() {
           present: true,
         }
       });
-      await tr.greeting.upsert({
+      await tr.greetingSample.upsert({
         where: {
           id: (3 * (theme.id - 1)) + 2
         },
@@ -113,7 +113,7 @@ export async function invitationSeed() {
           present: false,
         }
       });
-      await tr.greeting.upsert({
+      await tr.greetingSample.upsert({
         where: {
           id: (3 * (theme.id - 1)) + 3
         },
@@ -129,7 +129,7 @@ export async function invitationSeed() {
 
       // create gallery
       for (let i = 0; i < 3; i++) {
-        await tr.gallery.upsert({
+        await tr.gallerySample.upsert({
           where: {
             id: (3 * (theme.id - 1)) + (i + 1)
           },
@@ -146,7 +146,7 @@ export async function invitationSeed() {
 
       // create story
       for (let i = 0; i < 3; i++) {
-        await tr.story.upsert({
+        await tr.storySample.upsert({
           where: {
             id: (3 * (theme.id - 1)) + (i + 1)
           },
