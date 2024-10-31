@@ -1,50 +1,18 @@
 "use client";
-import { Dispatch, SetStateAction, useCallback, useState } from "react";
-import { BiSolidCheckCircle, BiSolidPurchaseTag, BiAddToQueue } from "react-icons/bi";
-import { invitationCardDecoration, money } from "@/helpers/utils";
-import { checkoutAction } from "./checkout-action";
-import { EmptyData } from "@/components/empty-data";
-import { Button } from "@/components/button";
-import { Badge } from "@/components/badge";
+import {useCallback, useState} from "react";
+import {BiSolidCheckCircle, BiSolidPurchaseTag, BiAddToQueue} from "react-icons/bi";
+import {invitationCardDecoration, money} from "@/helpers/utils";
+import {checkoutAction} from "./checkout-action";
+import {EmptyData} from "@/components/empty-data";
+import {Button} from "@/components/button";
+import {Badge} from "@/components/badge";
 import Link from "next/link";
-import { GetUnpaid } from "./get-unpaid";
-import { Spinner } from "@/components/spinner";
-import { voucherAction } from "./voucher-action";
+import {GetUnpaid} from "./get-unpaid";
+import {Spinner} from "@/components/spinner";
+import {voucherAction} from "./voucher-action";
 
-function select(id: number, setSelected: Dispatch<SetStateAction<number[]>>) {
-  setSelected((prev) => {
-    if ((prev.length > 9) && !prev.includes(id)) {
-      return prev;
-    }
-
-    if (prev.includes(id)) {
-      return prev.filter((cur) => cur !== id);
-    } else {
-      return [...prev, id];
-    }
-  });
-}
-
-async function onCheckout(loading: boolean, setLoading: Dispatch<SetStateAction<boolean>>, selected: number[]) {
-  try {
-    if (loading) return;
-    setLoading(true);
-
-    await checkoutAction(selected);
-  } finally {
-    setLoading(false);
-  }
-}
-
-async function onVoucherCheckout(loading: boolean, setLoading: Dispatch<SetStateAction<boolean>>, selected: number[]) {
-  try {
-    if (loading) return;
-    setLoading(true);
-
-    await voucherAction(selected[0]);
-  } finally {
-    setLoading(false);
-  }
+export function closeJokul() {
+  document.getElementById("jokul_checkout_modal")!.style.display = "none";
 }
 
 type Props = {
@@ -59,20 +27,56 @@ export function Client(props: Props) {
   const totalPrice = useCallback(() => {
     let price = 0;
     const all = props.data.filter((val) => selected.includes(val.id));
-    for (const item of (all ?? [])) {
+    for(const item of(all ?? [])) {
       price += item.tag;
     }
     return price;
   }, [selected]);
 
+  const select = (id: number) => {
+    setSelected((prev) => {
+      if((prev.length > 9) && !prev.includes(id)) {
+        return prev;
+      }
+
+      if(prev.includes(id)) {
+        return prev.filter((cur) => cur !== id);
+      } else {
+        return [...prev, id];
+      }
+    });
+  };
+
+  const onCheckout = async () => {
+    try {
+      if(loading) return;
+      setLoading(true);
+
+      await checkoutAction(selected);
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  const onVoucherCheckout = async () => {
+    try {
+      if(loading) return;
+      setLoading(true);
+
+      await voucherAction(selected[0]);
+    } finally {
+      setLoading(false);
+    }
+  };
+
   const checkoutType = useCallback(() => {
-    if (selected.length === 1) {
-      if (props.hasVoucher) {
+    if(selected.length === 1) {
+      if(props.hasVoucher) {
         return "voucher";
       } else {
         return "normal";
       }
-    } else if (selected.length > 1) {
+    } else if(selected.length > 1) {
       return "normal";
     } else {
       return "none";
@@ -97,7 +101,7 @@ export function Client(props: Props) {
           </div>
           <div className="md:mr-64">
             <p className="text-[0.5rem] text-end mb-1 text-white">Maksimal 10</p>
-            <Button onClick={() => onCheckout(loading, setLoading, selected)} disabled={loading} className="flex items-center gap-2 !bg-amber-600 ">
+            <Button onClick={onCheckout} disabled={loading} className="flex items-center gap-2 !bg-amber-600 ">
               {loading && <Spinner className="!max-h-4 !max-w-4" />}
               Bayar
               <Badge className="!bg-orange-700 !text-white !font-black">{selected.length}</Badge>
@@ -110,7 +114,7 @@ export function Client(props: Props) {
         <div className="flex items-center justify-end h-full px-8">
           <p className="flex-1 font-black text-xl text-red-900 hidden sm:block">GRATIS</p>
           <div className="md:mr-64">
-            <Button onClick={() => onVoucherCheckout(loading, setLoading, selected)} disabled={loading} className="flex items-center gap-2 !bg-orange-700 ">
+            <Button onClick={onVoucherCheckout} disabled={loading} className="flex items-center gap-2 !bg-orange-700 ">
               {loading && <Spinner className="!max-h-4 !max-w-4" />}
               <p className="line-clamp-1">Bayar Menggunakan Voucher</p>
               <div className="animate-heartbeat">🎉</div>
@@ -133,10 +137,10 @@ export function Client(props: Props) {
         {props.data.map((val) => {
           const timeDiff = val.expiredAt.getTime() - (new Date()).getTime();
 
-          const { decorationBg } = invitationCardDecoration(val.status);
+          const {decorationBg} = invitationCardDecoration(val.status);
 
           return (
-            <div key={val.url} onClick={() => (val.status < 15) && select(val.id, setSelected)} className="cursor-pointer mx-4 rounded overflow-hidden shadow flex py-3 px-4 gap-2">
+            <div key={val.url} onClick={() => (val.status < 15) && select(val.id)} className="cursor-pointer mx-4 rounded overflow-hidden shadow flex py-3 px-4 gap-2">
               {/* INDEX */}
               <div className="flex flex-col items-center justify-center">
                 {selected.includes(val.id) && <BiSolidCheckCircle color="green" size="2rem" />}
