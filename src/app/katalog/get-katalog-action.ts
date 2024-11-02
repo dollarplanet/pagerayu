@@ -8,6 +8,7 @@ export async function getKatalogAction() {
       name: true,
       thumb: true,
       id: true,
+      consumer: true
     },
   });
 

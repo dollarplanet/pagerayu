@@ -51,7 +51,7 @@ export function Client({session, data}: Props) {
               <h2 className="text-lg font-bold">{val.name}</h2>
               {(session?.role !== "SELLER") && <div>
                 <p className="text-xs text-gray-600 line-through">{money(110000)}</p>
-                <p>{money(70000)}</p>
+                <p>{money(val.consumer)}</p>
               </div>}
               <div className='flex flex-col md:flex-row gap-2 mt-4'>
                 <Button className="flex gap-2 items-center" onClick={() => onCreate(val.id)}>
