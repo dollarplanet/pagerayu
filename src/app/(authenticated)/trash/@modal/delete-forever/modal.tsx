@@ -1,7 +1,7 @@
 "use client";
 import {Button} from "@/components/button";
 import {useRouter} from "next/navigation";
-import {toast, Toaster} from "react-hot-toast";
+import {toast} from "react-hot-toast";
 import {useState} from "react";
 import {useForm} from "react-hook-form";
 import {deleteForeverFormSchema} from "@/schemas/delete-forever-schema";
@@ -74,8 +74,6 @@ export function Modal(props: Props) {
           <Button onClick={onDelete} className="disabled:!bg-gray-300 !bg-red-600 !text-white" disabled={loading}>Hapus</Button>
         </div>
       </div>
-
-      <Toaster />
     </div>
   );
 }

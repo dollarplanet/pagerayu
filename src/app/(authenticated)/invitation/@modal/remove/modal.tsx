@@ -2,7 +2,7 @@
 import {Button} from "@/components/button";
 import {useRouter} from "next/navigation";
 import {removeAction} from "./remove-action";
-import {toast, Toaster} from "react-hot-toast";
+import {toast} from "react-hot-toast";
 import {useState} from "react";
 
 type Props = {
@@ -48,8 +48,6 @@ export function Modal(props: Props) {
           <Button className="disabled:bg-gray-300" disabled={loading} onClick={onRemove}>Oke</Button>
         </div>
       </div>
-
-      <Toaster />
     </div>
   );
 }

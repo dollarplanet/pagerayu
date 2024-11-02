@@ -1,6 +1,6 @@
 "use client";
 import {useRouter} from "next/navigation";
-import {toast, Toaster} from "react-hot-toast";
+import {toast} from "react-hot-toast";
 import {Button} from "@/components/button";
 
 type Props = {
@@ -23,8 +23,6 @@ export function Modal(props: Props) {
 
         <Button className="disabled:bg-gray-300" onClick={goBack}>Oke</Button>
       </div>
-
-      <Toaster />
     </div>
   );
 }
