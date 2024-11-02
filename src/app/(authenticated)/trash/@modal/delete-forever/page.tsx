@@ -17,9 +17,9 @@ export default async function Page({searchParams}: any) {
     return <Forbidden />;
   }
 
-  if (!searchParams.url) redirect("/trash");
+  if (!(await searchParams).url) redirect("/trash");
 
   return (
-    <Modal url={searchParams.url} />
+    <Modal url={(await searchParams).url} />
   );
 }

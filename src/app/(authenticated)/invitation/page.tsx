@@ -34,14 +34,14 @@ export default async function Page({searchParams}: any) {
       </Link>
 
       <form action={'/invitation'} className='flex gap-4 max-w-md mb-4'>
-        <Input outClass='flex-1' type='text' name='query' placeholder={searchParams.query ? searchParams.query : 'Cari Undangan'} />
+        <Input outClass='flex-1' type='text' name='query' placeholder={(await searchParams).query ? (await searchParams).query : 'Cari Undangan'} />
         <Button type="submit">
           Cari
         </Button>
       </form>
 
       <Suspense fallback={<Fallback />}>
-        <DataLoad query={searchParams.query}/>
+        <DataLoad query={(await searchParams).query}/>
       </Suspense>
     </div>
   );

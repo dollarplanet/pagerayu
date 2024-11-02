@@ -25,7 +25,7 @@ export default async function Page({searchParams}: any) {
       url: true,
     },
     where: {
-      id: parseInt(searchParams.using),
+      id: parseInt((await searchParams).using),
     },
   });
 
@@ -42,7 +42,7 @@ export default async function Page({searchParams}: any) {
         <h2 className="text-lg font-bold">{theme.name}</h2>
       </div>
 
-      <Form theme={searchParams.using} />
+      <Form theme={(await searchParams).using} />
     </div>
   );
 }
