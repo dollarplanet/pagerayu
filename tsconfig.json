@@ -28,7 +28,8 @@
       {
         "name": "next"
       }
-    ]
+    ],
+    "target": "ES2017"
   },
   "include": [
     "new-types.d.ts",
@@ -47,7 +48,7 @@
   "typeAcquisition": {
     "include": [
       "jest",
-      "jest-environment-jsdom",
+      "jest-environment-jsdom"
     ]
   }
 }

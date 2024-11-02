@@ -29,7 +29,7 @@ export default async function Page({searchParams}: any) {
       }
     });
 
-    if(searchParams.voucher !== "on") {
+    if((await searchParams).voucher !== "on") {
       await prismaServer.successMessage.delete({
         where: {
           creator: session.id,

@@ -20,7 +20,7 @@ export default async function Page({searchParams}: any) {
   return (
     <div className="p-4">
       <Suspense fallback={<Fallback />}>
-        <DataLoad query={searchParams.query}/>
+        <DataLoad query={(await searchParams).query}/>
       </Suspense>
     </div>
   );

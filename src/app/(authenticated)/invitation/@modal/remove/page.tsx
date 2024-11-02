@@ -16,9 +16,9 @@ export default async function Page({searchParams}: any) {
     redirect("/invitation");
   }
   
-  if (!searchParams.url) redirect("/invitation");
+  if (!(await searchParams).url) redirect("/invitation");
 
   return (
-    <Modal url={searchParams.url} />
+    <Modal url={(await searchParams).url} />
   );
 }
