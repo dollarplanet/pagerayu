@@ -2,7 +2,7 @@
 import {Button} from "@/components/button";
 import {useRouter} from "next/navigation";
 import {restoreAction} from "./restore-action";
-import {toast, Toaster} from "react-hot-toast";
+import {toast} from "react-hot-toast";
 import { useState } from "react";
 
 type Props = {
@@ -46,8 +46,6 @@ export function Modal(props: Props) {
           <Button className="disabled:bg-gray-300" disabled={loading} onClick={onRestore}>Oke</Button>
         </div>
       </div>
-
-      <Toaster />
     </div>
   );
 }

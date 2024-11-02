@@ -59,7 +59,7 @@ export async function checkoutAction(data: number[]) {
   const totalPrice = invDatas.reduce((prev, curr) => prev + curr.tag, 0);
   const orderId = "INV" + session.id + Date.now() + data[0];
   const items = invDatas.map((inv) => ({
-    name: `${inv.url} ${inv.man} ${inv.woman}`,
+    name: inv.url.split("/")[1],
     price: inv.tag,
     quantity: 1,
     id: inv.url,
@@ -78,6 +78,7 @@ export async function checkoutAction(data: number[]) {
     items: items,
   });
 
+  if (!checkoutPage) return "Terjadi kesalahan pembayaran";
 
   await prismaServer.$transaction(async (trs) => {
     // save invoice to pending

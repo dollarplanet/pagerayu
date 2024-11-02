@@ -1,41 +1,42 @@
 "use client";
-import {Sidebar} from "@/components/sidebar";
-import {Pagerayu} from "@/components/pagerayu";
-import {BiCart, BiCategory, BiSolidChevronRight} from "react-icons/bi";
-import {VerticalLine} from "@/components/line";
-import {SessionProvider} from "next-auth/react";
-import {useBadges} from "./use-badges";
-import {GetUserDataAction} from "./get-user-data-action";
+import { Sidebar } from "@/components/sidebar";
+import { Pagerayu } from "@/components/pagerayu";
+import { BiCart, BiCategory, BiSolidChevronRight } from "react-icons/bi";
+import { VerticalLine } from "@/components/line";
+import { SessionProvider } from "next-auth/react";
+import { useBadges } from "./use-badges";
+import { GetUserDataAction } from "./get-user-data-action";
 import Link from "next/link";
-import {usePathname} from "next/navigation";
-import {IconButton} from "@/components/icon-button";
-import {Badge} from "@/components/badge";
-import {useEffect, useState} from "react";
+import { usePathname } from "next/navigation";
+import { IconButton } from "@/components/icon-button";
+import { Badge } from "@/components/badge";
+import { useEffect, useState } from "react";
 import Image from "next/image";
+import { Toaster } from "react-hot-toast";
 
 type Props = {
   children: any,
   userData: GetUserDataAction,
 }
 
-export function ManagementClientLayout({children, userData}: Props) {
+export function ManagementClientLayout({ children, userData }: Props) {
   const [drawerOpen, setDrawerOpen] = useState(false);
   const badges = useBadges();
   const pathname = usePathname();
   const [title, setTitle] = useState('Pagerayu');
 
   useEffect(() => {
-    if(pathname.includes('/checkout')) {
+    if (pathname.includes('/checkout')) {
       setTitle('Checkout');
-    } else if(pathname.includes('/invitation')) {
+    } else if (pathname.includes('/invitation')) {
       setTitle('Undangan Anda');
-    } else if(pathname.includes('/comment')) {
+    } else if (pathname.includes('/comment')) {
       setTitle('Komentar');
-    } else if(pathname.includes('/create')) {
+    } else if (pathname.includes('/create')) {
       setTitle('Buat Undangan');
-    } else if(pathname.includes('/transaction')) {
+    } else if (pathname.includes('/transaction')) {
       setTitle('Transaksi');
-    } else if(pathname.includes('/trash')) {
+    } else if (pathname.includes('/trash')) {
       setTitle('Tempat Sampah');
     }
   }, [pathname]);
@@ -111,6 +112,7 @@ export function ManagementClientLayout({children, userData}: Props) {
           </div>
         </div>
       </div>
+      <Toaster />
     </SessionProvider>
   );
 }

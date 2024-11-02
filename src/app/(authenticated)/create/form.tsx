@@ -7,7 +7,7 @@ import {valibotResolver} from "@hookform/resolvers/valibot";
 import {useState} from "react";
 import {useForm} from "react-hook-form";
 import {createInvitationAction} from "./create-invitation-action";
-import {toast, Toaster} from "react-hot-toast";
+import {toast} from "react-hot-toast";
 
 
 type Props = {
@@ -42,7 +42,6 @@ export function Form(props: Props) {
 
   return (
     <>
-      <Toaster />
       <form onSubmit={handleSubmit(onSubmit)}>
         <div className="flex flex-col max-w-md items-stretch gap-4">
           <div>
