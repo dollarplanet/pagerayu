@@ -17,7 +17,7 @@ export default function Page() {
   return (
     <div>
       <div className="py-4 px-8 flex justify-end font-bold w-full">
-        <Link href="/" className="flex gap-2 items-center rounded border border-gray-400 py-2 px-4">
+        <Link prefetch={false} href="/" className="flex gap-2 items-center rounded border border-gray-400 py-2 px-4">
           <BiHomeAlt />
           Home
         </Link>
