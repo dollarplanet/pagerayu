@@ -55,7 +55,7 @@ export function ManagementClientLayout({ children, userData }: Props) {
             <Pagerayu title={title} />
             <div className="flex gap-2">
               <div className={`relative ${pathname === '/checkout' ? 'hidden' : 'block'}`}>
-                <Link onClick={() => setDrawerOpen(false)} href='/checkout'>
+                <Link prefetch={false} onClick={() => setDrawerOpen(false)} href='/checkout'>
                   <IconButton><BiCart size="1.5rem" /></IconButton>
                 </Link>
                 {(badges.unpaid > 0) && <Badge className="top-0 right-0 bg-red-600 text-white absolute h-4">
