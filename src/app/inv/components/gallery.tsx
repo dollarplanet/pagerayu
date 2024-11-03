@@ -1,7 +1,7 @@
 "use client";
 
 import {gallery} from "@prisma/client";
-import deletePhotoAction from "../actions/delete-photo-action";
+import {deletePhotoAction} from "../actions/delete-photo-action";
 import {toast} from "react-hot-toast";
 import {Carousel} from 'react-responsive-3d-carousel';
 import Image from "next/image";
@@ -13,7 +13,7 @@ type Props = {
   edit?: boolean,
 }
 
-export default function Gallery(props: Props) {
+export function Gallery(props: Props) {
   const {index, setIndex} = useContext(GalleryContext)!;
 
   const handleDelete = async (id: number) => {
@@ -34,7 +34,7 @@ export default function Gallery(props: Props) {
             {props.edit && <div className="absolute h-full w-full flex items-start pt-32 justify-center top-0 z-50 right-2 text-white text-xs">
               <p className=" px-4 py-1 bg-red-700/50">Klik gambar untuk menghapus</p>
             </div>}
-            <Image key={index} onDragStart={e => e.preventDefault()} width={0} height={0} className="object-cover w-full h-full z-[5000]" src={process.env.NEXT_PUBLIC_PHOTO_BASEURL + image.src} alt={`example-image-${index}`} />
+            <Image key={index} onDragStart={e => e.preventDefault()} width={0} height={0} className="object-cover w-full h-full z-[5000]" src={process.env.NEXT_PUBLIC_PHOTO_BASEURL + image.src} alt="image" />
           </div>
         ))}
       </Carousel>

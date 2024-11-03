@@ -1,5 +1,5 @@
 import {CronJob} from "cron";
-import deleteInvitationCron from "./delete-invitation-cron";
+import {deleteInvitationCron} from "./delete-invitation-cron";
 
 CronJob.from({
   cronTime: process.env.DELETE_CRON!,

@@ -21,9 +21,44 @@ const themes: {id: number, name: string, url: string}[] = [
     name: "Maroon Flower",
     url: "maroon-flower",
   },
+  {
+    id: 5,
+    name: "Sunflower",
+    url: "sunflower",
+  },
+  {
+    id: 6,
+    name: "Lily",
+    url: "lily",
+  },
+  {
+    id: 7,
+    name: "Lavender",
+    url: "lavender",
+  },
+  {
+    id: 8,
+    name: "Sakura",
+    url: "sakura",
+  },
+  {
+    id: 9,
+    name: "Daisy",
+    url: "daisy",
+  },
+  {
+    id: 10,
+    name: "Blue Flower",
+    url: "blue-flower",
+  },
+  {
+    id: 11,
+    name: "Luxury Gold",
+    url: "luxury-gold",
+  },
 ];
 
-export default async function() {
+export async function themeSeed() {
   for(const theme of themes) {
     await prismaServer.theme.upsert({
       where: {

@@ -3,7 +3,7 @@
 import {story} from "@prisma/client";
 import Image from "next/image";
 import {toast} from "react-hot-toast";
-import deleteStoryAction from "../actions/delete-story-action";
+import {deleteStoryAction} from "../actions/delete-story-action";
 import {Carousel} from "react-responsive-3d-carousel";
 import {useContext} from "react";
 import {StoryContext} from "../context/story-context";
@@ -13,7 +13,7 @@ type Props = {
   edit?: boolean,
 }
 
-export default function(props: Props) {
+export function Story(props: Props) {
   const {index, setIndex} = useContext(StoryContext)!;
 
   const handleDelete = async (id: number) => {
@@ -34,7 +34,7 @@ export default function(props: Props) {
             {props.edit && <div className="absolute h-full w-full flex items-start pt-32 justify-center top-0 z-50 right-2 text-white text-xs">
               <p className=" px-4 py-1 bg-red-700/50">Klik gambar untuk menghapus</p>
             </div>}
-            <Image key={index} onDragStart={e => e.preventDefault()} width={0} height={0} className="object-cover w-full h-full z-[5000]" src={process.env.NEXT_PUBLIC_PHOTO_BASEURL + image.src} alt={`example-image-${index}`} />
+            <Image key={index} onDragStart={e => e.preventDefault()} width={0} height={0} className="object-cover w-full h-full z-[5000]" src={process.env.NEXT_PUBLIC_PHOTO_BASEURL + image.src} alt="image" />
           </div>
         ))}
       </Carousel>

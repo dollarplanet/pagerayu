@@ -1,5 +1,5 @@
 import {createContext, Dispatch, SetStateAction, useState} from "react";
-import useModal from "./use-modal";
+import {useModal} from "./use-modal";
 
 type PlayerControl = {
   playing: boolean,

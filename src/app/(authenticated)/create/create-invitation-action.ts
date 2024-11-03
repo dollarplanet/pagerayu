@@ -1,13 +1,14 @@
 "use server";
-import currentSession from "@/helpers/current-session";
+import {currentSession} from "@/helpers/current-session";
 import {prismaServer} from "@/helpers/db";
-import isForbidden from "@/helpers/is-forbidden";
+import {isForbidden} from "@/helpers/is-forbidden";
 import {STATUS} from "@/helpers/status";
+import { oneDay } from "@/helpers/utils";
 import {createInvitationSchema} from "@/schemas/create-invitation-schema";
 import {redirect} from "next/navigation";
 import {InferInput, safeParseAsync} from "valibot";
 
-export default async function(data: InferInput<typeof createInvitationSchema>) {
+export async function createInvitationAction(data: InferInput<typeof createInvitationSchema>) {
   // check body
   const {success} = await safeParseAsync(createInvitationSchema, data);
   if(!success) return "Data tidak valid";
@@ -23,10 +24,6 @@ export default async function(data: InferInput<typeof createInvitationSchema>) {
   if(await isForbidden(session.role, "INVITATION_CREATE")) {
     redirect("/");
   }
-
-  // set expired
-  const expiredDate = new Date();
-  expiredDate.setDate(expiredDate.getDate() + 2);
 
   // get theme
   const theme = await prismaServer.theme.findFirstOrThrow({
@@ -57,8 +54,8 @@ export default async function(data: InferInput<typeof createInvitationSchema>) {
       creator: session.id,
       themeId: data.theme,
       thumb: theme.thumb,
-      tag: session.role == "SELLER" ? theme.seller : theme.consumer,
-      expiredAt: expiredDate,
+      tag: session.role === "SELLER" ? theme.seller : theme.consumer,
+      expiredAt: new Date((new Date()).getTime() + (oneDay * 2)),
       galleryOn: theme.galleryOn,
       storyOn: theme.storyOn,
       detail: {
@@ -80,9 +77,6 @@ export default async function(data: InferInput<typeof createInvitationSchema>) {
           title10: theme.title10,
           title11: theme.title11,
           title12: theme.title12,
-          manPhoto: theme.manPhoto,
-          womanPhoto: theme.womanPhoto,
-          cover: theme.cover,
         }
       },
     },

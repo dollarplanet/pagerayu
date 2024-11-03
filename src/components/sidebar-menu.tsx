@@ -5,7 +5,7 @@ import Link from "next/link";
 import {usePathname} from "next/navigation";
 import {useEffect, useState} from "react";
 import {IconType} from "react-icons";
-import Badge from "./badge";
+import {Badge} from "./badge";
 
 type Props = {
   icon: IconType,
@@ -21,7 +21,7 @@ export function SidebarMenu(props: Props) {
   const [selected, setSelected] = useState(false);
 
   useEffect(() => {
-    setSelected(pathname == props.path);
+    setSelected(pathname === props.path);
   }, [pathname]);
 
   const access = accessLibrary.get(props.path);
@@ -34,7 +34,7 @@ export function SidebarMenu(props: Props) {
       <Badge className={`${(props.badge && (props.badge > 0)) ? "absolute" : "hidden"} h-4 top-0 left-0 bg-red-600 text-white absolute px-1 py-0`}>
         {props.badge}
       </Badge>
-      <Link prefetch={false} href={props.path} style={{width: "100%"}}>
+      <Link prefetch={true} href={props.path} style={{width: "100%"}}>
         <div className={`flex p-3 items-center ${selected ? "font-bold" : "font-semibold"} ${selected ? "text-teal-600" : "text-gray-600"} w-full hover:bg-gray-100 gap-2`}>
           <props.icon size="18px" />
           <div>{props.children}</div>

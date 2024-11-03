@@ -1,17 +1,17 @@
 "use client";
 import {indonesianFormat} from "@/helpers/date-formatter";
 import {money} from "@/helpers/utils";
-import getTransactionDataAction, {GetTransactionAction} from "./get-transaction-data-action";
+import {GetTransactionAction, getTransactionDataAction} from "./get-transaction-data-action";
 import {useState, useRef} from "react";
 import {EmptyData} from "@/components/empty-data";
 import {BiChevronDown, BiSolidCreditCardAlt} from "react-icons/bi";
 import {DataFallback} from "./fallback";
-import Input from "@/components/input";
-import Button from "@/components/button";
+import {Input} from "@/components/input";
+import {Button} from "@/components/button";
 import Link from "next/link";
 import {InView} from "react-intersection-observer";
 
-export default function(props: GetTransactionAction & {query?: string}) {
+export function DataView(props: GetTransactionAction & {query?: string}) {
   const [data, setData] = useState(props.success ?? []);
   const [isDone, setIsDone] = useState(props.done ?? true);
   const loading = useRef(false);

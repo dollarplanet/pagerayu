@@ -1,8 +1,10 @@
-import paymentSeed from "./payment-seed";
-import permissionSeed from "./permission-seed";
-import rolePermissionSeed from "./role-permission-seed";
-import roleSeed from "./role-seed";
-import themeSeed from "./theme-seed";
+import { invitationSeed } from "./invitation-seed";
+import {paymentSeed} from "./payment-seed";
+import {permissionSeed} from "./permission-seed";
+import {rolePermissionSeed} from "./role-permission-seed";
+import {roleSeed} from "./role-seed";
+import {themeSeed} from "./theme-seed";
+import { userSeed } from "./user-seed";
 
 async function main() {
   await paymentSeed();
@@ -10,6 +12,8 @@ async function main() {
   await roleSeed();
   await permissionSeed();
   await rolePermissionSeed();
+  await userSeed();
+  await invitationSeed();
 }
 
 main();

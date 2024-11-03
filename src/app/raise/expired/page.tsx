@@ -2,7 +2,7 @@ import {Pagerayu} from "@/components/pagerayu";
 import Image from "next/image";
 import Link from "next/link";
 
-export default function() {
+export default function Page() {
   return (
     <div className="flex flex-col h-view p-8">
       <Pagerayu />

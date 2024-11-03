@@ -6,13 +6,13 @@ type Props = {
   children: React.ReactNode;
 }
 
-export default function(props: Props) {
+export function Wrapper(props: Props) {
   const {onTouchEnd, onTouchMove, onTouchStart, onWheel} = useContext(PageIndexContext)!;
 
   return (
     <div onWheel={onWheel} onTouchEnd={onTouchEnd} onTouchMove={onTouchMove} onTouchStart={onTouchStart} className="relative overflow-hidden h-view bg-white">
       <div className="relative flex flex-col items-center justify-center h-full w-full">
-        <Image onDragStart={e => e.preventDefault()} fill alt="cover" className="object-cover object-center" src="/themes/cherry-blossom/bg.png" />
+        <Image onDragStart={e => e.preventDefault()} fill alt="image" className="object-cover object-center" src="/themes/cherry-blossom/bg.png" />
 
         <div className="absolute top-4 left-2 animate-upDown1">
           <Image onDragStart={e => e.preventDefault()} className="w-4 animate-rotate1 opacity-50" alt="decoration" width={0} height={0} src="/themes/cherry-blossom/flower1.png" />
@@ -40,12 +40,12 @@ export default function(props: Props) {
         {props.children}
         <div className="absolute top-0 -right-4 w-80% animate-slideInLeft">
           <div className="w-full animate-shakeRotateRight">
-            <Image onDragStart={e => e.preventDefault()} className="w-full scale-x-flip" alt="decoration" width={0} height={0} src="/themes/cherry-blossom/tree1.png" />
+            <Image priority onDragStart={e => e.preventDefault()} className="w-full scale-x-flip" alt="decoration" width={0} height={0} src="/themes/cherry-blossom/tree1.png" />
           </div>
         </div>
         <div className="absolute top-36 -right-4 w-50% animate-slideInLeft2">
           <div className="w-full animate-shakeRotateRight2">
-            <Image onDragStart={e => e.preventDefault()} className="w-full scale-x-flip" alt="decoration" width={0} height={0} src="/themes/cherry-blossom/tree2.png" />
+            <Image priority onDragStart={e => e.preventDefault()} className="w-full scale-x-flip" alt="decoration" width={0} height={0} src="/themes/cherry-blossom/tree2.png" />
           </div>
         </div>
       </div>

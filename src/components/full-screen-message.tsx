@@ -2,7 +2,7 @@
 
 import {ReactNode} from "react";
 import {BiError} from "react-icons/bi";
-import Spinner from "./spinner";
+import {Spinner} from "./spinner";
 
 type Props = {
   children?: ReactNode,
@@ -13,7 +13,7 @@ type Props = {
 export function FullScreenMessage(props: Props) {
   let icon = <Spinner />;
 
-  if(props.messageType == "warning") {
+  if(props.messageType === "warning") {
     icon = <BiError size={30} />;
   }
 

@@ -3,7 +3,7 @@
 import {auth} from "./auth-config";
 import {prismaServer} from "./db";
 
-export default async function() {
+export async function currentSession() {
   const session = await auth();
   const serverUser = await prismaServer.user.findUnique({
     select: {

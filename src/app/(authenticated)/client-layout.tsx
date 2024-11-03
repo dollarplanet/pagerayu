@@ -1,41 +1,42 @@
 "use client";
-import {Sidebar} from "@/components/sidebar";
-import {Pagerayu} from "@/components/pagerayu";
-import {BiCart, BiCategory, BiSolidChevronRight} from "react-icons/bi";
-import {VerticalLine} from "@/components/line";
-import {SessionProvider} from "next-auth/react";
-import useBadges from "./use-badges";
-import {GetUserDataAction} from "./get-user-data-action";
+import { Sidebar } from "@/components/sidebar";
+import { Pagerayu } from "@/components/pagerayu";
+import { BiCart, BiCategory, BiSolidChevronRight } from "react-icons/bi";
+import { VerticalLine } from "@/components/line";
+import { SessionProvider } from "next-auth/react";
+import { useBadges } from "./use-badges";
+import { GetUserDataAction } from "./get-user-data-action";
 import Link from "next/link";
-import {usePathname} from "next/navigation";
-import IconButton from "@/components/icon-button";
-import Badge from "@/components/badge";
-import {useEffect, useState} from "react";
+import { usePathname } from "next/navigation";
+import { IconButton } from "@/components/icon-button";
+import { Badge } from "@/components/badge";
+import { useEffect, useState } from "react";
 import Image from "next/image";
+import { Toaster } from "react-hot-toast";
 
 type Props = {
   children: any,
   userData: GetUserDataAction,
 }
 
-export function ManagementClientLayout({children, userData}: Props) {
+export function ManagementClientLayout({ children, userData }: Props) {
   const [drawerOpen, setDrawerOpen] = useState(false);
   const badges = useBadges();
   const pathname = usePathname();
   const [title, setTitle] = useState('Pagerayu');
 
   useEffect(() => {
-    if(pathname.includes('/checkout')) {
+    if (pathname.includes('/checkout')) {
       setTitle('Checkout');
-    } else if(pathname.includes('/invitation')) {
+    } else if (pathname.includes('/invitation')) {
       setTitle('Undangan Anda');
-    } else if(pathname.includes('/comment')) {
+    } else if (pathname.includes('/comment')) {
       setTitle('Komentar');
-    } else if(pathname.includes('/create')) {
+    } else if (pathname.includes('/create')) {
       setTitle('Buat Undangan');
-    } else if(pathname.includes('/transaction')) {
+    } else if (pathname.includes('/transaction')) {
       setTitle('Transaksi');
-    } else if(pathname.includes('/trash')) {
+    } else if (pathname.includes('/trash')) {
       setTitle('Tempat Sampah');
     }
   }, [pathname]);
@@ -54,7 +55,7 @@ export function ManagementClientLayout({children, userData}: Props) {
             <Pagerayu title={title} />
             <div className="flex gap-2">
               <div className={`relative ${pathname === '/checkout' ? 'hidden' : 'block'}`}>
-                <Link onClick={() => setDrawerOpen(false)} href='/checkout'>
+                <Link prefetch={false} onClick={() => setDrawerOpen(false)} href='/checkout'>
                   <IconButton><BiCart size="1.5rem" /></IconButton>
                 </Link>
                 {(badges.unpaid > 0) && <Badge className="top-0 right-0 bg-red-600 text-white absolute h-4">
@@ -97,7 +98,7 @@ export function ManagementClientLayout({children, userData}: Props) {
             </div>
 
             <div className="w-full shadow-md font-medium text-sm sticky top-0 z-20">
-              {(pathname != "/checkout") && userData?.voucherActive && <Link href="/checkout" className="px-4 py-1 bg-gradient-to-r from-yellow-300 via-yellow-200 to-orange-400 flex gap-2">
+              {(pathname !== "/checkout") && userData?.voucherActive && <Link prefetch={false} href="/checkout" className="px-4 py-1 bg-gradient-to-r from-yellow-300 via-yellow-200 to-orange-400 flex gap-2">
                 <p className="line-clamp-1">Pakai voucher gratis 1 undangan</p>
                 <div className="animate-heartbeat">🎉</div>
               </Link>}
@@ -111,6 +112,7 @@ export function ManagementClientLayout({children, userData}: Props) {
           </div>
         </div>
       </div>
+      <Toaster />
     </SessionProvider>
   );
 }

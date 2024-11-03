@@ -1,6 +1,6 @@
 import {ComponentProps} from "react";
 
-export default function(props: {label?: string, outClass?: string} & ComponentProps<'input'>) {
+export function Input(props: {label?: string, outClass?: string} & ComponentProps<'input'>) {
   const {label, outClass ,...inputProps} = props;
 
   return (

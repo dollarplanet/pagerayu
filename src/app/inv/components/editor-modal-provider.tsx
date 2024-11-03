@@ -2,14 +2,14 @@
 
 import {FormEvent, useContext} from "react";
 import {EditorModalContext} from "../context/editor-modal-context";
-import updateInvitationAction from "../actions/update-invitation-action";
-import AutoTextarea from "@/components/auto-textarea";
-import Button from "@/components/button";
-import IconButton from "@/components/icon-button";
-import Spinner from "@/components/spinner";
+import {updateInvitationAction} from "../actions/update-invitation-action";
+import {AutoTextarea} from "@/components/auto-textarea";
+import {Button} from "@/components/button";
+import {IconButton} from "@/components/icon-button";
+import {Spinner} from "@/components/spinner";
 import {toast} from "react-hot-toast";
 
-export default function({children}: any) {
+export function EditorModalProvider({children}: any) {
   const {modalOpen, modalProps, closeModal, loading, setLoading} = useContext(EditorModalContext)!;
 
   const onSubmit = async (e: FormEvent<HTMLFormElement>) => {
@@ -39,8 +39,8 @@ export default function({children}: any) {
       {modalOpen && <div  className="fixed top-0 left-0 w-full h-full bg-black/50 backdrop-blur z-[1000000] flex items-center justify-center p-4">
         <form onSubmit={onSubmit} id="container" onClick={e => e.stopPropagation()} onWheel={e => e.stopPropagation()} onTouchStart={e => e.stopPropagation()} onTouchEnd={e => e.stopPropagation()} onTouchMove={e => e.stopPropagation()} className="bg-white p-8 flex flex-col items-start gap-2 rounded font-albert text-base text-black w-full max-w-lg">
           <label htmlFor="editor" className="font-bold text-sm">Edit Konten</label>
-          {(modalProps?.type == "text") && <input id="editor" className="bg-white text-black w-full px-4 h-9 rounded border border-gray-400 outline-1 outline-gray-800" defaultValue={modalProps.defaultValue} required={true} name="value" />}
-          {(modalProps?.type == "textarea") && <AutoTextarea id="editor" className="bg-white text-black w-full px-4 h-9 rounded border border-gray-400 outline-1 outline-gray-800" defaultValue={modalProps.defaultValue} required={true} name="value" />}
+          {(modalProps?.type === "text") && <input id="editor" className="bg-white text-black w-full px-4 h-9 rounded border border-gray-400 outline-1 outline-gray-800" defaultValue={modalProps.defaultValue} required={true} name="value" />}
+          {(modalProps?.type === "textarea") && <AutoTextarea id="editor" className="bg-white text-black w-full px-4 h-9 rounded border border-gray-400 outline-1 outline-gray-800" defaultValue={modalProps.defaultValue} required={true} name="value" />}
           <div className="flex gap-2">
             {!loading && <Button type="submit" form="container">Simpan</Button>}
             {loading && <IconButton type="submit" className="bg-gray-400 z-20">

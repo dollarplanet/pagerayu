@@ -1,7 +1,7 @@
 "use server";
-import currentSession from "@/helpers/current-session";
+import {currentSession} from "@/helpers/current-session";
 import {prismaServer} from "@/helpers/db";
-import isForbidden from "@/helpers/is-forbidden";
+import {isForbidden} from "@/helpers/is-forbidden";
 import {STATUS} from "@/helpers/status";
 
 const pageLimit = 10;
@@ -65,7 +65,7 @@ type Props = {
   query?: string,
 }
 
-export default async function(props: Props): Promise<GetByCreatorAction> {
+export async function getByCreatorAction(props: Props): Promise<GetByCreatorAction> {
   // check caller access  
   const session = await currentSession();
   if(!session || (await isForbidden(session.role, "INVITATION_VIEW"))) {
@@ -79,7 +79,7 @@ export default async function(props: Props): Promise<GetByCreatorAction> {
 
   return {
     data: data,
-    done: (data.length < pageLimit) || (data.length == 0),
+    done: (data.length < pageLimit) || (data.length === 0),
     cursor: data.length > 0 ? data[data.length - 1].id : 0,
   };
 

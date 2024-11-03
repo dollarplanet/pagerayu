@@ -1,12 +1,12 @@
 import {prismaServer} from "@/helpers/db";
 import Image from "next/image";
-import Form from "./form";
-import currentSession from "@/helpers/current-session";
+import {Form} from "./form";
+import {currentSession} from "@/helpers/current-session";
 import {redirect} from "next/navigation";
-import isForbidden from "@/helpers/is-forbidden";
-import Forbidden from "@/components/forbidden";
+import {isForbidden} from "@/helpers/is-forbidden";
+import {Forbidden} from "@/components/forbidden";
 
-export default async function({searchParams}: any) {
+export default async function Page({searchParams}: any) {
   const session = await currentSession();
 
   if(!session) {
@@ -25,7 +25,7 @@ export default async function({searchParams}: any) {
       url: true,
     },
     where: {
-      id: parseInt(searchParams.using),
+      id: parseInt((await searchParams).using),
     },
   });
 
@@ -42,7 +42,7 @@ export default async function({searchParams}: any) {
         <h2 className="text-lg font-bold">{theme.name}</h2>
       </div>
 
-      <Form theme={searchParams.using} />
+      <Form theme={(await searchParams).using} />
     </div>
   );
 }

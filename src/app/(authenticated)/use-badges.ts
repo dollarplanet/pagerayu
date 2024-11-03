@@ -4,7 +4,7 @@ import {usePathname} from "next/navigation";
 import {useEffect, useState} from "react";
 import {getBadge} from "./get-badge-action";
 
-export default function() {
+export function useBadges() {
   const [unpaid, setUnpaid] = useState(0);
   const pathname = usePathname();
   const [all, setAll] = useState(0);

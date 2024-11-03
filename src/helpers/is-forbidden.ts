@@ -1,7 +1,7 @@
 import {permissionEnum, roleEnum} from "@prisma/client";
 import {prismaServer} from "./db";
 
-export default async function(role: roleEnum, permission: permissionEnum) {
+export async function isForbidden(role: roleEnum, permission: permissionEnum) {
   const res = await prismaServer.rolePermission.count({
     where: {
       roleId: role,
@@ -9,5 +9,5 @@ export default async function(role: roleEnum, permission: permissionEnum) {
     }
   });
 
-  return res == 0;
+  return res === 0;
 }

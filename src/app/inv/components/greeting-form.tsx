@@ -8,7 +8,7 @@ type Props = {
   fg?: string,
 }
 
-export default function(props: Props) {
+export function GreetingForm(props: Props) {
   const {openModal} = useContext(GreetingModalContext)!;
 
   return (

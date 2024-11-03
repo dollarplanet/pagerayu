@@ -1,15 +1,15 @@
 "use client";
 
 import {FormEvent, useContext} from "react";
-import Button from "@/components/button";
-import IconButton from "@/components/icon-button";
-import Spinner from "@/components/spinner";
+import {Button} from "@/components/button";
+import {IconButton} from "@/components/icon-button";
+import {Spinner} from "@/components/spinner";
 import {toast} from "react-hot-toast";
 import {DateModalContext} from "../context/date-modal-context";
-import updateDateAction from "../actions/update-date-action";
+import {updateDateAction} from "../actions/update-date-action";
 import {Timezone} from "@prisma/client";
 
-export default function({children}: any) {
+export function DateModalProvider({children}: any) {
   const {modalOpen, modalProps, closeModal, loading, setLoading} = useContext(DateModalContext)!;
 
   const onSubmit = async (e: FormEvent<HTMLFormElement>) => {
@@ -43,9 +43,9 @@ export default function({children}: any) {
           <input type="datetime-local" id="editor" className="bg-white text-black w-full px-4 h-9 rounded border border-gray-400 outline-1 outline-gray-800" defaultValue={modalProps?.defaultValue} required={true} name="value" />
           <label htmlFor="selector" className="font-bold text-sm mt-2">Zona Waktu</label>
           <select id="selector" className="mb-4" name="timezone">
-            <option selected={modalProps?.defaultTimezone == Timezone.WIB} value={Timezone.WIB}>{Timezone.WIB}</option>
-            <option selected={modalProps?.defaultTimezone == Timezone.WITA} value={Timezone.WITA}>{Timezone.WITA}</option>
-            <option selected={modalProps?.defaultTimezone == Timezone.WIT} value={Timezone.WIT}>{Timezone.WIT}</option>
+            <option selected={modalProps?.defaultTimezone === Timezone.WIB} value={Timezone.WIB}>{Timezone.WIB}</option>
+            <option selected={modalProps?.defaultTimezone === Timezone.WITA} value={Timezone.WITA}>{Timezone.WITA}</option>
+            <option selected={modalProps?.defaultTimezone === Timezone.WIT} value={Timezone.WIT}>{Timezone.WIT}</option>
           </select>
 
           <div className="flex gap-2">

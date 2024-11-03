@@ -3,7 +3,7 @@
 import {doubleNumber} from "@/helpers/date-formatter";
 import {useTimer} from "react-timer-hook";
 
-export default function(props: {expiryTimestamp: Date}) {
+export function HourCountdown(props: {expiryTimestamp: Date}) {
   const {hours, minutes, seconds} = useTimer({
     expiryTimestamp: props.expiryTimestamp,
   });

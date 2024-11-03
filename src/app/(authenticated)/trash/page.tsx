@@ -1,18 +1,18 @@
-import currentSession from '@/helpers/current-session';
+import {currentSession} from '@/helpers/current-session';
 import {redirect} from 'next/navigation';
 import Link from 'next/link';
-import IconButton from '@/components/icon-button';
+import {IconButton} from '@/components/icon-button';
 import {BiCloudUpload, BiEnvelope, BiTrashAlt} from 'react-icons/bi';
-import Badge from '@/components/badge';
+import {Badge} from '@/components/badge';
 import {EmptyData} from '@/components/empty-data';
-import Button from '@/components/button';
-import getTrashedAction from './get-trashed-action';
+import {Button} from '@/components/button';
+import {getTrashedAction} from './get-trashed-action';
 import {STATUS} from '@/helpers/status';
 import {oneDay} from "@/helpers/utils";
-import isForbidden from "@/helpers/is-forbidden";
-import Forbidden from "@/components/forbidden";
+import {isForbidden} from "@/helpers/is-forbidden";
+import {Forbidden} from "@/components/forbidden";
 
-export default async function() {
+export default async function Page() {
   const session = await currentSession();
 
   if(!session) {
@@ -54,7 +54,7 @@ export default async function() {
           
           const timeDiff = added - (new Date()).getTime();
           const dayLeft = Math.ceil(timeDiff / oneDay);
-          const sameDay = (new Date(added)).getDate() == ((new Date()).getDate());
+          const sameDay = (new Date(added)).getDate() === ((new Date()).getDate());
 
           const Action = () => {
             return (
@@ -76,7 +76,7 @@ export default async function() {
           const DayRemains = () => {
             if(dayLeft > 1) {
               return <p>Otomatis dihapus {dayLeft} hari lagi</p>;
-            } else if((dayLeft == 1) && (!sameDay)) {
+            } else if((dayLeft === 1) && (!sameDay)) {
               return <p>Otomatis dihapus besok</p>;
             } else {
               return <p>Otomatis dihapus hari ini</p>;

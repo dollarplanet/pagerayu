@@ -1,6 +1,6 @@
 "use server";
 
-import currentSession from "@/helpers/current-session";
+import {currentSession} from "@/helpers/current-session";
 import {prismaServer} from "@/helpers/db";
 import {existsSync} from "fs";
 import {unlink} from "fs/promises";
@@ -8,7 +8,7 @@ import {revalidatePath} from "next/cache";
 import {redirect} from "next/navigation";
 import path from "path";
 
-export default async function(id: number) {
+export async function deletePhotoAction(id: number) {
   const session = await currentSession();
   if(!session || !["SELLER", "CONSUMER"].includes(session.role)) {
     redirect("/raise/forbidden");

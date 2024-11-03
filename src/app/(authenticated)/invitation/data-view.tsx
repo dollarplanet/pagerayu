@@ -1,14 +1,14 @@
 "use client";
-import getByCreatorAction, {GetByCreatorAction} from "./get-by-creator-action";
+import {getByCreatorAction, GetByCreatorAction} from "./get-by-creator-action";
 import {useState, useRef, useEffect} from "react";
-import Fallback from "./fallback";
-import IconButton from "@/components/icon-button";
+import {Fallback} from "./fallback";
+import {IconButton} from "@/components/icon-button";
 import {BiBookmarkAltPlus, BiCart, BiCheckCircle, BiCommentDots, BiEdit, BiLock, BiShowAlt, BiSolidCreditCardAlt, BiTrash} from "react-icons/bi";
 import {STATUS} from "@/helpers/status";
 import Link from "next/link";
-import Badge from "@/components/badge";
+import {Badge} from "@/components/badge";
 import {EmptyData} from "@/components/empty-data";
-import DaysRemainText from "@/components/days-remain-text";
+import {DaysRemainText} from "@/components/days-remain-text";
 import {useRouter, useSearchParams} from "next/navigation";
 import {invitationCardDecoration} from "@/helpers/utils";
 import {InView} from "react-intersection-observer";
@@ -17,7 +17,7 @@ type Props = {
   query?: string,
 }
 
-export default function(props: GetByCreatorAction & Props) {
+export function DataView(props: GetByCreatorAction & Props) {
   const [data, setData] = useState(props.data ?? []);
   const [isDone, setIsDone] = useState(props.done ?? true);
   const cursor = useRef(props.cursor ?? 0);
@@ -66,20 +66,20 @@ export default function(props: GetByCreatorAction & Props) {
         const Action = () => {
           return (
             <div className="flex gap-1 items-stretch max-h-6">
-              {(value.status == STATUS.UNPAID) && <Link prefetch={false} href="/checkout">
+              {(value.status === STATUS.UNPAID) && <Link prefetch={false} href="/checkout">
                 <IconButton className="!max-h-6 !min-h-6 !text-red-600">
                   <BiCart />
                 </IconButton>
               </Link>}
-              {(value.status == STATUS.WAITPAYMENT) && <Link prefetch={false} href="/transaction">
+              {(value.status === STATUS.WAITPAYMENT) && <Link prefetch={false} href="/transaction">
                 <IconButton className="!max-h-6 !min-h-6 !text-orange-600">
                   <BiSolidCreditCardAlt />
                 </IconButton>
               </Link>}
-              {(value.status == STATUS.PAID) && <IconButton className="!max-h-6 !min-h-6 !text-green-600">
+              {(value.status === STATUS.PAID) && <IconButton className="!max-h-6 !min-h-6 !text-green-600">
                 <BiCheckCircle />
               </IconButton>}
-              {(value.status != STATUS.WAITPAYMENT) && <Link scroll={false} prefetch={false} href={`/invitation/remove?url=${value.url}`}>
+              {(value.status !== STATUS.WAITPAYMENT) && <Link scroll={false} prefetch={false} href={`/invitation/remove?url=${value.url}`}>
                 <IconButton className="!max-h-6 !min-h-6">
                   <BiTrash />
                 </IconButton>

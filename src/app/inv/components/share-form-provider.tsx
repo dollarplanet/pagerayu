@@ -1,15 +1,15 @@
 "use client";
 
 import {FormEvent, useContext} from "react";
-import Button from "@/components/button";
-import IconButton from "@/components/icon-button";
-import Spinner from "@/components/spinner";
+import {Button} from "@/components/button";
+import {IconButton} from "@/components/icon-button";
+import {Spinner} from "@/components/spinner";
 import {toast} from "react-hot-toast";
-import muslimShare from "../helpers/muslim-share";
+import {muslimShare} from "../helpers/muslim-share";
 import {ShareModalContext} from "../context/share-modal-context";
-import nonMuslimShare from "../helpers/non-muslim-share";
+import {nonMuslimShare} from "../helpers/non-muslim-share";
 
-export default function({children}: any) {
+export function ShareFormProvider({children}: any) {
   const {modalOpen, closeModal, modalProps, loading, setLoading} = useContext(ShareModalContext)!;
 
   const onSubmit = async (e: FormEvent<HTMLFormElement>) => {
@@ -21,7 +21,7 @@ export default function({children}: any) {
     const guestName = data.get("value") as string | null | undefined;
     const religion = data.get("religion") as string;
 
-    const shareFunction = (religion == "muslim") ? muslimShare : nonMuslimShare;
+    const shareFunction = (religion === "muslim") ? muslimShare : nonMuslimShare;
 
     if(guestName && !/^[a-zA-Z0-9\s]*$/.test(guestName)) {
       toast.error("Nama tamu hanya boleh berisi huruf, angka, dan spasi");

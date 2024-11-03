@@ -1,19 +1,19 @@
 "use client";
-import Button from "@/components/button";
+import {Button} from "@/components/button";
 import {useRouter} from "next/navigation";
-import {toast, Toaster} from "react-hot-toast";
+import {toast} from "react-hot-toast";
 import {useState} from "react";
 import {useForm} from "react-hook-form";
 import {deleteForeverFormSchema} from "@/schemas/delete-forever-schema";
 import {valibotResolver} from "@hookform/resolvers/valibot";
-import InputError from "@/components/input-error";
-import deleteForeverAction from "./delete-forever-action";
+import {InputError} from "@/components/input-error";
+import {deleteForeverAction} from "./delete-forever-action";
 
 type Props = {
   url: string
 }
 
-export default function(props: Props) {
+export function Modal(props: Props) {
   const router = useRouter();
   const [loading, setLoading] = useState(false);
   const {register, getValues, formState: {errors, isValid}, resetField, trigger} = useForm({
@@ -35,7 +35,7 @@ export default function(props: Props) {
     }
 
     const value = getValues();
-    if(value.key != props.url.split("/")[1]) {
+    if(value.key !== props.url.split("/")[1]) {
       resetField("key", {defaultValue: ""});
       setLoading(false);
       return;
@@ -74,8 +74,6 @@ export default function(props: Props) {
           <Button onClick={onDelete} className="disabled:!bg-gray-300 !bg-red-600 !text-white" disabled={loading}>Hapus</Button>
         </div>
       </div>
-
-      <Toaster />
     </div>
   );
 }

@@ -6,7 +6,7 @@ type Props = {
   url: string
 }
 
-export default function(props: Props) {
+export function StoryForm(props: Props) {
   const {openModal} = useContext(StoryFormModalContext)!;
 
   return (
