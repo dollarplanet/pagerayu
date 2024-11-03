@@ -39,7 +39,7 @@ export function Client({ session, data }: Props) {
           {!session && <GoogleLogin />}
         </div>
         <h2 className="mt-12 mb-4 font-bold text-lg">Pilihan Tema</h2>
-        <div className='grid grid-cols-2 lg:grid-cols-4 gap-8'>
+        <div className='grid grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8'>
           {data.map((val) => (
             <div key={val.id} className="mb-8 max-w-sm rounded shadow overflow-clip p-4">
               {val.thumb && <div className="flex rounded overflow-clip h-32 md:h-40 lg:h-48 xl:h-56">
@@ -54,7 +54,7 @@ export function Client({ session, data }: Props) {
                 <p className="text-xs text-gray-600 line-through">{money(110000)}</p>
                 <p>{money(val.consumer)}</p>
               </div>}
-              <div className='flex flex-col md:flex-row gap-2 mt-4'>
+              <div className='flex flex-col items-start sm:flex-row gap-2 mt-4'>
                 <Button className="flex gap-2 items-center" onClick={() => onCreate(val.id)}>
                   <BiBookAdd />
                   <span>Buat</span>
