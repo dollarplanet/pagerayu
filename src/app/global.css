@@ -169,3 +169,39 @@
   font-weight: 400;
   font-style: normal;
 }
+
+@font-face {
+  font-family: 'Kalnia';
+  src: url('/fonts/Kalnia-Light.ttf') format('truetype');
+  font-weight: 300;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: 'Kalnia';
+  src: url('/fonts/Kalnia-Regular.ttf') format('truetype');
+  font-weight: 400;
+  font-style: normal;
+}
+
+
+@font-face {
+  font-family: 'Kalnia';
+  src: url('/fonts/Kalnia-Medium.ttf') format('truetype');
+  font-weight: 500;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: 'Kalnia';
+  src: url('/fonts/Kalnia-SemiBold.ttf') format('truetype');
+  font-weight: 600;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: 'Kalnia';
+  src: url('/fonts/Kalnia-Bold.ttf') format('truetype');
+  font-weight: 700;
+  font-style: normal;
+}
