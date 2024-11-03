@@ -1,6 +1,6 @@
 "use server";
 
-import currentSession from "@/helpers/current-session";
+import {currentSession} from "@/helpers/current-session";
 import {prismaServer} from "@/helpers/db";
 import {STATUS} from "@/helpers/status";
 import {addGiftSchema} from "@/schemas/add-gift-schema";
@@ -8,7 +8,7 @@ import {revalidatePath} from "next/cache";
 import {redirect} from "next/navigation";
 import {safeParseAsync, InferInput} from "valibot";
 
-export default async function(data: InferInput<typeof addGiftSchema>) {
+export async function addGiftAction(data: InferInput<typeof addGiftSchema>) {
   // check request
   const {success} = await safeParseAsync(addGiftSchema, data);
   if(!success) return "Data tidak valid";

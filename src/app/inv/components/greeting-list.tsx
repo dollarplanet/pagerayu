@@ -6,7 +6,7 @@ import "slick-carousel/slick/slick.css";
 import "slick-carousel/slick/slick-theme.css";
 import {BiSolidHandUp} from "react-icons/bi";
 import {dateOnlyFormatted} from "@/helpers/date-formatter";
-import deleteGreetingAction from "../actions/delete-greeting-action";
+import {deleteGreetingAction} from "../actions/delete-greeting-action";
 import {toast} from "react-hot-toast";
 
 
@@ -17,7 +17,7 @@ type Props = {
   fg?: string,
 }
 
-export default function(props: Props) {
+export function GreetingList(props: Props) {
   const onDelete = async (greetingId: number) => {
     const answer =  prompt("Masukan password untuk menghapus");
     if (!answer) return;

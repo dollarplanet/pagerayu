@@ -11,7 +11,7 @@ export type ShareProps = {
   contractTimezone: Timezone;
 }
 
-export default function(props: ShareProps) {
+export function muslimShare(props: ShareProps) {
   return `Yth. Bapak/Ibu/Saudara/i
 ${props.guestName ? `*${props.guestName}*` : ""}
 Di Tempat

@@ -3,7 +3,7 @@
 import {prismaServer} from "@/helpers/db";
 import {revalidatePath} from "next/cache";
 
-export default async function(id: number, password: string, url: string) {
+export async function deleteGreetingAction(id: number, password: string, url: string) {
   // get greeting
   const greeting = await prismaServer.greeting.findFirst({
     where: {

@@ -1,14 +1,14 @@
 "use client";
 
 import {FormEvent, useContext} from "react";
-import Button from "@/components/button";
-import IconButton from "@/components/icon-button";
-import Spinner from "@/components/spinner";
+import {Button} from "@/components/button";
+import {IconButton} from "@/components/icon-button";
+import {Spinner} from "@/components/spinner";
 import {toast} from "react-hot-toast";
 import {VideoModalContext} from "../context/video-modal-context";
-import updateInvitationAction from "../actions/update-invitation-action";
+import {updateInvitationAction} from "../actions/update-invitation-action";
 
-export default function({children}: any) {
+export function VideoFormProvider({children}: any) {
   const {modalOpen, closeModal, modalProps, loading, setLoading} = useContext(VideoModalContext)!;
 
   const onSubmit = async (e: FormEvent<HTMLFormElement>) => {

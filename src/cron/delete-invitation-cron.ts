@@ -4,7 +4,7 @@ import {oneDay} from "@/helpers/utils";
 import {rm} from "fs/promises";
 import path from "path";
 
-export default async function() {
+export async function deleteInvitationCron() {
   const invs = await prismaServer.invitation.findMany({
     select: {
       id: true,

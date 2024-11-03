@@ -11,6 +11,7 @@ datasource db {
 enum roleEnum {
   CONSUMER
   SELLER
+  ADMIN
 }
 
 enum permissionEnum {
@@ -25,6 +26,9 @@ enum permissionEnum {
   TRASH_VIEW
   TRASH_RESTORE
   TRASH_DELETE
+  SELLER_VIEW
+  SELLER_ADD
+  SELLER_DELETE
 }
 
 model role {
@@ -74,6 +78,7 @@ model user {
   voucherDisable     voucherDisable[]
   successMessage     successMessage?
   roleId             role                 @relation(fields: [role], references: [id], onDelete: NoAction, onUpdate: Cascade)
+  invitationSample   invitationSample[]
 }
 
 model eventActive {
@@ -131,6 +136,34 @@ model invitation {
   @@fulltext(query)
 }
 
+model invitationSample {
+  id             Int              @id() @unique @default(autoincrement())
+  createdAt      DateTime         @default(now()) @db.Timestamp
+  expiredChecked Boolean          @default(false)
+  man            String?
+  woman          String?
+  status         Int              @db.SmallInt
+  password       String
+  themeId        Int
+  thumb          String?
+  url            String           @unique
+  tag            Int
+  query          String?          @db.Text
+  visitor        Int              @default(0)
+  expiredAt      DateTime         @default(now()) @db.Timestamp
+  trashedAt      DateTime?        @db.Timestamp
+  updatedAt      DateTime         @default(now()) @db.Timestamp
+  creator        Int?             @default(1)
+  galleryOn      Boolean
+  storyOn        Boolean
+  detail         detailSample?
+  greeting       greetingSample[]
+  gallery        gallerySample[]
+  gift           giftSample[]
+  story          storySample[]
+  user           user?            @relation(fields: [creator], references: [id], onDelete: NoAction)
+}
+
 enum Timezone {
   WIB
   WITA
@@ -166,11 +199,11 @@ model detail {
   music              String     @default("https://www.youtube.com/watch?v=3JXCj6RK2B4")
   video              String?
   manNickname        String     @default("Pria")
-  manPhoto           String
+  manPhoto           String?
   manMother          String     @default("Ibu Pria")
   manFather          String     @default("Ayah Pria")
   womanNickname      String     @default("Wanita")
-  womanPhoto         String
+  womanPhoto         String?
   womanMother        String     @default("Ibu Wanita")
   womanFather        String     @default("Ayah Wanita")
   ladiesFirst        Boolean    @default(true)
@@ -194,6 +227,63 @@ model detail {
   invitation         invitation @relation(fields: [invId], references: [id], onDelete: Cascade)
 }
 
+model detailSample {
+  id                 Int              @id @default(autoincrement())
+  invId              Int              @unique
+  createdAt          DateTime         @default(now()) @db.Timestamp
+  updatedAt          DateTime         @default(now()) @db.Timestamp
+  cover              String?
+  contractAddress    String           @default("Jalan pelaminan raya")
+  contractOne        String           @default("25 Januari 2050")
+  contractTwo        String           @default("Jam 9 Pagi s/d Selesai")
+  contractThree      String           @default("Senin")
+  contractFour       String           @default("12")
+  contractFive       String           @default("Januari 2024")
+  contract           DateTime         @default(now())
+  contractTimezone   Timezone         @default(WIB)
+  contractLatitude   Float            @default(0)
+  contractLongitude  Float            @default(0)
+  receptionAddress   String           @default("Hotel permata indah")
+  receptionOne       String           @default("25 Januari 2050")
+  receptionTwo       String           @default("Jam 10 Pagi s/d Selesai")
+  receptionThree     String           @default("Senin")
+  receptionFour      String           @default("12")
+  receptionFive      String           @default("Januari 2024")
+  reception          DateTime         @default(now())
+  receptionTimezone  Timezone         @default(WIB)
+  receptionLatitude  Float            @default(0)
+  receptionLongitude Float            @default(0)
+  music              String           @default("https://www.youtube.com/watch?v=3JXCj6RK2B4")
+  video              String?
+  manNickname        String           @default("Pria")
+  manPhoto           String?
+  manMother          String           @default("Ibu Pria")
+  manFather          String           @default("Ayah Pria")
+  womanNickname      String           @default("Wanita")
+  womanPhoto         String?
+  womanMother        String           @default("Ibu Wanita")
+  womanFather        String           @default("Ayah Wanita")
+  ladiesFirst        Boolean          @default(true)
+  sentence1          String           @default("") @db.Text
+  sentence2          String           @default("") @db.Text
+  sentence3          String           @default("") @db.Text
+  sentence4          String           @default("") @db.Text
+  sentence5          String           @default("") @db.Text
+  title1             String           @default("")
+  title2             String           @default("")
+  title3             String           @default("")
+  title4             String           @default("")
+  title5             String           @default("")
+  title6             String           @default("")
+  title7             String           @default("")
+  title8             String           @default("")
+  title9             String           @default("")
+  title10            String           @default("")
+  title11            String           @default("")
+  title12            String           @default("")
+  invitation         invitationSample @relation(fields: [invId], references: [id], onDelete: Cascade)
+}
+
 model gift {
   id            Int        @id @default(autoincrement())
   createdAt     DateTime   @default(now()) @db.Timestamp
@@ -204,6 +294,18 @@ model gift {
   updatedAt     DateTime   @default(now()) @db.Timestamp
   invitation    invitation @relation(fields: [invId], references: [id], onDelete: Cascade, onUpdate: NoAction)
   payment       payment    @relation(fields: [paymentId], references: [id], onDelete: NoAction, onUpdate: NoAction)
+}
+
+model giftSample {
+  id            Int              @id @default(autoincrement())
+  createdAt     DateTime         @default(now()) @db.Timestamp
+  invId         Int
+  accountName   String?
+  accountNumber String?
+  paymentId     Int
+  updatedAt     DateTime         @default(now()) @db.Timestamp
+  invitation    invitationSample @relation(fields: [invId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  payment       payment          @relation(fields: [paymentId], references: [id], onDelete: NoAction, onUpdate: NoAction)
 }
 
 model gallery {
@@ -217,6 +319,17 @@ model gallery {
   invitation invitation @relation(fields: [invId], references: [id], onDelete: Cascade, onUpdate: NoAction)
 }
 
+model gallerySample {
+  id         Int              @id @default(autoincrement())
+  createdAt  DateTime         @default(now()) @db.Timestamp
+  updatedAt  DateTime         @default(now()) @db.Timestamp
+  invId      Int
+  src        String
+  width      Float
+  height     Float
+  invitation invitationSample @relation(fields: [invId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+}
+
 model greeting {
   id          Int        @id @default(autoincrement())
   createdAt   DateTime   @default(now()) @db.Timestamp
@@ -226,6 +339,17 @@ model greeting {
   invId       Int
   updatedAt   DateTime   @default(now()) @db.Timestamp
   invitation  invitation @relation(fields: [invId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+}
+
+model greetingSample {
+  id          Int              @id @default(autoincrement())
+  createdAt   DateTime         @default(now()) @db.Timestamp
+  writer      String
+  description String?          @db.Text
+  present     Boolean?
+  invId       Int
+  updatedAt   DateTime         @default(now()) @db.Timestamp
+  invitation  invitationSample @relation(fields: [invId], references: [id], onDelete: Cascade, onUpdate: NoAction)
 }
 
 model story {
@@ -238,6 +362,18 @@ model story {
   src         String
   updatedAt   DateTime   @default(now()) @db.Timestamp
   invitation  invitation @relation(fields: [invId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+}
+
+model storySample {
+  id          Int              @id @default(autoincrement())
+  createdAt   DateTime         @default(now()) @db.Timestamp
+  invId       Int
+  description String?          @db.Text
+  width       Float
+  height      Float
+  src         String
+  updatedAt   DateTime         @default(now()) @db.Timestamp
+  invitation  invitationSample @relation(fields: [invId], references: [id], onDelete: Cascade, onUpdate: NoAction)
 }
 
 model itemSuccess {
@@ -316,46 +452,44 @@ model message {
 }
 
 model payment {
-  id        Int      @id @default(autoincrement())
-  createdAt DateTime @default(now()) @db.Timestamp
-  name      String?
-  logo      String?
-  score     Int      @default(1)
-  updatedAt DateTime @default(now()) @db.Timestamp
-  gift      gift[]
+  id         Int          @id @default(autoincrement())
+  createdAt  DateTime     @default(now()) @db.Timestamp
+  name       String?
+  logo       String?
+  score      Int          @default(1)
+  updatedAt  DateTime     @default(now()) @db.Timestamp
+  gift       gift[]
+  giftSample giftSample[]
 }
 
 model theme {
-  id         Int      @id @default(autoincrement())
-  createdAt  DateTime @default(now()) @db.Timestamp
-  updatedAt  DateTime @default(now()) @db.Timestamp
-  name       String
-  url        String   @default("")
-  thumb      String?
-  sentence1  String   @default("Assalamualaikum Wr.Wb Dengan Memohon Rahmat Dan Ridho Allah SWT Yang Telah Menciptakan Makhluk-Nya Secara Berpasang-Pasangan, Kami Bermaksud Menyelenggarakan Pernikahan Kami.") @db.Text
-  sentence2  String   @default("Dan di antara tanda-tanda (kebesaran)-Nya ialah Dia menciptakan pasangan-pasangan untukmu dari jenismu sendiri, agar kamu cenderung dan merasa tenteram kepadanya, dan Dia menjadikan di antaramu rasa kasih dan sayang.  - QS. Ar Rum :21 -") @db.Text
-  sentence3  String   @default("Doa restu anda merupakan karunia yang sangat berarti bagi kami dan jika memberi adalah ungkapan tanda terimakasih anda, anda dapat memberi kado secara cashless.") @db.Text
-  sentence4  String   @default("Kartu ucapan ini dapat dilihat oleh semua orang. Harap menjaga privasi dan tidak menulis informasi sensitif.") @db.Text
-  sentence5  String   @default("Atas kehadiran dan doa restunya, kami ucapkan terimakasih.") @db.Text
-  title1     String   @default("Undangan Pernikahan")
-  title2     String   @default("We invite you to celebrate our wedding")
-  title3     String   @default("Kisah Cinta")
-  title4     String   @default("Resepsi Pernikahan")
-  title5     String   @default("Akad Nikah")
-  title6     String   @default("Wedding Gift")
-  title7     String   @default("Kartu Ucapan")
-  title8     String   @default("Putri Pertama Dari")
-  title9     String   @default("Putra Pertama Dari")
-  title10    String   @default("06.06.26")
-  title11    String   @default("Save The Date")
-  title12    String   @default("&")
-  manPhoto   String   @default("/dummy/man.jpg")
-  womanPhoto String   @default("/dummy/woman.jpg")
-  cover      String   @default("/dummy/one.jpg")
-  seller     Int      @default(35000)
-  consumer   Int      @default(70000)
-  galleryOn  Boolean  @default(true)
-  storyOn    Boolean  @default(true)
+  id        Int      @id @default(autoincrement())
+  createdAt DateTime @default(now()) @db.Timestamp
+  updatedAt DateTime @default(now()) @db.Timestamp
+  name      String
+  url       String   @default("")
+  thumb     String?
+  sentence1 String   @default("Assalamualaikum Wr.Wb Dengan Memohon Rahmat Dan Ridho Allah SWT Yang Telah Menciptakan Makhluk-Nya Secara Berpasang-Pasangan, Kami Bermaksud Menyelenggarakan Pernikahan Kami.") @db.Text
+  sentence2 String   @default("Dan di antara tanda-tanda (kebesaran)-Nya ialah Dia menciptakan pasangan-pasangan untukmu dari jenismu sendiri, agar kamu cenderung dan merasa tenteram kepadanya, dan Dia menjadikan di antaramu rasa kasih dan sayang.  - QS. Ar Rum :21 -") @db.Text
+  sentence3 String   @default("Doa restu anda merupakan karunia yang sangat berarti bagi kami dan jika memberi adalah ungkapan tanda terimakasih anda, anda dapat memberi kado secara cashless.") @db.Text
+  sentence4 String   @default("Kartu ucapan ini dapat dilihat oleh semua orang. Harap menjaga privasi dan tidak menulis informasi sensitif.") @db.Text
+  sentence5 String   @default("Atas kehadiran dan doa restunya, kami ucapkan terimakasih.") @db.Text
+  title1    String   @default("Undangan Pernikahan")
+  title2    String   @default("We invite you to celebrate our wedding")
+  title3    String   @default("Kisah Cinta")
+  title4    String   @default("Resepsi Pernikahan")
+  title5    String   @default("Akad Nikah")
+  title6    String   @default("Wedding Gift")
+  title7    String   @default("Kartu Ucapan")
+  title8    String   @default("Putri Pertama Dari")
+  title9    String   @default("Putra Pertama Dari")
+  title10   String   @default("06.06.26")
+  title11   String   @default("Save The Date")
+  title12   String   @default("&")
+  seller    Int      @default(35000)
+  consumer  Int      @default(70000)
+  galleryOn Boolean  @default(true)
+  storyOn   Boolean  @default(true)
 }
 
 model voucherActive {

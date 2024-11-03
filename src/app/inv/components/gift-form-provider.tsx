@@ -1,17 +1,17 @@
 import {useForm} from "react-hook-form";
 import {toast} from "react-hot-toast";
-import Button from "@/components/button";
+import {Button} from "@/components/button";
 import {useContext} from "react";
 import {valibotResolver} from "@hookform/resolvers/valibot";
 import {addGiftFormSchema} from "@/schemas/add-gift-schema";
-import InputError from "@/components/input-error";
+import {InputError} from "@/components/input-error";
 import {GiftFormModalContext} from "../context/gift-form-modal-context";
-import addGiftAction from "../actions/add-gift-action";
-import IconButton from "@/components/icon-button";
-import Spinner from "@/components/spinner";
+import {addGiftAction} from "../actions/add-gift-action";
+import {IconButton} from "@/components/icon-button";
+import {Spinner} from "@/components/spinner";
 
 
-export default function({children}: any) {
+export function GiftFormProvider({children}: any) {
   const {loading, setLoading, modalOpen, modalProps, closeModal, payment} = useContext(GiftFormModalContext)!;
   const {register, handleSubmit, reset, formState: {errors}} = useForm({
     resolver: valibotResolver(addGiftFormSchema),

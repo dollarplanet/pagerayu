@@ -1,13 +1,13 @@
 "use server";
 
-import currentSession from "@/helpers/current-session";
+import {currentSession} from "@/helpers/current-session";
 import {prismaServer} from "@/helpers/db";
-import isForbidden from "@/helpers/is-forbidden";
+import {isForbidden} from "@/helpers/is-forbidden";
 import {STATUS} from "@/helpers/status";
 import {oneDay} from "@/helpers/utils";
 import {redirect} from "next/navigation";
 
-export default async function(invitationId: number) {
+export async function voucherAction(invitationId: number) {
   // check caller access
   const session = await currentSession();
 
@@ -26,7 +26,7 @@ export default async function(invitationId: number) {
     }
   });
 
-  if(activeVoucherCount == 0) throw new Error();
+  if(activeVoucherCount === 0) throw new Error();
 
   // check invitation valid
   const invData = await prismaServer.invitation.findFirst({

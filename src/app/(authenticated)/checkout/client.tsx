@@ -1,15 +1,16 @@
 "use client";
-import {useCallback, useState} from "react";
-import {BiSolidCheckCircle, BiSolidPurchaseTag, BiAddToQueue} from "react-icons/bi";
-import {invitationCardDecoration, money} from "@/helpers/utils";
-import checkoutAction from "./checkout-action";
-import {EmptyData} from "@/components/empty-data";
-import Button from "@/components/button";
-import Badge from "@/components/badge";
+import { useCallback, useState } from "react";
+import { BiSolidCheckCircle, BiSolidPurchaseTag, BiAddToQueue } from "react-icons/bi";
+import { invitationCardDecoration, money } from "@/helpers/utils";
+import { checkoutAction } from "./checkout-action";
+import { EmptyData } from "@/components/empty-data";
+import { Button } from "@/components/button";
+import { Badge } from "@/components/badge";
 import Link from "next/link";
-import {GetUnpaid} from "./get-unpaid";
-import Spinner from "@/components/spinner";
-import voucherAction from "./voucher-action";
+import { GetUnpaid } from "./get-unpaid";
+import { Spinner } from "@/components/spinner";
+import { voucherAction } from "./voucher-action";
+import { toast } from "react-hot-toast";
 
 export function closeJokul() {
   document.getElementById("jokul_checkout_modal")!.style.display = "none";
@@ -20,14 +21,14 @@ type Props = {
   hasVoucher: boolean;
 }
 
-export default function(props: Props) {
+export function Client(props: Props) {
   const [selected, setSelected] = useState<number[]>([]);
   const [loading, setLoading] = useState(false);
 
   const totalPrice = useCallback(() => {
     let price = 0;
     const all = props.data.filter((val) => selected.includes(val.id));
-    for(const item of(all ?? [])) {
+    for (const item of (all ?? [])) {
       price += item.tag;
     }
     return price;
@@ -35,11 +36,11 @@ export default function(props: Props) {
 
   const select = (id: number) => {
     setSelected((prev) => {
-      if((prev.length > 9) && !prev.includes(id)) {
+      if ((prev.length > 9) && !prev.includes(id)) {
         return prev;
       }
 
-      if(prev.includes(id)) {
+      if (prev.includes(id)) {
         return prev.filter((cur) => cur !== id);
       } else {
         return [...prev, id];
@@ -49,10 +50,14 @@ export default function(props: Props) {
 
   const onCheckout = async () => {
     try {
-      if(loading) return;
+      if (loading) return;
       setLoading(true);
 
-      await checkoutAction(selected);
+      const error = await checkoutAction(selected);
+
+      if (error) {
+        toast.error(error);
+      }
     } finally {
       setLoading(false);
     }
@@ -60,7 +65,7 @@ export default function(props: Props) {
 
   const onVoucherCheckout = async () => {
     try {
-      if(loading) return;
+      if (loading) return;
       setLoading(true);
 
       await voucherAction(selected[0]);
@@ -70,13 +75,13 @@ export default function(props: Props) {
   };
 
   const checkoutType = useCallback(() => {
-    if(selected.length == 1) {
-      if(props.hasVoucher) {
+    if (selected.length === 1) {
+      if (props.hasVoucher) {
         return "voucher";
       } else {
         return "normal";
       }
-    } else if(selected.length > 1) {
+    } else if (selected.length > 1) {
       return "normal";
     } else {
       return "none";
@@ -137,7 +142,7 @@ export default function(props: Props) {
         {props.data.map((val) => {
           const timeDiff = val.expiredAt.getTime() - (new Date()).getTime();
 
-          const {decorationBg} = invitationCardDecoration(val.status);
+          const { decorationBg } = invitationCardDecoration(val.status);
 
           return (
             <div key={val.url} onClick={() => (val.status < 15) && select(val.id)} className="cursor-pointer mx-4 rounded overflow-hidden shadow flex py-3 px-4 gap-2">

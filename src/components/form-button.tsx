@@ -2,14 +2,14 @@
 
 import {ReactNode} from "react";
 import {useFormStatus} from "react-dom";
-import Button from "./button";
-import Spinner from "./spinner";
+import {Button} from "./button";
+import {Spinner} from "./spinner";
 
 type Props = {
   children: ReactNode,
 }
 
-export default function({children}: Props) {
+export function FormButton({children}: Props) {
   const {pending} = useFormStatus();
 
   return (

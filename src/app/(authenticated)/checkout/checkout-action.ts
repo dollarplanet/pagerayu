@@ -1,14 +1,14 @@
 "use server";
-import currentSession from "@/helpers/current-session";
+import {currentSession} from "@/helpers/current-session";
 import {prismaServer} from "@/helpers/db";
-import isForbidden from "@/helpers/is-forbidden";
+import {isForbidden} from "@/helpers/is-forbidden";
 import {cancelSnap, createSnap} from "@/helpers/midtrans";
 import {STATUS} from "@/helpers/status";
 import {checkoutSchema} from "@/schemas/checkout-schema";
 import {redirect} from "next/navigation";
 import {parseAsync} from "valibot";
 
-export default async function(data: number[]) {
+export async function checkoutAction(data: number[]) {
   try {
     await parseAsync(checkoutSchema, data);
   } catch (err: any) {
@@ -59,7 +59,7 @@ export default async function(data: number[]) {
   const totalPrice = invDatas.reduce((prev, curr) => prev + curr.tag, 0);
   const orderId = "INV" + session.id + Date.now() + data[0];
   const items = invDatas.map((inv) => ({
-    name: `${inv.url} ${inv.man} ${inv.woman}`,
+    name: inv.url.split("/")[1],
     price: inv.tag,
     quantity: 1,
     id: inv.url,
@@ -78,6 +78,7 @@ export default async function(data: number[]) {
     items: items,
   });
 
+  if (!checkoutPage) return "Terjadi kesalahan pembayaran";
 
   await prismaServer.$transaction(async (trs) => {
     // save invoice to pending

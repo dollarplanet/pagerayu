@@ -1,5 +1,5 @@
 import {toast} from "react-hot-toast";
-import updateInvitationAction from "../actions/update-invitation-action";
+import {updateInvitationAction} from "../actions/update-invitation-action";
 import {ChangeEvent} from "react";
 
 type Props = {
@@ -7,7 +7,7 @@ type Props = {
   defaultChecked?: boolean;
 }
 
-export default function(props: Props) {
+export function LadiesFirstForm(props: Props) {
 
   const onChange = async (e: ChangeEvent<HTMLInputElement>) => {
     try {

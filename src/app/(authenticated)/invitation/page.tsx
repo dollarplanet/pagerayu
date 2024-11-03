@@ -1,17 +1,17 @@
-import Input from '@/components/input';
-import Button from '@/components/button';
+import {Input} from '@/components/input';
+import {Button} from '@/components/button';
 import {Suspense} from 'react';
 import DataLoad from './data-load';
-import Fallback from './fallback';
+import {Fallback} from './fallback';
 import {FloatingActionButton} from '@/components/floating-action-button';
 import Link from 'next/link';
 import {BiAddToQueue} from 'react-icons/bi';
-import currentSession from '@/helpers/current-session';
+import {currentSession} from '@/helpers/current-session';
 import {redirect} from 'next/navigation';
-import isForbidden from "@/helpers/is-forbidden";
-import Forbidden from "@/components/forbidden";
+import {isForbidden} from "@/helpers/is-forbidden";
+import {Forbidden} from "@/components/forbidden";
 
-export default async function({searchParams}: any) {
+export default async function Page({searchParams}: any) {
   const session = await currentSession();
 
   if(!session) {
@@ -34,14 +34,14 @@ export default async function({searchParams}: any) {
       </Link>
 
       <form action={'/invitation'} className='flex gap-4 max-w-md mb-4'>
-        <Input outClass='flex-1' type='text' name='query' placeholder={searchParams.query ? searchParams.query : 'Cari Undangan'} />
+        <Input outClass='flex-1' type='text' name='query' placeholder={(await searchParams).query ? (await searchParams).query : 'Cari Undangan'} />
         <Button type="submit">
           Cari
         </Button>
       </form>
 
       <Suspense fallback={<Fallback />}>
-        <DataLoad query={searchParams.query}/>
+        <DataLoad query={(await searchParams).query}/>
       </Suspense>
     </div>
   );

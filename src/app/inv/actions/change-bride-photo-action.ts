@@ -2,14 +2,14 @@
 import {mkdir, unlink, writeFile} from "fs/promises";
 import path from "path";
 import sizeOf from "image-size";
-import currentSession from "@/helpers/current-session";
+import {currentSession} from "@/helpers/current-session";
 import {redirect} from "next/navigation";
 import {prismaServer} from "@/helpers/db";
 import {revalidatePath} from "next/cache";
 import {existsSync} from "fs";
 import {maxPhotoSize} from "@/helpers/utils";
 
-export default async function(formData: FormData, url: string, bride: "man" | "woman") {
+export async function changeBridePhotoAction(formData: FormData, url: string, bride: "man" | "woman") {
   // check session
   const session = await currentSession();
   if(!session || !["SELLER", "CONSUMER"].includes(session.role)) {
@@ -53,7 +53,7 @@ export default async function(formData: FormData, url: string, bride: "man" | "w
   const folderName = url.replace("/", "_");
   const fileName = `${folderName}/${dimension.width}x${dimension.height}_-${Date.now()}.webp`;
 
-  const data = bride == "man" ? {
+  const data = bride === "man" ? {
     manPhoto: fileName,
   } : {
     womanPhoto: fileName,
@@ -67,7 +67,7 @@ export default async function(formData: FormData, url: string, bride: "man" | "w
         },
         data: data,
       });
-      const oldSource = ((bride == "man" ? invitation.detail?.manPhoto : invitation.detail?.womanPhoto) ?? "");
+      const oldSource = ((bride === "man" ? invitation.detail?.manPhoto : invitation.detail?.womanPhoto) ?? "");
 
       // delete old photo if possible
       if(oldSource) {

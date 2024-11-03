@@ -2,7 +2,7 @@ import {Timezone} from "@prisma/client";
 import {timezoneCode} from "./utils";
 
 export function doubleNumber(value: number) {
-  return value.toString().length == 1 ? `0${value}` : value.toString();
+  return value.toString().length === 1 ? `0${value}` : value.toString();
 }
 
 export function dayNameRel(date: Date, timezone: Timezone) {

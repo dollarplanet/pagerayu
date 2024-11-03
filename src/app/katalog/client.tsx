@@ -1,28 +1,29 @@
 "use client";
 import Image from "next/image";
-import {BiHelpCircle, BiSolidEnvelope} from "react-icons/bi";
-import {money} from "@/helpers/utils";
-import {useRouter} from "next/navigation";
-import currentSession from "@/helpers/current-session";
-import getKatalogAction from "./get-katalog-action";
-import {signIn} from "next-auth/react";
-import PageTitle from "@/components/page-title";
-import Button from "@/components/button";
-import GoogleLogin from "@/components/google-login";
+import { BiBookAdd, BiHelpCircle, BiSolidEnvelope } from "react-icons/bi";
+import { money } from "@/helpers/utils";
+import { useRouter } from "next/navigation";
+import { currentSession } from "@/helpers/current-session";
+import { getKatalogAction } from "./get-katalog-action";
+import { signIn } from "next-auth/react";
+import { PageTitle } from "@/components/page-title";
+import { Button } from "@/components/button";
+import { GoogleLogin } from "@/components/google-login";
+import Link from "next/link";
 
 type Props = {
   session: Awaited<ReturnType<typeof currentSession>>,
   data: Awaited<ReturnType<typeof getKatalogAction>>,
 };
 
-export default function({session, data}: Props) {
+export function Client({ session, data }: Props) {
   const router = useRouter();
 
   const onCreate = (using: number) => {
-    if(session?.role) {
+    if (session?.role) {
       router.push("/create?using=" + using);
     } else {
-      signIn("google", {callbackUrl: "/create?using=" + using});
+      signIn("google", { callbackUrl: "/create?using=" + using });
     }
   };
 
@@ -38,7 +39,7 @@ export default function({session, data}: Props) {
           {!session && <GoogleLogin />}
         </div>
         <h2 className="mt-12 mb-4 font-bold text-lg">Pilihan Tema</h2>
-        <div className='grid grid-cols-2 lg:grid-cols-4 gap-8'>
+        <div className='grid grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8'>
           {data.map((val) => (
             <div key={val.id} className="mb-8 max-w-sm rounded shadow overflow-clip p-4">
               {val.thumb && <div className="flex rounded overflow-clip h-32 md:h-40 lg:h-48 xl:h-56">
@@ -49,16 +50,20 @@ export default function({session, data}: Props) {
                 <p className="rotate-[30deg] text-[10rem] text-gray-200 font-bold">{(val.name ?? "").slice(0, 3)}</p>
               </div>}
               <h2 className="text-lg font-bold">{val.name}</h2>
-              {(session?.role != "SELLER") && <div>
+              {(session?.role !== "SELLER") && <div>
                 <p className="text-xs text-gray-600 line-through">{money(110000)}</p>
-                <p>{money(70000)}</p>
+                <p>{money(val.consumer)}</p>
               </div>}
-              <div className='flex flex-col md:flex-row gap-2 mt-4'>
+              <div className='flex flex-col items-start sm:flex-row gap-2 mt-4'>
                 <Button className="flex gap-2 items-center" onClick={() => onCreate(val.id)}>
-                  <BiSolidEnvelope />
+                  <BiBookAdd />
                   <span>Buat</span>
                 </Button>
-                {/* <Link prefetch={false} style={{width: "100%"}} href={val.demo ?? "/"}><Button width="100%" leftIcon={<MdVisibility />} colorScheme="gray">Contoh</Button></Link> */}
+                <Link prefetch={false} style={{ width: "100%" }} href={`/inv/${val.url}/sample`}>
+                  <Button className="flex gap-2 items-center !bg-gray-100 !text-gray-800 !border-gray-800 !border">
+                    <BiSolidEnvelope />
+                    <span>Contoh</span>
+                  </Button></Link>
               </div>
             </div>
           ))}

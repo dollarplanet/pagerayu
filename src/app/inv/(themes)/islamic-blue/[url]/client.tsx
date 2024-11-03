@@ -1,36 +1,36 @@
 "use client";
 import dynamic from "next/dynamic";
 import {MainProps} from "../../main-prop";
-import Cover from "./cover";
-import Wrapper from "./wrapper";
+import {Cover} from "./cover";
+import {Wrapper} from "./wrapper";
 import {useContext, useEffect} from "react";
 import {PageIndexContext} from "@/app/inv/context/page-index-context";
 import Image from "next/image";
 import {GiftFormModalContext} from "@/app/inv/context/gift-form-modal-context";
 import {dateRel, dayNameRel, monthAndYearRel, timeOnlyRel} from "@/helpers/date-formatter";
-import DateForm from "@/app/inv/components/date-form";
-import GreetingForm from "@/app/inv/components/greeting-form";
-import Attribution from "@/app/inv/components/attribution";
-import BrideWrapper from "./bride-wrapper";
-import Lentera from "./lentera";
-import PhoneBehaviour from "@/app/inv/cover-behaviour/phone-behaviour";
-import background from "./background";
+import {DateForm} from "@/app/inv/components/date-form";
+import {GreetingForm} from "@/app/inv/components/greeting-form";
+import {Attribution} from "@/app/inv/components/attribution";
+import {BrideWrapper} from "./bride-wrapper";
+import {Lentera} from "./lentera";
+import {PhoneBehaviour} from "@/app/inv/cover-behaviour/phone-behaviour";
+import {Background} from "./background";
 
-const EditableText = dynamic(() => import("@/app/inv/components/editable-text"));
-const EditableTextarea = dynamic(() => import("@/app/inv/components/editable-textarea"));
-const BasicText = dynamic(() => import("@/app/inv/components/basic-text"));
-const GalleryForm = dynamic(() => import("@/app/inv/components/gallery-form"));
-const StoryForm = dynamic(() => import("@/app/inv/components/story-form"));
-const BrideForm = dynamic(() => import("@/app/inv/components/bride-form"));
-const GiftForm = dynamic(() => import("@/app/inv/components/gift-form"));
-const VideoForm = dynamic(() => import("@/app/inv/components/video-form"));
-const Gallery = dynamic(() => import("@/app/inv/components/gallery"));
-const Story = dynamic(() => import("@/app/inv/components/story"));
-const GiftList = dynamic(() => import("@/app/inv/components/gift-list"));
-const GreetingList = dynamic(() => import("@/app/inv/components/greeting-list"));
+const EditableText = dynamic(() => import("@/app/inv/components/editable-text").then(mod => mod.EditableText));
+const EditableTextarea = dynamic(() => import("@/app/inv/components/editable-textarea").then(mod => mod.EditableTextarea));
+const BasicText = dynamic(() => import("@/app/inv/components/basic-text").then(mod => mod.BasicText));
+const GalleryForm = dynamic(() => import("@/app/inv/components/gallery-form").then(mod => mod.GalleryForm));
+const StoryForm = dynamic(() => import("@/app/inv/components/story-form").then(mod => mod.StoryForm));
+const BrideForm = dynamic(() => import("@/app/inv/components/bride-form").then(mod => mod.BrideForm));
+const GiftForm = dynamic(() => import("@/app/inv/components/gift-form").then(mod => mod.GiftForm));
+const VideoForm = dynamic(() => import("@/app/inv/components/video-form").then(mod => mod.VideoForm));
+const Gallery = dynamic(() => import("@/app/inv/components/gallery").then(mod => mod.Gallery));
+const Story = dynamic(() => import("@/app/inv/components/story").then(mod => mod.Story));
+const GiftList = dynamic(() => import("@/app/inv/components/gift-list").then(mod => mod.GiftList));
+const GreetingList = dynamic(() => import("@/app/inv/components/greeting-list").then(mod => mod.GreetingList));
 const ReactPlayer = dynamic(() => import("react-player/youtube"));
 
-export default function(props: MainProps) {
+export function Client(props: MainProps) {
   const detail = props.data.detail;
   const TextEdit = props.edit ? EditableText : BasicText;
   const TextareaEdit = props.edit ? EditableTextarea : BasicText;
@@ -44,7 +44,7 @@ export default function(props: MainProps) {
   if(!detail) return null;
 
   return (
-    <PhoneBehaviour Background={background} bg="bg-blue-950" navBg="bg-black/50" navFg="text-white/50" url={props.data.url} data={props.data} edit={props.edit} Cover={() => <Cover {...props} />}>
+    <PhoneBehaviour Background={Background} bg="bg-blue-950" navBg="bg-black/50" navFg="text-white/50" url={props.data.url} data={props.data} edit={props.edit} Cover={() => <Cover {...props} />}>
       <div className="font-albert flex flex-col items-stretch leading-8 w-full h-full text-center">
 
         {(["COVER", "OPENING"].includes(currentPage())) && <Wrapper>
@@ -57,11 +57,11 @@ export default function(props: MainProps) {
 
         {(currentPage() === "MAN") && <Wrapper>
           <BrideWrapper>
-            {detail.manPhoto && <Image onDragStart={e => e.preventDefault()} fill alt="cover" className="object-cover object-center" src={process.env.NEXT_PUBLIC_PHOTO_BASEURL + detail.manPhoto} />}
+            {detail.manPhoto && <Image onDragStart={e => e.preventDefault()} fill alt="image" className="object-cover object-center" src={process.env.NEXT_PUBLIC_PHOTO_BASEURL + detail.manPhoto} />}
           </BrideWrapper>
 
           <div className="flex flex-col mt-8 items-center animate-fadeIn">
-            <p className="font-luckiestGuy text-xl font-semibold">{props.data.man}</p>
+            <p className="font-greatVibes text-3xl font-semibold">{props.data.man}</p>
             <TextEdit url={props.data.url} name="title9" className="h-5 text-xs">{detail.title9}</TextEdit>
             <TextEdit url={props.data.url} name="manFather" className="h-5 text-sm font-medium" >{detail.manFather}</TextEdit>
             <TextEdit url={props.data.url} name="manMother" className="h-5 text-sm font-medium" >{detail.manMother}</TextEdit>
@@ -72,11 +72,11 @@ export default function(props: MainProps) {
 
         {(currentPage() === "WOMAN") && <Wrapper>
           <BrideWrapper>
-            {detail.womanPhoto && <Image onDragStart={e => e.preventDefault()} fill alt="cover" className="object-cover object-center" src={process.env.NEXT_PUBLIC_PHOTO_BASEURL + detail.womanPhoto} />}
+            {detail.womanPhoto && <Image onDragStart={e => e.preventDefault()} fill alt="image" className="object-cover object-center" src={process.env.NEXT_PUBLIC_PHOTO_BASEURL + detail.womanPhoto} />}
           </BrideWrapper>
 
           <div className="flex flex-col mt-8 items-center animate-fadeIn">
-            <p className="font-luckiestGuy text-xl font-semibold">{props.data.woman}</p>
+            <p className="font-greatVibes text-3xl font-semibold">{props.data.woman}</p>
             <TextEdit url={props.data.url} name="title8" className="h-5 text-xs">{detail.title8}</TextEdit>
             <TextEdit url={props.data.url} name="womanFather" className="h-5 text-sm font-medium" >{detail.womanFather}</TextEdit>
             <TextEdit url={props.data.url} name="womanMother" className="h-5 text-sm font-medium" >{detail.womanMother}</TextEdit>

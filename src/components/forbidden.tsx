@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 
-export default function() {
+export function Forbidden() {
   return (
     <div className="flex flex-1 flex-col md:flex-row gap-12 justify-center items-center">
       <div className="flex flex-col text-[0.5rem] items-start">

@@ -1,12 +1,12 @@
 "use server";
 
-import currentSession from "@/helpers/current-session";
+import {currentSession} from "@/helpers/current-session";
 import {prismaServer} from "@/helpers/db";
 import {STATUS} from "@/helpers/status";
 import {revalidatePath} from "next/cache";
 import {redirect} from "next/navigation";
 
-export default async function(id: number) {
+export async function deleteGiftAction(id: number) {
   // check session
   const session = await currentSession();
   if(!session || !["SELLER", "CONSUMER"].includes(session.role)) {

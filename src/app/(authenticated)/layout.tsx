@@ -1,14 +1,14 @@
 import {ReactNode} from "react";
 import {ManagementClientLayout} from "@/app/(authenticated)/client-layout";
 import {getUserDataAction} from "./get-user-data-action";
-import currentSession from "@/helpers/current-session";
+import {currentSession} from "@/helpers/current-session";
 import {redirect} from "next/navigation";
 
 type Props = {
   children: ReactNode,
 };
 
-export default async function({children}: Props) {
+export default async function Layout({children}: Props) {
   const session = await currentSession();
   if(!session || !["SELLER", "CONSUMER"].includes(session.role)) {
     redirect("/");

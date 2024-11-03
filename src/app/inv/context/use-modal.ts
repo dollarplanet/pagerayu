@@ -12,7 +12,7 @@ type ModalProps = {
   shareProps?: ShareProps,
 }
 
-export default function() {
+export function useModal() {
   const [modalOpen, setModalOpen] = useState(false);
   const [modalProps, setModalProps] = useState<ModalProps | undefined>(undefined);
   const [loading, setLoading] = useState(false);

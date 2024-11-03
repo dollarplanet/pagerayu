@@ -1,6 +1,6 @@
 import {Pagerayu} from "@/components/pagerayu";
 
-export default function() {
+export default function Page() {
   return (
     <div className="p-4 rounded border border-gray-400 m-8">
       <Pagerayu />

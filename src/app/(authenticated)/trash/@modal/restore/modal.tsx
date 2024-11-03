@@ -1,15 +1,15 @@
 "use client";
-import Button from "@/components/button";
+import {Button} from "@/components/button";
 import {useRouter} from "next/navigation";
-import restoreAction from "./restore-action";
-import {toast, Toaster} from "react-hot-toast";
+import {restoreAction} from "./restore-action";
+import {toast} from "react-hot-toast";
 import { useState } from "react";
 
 type Props = {
   url: string
 }
 
-export default function(props: Props) {
+export function Modal(props: Props) {
   const router = useRouter();
   const [loading, setLoading] = useState(false);
 
@@ -46,8 +46,6 @@ export default function(props: Props) {
           <Button className="disabled:bg-gray-300" disabled={loading} onClick={onRestore}>Oke</Button>
         </div>
       </div>
-
-      <Toaster />
     </div>
   );
 }

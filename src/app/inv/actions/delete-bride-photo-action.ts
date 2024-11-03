@@ -1,6 +1,6 @@
 "use server";
 
-import currentSession from "@/helpers/current-session";
+import {currentSession} from "@/helpers/current-session";
 import {prismaServer} from "@/helpers/db";
 import {existsSync} from "fs";
 import {unlink} from "fs/promises";
@@ -8,7 +8,7 @@ import {revalidatePath} from "next/cache";
 import {redirect} from "next/navigation";
 import path from "path";
 
-export default async function(url: string, bride: "man" | "woman") {
+export async function deleteBridePhotoAction(url: string, bride: "man" | "woman") {
   const session = await currentSession();
   if(!session || !["SELLER", "CONSUMER"].includes(session.role)) {
     redirect("/raise/forbidden");
@@ -42,13 +42,13 @@ export default async function(url: string, bride: "man" | "woman") {
           invId: invitation.id,
         },
         data: {
-          manPhoto: (bride == "man") ? "" : invitation.detail?.manPhoto,
-          womanPhoto: (bride == "woman") ? "" : invitation.detail?.womanPhoto,
+          manPhoto: (bride === "man") ? undefined : invitation.detail?.manPhoto,
+          womanPhoto: (bride === "woman") ? undefined : invitation.detail?.womanPhoto,
           updatedAt: new Date(),
         },
       });
 
-      const photoPath = (bride == "man") ? invitation.detail?.manPhoto : invitation.detail?.womanPhoto;
+      const photoPath = (bride === "man") ? invitation.detail?.manPhoto : invitation.detail?.womanPhoto;
 
       if(photoPath && (photoPath !== null)) {
         const filePath = path.join(process.env.PHOTO_PATH!, photoPath);

@@ -59,9 +59,11 @@ function usePageIndex() {
 
   const openCover = async () => {
     try {
-      setPlaying(true);
+      setPlaying(!(process.env.NEXT_PUBLIC_DEVELOPMENT));
       await document.documentElement.requestFullscreen();
       await screen.orientation.lock("portrait");
+    } catch {
+      // do nothing
     } finally {
       setPageIndex(1);
     }
