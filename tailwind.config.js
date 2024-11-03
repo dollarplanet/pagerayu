@@ -54,6 +54,7 @@ module.exports = {
         greatVibes: ['GreatVibes', 'sans-serif'],
         luckiestGuy: ['LuckiestGuy', 'sans-serif'],
         islandMoments: ['IslandMoments', 'sans-serif'],
+        kalnia: ['Kalnia', 'sans-serif'],
       },
       fontSize: {
         "xxs": ["0.4rem", "0.5rem"],
