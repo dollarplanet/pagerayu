@@ -59,7 +59,7 @@ export function Client({ session, data }: Props) {
                   <BiBookAdd />
                   <span>Buat</span>
                 </Button>
-                <Link prefetch={false} style={{ width: "100%" }} href={`/inv/${val.url}/sample`}>
+                <Link prefetch={false} style={{ width: "100%" }} href={`/inv/${val.url}/sample?for=Budi%20Sugiharto`}>
                   <Button className="flex gap-2 items-center !bg-gray-100 !text-gray-800 !border-gray-800 !border">
                     <BiSolidEnvelope />
                     <span>Contoh</span>

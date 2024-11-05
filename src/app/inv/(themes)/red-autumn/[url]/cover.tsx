@@ -31,7 +31,7 @@ export function Cover(props: MainProps) {
       <div className="absolute top-0 left-0 w-full p-20% md:p-15%">
         <Image onDragStart={e => e.preventDefault()} width={0} height={0} alt="image" className="absolute bottom-0 left-0 w-full" src="/themes/red-autumn/red-autumn1.png" />
       </div>
-      
+
       <div className="absolute bottom-0 left-0 w-full p-20% md:p-15%">
         <Image onDragStart={e => e.preventDefault()} width={0} height={0} alt="image" className="absolute top-0 left-0 w-full" src="/themes/red-autumn/red-autumn1.png" />
       </div>
@@ -44,8 +44,9 @@ export function Cover(props: MainProps) {
             <span>&</span>
             {props.data.detail?.ladiesFirst ? <Man /> : <Woman />}
           </div>
-          {props.guestName && <p className="relative font-albert text-sm pt-4">Yth. {props.guestName}</p>}
         </div>
+
+        {props.guestName && <p className="relative font-albert text-sm pt-2 text-white">Yth. {props.guestName}</p>}
 
         {((currentPage() === "COVER")) && <div onClick={openCover} className="font-albert mb-4 !rounded-full !bg-pink-950 text-white text-base px-4 py-2 font-bold cursor-pointer">
           Buka Undangan
