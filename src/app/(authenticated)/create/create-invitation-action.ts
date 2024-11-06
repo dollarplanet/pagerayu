@@ -25,13 +25,17 @@ export async function createInvitationAction(data: InferInput<typeof createInvit
     redirect("/");
   }
 
+  if(data.url.toLowerCase() === "sample") {
+    return "URL sudah digunakan";
+  }
+
   // get theme
   const theme = await prismaServer.theme.findFirstOrThrow({
     where: {
       id: data.theme,
     },
   });
-  const fullUrl = theme.url + "/" + data.url;
+  const fullUrl = (theme.url + "/" + data.url).toLowerCase();
 
   // check url available
   const temp = await prismaServer.invitation.count({
