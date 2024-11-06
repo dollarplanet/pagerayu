@@ -22,7 +22,6 @@ Disallow: /inv/
 Disallow: /privacy/
 Disallow: /raise/
 Disallow: /refund-policy/
-Disallow: /common/
 Disallow: /exception/
 Disallow: /fonts/
 Disallow: /payments/
