@@ -25,7 +25,7 @@ export async function createInvitationAction(data: InferInput<typeof createInvit
     redirect("/");
   }
 
-  if(data.url === "sample") {
+  if(data.url.toLowerCase() === "sample") {
     return "URL sudah digunakan";
   }
 
@@ -35,7 +35,7 @@ export async function createInvitationAction(data: InferInput<typeof createInvit
       id: data.theme,
     },
   });
-  const fullUrl = theme.url + "/" + data.url;
+  const fullUrl = (theme.url + "/" + data.url).toLowerCase();
 
   // check url available
   const temp = await prismaServer.invitation.count({
