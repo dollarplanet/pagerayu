@@ -64,8 +64,8 @@ export async function invitationSeed() {
           womanFather: "Husein Dharma",
           womanMother: "Isabel Istiqla",
           womanNickname: "Lusi",
-          womanPhoto: "sample/woman.jpg", 
-          video: "https://www.youtube.com/watch?v=3JXCj6RK2B4",         
+          womanPhoto: "sample/woman.jpg",
+          video: "https://www.youtube.com/watch?v=3JXCj6RK2B4",
         }
       });
 
@@ -145,22 +145,50 @@ export async function invitationSeed() {
       }
 
       // create story
-      for (let i = 0; i < 3; i++) {
-        await tr.storySample.upsert({
-          where: {
-            id: (3 * (theme.id - 1)) + (i + 1)
-          },
-          update: {},
-          create: {
-            id: (3 * (theme.id - 1)) + (i + 1),
-            invId: theme.id,
-            height: 1000,
-            width: 1000,
-            src: `sample/story${i + 1}.jpg`,
-            description: "Hari - hari indah akan kulalui bersama dirimu dalam kehangatan yang abadi.",
-          }
-        });
-      }
+      await tr.storySample.upsert({
+        where: {
+          id: (3 * (theme.id - 1)) + 1
+        },
+        update: {},
+        create: {
+          id: (3 * (theme.id - 1)) + 1,
+          invId: theme.id,
+          height: 1000,
+          width: 1000,
+          src: `sample/story1.jpg`,
+          description: "Hari - hari indah akan kulalui bersama dirimu dalam kehangatan yang abadi.",
+        }
+      });
+
+      await tr.storySample.upsert({
+        where: {
+          id: (3 * (theme.id - 1)) + 2
+        },
+        update: {},
+        create: {
+          id: (3 * (theme.id - 1)) + 2,
+          invId: theme.id,
+          height: 1000,
+          width: 1000,
+          src: `sample/story2.jpg`,
+          description: "Pelangi telah menunggu kita di atas awan yang cerah.",
+        }
+      });
+
+      await tr.storySample.upsert({
+        where: {
+          id: (3 * (theme.id - 1)) + 3
+        },
+        update: {},
+        create: {
+          id: (3 * (theme.id - 1)) + 3,
+          invId: theme.id,
+          height: 1000,
+          width: 1000,
+          src: `sample/story3.jpg`,
+          description: "Kita akan berjalan bersama menyusuri surga kehidupan ini.",
+        }
+      });
     });
   }
 }
