@@ -1,3 +1,4 @@
+import { imageSeed } from "./image-seed";
 import { invitationSeed } from "./invitation-seed";
 import {paymentSeed} from "./payment-seed";
 import {permissionSeed} from "./permission-seed";
@@ -14,6 +15,7 @@ async function main() {
   await rolePermissionSeed();
   await userSeed();
   await invitationSeed();
+  await imageSeed();
 }
 
 main();
