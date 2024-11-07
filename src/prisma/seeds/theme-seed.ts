@@ -1,10 +1,11 @@
 import {prismaServer} from "@/helpers/db";
 
-const themes: {id: number, name: string, url: string}[] = [
+const themes: {id: number, name: string, url: string, thumb?: string}[] = [
   {
     id: 1,
     name: "Wayang",
     url: "wayang",
+    thumb: "/thumbnail/wayang.png",
   },
   {
     id: 2,
