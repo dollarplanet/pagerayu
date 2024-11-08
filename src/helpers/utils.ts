@@ -1,4 +1,5 @@
 import {STATUS} from "@/helpers/status";
+import { roleEnum } from "@prisma/client";
 import {Options as CompressOption} from "browser-image-compression";
 
 export type ArrayElement<ArrayType extends readonly unknown[] | null> =
@@ -11,20 +12,13 @@ export function uniqueNameMaker() {
 /**
  * List of access library
  */
-export const accessLibrary = new Map([
-  ["/trash", ["SELLER", "CONSUMER"]],
-  ["/dashboard", ["owner", "SELLER", "admin", "CONSUMER"]],
-  ["/katalog", ["owner", "SELLER", "admin", "CONSUMER"]],
+export const accessLibrary = new Map<string, roleEnum[]>([
+  ["/trash", ["SELLER", "CONSUMER",]],
+  ["/katalog", ["SELLER", "CONSUMER"]],
   ["/checkout", ["SELLER", "CONSUMER"]],
   ["/transaction", ["SELLER", "CONSUMER"]],
-  ["/report", ["SELLER", "CONSUMER"]],
-  ["/invitation", ["SELLER", "CONSUMER"]],
-  ["/comment", ["SELLER", "CONSUMER"]],
-  ["/edit", ["SELLER", "CONSUMER"]],
-  ["/admin", ["admin"]],
-  ["/owner", ["owner"]],
-  ["/setting", ["owner", "SELLER", "admin"]],
-  ["/denied", ["owner", "SELLER", "admin", "CONSUMER"]],
+  ["/invitation", ["SELLER", "CONSUMER", "ADMIN"]],
+  ["/seller", ["ADMIN"]],
 ]
 );
 

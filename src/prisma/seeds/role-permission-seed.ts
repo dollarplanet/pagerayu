@@ -26,6 +26,7 @@ const rolePermissions: {id: number, roleId: roleEnum, permissionId: permissionEn
   {id: 22, roleId: roleEnum.ADMIN, permissionId: permissionEnum.SELLER_ADD},
   {id: 23, roleId: roleEnum.ADMIN, permissionId: permissionEnum.SELLER_DELETE},
   {id: 24, roleId: roleEnum.ADMIN, permissionId: permissionEnum.SELLER_VIEW},
+  {id: 25, roleId: roleEnum.ADMIN, permissionId: permissionEnum.INVITATION_VIEW},
 ];
 
 

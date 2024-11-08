@@ -12,4 +12,16 @@ export async function userSeed() {
       role: "ADMIN",
     }
   });
+
+  await prismaServer.user.upsert({
+    where: {
+      id: 2,
+    },
+    update: {},
+    create: {
+      id: 2,
+      email: "agusriyanto.artist@gmail.com",
+      role: "SELLER",
+    }
+  });
 }

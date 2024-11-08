@@ -68,6 +68,9 @@ model user {
   role               roleEnum             @default(CONSUMER)
   sponsor            String?
   status             Int                  @default(1)
+  createdAt          DateTime             @default(now()) @db.Timestamp
+  updatedAt          DateTime             @default(now()) @db.Timestamp
+  sellerAt           DateTime?            @db.Timestamp
   eventActive        eventActive?
   eventDisable       eventDisable[]
   invitation         invitation[]

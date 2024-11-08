@@ -31,7 +31,7 @@ export default async function Page({searchParams}: any) {
 
   return (
     <div className="p-4">
-      <div className="mb-8 max-w-sm rounded shadow overflow-clip p-4">
+      <div className="mb-8 max-w-sm rounded shadow overflow-clip">
         {theme.thumb && <div className="flex rounded overflow-clip h-32 md:h-40 lg:h-48 xl:h-56">
           <Image className="object-cover !w-96" alt="image" src={theme.thumb ?? "/dummy/main.jpg"} width={0} height={0} />
         </div>}
@@ -39,7 +39,7 @@ export default async function Page({searchParams}: any) {
         {!theme.thumb && <div className="flex items-center justify-center w-full h-32 md:h-40 lg:h-48 xl:h-56">
           <p className="rotate-[30deg] text-[10rem] text-gray-200 font-bold">{(theme.name ?? "").slice(0, 3)}</p>
         </div>}
-        <h2 className="text-lg font-bold">{theme.name}</h2>
+        <h2 className="text-lg font-bold p-4">{theme.name}</h2>
       </div>
 
       <Form theme={(await searchParams).using} />
