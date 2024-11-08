@@ -10,9 +10,11 @@ import { toast } from "react-hot-toast";
 import { addSellerSchema } from "@/schemas/add-seller-schema";
 import { IconButton } from "@/components/icon-button";
 import { PiQrCode } from "react-icons/pi";
+import { resetDemoAction } from "./reset-demo-action";
 
 export function Form() {
   const [loading, setLoading] = useState(false);
+  const [resetLoading, setResetLoading] = useState(false);
   const { register, handleSubmit, formState: { errors }, reset } = useForm({
     resolver: valibotResolver(addSellerSchema),
   });
@@ -26,9 +28,26 @@ export function Form() {
         toast.error(error);
       } else {
         reset();
+        toast.success("Berhasil menambahkan seller");
       }
     } finally {
       setLoading(false);
+    }
+  };
+
+  const onReset = async () => {
+    try {
+      setResetLoading(true);
+      const error = await resetDemoAction();
+
+      if (error) {
+        toast.error(error);
+      } else {
+        reset();
+        toast.success("Berhasil reset data demo");
+      }
+    } finally {
+      setResetLoading(false);
     }
   };
 
@@ -43,6 +62,7 @@ export function Form() {
         </div>
         <InputError errors={errors} name="email" />
       </form>
+      <Button disabled={resetLoading} type="button" onClick={onReset} className="disabled:!bg-gray-400 fixed bottom-4 right-4 !bg-red-500`">Reset Demo</Button>
     </>
   );
 }
