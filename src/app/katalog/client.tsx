@@ -1,6 +1,6 @@
 "use client";
 import Image from "next/image";
-import { BiBookAdd, BiHelpCircle, BiSolidEnvelope } from "react-icons/bi";
+import { BiBookAdd, BiHelpCircle, BiHomeAlt, BiSolidEnvelope } from "react-icons/bi";
 import { money } from "@/helpers/utils";
 import { useRouter } from "next/navigation";
 import { currentSession } from "@/helpers/current-session";
@@ -41,34 +41,43 @@ export function Client({ session, data }: Props) {
         <h2 className="mt-12 mb-4 font-bold text-lg">Pilihan Tema</h2>
         <div className='grid grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8'>
           {data.map((val) => (
-            <div key={val.id} className="mb-8 max-w-sm rounded shadow overflow-clip p-4">
+            <div key={val.id} className="mb-8 max-w-sm rounded shadow overflow-clip">
               {val.thumb && <div className="flex rounded overflow-clip h-32 md:h-40 lg:h-48 xl:h-56">
                 <Image className="object-cover !w-96" alt="image" src={val.thumb ?? "/dummy/main.jpg"} width={0} height={0} />
               </div>}
 
-              {!val.thumb && <div className="flex items-center justify-center w-full h-32 md:h-40 lg:h-48 xl:h-56">
-                <p className="rotate-[30deg] text-[10rem] text-gray-200 font-bold">{(val.name ?? "").slice(0, 3)}</p>
-              </div>}
-              <h2 className="text-lg font-bold">{val.name}</h2>
-              {(session?.role !== "SELLER") && <div>
-                <p className="text-xs text-gray-600 line-through">{money(110000)}</p>
-                <p>{money(val.consumer)}</p>
-              </div>}
-              <div className='flex flex-col items-start sm:flex-row gap-2 mt-4'>
-                <Button className="flex gap-2 items-center" onClick={() => onCreate(val.id)}>
-                  <BiBookAdd />
-                  <span>Buat</span>
-                </Button>
-                <Link prefetch={false} style={{ width: "100%" }} href={`/inv/${val.url}/sample?for=Budi%20Sugiharto`}>
-                  <Button className="flex gap-2 items-center !bg-gray-100 !text-gray-800 !border-gray-800 !border">
-                    <BiSolidEnvelope />
-                    <span>Contoh</span>
-                  </Button></Link>
+              <div className="p-4">
+                {!val.thumb && <div className="flex items-center justify-center w-full h-32 md:h-40 lg:h-48 xl:h-56">
+                  <p className="rotate-[30deg] text-[10rem] text-gray-200 font-bold">{(val.name ?? "").slice(0, 3)}</p>
+                </div>}
+                <h2 className="text-lg font-bold">{val.name}</h2>
+                {(session?.role !== "SELLER") && <div>
+                  <p className="text-xs text-gray-600 line-through">{money(110000)}</p>
+                  <p>{money(val.consumer)}</p>
+                </div>}
+                <div className='flex flex-col items-start sm:flex-row gap-2 mt-4'>
+                  <Button className="flex gap-2 items-center" onClick={() => onCreate(val.id)}>
+                    <BiBookAdd />
+                    <span>Buat</span>
+                  </Button>
+                  <Link prefetch={false} style={{ width: "100%" }} href={`/inv/${val.url}/sample?for=Budi%20Sugiharto`}>
+                    <Button className="flex gap-2 items-center !bg-gray-100 !text-gray-800 !border-gray-800 !border">
+                      <BiSolidEnvelope />
+                      <span>Contoh</span>
+                    </Button></Link>
+                </div>
               </div>
             </div>
           ))}
         </div>
       </div>
+
+      {session && <div className="py-4 px-8 flex justify-end font-bold w-full absolute top-4 right-4">
+        <Link prefetch={false} href="/invitation" className="flex gap-2 items-center rounded border border-gray-400 py-2 px-4">
+          <BiHomeAlt />
+          Home
+        </Link>
+      </div>}
     </>
   );
 }
