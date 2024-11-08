@@ -53,7 +53,7 @@ export function GiftList(props: Props) {
               {props.edit && <IconButton disabled={loading} onClick={() => onClick(gift.id)} className="absolute disabled:!bg-gray-400 -right-2 top-0 !bg-red-600 !rounded-full !text-white">
                 <BiTrash />
               </IconButton>}
-              <Image className="self-start w-auto h-auto max-w-24" alt="payment" width={0} height={0} src={gift.payment.logo!} />
+              <Image priority className="self-start w-auto h-auto max-w-24" alt="payment" width={0} height={0} src={gift.payment.logo!} />
               <div className={`text-start flex-1 w-full h-full ${props.fg ?? "text-black"}`}>
                 <p className="font-bold break-all">{gift.accountNumber}</p>
                 <p className="text-xs"><span className="font-bold text-xs">a/n </span>{gift.accountName}</p>
