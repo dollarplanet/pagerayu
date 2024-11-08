@@ -16,11 +16,11 @@ export function BrideContainer(props: Props) {
       </div>
 
       <div className="absolute top-0 left-0 w-full p-15% md:p-10%">
-        <Image priority onDragStart={e => e.preventDefault()} width={0} height={0} alt="image" className="absolute bottom-0 left-0 w-60% animate-rotate4" src="/themes/red-autumn/red-autumn1.png" />
+        <Image onDragStart={e => e.preventDefault()} width={0} height={0} alt="image" className="absolute bottom-0 left-0 w-60% animate-rotate4" src="/themes/red-autumn/red-autumn1.png" />
       </div>
 
       <div className="absolute bottom-0 left-0 w-full p-15% md:p-10%">
-        <Image priority onDragStart={e => e.preventDefault()} width={0} height={0} alt="image" className="absolute top-0 right-0 w-60% animate-rotate4" src="/themes/red-autumn/red-autumn1.png" />
+        <Image onDragStart={e => e.preventDefault()} width={0} height={0} alt="image" className="absolute top-0 right-0 w-60% animate-rotate4" src="/themes/red-autumn/red-autumn1.png" />
       </div>
     </div>
   );

@@ -24,7 +24,7 @@ export function Cover(props: MainProps) {
     <div className="z-50 md:z-10 relative h-full bg-black p-8">
       <Image priority onDragStart={e => e.preventDefault()} fill alt="image" className="object-cover object-center" src="/themes/luxury-gold/bg.jpg" />
 
-      {props.data.detail?.cover && <Image priority onDragStart={e => e.preventDefault()} fill alt="image" className="object-cover object-center" src={process.env.NEXT_PUBLIC_PHOTO_BASEURL + props.data.detail!.cover} />}
+      {props.data.detail?.cover && <Image onDragStart={e => e.preventDefault()} fill alt="image" className="object-cover object-center" src={process.env.NEXT_PUBLIC_PHOTO_BASEURL + props.data.detail!.cover} />}
 
       {props.edit && <CoverForm url={props.data.url} />}
       {props.edit && <LadiesFirstForm url={props.data.url} defaultChecked={props.data.detail?.ladiesFirst} />}
