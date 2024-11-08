@@ -10,7 +10,7 @@ type Props = {
 
 export default async function Layout({children}: Props) {
   const session = await currentSession();
-  if(!session || !["SELLER", "CONSUMER"].includes(session.role)) {
+  if(!session || !["SELLER", "CONSUMER", "ADMIN"].includes(session.role)) {
     redirect("/");
   }
   
