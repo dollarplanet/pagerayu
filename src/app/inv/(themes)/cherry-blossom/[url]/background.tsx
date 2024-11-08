@@ -3,8 +3,8 @@ import Image from "next/image";
 export function Background() {
   return (
     <div className="w-full h-full relative">
-      <Image priority onDragStart={e => e.preventDefault()} className="absolute top-0 -left-4 w-30% blur" alt="decoration" width={0} height={0} src="/themes/cherry-blossom/tree1.png" />
-      <Image priority onDragStart={e => e.preventDefault()} className="w-30% absolute bottom-0 -right-4 blur scale-x-flip" alt="decoration" width={0} height={0} src="/themes/cherry-blossom/tree2.png" />
+      <Image onDragStart={e => e.preventDefault()} className="absolute top-0 -left-4 w-30% blur" alt="decoration" width={0} height={0} src="/themes/cherry-blossom/tree1.png" />
+      <Image onDragStart={e => e.preventDefault()} className="w-30% absolute bottom-0 -right-4 blur scale-x-flip" alt="decoration" width={0} height={0} src="/themes/cherry-blossom/tree2.png" />
 
       <div className="absolute top-4 left-2 w-32 h-32 box-border bg-red-300/30 blur rounded-full overflow-clip" />
       <div className="absolute -bottom-12 -right-8 w-52 h-52 box-border bg-red-300/10 blur rounded-full overflow-clip" />

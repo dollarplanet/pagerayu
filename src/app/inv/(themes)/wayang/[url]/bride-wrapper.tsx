@@ -52,7 +52,7 @@ export function BrideWrapper(props: Props) {
           <div className="relative w-full h-full px-8 md:px-12">
             <div className="w-full h-full animate-slideInBottom p-2 rounded-3xl overflow-clip bg-gradient-to-b from-[#110B08] via-red-900/70 to-[#110B08]/50">
               <div className="relative w-full h-full bg-[#110B08] rounded-3xl overflow-clip">
-                {props.photo && <Image priority onDragStart={e => e.preventDefault()} fill alt="image" className="object-cover object-center" src={process.env.NEXT_PUBLIC_PHOTO_BASEURL + props.photo} />}
+                {props.photo && <Image onDragStart={e => e.preventDefault()} fill alt="image" className="object-cover object-center" src={process.env.NEXT_PUBLIC_PHOTO_BASEURL + props.photo} />}
                 {!props.photo && text}
               </div>
             </div>
