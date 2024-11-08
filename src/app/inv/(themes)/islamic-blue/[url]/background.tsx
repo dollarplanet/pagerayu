@@ -5,9 +5,9 @@ const lentera = "/themes/islamic-blue/lentera.png";
 export function Background() {
   return (
     <div className="w-full h-full relative">
-      <Image priority onDragStart={e => e.preventDefault()} className="absolute blur opacity-30 top-0 -right-0 w-10%" alt="decoration" width={0} height={0} src={lentera} />
-      <Image priority onDragStart={e => e.preventDefault()} className="absolute blur opacity-30 top-0 right-0 w-20%" alt="decoration" width={0} height={0} src={lentera} />
-      <Image priority onDragStart={e => e.preventDefault()} className="absolute blur opacity-30 -top-28 left-0 w-30%" alt="decoration" width={0} height={0} src={lentera} />
+      <Image onDragStart={e => e.preventDefault()} className="absolute blur opacity-30 top-0 -right-0 w-10%" alt="decoration" width={0} height={0} src={lentera} />
+      <Image onDragStart={e => e.preventDefault()} className="absolute blur opacity-30 top-0 right-0 w-20%" alt="decoration" width={0} height={0} src={lentera} />
+      <Image onDragStart={e => e.preventDefault()} className="absolute blur opacity-30 -top-28 left-0 w-30%" alt="decoration" width={0} height={0} src={lentera} />
 
       <div className="absolute top-32 left-10 w-32 h-32 box-border bg-blue-300/30 blur rounded-full overflow-clip" />
       <div className="absolute top-24 left-52 w-12 h-12 box-border bg-blue-300/10 blur rounded-full overflow-clip" />
