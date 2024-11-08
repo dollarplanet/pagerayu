@@ -33,7 +33,7 @@ export default async function Page({searchParams}: any) {
     <div className="p-4">
       <div className="mb-8 max-w-sm rounded shadow overflow-clip">
         {theme.thumb && <div className="flex rounded overflow-clip h-32 md:h-40 lg:h-48 xl:h-56">
-          <Image className="object-cover !w-96" alt="image" src={theme.thumb ?? "/dummy/main.jpg"} width={0} height={0} />
+          <Image priority className="object-cover !w-96" alt="image" src={theme.thumb ?? "/dummy/main.jpg"} width={0} height={0} />
         </div>}
 
         {!theme.thumb && <div className="flex items-center justify-center w-full h-32 md:h-40 lg:h-48 xl:h-56">
