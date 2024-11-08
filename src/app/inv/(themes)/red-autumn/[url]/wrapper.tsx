@@ -16,18 +16,18 @@ export function Wrapper(props: Props) {
       </div>
 
       <div className="absolute top-0 left-0 flex flex-col items-center justify-center h-full w-full bg-transparent">
-        <Image onDragStart={e => e.preventDefault()} width={0} height={0} alt="image" className="absolute top-16 m-2 right-4 w-60%" src="/themes/red-autumn/red-autumn4.png" />
-        <Image onDragStart={e => e.preventDefault()} width={0} height={0} alt="image" className="absolute bottom-16 left-4 m-2 w-60% rotate-180" src="/themes/red-autumn/red-autumn4.png" />
+        <Image priority onDragStart={e => e.preventDefault()} width={0} height={0} alt="image" className="absolute top-16 m-2 right-4 w-60%" src="/themes/red-autumn/red-autumn4.png" />
+        <Image priority onDragStart={e => e.preventDefault()} width={0} height={0} alt="image" className="absolute bottom-16 left-4 m-2 w-60% rotate-180" src="/themes/red-autumn/red-autumn4.png" />
       </div>
 
-      <Image onDragStart={e => e.preventDefault()} width={0} height={0} alt="image" className="absolute -top-15% right-8 h-40% animate-upDown2" src="/themes/red-autumn/red-autumn2.png" />
+      <Image priority onDragStart={e => e.preventDefault()} width={0} height={0} alt="image" className="absolute -top-15% right-8 h-40% animate-upDown2" src="/themes/red-autumn/red-autumn2.png" />
 
       <div className="absolute top-0 left-0 w-full p-15% md:p-10%">
-        <Image onDragStart={e => e.preventDefault()} width={0} height={0} alt="image" className="absolute bottom-0 left-0 w-60% animate-rotate4" src="/themes/red-autumn/red-autumn1.png" />
+        <Image priority onDragStart={e => e.preventDefault()} width={0} height={0} alt="image" className="absolute bottom-0 left-0 w-60% animate-rotate4" src="/themes/red-autumn/red-autumn1.png" />
       </div>
 
       <div className="absolute bottom-0 left-0 w-full p-15% md:p-10%">
-        <Image onDragStart={e => e.preventDefault()} width={0} height={0} alt="image" className="absolute top-0 right-0 w-60% animate-rotate4" src="/themes/red-autumn/red-autumn1.png" />
+        <Image priority onDragStart={e => e.preventDefault()} width={0} height={0} alt="image" className="absolute top-0 right-0 w-60% animate-rotate4" src="/themes/red-autumn/red-autumn1.png" />
       </div>
     </div>
   );

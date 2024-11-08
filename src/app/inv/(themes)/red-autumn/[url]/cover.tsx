@@ -18,22 +18,22 @@ export function Cover(props: MainProps) {
 
   return (
     <div className="z-50 md:z-10 relative h-full bg-gradient-to-b from-[#750027] to-[#DB0049]">
-      {props.data.detail?.cover && <Image onDragStart={e => e.preventDefault()} fill alt="image" className="object-cover object-center" src={process.env.NEXT_PUBLIC_PHOTO_BASEURL + props.data.detail!.cover} />}
+      {props.data.detail?.cover && <Image priority onDragStart={e => e.preventDefault()} fill alt="image" className="object-cover object-center" src={process.env.NEXT_PUBLIC_PHOTO_BASEURL + props.data.detail!.cover} />}
 
       {props.edit && <CoverForm url={props.data.url} />}
       {props.edit && <LadiesFirstForm url={props.data.url} defaultChecked={props.data.detail?.ladiesFirst} />}
 
-      <Image onDragStart={e => e.preventDefault()} width={0} height={0} alt="image" className="absolute top-20% right-5% w-40% opacity-40" src="/themes/red-autumn/red-autumn3.png" />
-      <Image onDragStart={e => e.preventDefault()} width={0} height={0} alt="image" className="absolute top-30% left-5% w-40% opacity-40" src="/themes/red-autumn/red-autumn3.png" />
-      <Image onDragStart={e => e.preventDefault()} width={0} height={0} alt="image" className="absolute bottom-15% left-5% w-40% opacity-40" src="/themes/red-autumn/red-autumn3.png" />
-      <Image onDragStart={e => e.preventDefault()} width={0} height={0} alt="image" className="absolute bottom-25% right-5% w-40% opacity-40" src="/themes/red-autumn/red-autumn3.png" />
+      <Image priority onDragStart={e => e.preventDefault()} width={0} height={0} alt="image" className="absolute top-20% right-5% w-40% opacity-40" src="/themes/red-autumn/red-autumn3.png" />
+      <Image priority onDragStart={e => e.preventDefault()} width={0} height={0} alt="image" className="absolute top-30% left-5% w-40% opacity-40" src="/themes/red-autumn/red-autumn3.png" />
+      <Image priority onDragStart={e => e.preventDefault()} width={0} height={0} alt="image" className="absolute bottom-15% left-5% w-40% opacity-40" src="/themes/red-autumn/red-autumn3.png" />
+      <Image priority onDragStart={e => e.preventDefault()} width={0} height={0} alt="image" className="absolute bottom-25% right-5% w-40% opacity-40" src="/themes/red-autumn/red-autumn3.png" />
 
       <div className="absolute top-0 left-0 w-full p-20% md:p-15%">
-        <Image onDragStart={e => e.preventDefault()} width={0} height={0} alt="image" className="absolute bottom-0 left-0 w-full" src="/themes/red-autumn/red-autumn1.png" />
+        <Image priority onDragStart={e => e.preventDefault()} width={0} height={0} alt="image" className="absolute bottom-0 left-0 w-full" src="/themes/red-autumn/red-autumn1.png" />
       </div>
 
       <div className="absolute bottom-0 left-0 w-full p-20% md:p-15%">
-        <Image onDragStart={e => e.preventDefault()} width={0} height={0} alt="image" className="absolute top-0 left-0 w-full" src="/themes/red-autumn/red-autumn1.png" />
+        <Image priority onDragStart={e => e.preventDefault()} width={0} height={0} alt="image" className="absolute top-0 left-0 w-full" src="/themes/red-autumn/red-autumn1.png" />
       </div>
 
 

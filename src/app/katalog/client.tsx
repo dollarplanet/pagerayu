@@ -43,7 +43,7 @@ export function Client({ session, data }: Props) {
           {data.map((val) => (
             <div key={val.id} className="mb-8 max-w-sm rounded shadow overflow-clip">
               {val.thumb && <div className="flex rounded overflow-clip h-32 md:h-40 lg:h-48 xl:h-56">
-                <Image className="object-cover !w-96" alt="image" src={val.thumb ?? "/dummy/main.jpg"} width={0} height={0} />
+                <Image priority className="object-cover !w-96" alt="image" src={val.thumb ?? "/dummy/main.jpg"} width={0} height={0} />
               </div>}
 
               <div className="p-4">

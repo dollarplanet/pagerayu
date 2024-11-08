@@ -59,7 +59,7 @@ export function Client(props: MainProps) {
 
         {(currentPage() === "MAN") && <BrideContainer>
           <BrideWrapper>
-            {detail.manPhoto && <Image onDragStart={e => e.preventDefault()} fill alt="image" className="object-cover object-center" src={process.env.NEXT_PUBLIC_PHOTO_BASEURL + detail.manPhoto} />}
+            {detail.manPhoto && <Image priority onDragStart={e => e.preventDefault()} fill alt="image" className="object-cover object-center" src={process.env.NEXT_PUBLIC_PHOTO_BASEURL + detail.manPhoto} />}
           </BrideWrapper>
 
           <div className="flex flex-col mt-8 items-center animate-fadeIn">
@@ -74,7 +74,7 @@ export function Client(props: MainProps) {
 
         {(currentPage() === "WOMAN") && <BrideContainer>
           <BrideWrapper>
-            {detail.womanPhoto && <Image onDragStart={e => e.preventDefault()} fill alt="image" className="object-cover object-center" src={process.env.NEXT_PUBLIC_PHOTO_BASEURL + detail.womanPhoto} />}
+            {detail.womanPhoto && <Image priority onDragStart={e => e.preventDefault()} fill alt="image" className="object-cover object-center" src={process.env.NEXT_PUBLIC_PHOTO_BASEURL + detail.womanPhoto} />}
           </BrideWrapper>
 
           <div className="flex flex-col mt-8 items-center animate-fadeIn">
