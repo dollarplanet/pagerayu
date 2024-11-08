@@ -1,11 +1,11 @@
-import {SidebarMenu} from "@/components/sidebar-menu";
-import {BiBookHeart, BiBookOpen, BiCart, BiTransfer, BiTrash} from "react-icons/bi";
-import {Pagerayu} from "@/components/pagerayu";
+import { SidebarMenu } from "@/components/sidebar-menu";
+import { BiBookHeart, BiBookOpen, BiCart, BiMeteor, BiTransfer, BiTrash } from "react-icons/bi";
+import { Pagerayu } from "@/components/pagerayu";
 import Link from "next/link";
-import {HorizontalLine} from "@/components/line";
-import {getBadge} from "@/app/(authenticated)/get-badge-action";
-import {GetUserDataAction} from "@/app/(authenticated)/get-user-data-action";
-import {Avatar} from "./avatar";
+import { HorizontalLine } from "@/components/line";
+import { getBadge } from "@/app/(authenticated)/get-badge-action";
+import { GetUserDataAction } from "@/app/(authenticated)/get-user-data-action";
+import { Avatar } from "./avatar";
 
 type Props = {
   onClose?: () => void,
@@ -16,7 +16,7 @@ type Props = {
 
 export function Sidebar(props: Props) {
 
-  if(!props.user?.role) {
+  if (!props.user?.role) {
     return null;
   }
 
@@ -35,7 +35,7 @@ export function Sidebar(props: Props) {
           Undangan
         </SidebarMenu>
 
-        <Link prefetch={false} href="/katalog" style={{width: "100%"}}>
+        <Link prefetch={false} href="/katalog" style={{ width: "100%" }}>
           <div onClick={props.onClose} className="flex p-3 items-center font-semibold text-gray-600 w-full hover:bg-gray-100 gap-2">
             <BiBookOpen size="18px" />
             <span>
@@ -58,6 +58,10 @@ export function Sidebar(props: Props) {
 
         <SidebarMenu onClick={props.onClose} icon={BiTrash} path="/trash" role={props.user.role} >
           Tempat Sampah
+        </SidebarMenu>
+
+        <SidebarMenu onClick={props.onClose} icon={BiMeteor} path="/seller" role={props.user.role} >
+          Seller
         </SidebarMenu>
 
         {/* <SidebarMenu onClick={props.onClose} icon={BiShieldQuarter} path="/admin" role={props.user.role} >

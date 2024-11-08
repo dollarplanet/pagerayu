@@ -6,13 +6,14 @@ import {usePathname} from "next/navigation";
 import {useEffect, useState} from "react";
 import {IconType} from "react-icons";
 import {Badge} from "./badge";
+import { roleEnum } from "@prisma/client";
 
 type Props = {
   icon: IconType,
   children: string,
   onClick?: () => void,
   path: string,
-  role?: string,
+  role?: roleEnum,
   badge?: number,
 };
 
