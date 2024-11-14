@@ -31,4 +31,5 @@ export async function restoreAction(url: string) {
   });
 
   revalidatePath("/trash");
+  revalidatePath("/invitation");
 }
