@@ -1,7 +1,8 @@
-import {prismaServer} from "@/helpers/db";
-import {STATUS} from "@/helpers/status";
-import {oneDay} from "@/helpers/utils";
-import {NextRequest} from "next/server";
+import { prismaServer } from "@/helpers/db";
+import { STATUS } from "@/helpers/status";
+import { oneDay } from "@/helpers/utils";
+import { revalidatePath } from "next/cache";
+import { NextRequest } from "next/server";
 
 class MidtransRequest {
   transactionTime: Date;
@@ -36,7 +37,7 @@ class MidtransRequest {
 export async function POST(req: NextRequest) {
   const body = new MidtransRequest(await req.json());
 
-  if(body.transactionStatus === "pending") {
+  if (body.transactionStatus === "pending") {
     // update transaction status
     await prismaServer.transactionPending.update({
       where: {
@@ -48,14 +49,14 @@ export async function POST(req: NextRequest) {
     });
 
     return new Response(
-      JSON.stringify({message: "Berhasil"}),
+      JSON.stringify({ message: "Berhasil" }),
       {
         headers: {
           "Content-Type": "application/json"
         }
       },
     );
-  } else if(body.transactionStatus === "settlement") {
+  } else if (body.transactionStatus === "settlement") {
     //get pending invoice
     await prismaServer.$transaction(async (tr) => {
       const transactionPending = await tr.transactionPending.findFirst({
@@ -67,7 +68,7 @@ export async function POST(req: NextRequest) {
         }
       });
 
-      if(transactionPending) {
+      if (transactionPending) {
         // update invitation status
         await tr.invitation.updateMany({
           data: {
@@ -143,7 +144,7 @@ export async function POST(req: NextRequest) {
         })).role;
 
         // if seller
-        if((role === "SELLER")) {
+        if ((role === "SELLER")) {
           // select current active event 
           const event = await tr.eventActive.findFirst({
             select: {
@@ -156,11 +157,11 @@ export async function POST(req: NextRequest) {
             }
           });
 
-          if(event) {
+          if (event) {
             // check challenge remain
             const remain = event.challengeRemain - transactionPending.items.length;
 
-            if(remain <= 0) {
+            if (remain <= 0) {
               // save event into disable
               const disabledEvent = await tr.eventDisable.create({
                 data: {
@@ -205,8 +206,11 @@ export async function POST(req: NextRequest) {
       }
     });
 
+    revalidatePath("/invitation");
+    revalidatePath("/checkout");
+
     return new Response(
-      JSON.stringify({message: "Berhasil"}),
+      JSON.stringify({ message: "Berhasil" }),
       {
         headers: {
           "Content-Type": "application/json"
