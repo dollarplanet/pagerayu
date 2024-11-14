@@ -5,6 +5,7 @@ import {isForbidden} from "@/helpers/is-forbidden";
 import {STATUS} from "@/helpers/status";
 import { oneDay } from "@/helpers/utils";
 import {createInvitationSchema} from "@/schemas/create-invitation-schema";
+import { revalidatePath } from "next/cache";
 import {redirect} from "next/navigation";
 import {InferInput, safeParseAsync} from "valibot";
 
@@ -86,5 +87,7 @@ export async function createInvitationAction(data: InferInput<typeof createInvit
     },
   });
 
+  revalidatePath("/invitation");
+  revalidatePath("/checkout");
   return redirect("/invitation");
 }
