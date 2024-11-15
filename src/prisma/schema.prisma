@@ -59,7 +59,7 @@ model rolePermission {
 model user {
   id                 Int                  @id @unique @default(autoincrement())
   name               String?
-  eventRoll          Boolean?
+  eventRoll          Boolean              @default(true)
   nickname           String?
   address            String?
   phoneNumber        String?
