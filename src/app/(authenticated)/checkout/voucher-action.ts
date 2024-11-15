@@ -126,11 +126,11 @@ export async function voucherAction(invitationId: number) {
     });
 
     // create new event
-    if(user.eventRoll) {
+    if(user.eventRoll && process.env.EVENT_CHALLENGE) {
       await trs.eventActive.create({
         data: {
-          challenge: process.env.EVENT_CHALLENGE ? parseInt(process.env.EVENT_CHALLENGE) : 5,
-          challengeRemain: process.env.EVENT_CHALLENGE ? parseInt(process.env.EVENT_CHALLENGE) : 5,
+          challenge: parseInt(process.env.EVENT_CHALLENGE),
+          challengeRemain: parseInt(process.env.EVENT_CHALLENGE),
           seller: session.id,
         }
       });

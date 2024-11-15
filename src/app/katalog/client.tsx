@@ -32,13 +32,22 @@ export function Client({ session, data }: Props) {
       <div className="min-h-view bg-gray-50 px-4 md:px-12 lg:px-20 py-8">
         <div className="flex flex-col justify-center items-center w-full">
           <PageTitle>Katalog Undangan Digital</PageTitle>
-          <div className="flex mb-4">
+          <div className="flex mb-2">
             <BiHelpCircle />
             <p className="text-sm">Klik tombol "Contoh" untuk melihat contoh.</p>
           </div>
+
           {!session && <GoogleLogin />}
+
+          {session && <div className="px-8 flex justify-end font-bold">
+            <Link prefetch={false} href="/invitation" className="flex gap-2 items-center rounded border border-gray-400 py-2 px-4">
+              <BiHomeAlt />
+              Home
+            </Link>
+          </div>}
+
         </div>
-        <h2 className="mt-12 mb-4 font-bold text-lg">Pilihan Tema</h2>
+        <h2 className="mb-4 font-bold text-lg">Pilihan Tema</h2>
         <div className='grid grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8'>
           {data.map((val) => (
             <div key={val.id} className="mb-8 max-w-sm rounded shadow overflow-clip">
@@ -71,13 +80,6 @@ export function Client({ session, data }: Props) {
           ))}
         </div>
       </div>
-
-      {session && <div className="py-4 px-8 flex justify-end font-bold w-full absolute top-4 right-4">
-        <Link prefetch={false} href="/invitation" className="flex gap-2 items-center rounded border border-gray-400 py-2 px-4">
-          <BiHomeAlt />
-          Home
-        </Link>
-      </div>}
     </>
   );
 }

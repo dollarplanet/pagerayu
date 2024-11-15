@@ -59,7 +59,7 @@ model rolePermission {
 model user {
   id                 Int                  @id @unique @default(autoincrement())
   name               String?
-  eventRoll          Boolean?
+  eventRoll          Boolean              @default(true)
   nickname           String?
   address            String?
   phoneNumber        String?
@@ -112,7 +112,6 @@ model eventDisable {
 model invitation {
   id             Int        @id() @unique @default(autoincrement())
   createdAt      DateTime   @default(now()) @db.Timestamp
-  expiredChecked Boolean    @default(false)
   man            String?
   woman          String?
   status         Int        @db.SmallInt
@@ -142,7 +141,6 @@ model invitation {
 model invitationSample {
   id             Int              @id() @unique @default(autoincrement())
   createdAt      DateTime         @default(now()) @db.Timestamp
-  expiredChecked Boolean          @default(false)
   man            String?
   woman          String?
   status         Int              @db.SmallInt
