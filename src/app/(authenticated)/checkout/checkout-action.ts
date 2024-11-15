@@ -59,7 +59,7 @@ export async function checkoutAction(data: number[]) {
   const totalPrice = invDatas.reduce((prev, curr) => prev + curr.tag, 0);
   const orderId = "INV" + session.id + Date.now() + data[0];
   const items = invDatas.map((inv) => ({
-    name: inv.url.split("/")[1],
+    name: `${inv.url} (${inv.man} & ${inv.woman})`,
     price: inv.tag,
     quantity: 1,
     id: inv.url,
