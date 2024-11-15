@@ -50,6 +50,20 @@ export async function resetDemoAction() {
         }
       });
 
+      // delete event active
+      await trs.eventActive.deleteMany({
+        where: {
+          seller: 2,
+        }
+      });
+
+      // delete event disabled
+      await trs.eventDisable.deleteMany({
+        where: {
+          seller: 2,
+        }
+      });
+
       // delete invitation
       await trs.invitation.deleteMany({
         where: {
