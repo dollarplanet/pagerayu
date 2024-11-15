@@ -50,6 +50,7 @@ export async function voucherAction(invitationId: number) {
     select: {
       name: true,
       eventRoll: true,
+      eventActive: true,
     }
   });
 
@@ -126,7 +127,7 @@ export async function voucherAction(invitationId: number) {
     });
 
     // create new event
-    if(user.eventRoll && process.env.EVENT_CHALLENGE) {
+    if(user.eventRoll && !user.eventActive && process.env.EVENT_CHALLENGE) {
       await trs.eventActive.create({
         data: {
           challenge: parseInt(process.env.EVENT_CHALLENGE),

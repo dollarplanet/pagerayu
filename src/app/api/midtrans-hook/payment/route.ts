@@ -139,6 +139,7 @@ export async function POST(req: NextRequest) {
             role: true,
             eventRoll: true,
             voucherActive: true,
+            eventActive: true,
           },
           where: {
             id: transactionPending.creator,
@@ -203,7 +204,7 @@ export async function POST(req: NextRequest) {
                 }
               });
             }
-          } else if (buyer.eventRoll && !buyer.voucherActive && process.env.EVENT_CHALLENGE) {
+          } else if (buyer.eventRoll && !buyer.voucherActive && !buyer.eventActive && process.env.EVENT_CHALLENGE) {
             // create event
             await tr.eventActive.create({
               data: {
