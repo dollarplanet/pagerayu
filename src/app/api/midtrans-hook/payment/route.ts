@@ -133,18 +133,19 @@ export async function POST(req: NextRequest) {
           })),
         });
 
-        // select user role
-        const role = (await tr.user.findFirstOrThrow({
+        // select user
+        const buyer = await tr.user.findFirstOrThrow({
           select: {
             role: true,
+            eventRoll: true,
           },
           where: {
             id: transactionPending.creator,
           }
-        })).role;
+        });
 
         // if seller
-        if ((role === "SELLER")) {
+        if ((buyer.role === "SELLER")) {
           // select current active event 
           const event = await tr.eventActive.findFirst({
             select: {
@@ -201,6 +202,15 @@ export async function POST(req: NextRequest) {
                 }
               });
             }
+          } else if (buyer.eventRoll && process.env.EVENT_CHALLENGE) {
+            // create event
+            await tr.eventActive.create({
+              data: {
+                challenge: parseInt(process.env.EVENT_CHALLENGE),
+                challengeRemain: parseInt(process.env.EVENT_CHALLENGE),
+                seller: transactionPending.creator,
+              }
+            });
           }
         }
       }

@@ -1,32 +1,32 @@
 "use server";
-import {currentSession} from "@/helpers/current-session";
-import {prismaServer} from "@/helpers/db";
-import {isForbidden} from "@/helpers/is-forbidden";
-import {STATUS} from "@/helpers/status";
+import { currentSession } from "@/helpers/current-session";
+import { prismaServer } from "@/helpers/db";
+import { isForbidden } from "@/helpers/is-forbidden";
+import { STATUS } from "@/helpers/status";
 import { oneDay } from "@/helpers/utils";
-import {createInvitationSchema} from "@/schemas/create-invitation-schema";
+import { createInvitationSchema } from "@/schemas/create-invitation-schema";
 import { revalidatePath } from "next/cache";
-import {redirect} from "next/navigation";
-import {InferInput, safeParseAsync} from "valibot";
+import { redirect } from "next/navigation";
+import { InferInput, safeParseAsync } from "valibot";
 
 export async function createInvitationAction(data: InferInput<typeof createInvitationSchema>) {
   // check body
-  const {success} = await safeParseAsync(createInvitationSchema, data);
-  if(!success) return "Data tidak valid";
+  const { success } = await safeParseAsync(createInvitationSchema, data);
+  if (!success) return "Data tidak valid";
 
 
   // check caller access
   const session = await currentSession();
 
-  if(!session) {
+  if (!session) {
     redirect("/");
   }
 
-  if(await isForbidden(session.role, "INVITATION_CREATE")) {
+  if (await isForbidden(session.role, "INVITATION_CREATE")) {
     redirect("/");
   }
 
-  if(data.url.toLowerCase() === "sample") {
+  if (data.url.toLowerCase() === "sample") {
     return "URL sudah digunakan";
   }
 
@@ -45,7 +45,7 @@ export async function createInvitationAction(data: InferInput<typeof createInvit
     }
   });
   const exist = temp > 0;
-  if(exist) return "URL sudah digunakan";
+  if (exist) return "URL sudah digunakan";
 
   // create invitation
   await prismaServer.invitation.create({
@@ -86,6 +86,26 @@ export async function createInvitationAction(data: InferInput<typeof createInvit
       },
     },
   });
+
+  const user = await prismaServer.user.findUniqueOrThrow({
+    where: {
+      email: session.email,
+    },
+    select: {
+      eventRoll: true,
+    }
+  });
+
+  // create event
+  if (user.eventRoll && process.env.EVENT_CHALLENGE) {
+    await prismaServer.eventActive.create({
+      data: {
+        challenge: parseInt(process.env.EVENT_CHALLENGE),
+        challengeRemain: parseInt(process.env.EVENT_CHALLENGE),
+        seller: session.id,
+      }
+    });
+  }
 
   revalidatePath("/invitation");
   revalidatePath("/checkout");
