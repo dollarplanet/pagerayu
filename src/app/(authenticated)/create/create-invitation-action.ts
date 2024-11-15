@@ -93,11 +93,12 @@ export async function createInvitationAction(data: InferInput<typeof createInvit
     },
     select: {
       eventRoll: true,
+      voucherActive: true,
     }
   });
 
   // create event
-  if (user.eventRoll && process.env.EVENT_CHALLENGE) {
+  if (user.eventRoll && (user.voucherActive !== null) && process.env.EVENT_CHALLENGE) {
     await prismaServer.eventActive.create({
       data: {
         challenge: parseInt(process.env.EVENT_CHALLENGE),
