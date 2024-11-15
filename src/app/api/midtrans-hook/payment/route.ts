@@ -203,7 +203,7 @@ export async function POST(req: NextRequest) {
                 }
               });
             }
-          } else if (buyer.eventRoll && (buyer.voucherActive !== null) && process.env.EVENT_CHALLENGE) {
+          } else if (buyer.eventRoll && !buyer.voucherActive && process.env.EVENT_CHALLENGE) {
             // create event
             await tr.eventActive.create({
               data: {
