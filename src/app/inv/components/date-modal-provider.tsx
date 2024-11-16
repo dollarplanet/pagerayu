@@ -42,10 +42,10 @@ export function DateModalProvider({children}: any) {
           <label htmlFor="editor" className="font-bold text-sm">Edit Tanggal dan Jam</label>
           <input type="datetime-local" id="editor" className="bg-white text-black w-full px-4 h-9 rounded border border-gray-400 outline-1 outline-gray-800" defaultValue={modalProps?.defaultValue} required={true} name="value" />
           <label htmlFor="selector" className="font-bold text-sm mt-2">Zona Waktu</label>
-          <select id="selector" className="mb-4" name="timezone">
-            <option selected={modalProps?.defaultTimezone === Timezone.WIB} value={Timezone.WIB}>{Timezone.WIB}</option>
-            <option selected={modalProps?.defaultTimezone === Timezone.WITA} value={Timezone.WITA}>{Timezone.WITA}</option>
-            <option selected={modalProps?.defaultTimezone === Timezone.WIT} value={Timezone.WIT}>{Timezone.WIT}</option>
+          <select defaultValue={modalProps?.defaultTimezone} id="selector" className="mb-4" name="timezone">
+            <option value={Timezone.WIB}>{Timezone.WIB}</option>
+            <option value={Timezone.WITA}>{Timezone.WITA}</option>
+            <option value={Timezone.WIT}>{Timezone.WIT}</option>
           </select>
 
           <div className="flex gap-2">

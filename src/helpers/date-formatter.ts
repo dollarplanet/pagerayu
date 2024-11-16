@@ -5,6 +5,19 @@ export function doubleNumber(value: number) {
   return value.toString().length === 1 ? `0${value}` : value.toString();
 }
 
+export function currentIndonesianTimzone(): Timezone {
+  const date = new Date();
+  const diff = date.getTimezoneOffset() / 60;
+
+  if (diff === 9) {
+    return "WIT";
+  } else if (diff === 8) {
+    return "WITA";
+  } else {
+    return "WIB";
+  }
+}
+
 export function dayNameRel(date: Date, timezone: Timezone) {
   return Intl.DateTimeFormat("id-ID", {timeZone: timezoneCode[timezone], dateStyle: "full"}).format(date).split(",")[0].trim();
 }
