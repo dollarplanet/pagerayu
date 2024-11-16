@@ -103,15 +103,6 @@ export function invitationCardDecoration(status: number) {
   };
 }
 
-export function compressOption(onProgress: (p: number) => void): CompressOption {
-  return {
-    maxSizeMB: 0.5,
-    maxWidthOrHeight: 1920,
-    useWebWorker: true,
-    onProgress: onProgress,
-  };
-}
-
 export const maxPhotoSize = 500 * 1024;
 
 export const oneDay = 24 * 60 * 60 * 1000;

@@ -1,56 +1,36 @@
-import {useForm} from "react-hook-form";
-import {toast} from "react-hot-toast";
-import {Button} from "@/components/button";
-import {ChangeEvent, useCallback, useContext, useState} from "react";
-import imageCompression from "browser-image-compression";
-import {compressOption, maxPhotoSize} from "@/helpers/utils";
-import {IconButton} from "@/components/icon-button";
-import {Spinner} from "@/components/spinner";
-import {changeBridePhotoAction} from "../actions/change-bride-photo-action";
-import {BrideFormModalContext} from "../context/bride-form-modal-context";
-import {deleteBridePhotoAction} from "../actions/delete-bride-photo-action";
+import { useForm } from "react-hook-form";
+import { toast } from "react-hot-toast";
+import { Button } from "@/components/button";
+import { ChangeEvent, useCallback, useContext, useState } from "react";
+import { maxPhotoSize } from "@/helpers/utils";
+import { IconButton } from "@/components/icon-button";
+import { Spinner } from "@/components/spinner";
+import { changeBridePhotoAction } from "../actions/change-bride-photo-action";
+import { BrideFormModalContext } from "../context/bride-form-modal-context";
+import { deleteBridePhotoAction } from "../actions/delete-bride-photo-action";
+import browserCompress from "../helpers/browser-compress";
 
 
-export function BrideFormProvider({children}: any) {
+export function BrideFormProvider({ children }: any) {
   const galleryForm = useForm();
   const [fileSize, setFileSize] = useState(0);
-  const {loading, setLoading, modalOpen, modalProps, closeModal} = useContext(BrideFormModalContext)!;
+  const { loading, setLoading, modalOpen, modalProps, closeModal } = useContext(BrideFormModalContext)!;
 
-  const uploadImage = async ({file}: any) => {
-    if(!modalProps?.bride) return;
+  const fileOversize = useCallback(() => {
+    return fileSize > maxPhotoSize;
+  }, [fileSize]);
+
+  const uploadImage = async ({ file }: any) => {
+    if (!modalProps?.bride) return;
     try {
       setLoading(true);
-      let assignedFile = file[0];
-
-      if(fileOversize()) {
-        const compression = toast.loading("Mengkompresi foto...");
-        try {
-          const compressed = await imageCompression(assignedFile, compressOption(
-            (p) => toast.loading(`Mengkompresi foto... ${p}%`, {id: compression})
-          ));
-          if(compressed.size > maxPhotoSize) {
-            throw new Error("MAX");
-          } else {
-            assignedFile = compressed;
-          }
-
-          toast.dismiss(compression);
-        } catch(err: any) {
-          if(err.message === "MAX") {
-            toast.error("Ukuran foto masih terlalu besar setelah dikompresi, silahkan untuk kompress foto secara manual", {id: compression});
-          }
-          toast.error("Gagal mengkompresi foto", {id: compression});
-
-          setLoading(false);
-          return;
-        }
-      }
+      const assignedFile = await browserCompress(file[0], fileOversize());
 
       const formData = new FormData();
       formData.append("file", assignedFile);
       const error = await changeBridePhotoAction(formData, modalProps.url, modalProps.bride);
 
-      if(error) {
+      if (error) {
         toast.error(error);
       } else {
         galleryForm.reset();
@@ -64,23 +44,19 @@ export function BrideFormProvider({children}: any) {
   };
 
   const onChange = (e: ChangeEvent<HTMLInputElement>) => {
-    if(e.target.files) {
+    if (e.target.files) {
       setFileSize(e.target.files[0].size);
     } else {
       setFileSize(0);
     }
   };
 
-  const fileOversize = useCallback(() => {
-    return fileSize > maxPhotoSize;
-  }, [fileSize]);
-
   const onDelete = async () => {
-    if(!modalProps) return;
-    if(!modalProps.bride) return;
+    if (!modalProps) return;
+    if (!modalProps.bride) return;
 
     const answer = confirm("Yakin ingin menghapus foto pengantin?");
-    if(!answer) return;
+    if (!answer) return;
 
     try {
       setLoading(true);
