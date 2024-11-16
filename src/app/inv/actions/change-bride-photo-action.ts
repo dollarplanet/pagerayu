@@ -49,7 +49,7 @@ export async function changeBridePhotoAction(formData: FormData, url: string, br
   const dimension = sizeOf(new Uint8Array(arrayBuffer));
   const buffer = Buffer.from(arrayBuffer);
   const folderName = url.replace("/", "_");
-  const fileName = `${folderName}/${dimension.width}x${dimension.height}_${Date.now()}.jpeg`;
+  const fileName = `${folderName}/${bride}_${dimension.width}x${dimension.height}_${Date.now()}.jpeg`;
 
   const data = bride === "man" ? {
     manPhoto: fileName,

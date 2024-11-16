@@ -54,7 +54,7 @@ export async function addStoryAction(formData: FormData, url: string, descriptio
   const dimension = sizeOf(new Uint8Array(arrayBuffer));
   const buffer = Buffer.from(arrayBuffer);
   const folderName = url.replace("/", "_");
-  const fileName = `${folderName}/${dimension.width}x${dimension.height}_-${Date.now()}.jpeg`;
+  const fileName = `${folderName}/story_${dimension.width}x${dimension.height}_${Date.now()}.jpeg`;
 
   try {
     await prismaServer.$transaction(async (trs) => {

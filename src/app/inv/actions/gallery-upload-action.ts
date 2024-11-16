@@ -50,7 +50,7 @@ export async function galleryUploadAction(formData: FormData, url: string) {
   const dimension = sizeOf(new Uint8Array(arrayBuffer));
   const buffer = Buffer.from(arrayBuffer);
   const folderName = url.replace("/", "_");
-  const fileName = `${folderName}/${dimension.width}x${dimension.height}_-${Date.now()}.jpeg`;
+  const fileName = `${folderName}/gallery_${dimension.width}x${dimension.height}_${Date.now()}.jpeg`;
 
   try {
     await prismaServer.$transaction(async (trs) => {
