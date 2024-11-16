@@ -8,6 +8,7 @@ import {useState} from "react";
 import {useForm} from "react-hook-form";
 import {createInvitationAction} from "./create-invitation-action";
 import {toast} from "react-hot-toast";
+import { currentIndonesianTimzone } from "@/helpers/date-formatter";
 
 
 type Props = {
@@ -25,6 +26,7 @@ export function Form(props: Props) {
       setLoading(true);
       const error = await createInvitationAction({
         theme: parseInt(props.theme),
+        timezone: currentIndonesianTimzone(),
         ...data,
       });
 

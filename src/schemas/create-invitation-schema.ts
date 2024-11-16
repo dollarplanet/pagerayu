@@ -1,3 +1,4 @@
+import { Timezone } from "@prisma/client";
 import * as bot from "valibot";
 
 const schema = {
@@ -29,5 +30,6 @@ export const createInvitationSchema = bot.strictObject({
     bot.number(),
     bot.minValue(1, "Data tidak valid"),
   ),
+  timezone: bot.enum(Timezone),
   ...schema,
 });
