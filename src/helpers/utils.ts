@@ -1,6 +1,5 @@
 import {STATUS} from "@/helpers/status";
 import { roleEnum } from "@prisma/client";
-import {Options as CompressOption} from "browser-image-compression";
 
 export type ArrayElement<ArrayType extends readonly unknown[] | null> =
   ArrayType extends readonly (infer ElementType)[] ? ElementType : never;
