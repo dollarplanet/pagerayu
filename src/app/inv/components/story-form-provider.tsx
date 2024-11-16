@@ -1,55 +1,38 @@
-import {useForm} from "react-hook-form";
-import {toast} from "react-hot-toast";
-import {Button} from "@/components/button";
-import {ChangeEvent, useCallback, useContext, useState} from "react";
-import imageCompression from "browser-image-compression";
-import {compressOption, maxPhotoSize} from "@/helpers/utils";
-import {IconButton} from "@/components/icon-button";
-import {Spinner} from "@/components/spinner";
-import {StoryFormModalContext} from "../context/story-form-modal-context";
-import {addStoryAction} from "../actions/add-story-action";
+import { useForm } from "react-hook-form";
+import { toast } from "react-hot-toast";
+import { Button } from "@/components/button";
+import { ChangeEvent, useCallback, useContext, useState } from "react";
+import { maxPhotoSize } from "@/helpers/utils";
+import { IconButton } from "@/components/icon-button";
+import { Spinner } from "@/components/spinner";
+import { StoryFormModalContext } from "../context/story-form-modal-context";
+import { addStoryAction } from "../actions/add-story-action";
+import browserCompress from "../helpers/browser-compress";
 
 
-export function StoryFormProvider({children}: any) {
+export function StoryFormProvider({ children }: any) {
   const storyForm = useForm();
   const [fileSize, setFileSize] = useState(0);
-  const {loading, setLoading, modalOpen, modalProps, closeModal} = useContext(StoryFormModalContext)!;
+  const { loading, setLoading, modalOpen, modalProps, closeModal } = useContext(StoryFormModalContext)!;
 
-  const uploadImage = async ({file, description}: any) => {
-    if(!modalProps?.url) return;
+  const uploadImage = async ({ file, description }: any) => {
+    if (!modalProps?.url) return;
+
+    if (!description) {
+      toast.error("Deskripsi tidak boleh kosong");
+      return;
+    }
+
     try {
       setLoading(true);
-      let assignedFile = file[0];
-
-      if(fileOversize()) {
-        const compression = toast.loading("Mengkompresi foto...");
-        try {
-          const compressed = await imageCompression(assignedFile, compressOption(
-            (p) => toast.loading(`Mengkompresi foto... ${p}%`, {id: compression})
-          ));
-          if(compressed.size > maxPhotoSize) {
-            throw new Error("MAX");
-          } else {
-            assignedFile = compressed;
-          }
-
-          toast.dismiss(compression);
-        } catch(err: any) {
-          if(err.message === "MAX") {
-            toast.error("Ukuran foto masih terlalu besar setelah dikompresi, silahkan untuk kompress foto secara manual", {id: compression});
-          }
-          toast.error("Gagal mengkompresi foto", {id: compression});
-
-          setLoading(false);
-          return;
-        }
-      }
+      const assignedFile = await browserCompress(file[0], fileOversize());
 
       const formData = new FormData();
       formData.append("file", assignedFile);
+
       const error = await addStoryAction(formData, modalProps.url, description ?? "");
 
-      if(error) {
+      if (error) {
         toast.error(error);
       } else {
         storyForm.reset();
@@ -63,7 +46,7 @@ export function StoryFormProvider({children}: any) {
   };
 
   const onChange = (e: ChangeEvent<HTMLInputElement>) => {
-    if(e.target.files) {
+    if (e.target.files) {
       setFileSize(e.target.files[0].size);
     } else {
       setFileSize(0);
