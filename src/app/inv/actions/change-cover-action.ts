@@ -8,6 +8,7 @@ import {prismaServer} from "@/helpers/db";
 import {revalidatePath} from "next/cache";
 import {maxPhotoSize} from "@/helpers/utils";
 import {existsSync} from "fs";
+import sharpCompress from "../helpers/sharp-compress";
 
 export async function changeCoverAction(formData: FormData, url: string) {
   // check session
@@ -44,13 +45,15 @@ export async function changeCoverAction(formData: FormData, url: string) {
   if(file.size > maxPhotoSize) {
     return "Ukuran foto terlalu besar, maksimal 500KB setelah kompresi.";
   }
+  
+  // compress
+  const arrayBuffer = await sharpCompress(await file.arrayBuffer());
 
   // file save
-  const arrayBuffer = await file.arrayBuffer();
   const dimension = sizeOf(new Uint8Array(arrayBuffer));
   const buffer = Buffer.from(arrayBuffer);
   const folderName = url.replace("/", "_");
-  const fileName = `${folderName}/${dimension.width}x${dimension.height}_-${Date.now()}.webp`;
+  const fileName = `${folderName}/cover_${dimension.width}x${dimension.height}_${Date.now()}.jpeg`;
 
   try {
     await prismaServer.$transaction(async (trs) => {

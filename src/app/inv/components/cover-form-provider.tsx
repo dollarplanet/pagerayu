@@ -2,13 +2,13 @@ import {useForm} from "react-hook-form";
 import {toast} from "react-hot-toast";
 import {Button} from "@/components/button";
 import {ChangeEvent, useCallback, useContext, useState} from "react";
-import imageCompression from "browser-image-compression";
 import {changeCoverAction} from "@/app/inv/actions/change-cover-action";
-import {compressOption, maxPhotoSize} from "@/helpers/utils";
+import {maxPhotoSize} from "@/helpers/utils";
 import {CoverFormModalContext} from "../context/cover-form-modal-context";
 import {IconButton} from "@/components/icon-button";
 import {Spinner} from "@/components/spinner";
 import {deleteCoverAction} from "../actions/delete-cover-action";
+import browserCompress from "../helpers/browser-compress";
 
 
 export function CoverFormProvider({children}: any) {
@@ -20,31 +20,7 @@ export function CoverFormProvider({children}: any) {
     if(!modalProps?.url) return;
     try {
       setLoading(true);
-      let assignedFile = file[0];
-
-      if(fileOversize()) {
-        const compression = toast.loading("Mengkompresi foto...");
-        try {
-          const compressed = await imageCompression(assignedFile, compressOption(
-            (p) => toast.loading(`Mengkompresi foto... ${p}%`, {id: compression})
-          ));
-          if(compressed.size > maxPhotoSize) {
-            throw new Error("MAX");
-          } else {
-            assignedFile = compressed;
-          }
-
-          toast.dismiss(compression);
-        } catch(err: any) {
-          if(err.message === "MAX") {
-            toast.error("Ukuran foto masih terlalu besar setelah dikompresi, silahkan untuk kompress foto secara manual", {id: compression});
-          }
-          toast.error("Gagal mengkompresi foto", {id: compression});
-
-          setLoading(false);
-          return;
-        }
-      }
+      const assignedFile = await browserCompress(file[0], fileOversize());
 
       const formData = new FormData();
       formData.append("file", assignedFile);
