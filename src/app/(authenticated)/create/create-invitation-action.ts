@@ -82,6 +82,8 @@ export async function createInvitationAction(data: InferInput<typeof createInvit
           title10: theme.title10,
           title11: theme.title11,
           title12: theme.title12,
+          contractTimezone: data.timezone,
+          receptionTimezone: data.timezone,          
         }
       },
     },
