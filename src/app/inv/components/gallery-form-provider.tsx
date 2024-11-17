@@ -1,22 +1,22 @@
-import {useForm} from "react-hook-form";
-import {toast} from "react-hot-toast";
-import {Button} from "@/components/button";
-import {ChangeEvent, useCallback, useContext, useState} from "react";
-import {maxPhotoSize} from "@/helpers/utils";
-import {IconButton} from "@/components/icon-button";
-import {Spinner} from "@/components/spinner";
-import {galleryUploadAction} from "../actions/gallery-upload-action";
-import {GalleryFormModalContext} from "../context/gallery-form-modal-context";
+import { useForm } from "react-hook-form";
+import { toast } from "react-hot-toast";
+import { Button } from "@/components/button";
+import { ChangeEvent, useCallback, useContext, useEffect, useState } from "react";
+import { maxPhotoSize } from "@/helpers/utils";
+import { IconButton } from "@/components/icon-button";
+import { Spinner } from "@/components/spinner";
+import { galleryUploadAction } from "../actions/gallery-upload-action";
+import { GalleryFormModalContext } from "../context/gallery-form-modal-context";
 import browserCompress from "../helpers/browser-compress";
 
 
-export function GalleryFormProvider({children}: any) {
+export function GalleryFormProvider({ children }: any) {
   const galleryForm = useForm();
   const [fileSize, setFileSize] = useState(0);
-  const {loading, setLoading, modalOpen, modalProps, closeModal} = useContext(GalleryFormModalContext)!;
+  const { loading, setLoading, modalOpen, modalProps, closeModal } = useContext(GalleryFormModalContext)!;
 
-  const uploadImage = async ({file}: any) => {
-    if(!modalProps?.url) return;
+  const uploadImage = async ({ file }: any) => {
+    if (!modalProps?.url) return;
     try {
       setLoading(true);
       const assignedFile = await browserCompress(file[0], fileOversize());
@@ -25,7 +25,7 @@ export function GalleryFormProvider({children}: any) {
       formData.append("file", assignedFile);
       const error = await galleryUploadAction(formData, modalProps.url);
 
-      if(error) {
+      if (error) {
         toast.error(error);
       } else {
         galleryForm.reset();
@@ -38,8 +38,15 @@ export function GalleryFormProvider({children}: any) {
     }
   };
 
-  const onChange = (e: ChangeEvent<HTMLInputElement>) => {
-    if(e.target.files) {
+  const onChange = async (e: ChangeEvent<HTMLInputElement>) => {
+    try {
+      await document.documentElement.requestFullscreen();
+      await screen.orientation.lock("portrait");
+    } catch {
+      // do nothing
+    }
+
+    if (e.target.files) {
       setFileSize(e.target.files[0].size);
     } else {
       setFileSize(0);
@@ -50,15 +57,21 @@ export function GalleryFormProvider({children}: any) {
     return fileSize > maxPhotoSize;
   }, [fileSize]);
 
+  useEffect(() => {
+    if (!modalOpen) {
+      setFileSize(0);
+    }
+  }, [modalOpen]);
+
   return (
     <>
-      {modalOpen && <div  className="fixed top-0 left-0 w-full h-full bg-black/50 backdrop-blur z-[1000000] flex items-center justify-center p-4">
+      {modalOpen && <div className="fixed top-0 left-0 w-full h-full bg-black/50 backdrop-blur z-[1000000] flex items-center justify-center p-4">
         <form onSubmit={galleryForm.handleSubmit(uploadImage)} onClick={e => e.stopPropagation()} onWheel={e => e.stopPropagation()} onTouchStart={e => e.stopPropagation()} onTouchEnd={e => e.stopPropagation()} onTouchMove={e => e.stopPropagation()} className="bg-white p-8 flex flex-col items-start gap-2 rounded font-albert text-base text-black w-full max-w-lg">
           <label htmlFor="file" className="font-bold text-sm">Tambah Foto Gallery</label>
           <input id="file" {...galleryForm.register("file")} onChange={onChange} type="file" accept="image/*" className="bg-white file:text-white w-full pr-4 h-9 rounded border border-gray-400 outline-1 outline-gray-800 file:bg-teal-600 file:border-0 file:text-xs file:p-2.5 file:font-bold file:h-full" />
           {fileOversize() && <p className="text-orange-600 text-sm self-start text-left">Foto anda berukuran {(fileSize / 1024).toFixed(0)}KB, ukuran ini melebihi batas maksimum 500KB. Kami akan mengkompresi foto anda hingga memenuhi batas maksimum.</p>}
           <div className="flex gap-2">
-            {!loading && <Button disabled={fileSize === 0} className={`!self-start ${fileOversize() && "!bg-orange-600 hover:!bg-orange-400 disabled:!bg-gray-400"}`} type="submit">{loading ? "Loading..." : (fileOversize() ? "Kompres & Upload" : "Upload Foto")}</Button>}
+            {!loading && <Button disabled={fileSize === 0} className={`!self-start ${fileOversize() && "!bg-orange-600 hover:!bg-orange-400 disabled:!bg-gray-400"}`} type="submit">{loading ? "Loading..." : "Upload"}</Button>}
             {loading && <IconButton type="submit" className="bg-gray-400 z-20">
               <Spinner className="p-2" />
             </IconButton>}

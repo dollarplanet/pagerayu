@@ -1,7 +1,7 @@
 import { useForm } from "react-hook-form";
 import { toast } from "react-hot-toast";
 import { Button } from "@/components/button";
-import { ChangeEvent, useCallback, useContext, useState } from "react";
+import { ChangeEvent, useCallback, useContext, useEffect, useState } from "react";
 import { maxPhotoSize } from "@/helpers/utils";
 import { IconButton } from "@/components/icon-button";
 import { Spinner } from "@/components/spinner";
@@ -45,7 +45,14 @@ export function StoryFormProvider({ children }: any) {
     }
   };
 
-  const onChange = (e: ChangeEvent<HTMLInputElement>) => {
+  const onChange = async (e: ChangeEvent<HTMLInputElement>) => {
+    try {
+      await document.documentElement.requestFullscreen();
+      await screen.orientation.lock("portrait");
+    } catch {
+      // do nothing
+    }
+
     if (e.target.files) {
       setFileSize(e.target.files[0].size);
     } else {
@@ -57,6 +64,12 @@ export function StoryFormProvider({ children }: any) {
     return fileSize > maxPhotoSize;
   }, [fileSize]);
 
+  useEffect(() => {
+    if (!modalOpen) {
+      setFileSize(0);
+    }
+  }, [modalOpen]);
+
   return (
     <>
       {modalOpen && <div className="fixed top-0 left-0 w-full h-full bg-black/50 backdrop-blur z-[1000000] flex items-center justify-center p-4">
@@ -67,7 +80,7 @@ export function StoryFormProvider({ children }: any) {
           <label htmlFor="description" className="font-bold text-sm">Keterangan</label>
           <textarea id="description" {...storyForm.register("description")} className="bg-white w-full pr-4 h-9 rounded border border-gray-400 outline-1 outline-gray-800 px-4 pt-2 min-h-32" />
           <div className="flex gap-2">
-            {!loading && <Button disabled={fileSize === 0} className={`!self-start ${fileOversize() && "!bg-orange-600 hover:!bg-orange-400 disabled:!bg-gray-400"}`} type="submit">{loading ? "Loading..." : (fileOversize() ? "Kompres & Upload" : "Upload Foto")}</Button>}
+            {!loading && <Button disabled={fileSize === 0} className={`!self-start ${fileOversize() && "!bg-orange-600 hover:!bg-orange-400 disabled:!bg-gray-400"}`} type="submit">{loading ? "Loading..." : "Upload"}</Button>}
             {loading && <IconButton type="submit" className="bg-gray-400 z-20">
               <Spinner className="p-2" />
             </IconButton>}

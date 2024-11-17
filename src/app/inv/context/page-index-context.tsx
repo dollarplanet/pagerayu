@@ -1,7 +1,8 @@
 "use client";
 
-import {TouchEvent, useRef, useState, WheelEvent, createContext, useCallback, useContext, useEffect} from "react";
-import {MusicModalContext} from "./music-form-modal-context";
+import { TouchEvent, useRef, useState, WheelEvent, createContext, useCallback, useContext, useEffect, useLayoutEffect } from "react";
+import { MusicModalContext } from "./music-form-modal-context";
+import { FullscreenModalContext } from "./fullscreen-modal-context";
 
 export type PageType = "COVER" | "OPENING" | "MAN" | "WOMAN" | "GALLERY" | "CONTRACT" | "RECEPTION" | "STORY" | "VIDEO" | "GIFT" | "GREETING";
 
@@ -11,14 +12,30 @@ function usePageIndex() {
   const [pages, setPages] = useState<PageType[]>([]);
   const [pageIndex, setPageIndex] = useState(0);
   const lastScrollTime = useRef(Date.now());
-  const {setPlaying} = useContext(MusicModalContext)!;
+  const { setPlaying } = useContext(MusicModalContext)!;
   const [isLast, setIsLast] = useState(false);
   const [isFirst, setIsFirst] = useState(false);
+  const {fullscreenConfirm, fullscreenConfirmClose} = useContext(FullscreenModalContext)!;
 
   useEffect(() => {
     setIsLast((pages.length - 1) === pageIndex);
     setIsFirst(pageIndex === 1);
   }, [pageIndex, pages]);
+
+  const fullscreenListener = () => {
+    const isFullscreen = document.fullscreenElement !== null;
+    if ((pageIndex > 0) && !isFullscreen) {
+      fullscreenConfirm();
+    } else {
+      fullscreenConfirmClose();
+    }
+  };
+
+  useLayoutEffect(() => {
+    document.addEventListener("fullscreenchange", fullscreenListener);
+
+    return () => document.removeEventListener("fullscreenchange", fullscreenListener);
+  });
 
   const minSwipeDistance = 50;
 
@@ -30,29 +47,29 @@ function usePageIndex() {
   const onTouchMove = (e: TouchEvent<HTMLElement>) => setTouchEnd(e.targetTouches[0].clientY);
 
   const onTouchEnd = () => {
-    if(!touchStart || !touchEnd) return;
+    if (!touchStart || !touchEnd) return;
     const distance = touchStart - touchEnd;
     const isUpSwipe = distance > minSwipeDistance;
     const isDownSwipe = distance < -minSwipeDistance;
 
-    if(isUpSwipe) {
-      if(pageIndex === (pages.length - 1)) return;
+    if (isUpSwipe) {
+      if (pageIndex === (pages.length - 1)) return;
       setPageIndex(prev => prev + 1);
-    } else if(isDownSwipe) {
-      if(pageIndex === 0) return;
+    } else if (isDownSwipe) {
+      if (pageIndex === 0) return;
       setPageIndex(prev => prev - 1);
     }
   };
 
   const onWheel = (e: WheelEvent<HTMLElement>) => {
-    if((Date.now() - lastScrollTime.current) < 1000) return;
+    if ((Date.now() - lastScrollTime.current) < 1000) return;
     lastScrollTime.current = Date.now();
 
-    if(e.deltaY > 0) {
-      if(pageIndex === (pages.length - 1)) return;
+    if (e.deltaY > 0) {
+      if (pageIndex === (pages.length - 1)) return;
       setPageIndex(prev => prev + 1);
-    } else if(e.deltaY < 0) {
-      if(pageIndex === 0) return;
+    } else if (e.deltaY < 0) {
+      if (pageIndex === 0) return;
       setPageIndex(prev => prev - 1);
     }
   };
@@ -101,7 +118,7 @@ function usePageIndex() {
 
 export const PageIndexContext = createContext<ReturnType<typeof usePageIndex> | undefined>(undefined);
 
-export function PageIndexProvider(props: {children: React.ReactNode}) {
+export function PageIndexProvider(props: { children: React.ReactNode }) {
   const value = usePageIndex();
   return <PageIndexContext.Provider value={value}>
     {props.children}
