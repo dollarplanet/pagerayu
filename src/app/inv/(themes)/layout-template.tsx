@@ -27,6 +27,8 @@ import {DateModalProvider} from "../components/date-modal-provider";
 import {ShareModalContextProvider} from "../context/share-modal-context";
 import {ShareFormProvider} from "../components/share-form-provider";
 import {StoryContextProvider} from "../context/story-context";
+import { FullscreenModalContextProvider } from "../context/fullscreen-modal-context";
+import { FullscreenModalProvider } from "../components/fullscreen-modal-provider";
 
 export function LayoutTemplate({children}: {children: React.ReactNode}) {
   return (
@@ -57,9 +59,13 @@ export function LayoutTemplate({children}: {children: React.ReactNode}) {
                                                     <EditorModalProvider>
                                                       <GalleryContextProvider>
                                                         <CoverContextProvider>
-                                                          <PageIndexProvider>
-                                                            {children}
-                                                          </PageIndexProvider>
+                                                          <FullscreenModalContextProvider>
+                                                            <FullscreenModalProvider>
+                                                              <PageIndexProvider>
+                                                                {children}
+                                                              </PageIndexProvider>
+                                                            </FullscreenModalProvider>
+                                                          </FullscreenModalContextProvider>
                                                         </CoverContextProvider>
                                                       </GalleryContextProvider>
                                                     </EditorModalProvider>
