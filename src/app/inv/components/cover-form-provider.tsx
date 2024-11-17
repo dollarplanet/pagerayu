@@ -1,7 +1,7 @@
 import {useForm} from "react-hook-form";
 import {toast} from "react-hot-toast";
 import {Button} from "@/components/button";
-import {ChangeEvent, useCallback, useContext, useState} from "react";
+import {ChangeEvent, useCallback, useContext, useEffect, useState} from "react";
 import {changeCoverAction} from "@/app/inv/actions/change-cover-action";
 import {maxPhotoSize} from "@/helpers/utils";
 import {CoverFormModalContext} from "../context/cover-form-modal-context";
@@ -57,6 +57,12 @@ export function CoverFormProvider({children}: any) {
   const fileOversize = useCallback(() => {
     return fileSize > maxPhotoSize;
   }, [fileSize]);
+
+  useEffect(() => {
+    if (!modalOpen) {
+      setFileSize(0);
+    }
+  }, [modalOpen]);
 
   const onDelete = async () => {
     if(!modalProps) return;
