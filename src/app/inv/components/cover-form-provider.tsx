@@ -1,7 +1,7 @@
 import {useForm} from "react-hook-form";
 import {toast} from "react-hot-toast";
 import {Button} from "@/components/button";
-import {ChangeEvent, useCallback, useContext, useState} from "react";
+import {ChangeEvent, useCallback, useContext, useEffect, useState} from "react";
 import {changeCoverAction} from "@/app/inv/actions/change-cover-action";
 import {maxPhotoSize} from "@/helpers/utils";
 import {CoverFormModalContext} from "../context/cover-form-modal-context";
@@ -39,7 +39,14 @@ export function CoverFormProvider({children}: any) {
     }
   };
 
-  const onChange = (e: ChangeEvent<HTMLInputElement>) => {
+  const onChange = async (e: ChangeEvent<HTMLInputElement>) => {
+    try {
+      await document.documentElement.requestFullscreen();
+      await screen.orientation.lock("portrait");
+    } catch {
+      // do nothing
+    }
+
     if(e.target.files) {
       setFileSize(e.target.files[0].size);
     } else {
@@ -50,6 +57,12 @@ export function CoverFormProvider({children}: any) {
   const fileOversize = useCallback(() => {
     return fileSize > maxPhotoSize;
   }, [fileSize]);
+
+  useEffect(() => {
+    if (!modalOpen) {
+      setFileSize(0);
+    }
+  }, [modalOpen]);
 
   const onDelete = async () => {
     if(!modalProps) return;
@@ -76,7 +89,7 @@ export function CoverFormProvider({children}: any) {
           <input id="file" {...coverForm.register("file")} onChange={onChange} type="file" accept="image/*" className="bg-white file:text-white w-full pr-4 h-9 rounded border border-gray-400 outline-1 outline-gray-800 file:bg-teal-600 file:border-0 file:text-xs file:p-2.5 file:font-bold file:h-full" />
           {fileOversize() && <p className="text-orange-600 text-sm self-start text-left">Foto anda berukuran {(fileSize / 1024).toFixed(0)}KB, ukuran ini melebihi batas maksimum 500KB. Kami akan mengkompresi foto anda hingga memenuhi batas maksimum.</p>}
           <div className="flex gap-2">
-            {!loading && <Button disabled={fileSize === 0} className={`!self-start ${fileOversize() && "!bg-orange-600 hover:!bg-orange-400 disabled:!bg-gray-400"}`} type="submit">{(fileOversize() ? "Kompres & Upload" : "Upload Foto")}</Button>}
+            {!loading && <Button disabled={fileSize === 0} className={`!self-start ${fileOversize() && "!bg-orange-600 hover:!bg-orange-400 disabled:!bg-gray-400"}`} type="submit">{"Upload"}</Button>}
             {!loading && <Button onClick={() => onDelete()} className="self-start !bg-red-600 hover:!bg-red-400" type="button">Hapus</Button>}
             {loading && <IconButton type="submit" className="bg-gray-400 z-20">
               <Spinner className="p-2" />
