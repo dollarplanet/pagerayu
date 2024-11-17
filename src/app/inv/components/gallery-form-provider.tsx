@@ -1,7 +1,7 @@
 import { useForm } from "react-hook-form";
 import { toast } from "react-hot-toast";
 import { Button } from "@/components/button";
-import { ChangeEvent, useCallback, useContext, useState } from "react";
+import { ChangeEvent, useCallback, useContext, useEffect, useState } from "react";
 import { maxPhotoSize } from "@/helpers/utils";
 import { IconButton } from "@/components/icon-button";
 import { Spinner } from "@/components/spinner";
@@ -56,6 +56,12 @@ export function GalleryFormProvider({ children }: any) {
   const fileOversize = useCallback(() => {
     return fileSize > maxPhotoSize;
   }, [fileSize]);
+
+  useEffect(() => {
+    if (!modalOpen) {
+      setFileSize(0);
+    }
+  }, [modalOpen]);
 
   return (
     <>
