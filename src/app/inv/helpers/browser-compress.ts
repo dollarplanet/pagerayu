@@ -2,9 +2,8 @@ import { toast } from "react-hot-toast";
 import imageCompression from "browser-image-compression";
 
 export default async function browserCompress(assignedFile: File, oversized: boolean) {
-  const compression = toast.loading("Mengkompresi foto...");
-
   if (!oversized) return assignedFile;
+  const compression = toast.loading("Mengkompresi foto...");
   
   try {
     const compressed = await imageCompression(assignedFile, {
