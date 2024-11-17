@@ -45,7 +45,14 @@ export function StoryFormProvider({ children }: any) {
     }
   };
 
-  const onChange = (e: ChangeEvent<HTMLInputElement>) => {
+  const onChange = async (e: ChangeEvent<HTMLInputElement>) => {
+    try {
+      await document.documentElement.requestFullscreen();
+      await screen.orientation.lock("portrait");
+    } catch {
+      // do nothing
+    }
+    
     if (e.target.files) {
       setFileSize(e.target.files[0].size);
     } else {
