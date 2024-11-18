@@ -3,6 +3,7 @@ import { STATUS } from "@/helpers/status";
 import { oneDay } from "@/helpers/utils";
 import { revalidatePath } from "next/cache";
 import { NextRequest } from "next/server";
+import { createHash } from "crypto";
 
 class MidtransRequest {
   transactionTime: Date;
@@ -37,6 +38,13 @@ class MidtransRequest {
 export async function POST(req: NextRequest) {
   const body = new MidtransRequest(await req.json());
 
+  // verify signature
+  const expectedSignature = createHash("sha512").update(body.orderId + body.statusCode + body.grossAmount + process.env.MIDTRANS_SERVER_KEY!).digest("hex");
+  if (body.signatureKey !== expectedSignature) {
+    return new Response(null, { status: 403 });
+  }
+
+  // processing
   if (body.transactionStatus === "pending") {
     // update transaction status
     await prismaServer.transactionPending.update({
