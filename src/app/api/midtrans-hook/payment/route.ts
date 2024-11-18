@@ -39,7 +39,7 @@ export async function POST(req: NextRequest) {
   const body = new MidtransRequest(await req.json());
 
   // verify signature
-  const expectedSignature = createHash("sha512").update(body.orderId + body.statusCode + body.grossAmount + process.env.MIDTRANS_SERVER_KEY!).digest("hex");
+  const expectedSignature = createHash("sha512").update(body.orderId + body.statusCode + body.grossAmount + process.env.MIDTRANS_SERVER_KEY!).digest("base64");
   if (body.signatureKey !== expectedSignature) {
     return new Response(null, { status: 403 });
   }
