@@ -6,7 +6,7 @@ export default function Page() {
       <Pagerayu />
 
       <h1 className="my-4 font-black text-2xl">Kebijakan Privasi</h1>
-      <p>Di Pagerayu, dapat diakses dari https://pagerayu.com, salah satu prioritas utama kami adalah privasi pengunjung kami. Dokumen Kebijakan Privasi ini berisi jenis informasi yang dikumpulkan dan dicatat oleh Pagerayu dan bagaimana kami menggunakannya.</p>
+      <p>Di Pagerayu, dapat diakses dari https://{process.env.NEXT_PUBLIC_HOSTNAME}, salah satu prioritas utama kami adalah privasi pengunjung kami. Dokumen Kebijakan Privasi ini berisi jenis informasi yang dikumpulkan dan dicatat oleh Pagerayu dan bagaimana kami menggunakannya.</p>
       <p>Jika Anda memiliki pertanyaan tambahan atau memerlukan informasi lebih lanjut tentang Kebijakan Privasi kami, jangan ragu untuk menghubungi kami.</p>
 
       <h2 className="mb-4 mt-8 font-black text-xl">File Log</h2>

@@ -160,7 +160,7 @@ export function Client(props: Props) {
                 </div>
                 {/* FOOTER */}
                 <div className="flex flex-col md:flex-row items-start md:items-end gap-1 justify-between">
-                  <p className="text-xs">pagerayu.com/inv/{val.url}/<span className='text-sm font-bold text-teal-600'>{val.url}</span></p>
+                  <p className="text-xs">{process.env.NEXT_PUBLIC_HOSTNAME}/inv/{val.url}/<span className='text-sm font-bold text-teal-600'>{val.url}</span></p>
                   <div className="flex justify-start">
                     <BiSolidPurchaseTag color="orange" />
                     <p className="font-semibold text-[0.8rem]">{money(val.tag)}</p>
