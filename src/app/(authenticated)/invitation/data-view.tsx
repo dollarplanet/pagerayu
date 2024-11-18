@@ -140,7 +140,7 @@ export function DataView(props: GetByCreatorAction & Props) {
 
                 {/* FOOTER */}
                 <div className="flex flex-col md:flex-row items-start md:items-end gap-1 justify-between">
-                  <p className="text-xs">pagerayu.com/inv/<span className='text-sm font-bold text-teal-600'>{value.url}</span></p>
+                  <p className="text-xs">{process.env.NEXT_PUBLIC_HOSTNAME}/inv/<span className='text-sm font-bold text-teal-600'>{value.url}</span></p>
                   <DaysRemainText status={value.status} expiredAt={value.expiredAt} />
                 </div>
               </div>

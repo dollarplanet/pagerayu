@@ -32,7 +32,7 @@ Pernikahan kami
 ---------------
 
 Untuk detail acaranya, bisa kunjungi link berikut.👇
-https://pagerayu.com/inv/${props.url}${props.guestName ? `?for=${props.guestName?.replace(" ", "%20")}` : ""}
+https://${process.env.NEXT_PUBLIC_HOSTNAME}/inv/${props.url}${props.guestName ? `?for=${props.guestName?.replace(" ", "%20")}` : ""}
 ---------------
 
 Wassalamualaikum Wr. Wb,🙏
