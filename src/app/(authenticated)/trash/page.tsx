@@ -107,7 +107,7 @@ export default async function Page() {
                   </div>
                   {/* FOOTER */}
                   <div className="flex flex-col md:flex-row items-start md:items-end gap-1 justify-between">
-                    <p className="text-xs">pagerayu.com/inv/<span className='text-sm font-bold text-teal-600'>{val.url}</span></p>
+                    <p className="text-xs">{process.env.NEXT_PUBLIC_HOSTNAME}/inv/<span className='text-sm font-bold text-teal-600'>{val.url}</span></p>
 
                     <div className="text-xs text-blue-600">
                       <DayRemains />

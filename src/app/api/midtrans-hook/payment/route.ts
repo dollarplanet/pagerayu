@@ -3,6 +3,7 @@ import { STATUS } from "@/helpers/status";
 import { oneDay } from "@/helpers/utils";
 import { revalidatePath } from "next/cache";
 import { NextRequest } from "next/server";
+import { createHash } from "crypto";
 
 class MidtransRequest {
   transactionTime: Date;
@@ -35,8 +36,16 @@ class MidtransRequest {
 }
 
 export async function POST(req: NextRequest) {
-  const body = new MidtransRequest(await req.json());
+  const raw  = await req.json();
+  const body = new MidtransRequest(raw);
 
+  // verify signature
+  const expectedSignature = createHash("sha512").update(body.orderId + body.statusCode + raw.gross_amount + process.env.MIDTRANS_SERVER_KEY!).digest("hex");
+  if (body.signatureKey !== expectedSignature) {
+    return new Response(null, { status: 403 });
+  }
+
+  // processing
   if (body.transactionStatus === "pending") {
     // update transaction status
     await prismaServer.transactionPending.update({
@@ -45,6 +54,22 @@ export async function POST(req: NextRequest) {
       },
       data: {
         status: 1,
+      }
+    });
+
+    return new Response(
+      JSON.stringify({ message: "Berhasil" }),
+      {
+        headers: {
+          "Content-Type": "application/json"
+        }
+      },
+    );
+  } else if (["expire", "cancel", "deny", "failure"].includes(body.transactionStatus)) {
+    // delete invoice from pending table
+    await prismaServer.transactionPending.deleteMany({
+      where: {
+        orderId: body.orderId,
       }
     });
 
