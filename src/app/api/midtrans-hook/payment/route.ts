@@ -56,7 +56,7 @@ export async function POST(req: NextRequest) {
         }
       },
     );
-  } else if (["expire", "cancel"].includes(body.transactionStatus)) {
+  } else if (["expire", "cancel", "deny", "failure"].includes(body.transactionStatus)) {
     // delete invoice from pending table
     await prismaServer.transactionPending.deleteMany({
       where: {
