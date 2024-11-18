@@ -36,10 +36,11 @@ class MidtransRequest {
 }
 
 export async function POST(req: NextRequest) {
-  const body = new MidtransRequest(await req.json());
+  const raw  = await req.json();
+  const body = new MidtransRequest(raw);
 
   // verify signature
-  const expectedSignature = createHash("sha512").update(body.orderId + body.statusCode + body.grossAmount + process.env.MIDTRANS_SERVER_KEY!).digest("binary");
+  const expectedSignature = createHash("sha512").update(body.orderId + body.statusCode + raw.gross_amount + process.env.MIDTRANS_SERVER_KEY!).digest("hex");
   if (body.signatureKey !== expectedSignature) {
     return new Response(null, { status: 403 });
   }
