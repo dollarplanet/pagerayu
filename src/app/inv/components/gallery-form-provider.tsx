@@ -31,6 +31,7 @@ export function GalleryFormProvider({ children }: any) {
         galleryForm.reset();
         closeModal();
         setFileSize(0);
+        toast.success("Perubahan berhasil disimpan");
       }
 
     } finally {

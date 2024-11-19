@@ -32,6 +32,7 @@ export function GreetingFormProvider({children}: any) {
       reset();
       setLoading(false);
       closeModal();
+      toast.success("Perubahan berhasil disimpan");
     }
   };
 

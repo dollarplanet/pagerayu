@@ -16,6 +16,7 @@ export function LadiesFirstForm(props: Props) {
         key: "ladiesFirst",
         value: e.target.checked,
       });
+      toast.success("Perubahan berhasil disimpan");
     } catch {
       toast.error("Gagal menyimpan data");
     }

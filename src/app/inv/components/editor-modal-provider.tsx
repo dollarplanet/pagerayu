@@ -26,6 +26,7 @@ export function EditorModalProvider({children}: any) {
         key: modalProps.field,
         value: data.get("value"),
       });
+      toast.success("Perubahan berhasil disimpan");
     } catch {
       toast.error("Terjadi kesalahan");
     }finally {
