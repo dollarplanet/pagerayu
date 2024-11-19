@@ -107,7 +107,7 @@ export function PhoneBehaviour(props: Props) {
 
   return (
     <div className={`h-view relative ${props.bg}`}>
-      <div className={`transition-all duration-[2s] ${(currentPage() !== "COVER") ? "-top-[3000px]" : "top-0"} overflow-clip h-full w-full fixed left-0 z-50 flex justify-center items-stretch`}>
+      <div className={`transition-out ${(currentPage() !== "COVER") ? "duration-[2s]" : "duration-0"} ${(currentPage() !== "COVER") ? "-top-[3000px]" : "top-0"} overflow-clip h-full w-full fixed left-0 z-50 flex justify-center items-stretch`}>
         <div className="w-full h-full md:max-w-[500px] overflow-clip">
           <props.Cover />
         </div>

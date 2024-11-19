@@ -47,7 +47,7 @@ export function Client(props: MainProps) {
     <PhoneBehaviour Background={Background} bg="bg-blue-950" navBg="bg-blue-950/50" navFg="text-white/50" url={props.data.url} data={props.data} edit={props.edit} Cover={() => <Cover {...props} />}>
       <div className="font-albert flex flex-col items-stretch leading-8 w-full h-full text-center">
 
-        {(["COVER", "OPENING"].includes(currentPage())) && <Wrapper>
+        {(currentPage() === "OPENING") && <Wrapper>
           <div className="p-4">
             <TextEdit url={props.data.url} className="font-luckiestGuy text-2xl animate-fadeIn" name="title2">{detail.title2}</TextEdit>
             <div className="h-8" />
