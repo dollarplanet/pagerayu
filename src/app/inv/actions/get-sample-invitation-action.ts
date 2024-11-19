@@ -7,6 +7,7 @@ import { detail, gallery, gift, greeting, payment, story } from "@prisma/client"
 export type FullInvitation = {
   creator: number | null;
   expiredAt: Date;
+  trashedAt?: Date | null;
   man: string | null;
   themeId: number;
   woman: string | null;
@@ -30,6 +31,7 @@ export async function getSampleInvitationAction(url: string) {
       }
     },
     select: {
+      trashedAt: true,
       creator: true,
       visitor: true,
       expiredAt: true,
