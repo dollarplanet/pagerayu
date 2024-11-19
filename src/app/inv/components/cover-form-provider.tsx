@@ -73,6 +73,7 @@ export function CoverFormProvider({children}: any) {
     try {
       setLoading(true);
       await deleteCoverAction(modalProps.url);
+      toast.success("Perubahan berhasil disimpan");
     } catch {
       toast.error("Terjadi kesalahan");
     } finally {

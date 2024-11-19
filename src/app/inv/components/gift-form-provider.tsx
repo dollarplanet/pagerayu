@@ -30,6 +30,7 @@ export function GiftFormProvider({children}: any) {
         toast.error(error);
       } else {
         reset();
+        toast.success("Perubahan berhasil disimpan");
       }
     } finally {
       setLoading(false);
