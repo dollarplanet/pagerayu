@@ -145,11 +145,11 @@ export function Client(props: Props) {
           const { decorationBg } = invitationCardDecoration(val.status);
 
           return (
-            <div key={val.url} onClick={() => (val.status < 15) && select(val.id)} className="cursor-pointer mx-4 rounded overflow-hidden shadow flex py-3 px-4 gap-2">
+            <div key={val.url} onClick={() => (val.status < 15) && select(val.id)} className={`relative cursor-pointer mx-4 rounded overflow-hidden shadow flex py-3 px-4 gap-2 ${selected.includes(val.id) ? "bg-green-100" : "bg-white"}`}>
               {/* INDEX */}
-              <div className="flex flex-col items-center justify-center">
-                {selected.includes(val.id) && <BiSolidCheckCircle color="green" size="2rem" />}
-              </div>
+              {selected.includes(val.id) && <div className="absolute top-1 right-1 shadow shadow-black/50  bg-white rounded-full flex flex-col items-center justify-center">
+                <BiSolidCheckCircle color="green" size="2rem" />
+              </div>}
               <div className={`w-[1px] md:w-0.5 h-auto rounded ${decorationBg}`} />
               {/* CONTENT */}
               <div className="flex flex-col gap-1 flex-1">
