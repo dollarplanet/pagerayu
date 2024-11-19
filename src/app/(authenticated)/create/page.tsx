@@ -42,7 +42,7 @@ export default async function Page({searchParams}: any) {
         <h2 className="text-lg font-bold p-4">{theme.name}</h2>
       </div>
 
-      <Form theme={(await searchParams).using} />
+      <Form theme={(await searchParams).using} themeUrl={theme.url} />
     </div>
   );
 }
