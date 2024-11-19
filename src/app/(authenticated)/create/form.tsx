@@ -9,7 +9,7 @@ import { useForm } from "react-hook-form";
 import { createInvitationAction } from "./create-invitation-action";
 import { toast } from "react-hot-toast";
 import { currentIndonesianTimzone } from "@/helpers/date-formatter";
-import { BiInfoCircle, BiSolidInfoCircle } from "react-icons/bi";
+import { BiSolidInfoCircle } from "react-icons/bi";
 
 
 type Props = {
@@ -67,7 +67,7 @@ export function Form(props: Props) {
             <p className="text-xs font-bold text-gray-600">Hanya boleh mengandung huruf, angka, dan tanda pemisah (-)</p>
             <div className="flex items-center justify-start gap-0">
               <label htmlFor="url" className="bg-gray-200 h-9 pl-2 flex items-center rounded-l font-medium text-sm">
-                pagerayu.com/inv/{props.themeUrl}/
+                {process.env.NEXT_PUBLIC_HOSTNAME}/inv/{props.themeUrl}/
               </label>
               <input {...register("url")} type="text" name="url" id="url" className={`${inputClass} !rounded-l-none border-l-0 !outline-0 !pl-1 !font-bold`} />
             </div>
