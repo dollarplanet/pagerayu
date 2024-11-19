@@ -2,12 +2,11 @@
 
 import {IconButton} from "@/components/icon-button";
 import { PiBirdDuotone, PiBirdFill, PiChatCircleDotsDuotone, PiChatCircleDotsFill, PiConfettiDuotone, PiConfettiFill, PiEnvelopeDuotone, PiEnvelopeFill, PiGiftDuotone, PiGiftFill, PiHandshakeDuotone, PiHandshakeFill, PiHeartDuotone, PiHeartFill, PiImageDuotone, PiImageFill, PiShareFatDuotone, PiSpadeDuotone, PiSpadeFill, PiVideoDuotone, PiVideoFill, } from "react-icons/pi";
-import { useContext, useEffect, useState } from "react";
+import { useContext, useEffect } from "react";
 import { PageIndexContext, PageType } from "../context/page-index-context";
 import { FullInvitation } from "../actions/get-full-invitation-action";
 import dynamic from "next/dynamic";
 import { ShareModalContext } from "../context/share-modal-context";
-import { useStopwatch } from "react-timer-hook";
 
 const MusicPlayer = dynamic(() => import("../components/music-player").then((mod) => mod.MusicPlayer), { ssr: false });
 
@@ -24,25 +23,8 @@ type Props = {
 }
 
 export function PhoneBehaviour(props: Props) {
-  const { currentPage, setPageIndex, indexOfPage, pageActive, setPages, pages, isLast, isFirst } = useContext(PageIndexContext)!;
+  const { currentPage, setPageIndex, indexOfPage, pageActive, setPages, pages } = useContext(PageIndexContext)!;
   const { openModal: share } = useContext(ShareModalContext)!;
-  const [navShow, setNavShow] = useState(false);
-  const { start, reset, seconds, pause } = useStopwatch();
-
-  useEffect(() => {
-    if (seconds >= 5) {
-      pause();
-      reset();
-      setNavShow(false);
-    }
-  }, [seconds]);
-
-  useEffect(() => {
-    if (isLast || isFirst) {
-      setNavShow(true);
-      start();
-    }
-  }, [isLast, isFirst]);
 
   useEffect(() => {
     const pages = [
@@ -93,16 +75,16 @@ export function PhoneBehaviour(props: Props) {
   };
 
   const navigatorMap = {
-    OPENING: <IconButton className={iconClassname(currentPage() === "OPENING")} onClick={() => { reset(); setPageIndex(indexOfPage("OPENING")); }}>{(currentPage() === "OPENING") ? <PiEnvelopeFill size={16} /> : <PiEnvelopeDuotone size={16} />}</IconButton>,
-    MAN: <IconButton className={iconClassname(currentPage() === "MAN")} onClick={() => { reset(); setPageIndex(indexOfPage("MAN")); }}>{(currentPage() === "MAN") ? <PiSpadeFill size={16} /> : <PiSpadeDuotone size={16} />}</IconButton>,
-    WOMAN: <IconButton className={iconClassname(currentPage() === "WOMAN")} onClick={() => { reset(); setPageIndex(indexOfPage("WOMAN")); }}>{(currentPage() === "WOMAN") ? <PiHeartFill size={16} /> : <PiHeartDuotone size={16} />}</IconButton>,
-    GALLERY: <div>{(pageActive("GALLERY") || props.edit) && <IconButton className={iconClassname(currentPage() === "GALLERY")} onClick={() => { reset(); setPageIndex(indexOfPage("GALLERY")); }}>{(currentPage() === "GALLERY") ? <PiImageFill size={16} /> : <PiImageDuotone size={16} />}</IconButton>}</div>,
-    CONTRACT: <IconButton className={iconClassname(currentPage() === "CONTRACT")} onClick={() => { reset(); setPageIndex(indexOfPage("CONTRACT")); }}>{(currentPage() === "CONTRACT") ? <PiHandshakeFill size={16} /> : <PiHandshakeDuotone size={16} />}</IconButton>,
-    RECEPTION: <IconButton className={iconClassname(currentPage() === "RECEPTION")} onClick={() => { reset(); setPageIndex(indexOfPage("RECEPTION")); }}>{(currentPage() === "RECEPTION") ? <PiConfettiFill size={16} /> : <PiConfettiDuotone size={16} />}</IconButton>,
-    STORY: <div>{(pageActive("STORY") || props.edit) && <IconButton className={iconClassname(currentPage() === "STORY")} onClick={() => { reset(); setPageIndex(indexOfPage("STORY")); }}>{(currentPage() === "STORY") ? <PiBirdFill size={16} /> : <PiBirdDuotone size={16} />}</IconButton>}</div>,
-    VIDEO: <div>{(pageActive("VIDEO") || props.edit) && <IconButton className={iconClassname(currentPage() === "VIDEO")} onClick={() => { reset(); setPageIndex(indexOfPage("VIDEO")); }}>{(currentPage() === "VIDEO") ? <PiVideoFill size={16} /> : <PiVideoDuotone size={16} />}</IconButton>}</div>,
-    GIFT: <div>{(pageActive("GIFT") || props.edit) && <IconButton className={iconClassname(currentPage() === "GIFT")} onClick={() => { reset(); setPageIndex(indexOfPage("GIFT")); }}>{(currentPage() === "GIFT") ? <PiGiftFill size={16} /> : <PiGiftDuotone size={16} />}</IconButton>}</div>,
-    GREETING: <div> <IconButton className={iconClassname(currentPage() === "GREETING")} onClick={() => { reset(); setPageIndex(indexOfPage("GREETING")); }}>{(currentPage() === "GREETING") ? <PiChatCircleDotsFill size={16} /> : <PiChatCircleDotsDuotone size={16} />}</IconButton></div>,
+    OPENING: <IconButton className={iconClassname(currentPage() === "OPENING")} onClick={() => { setPageIndex(indexOfPage("OPENING")); }}>{(currentPage() === "OPENING") ? <PiEnvelopeFill size={16} /> : <PiEnvelopeDuotone size={16} />}</IconButton>,
+    MAN: <IconButton className={iconClassname(currentPage() === "MAN")} onClick={() => { setPageIndex(indexOfPage("MAN")); }}>{(currentPage() === "MAN") ? <PiSpadeFill size={16} /> : <PiSpadeDuotone size={16} />}</IconButton>,
+    WOMAN: <IconButton className={iconClassname(currentPage() === "WOMAN")} onClick={() => { setPageIndex(indexOfPage("WOMAN")); }}>{(currentPage() === "WOMAN") ? <PiHeartFill size={16} /> : <PiHeartDuotone size={16} />}</IconButton>,
+    GALLERY: <div>{(pageActive("GALLERY") || props.edit) && <IconButton className={iconClassname(currentPage() === "GALLERY")} onClick={() => { setPageIndex(indexOfPage("GALLERY")); }}>{(currentPage() === "GALLERY") ? <PiImageFill size={16} /> : <PiImageDuotone size={16} />}</IconButton>}</div>,
+    CONTRACT: <IconButton className={iconClassname(currentPage() === "CONTRACT")} onClick={() => { setPageIndex(indexOfPage("CONTRACT")); }}>{(currentPage() === "CONTRACT") ? <PiHandshakeFill size={16} /> : <PiHandshakeDuotone size={16} />}</IconButton>,
+    RECEPTION: <IconButton className={iconClassname(currentPage() === "RECEPTION")} onClick={() => { setPageIndex(indexOfPage("RECEPTION")); }}>{(currentPage() === "RECEPTION") ? <PiConfettiFill size={16} /> : <PiConfettiDuotone size={16} />}</IconButton>,
+    STORY: <div>{(pageActive("STORY") || props.edit) && <IconButton className={iconClassname(currentPage() === "STORY")} onClick={() => { setPageIndex(indexOfPage("STORY")); }}>{(currentPage() === "STORY") ? <PiBirdFill size={16} /> : <PiBirdDuotone size={16} />}</IconButton>}</div>,
+    VIDEO: <div>{(pageActive("VIDEO") || props.edit) && <IconButton className={iconClassname(currentPage() === "VIDEO")} onClick={() => { setPageIndex(indexOfPage("VIDEO")); }}>{(currentPage() === "VIDEO") ? <PiVideoFill size={16} /> : <PiVideoDuotone size={16} />}</IconButton>}</div>,
+    GIFT: <div>{(pageActive("GIFT") || props.edit) && <IconButton className={iconClassname(currentPage() === "GIFT")} onClick={() => { setPageIndex(indexOfPage("GIFT")); }}>{(currentPage() === "GIFT") ? <PiGiftFill size={16} /> : <PiGiftDuotone size={16} />}</IconButton>}</div>,
+    GREETING: <div> <IconButton className={iconClassname(currentPage() === "GREETING")} onClick={() => { setPageIndex(indexOfPage("GREETING")); }}>{(currentPage() === "GREETING") ? <PiChatCircleDotsFill size={16} /> : <PiChatCircleDotsDuotone size={16} />}</IconButton></div>,
   } as { [key in PageType]: React.ReactNode };
 
   return (
@@ -119,7 +101,7 @@ export function PhoneBehaviour(props: Props) {
             <MusicPlayer url={props.url} edit={props.edit} music={props.data.detail!.music} />
           </div>
 
-          <div className={`transition-all duration-[1s] absolute z-30 bottom-2 ${navShow ? "left-2" : "-left-32"} h-auto w-9 p-0.5 flex-col rounded-full backdrop-blur shadow-md ${(currentPage() !== "COVER") ? "opacity-100" : "opacity-0"} ${props.navBg}`}>
+          <div className={`transition-all duration-[1s] absolute z-30 bottom-2 left-2 h-auto w-9 p-0.5 flex-col rounded-full backdrop-blur shadow-md ${(currentPage() !== "COVER") ? "opacity-100" : "opacity-0"} ${props.navBg}`}>
             {pages.map((page, index) => (
               <div key={index}>
                 {navigatorMap[page]}
@@ -127,11 +109,6 @@ export function PhoneBehaviour(props: Props) {
             ))}
           </div>
 
-          {!navShow && <div onClick={() => {
-            setNavShow(true);
-            start();
-          }} className="absolute z-30 bottom-0 left-0 h-view w-24 cursor-pointer" />
-          }
           <div>
             {props.children}
           </div>
