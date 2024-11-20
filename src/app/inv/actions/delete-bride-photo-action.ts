@@ -9,8 +9,6 @@ import {redirect} from "next/navigation";
 import path from "path";
 
 export async function deleteBridePhotoAction(url: string, bride: "man" | "woman") {
-  console.log(url);
-  console.log(bride);
   const session = await currentSession();
   if(!session || !["SELLER", "CONSUMER"].includes(session.role)) {
     redirect("/raise/forbidden");
@@ -64,7 +62,6 @@ export async function deleteBridePhotoAction(url: string, bride: "man" | "woman"
           await unlink(filePath);
         }
       }
-      console.log("done");
     });
 
   } catch(err: any) {
