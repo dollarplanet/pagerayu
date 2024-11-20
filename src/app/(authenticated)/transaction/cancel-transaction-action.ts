@@ -44,6 +44,7 @@ export async function cancelTransactionAction() {
       await trs.transactionPending.deleteMany({
         where: {
           creator: session.id,
+          status: 0,
         },
       });
     });
