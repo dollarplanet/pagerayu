@@ -27,7 +27,7 @@ export function ManagementClientLayout({ children, userData }: Props) {
 
   useEffect(() => {
     if (pathname.includes('/checkout')) {
-      setTitle('Checkout');
+      setTitle('Keranjang');
     } else if (pathname.includes('/invitation')) {
       setTitle('Undangan Anda');
     } else if (pathname.includes('/comment')) {
