@@ -25,7 +25,7 @@ export async function checkoutAction(data: number[]) {
   }
 
   if (await isForbidden(session.role, "CHECKOUT_PROCESS")) {
-    throw new Error();
+    redirect("/raise/forbidden");
   }
 
   // check invitation valid
