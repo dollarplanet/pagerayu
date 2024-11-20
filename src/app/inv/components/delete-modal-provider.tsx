@@ -7,6 +7,10 @@ import { Spinner } from "@/components/spinner";
 import { toast } from "react-hot-toast";
 import { deletePhotoAction } from "../actions/delete-photo-action";
 import { DeleteModalContext } from "../context/delete-modal-context";
+import { deleteGiftAction } from "../actions/delete-gift-action";
+import { deleteCoverAction } from "../actions/delete-cover-action";
+import { deleteBridePhotoAction } from "../actions/delete-bride-photo-action";
+import { deleteStoryAction } from "../actions/delete-story-action";
 
 export function DeleteModalProvider({ children }: any) {
   const { modalOpen, modalProps, closeModal, loading, setLoading } = useContext(DeleteModalContext)!;
@@ -22,10 +26,19 @@ export function DeleteModalProvider({ children }: any) {
 
       switch (modalProps.deleteType) {
         case "bride":
+          if (!modalProps.bride) return;
+          error = await deleteBridePhotoAction(modalProps.url, modalProps.bride);
           break;
         case "gift":
+          if (!modalProps.itemId) return;
+          error = await deleteGiftAction(modalProps.itemId);
           break;
         case "story":
+          if (!modalProps.itemId) return;
+          error = await deleteStoryAction(modalProps.itemId);
+          break;
+        case "cover":
+          error = await deleteCoverAction(modalProps.url);
           break;
         case "gallery":
           if (!modalProps.itemId) return;

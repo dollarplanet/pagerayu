@@ -11,7 +11,7 @@ type ModalProps = {
   defaultTimezone?: Timezone;
   bride?: "man" | "woman";
   shareProps?: ShareProps;
-  deleteType?: "gallery" | "story" | "gift" | "bride";
+  deleteType?: "gallery" | "story" | "gift" | "bride" | "cover";
 }
 
 export function useModal() {
