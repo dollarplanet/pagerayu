@@ -119,7 +119,6 @@ export async function checkoutAction(data: number[]) {
       // delete old transaction
       await trs.transactionPending.deleteMany({
         where: {
-          status: 1,
           creator: session.id,
         },
       });
