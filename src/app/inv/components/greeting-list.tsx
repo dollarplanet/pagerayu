@@ -6,8 +6,8 @@ import "slick-carousel/slick/slick.css";
 import "slick-carousel/slick/slick-theme.css";
 import { BiSolidHandUp } from "react-icons/bi";
 import { dateOnlyFormatted } from "@/helpers/date-formatter";
-import { deleteGreetingAction } from "../actions/delete-greeting-action";
-import { toast } from "react-hot-toast";
+import { useContext } from "react";
+import { DeleteGreetingModalContext } from "../context/delete-greeting-modal-context";
 
 
 type Props = {
@@ -18,15 +18,14 @@ type Props = {
 }
 
 export function GreetingList(props: Props) {
+  const {openModal} = useContext(DeleteGreetingModalContext)!;
+
+
   const onDelete = async (greetingId: number) => {
-    const answer = prompt("Masukan password untuk menghapus"); 
-    if (!answer) return;
-
-    const error = await deleteGreetingAction(greetingId, answer, props.url);
-
-    if (error) {
-      toast.error(error);
-    }
+    openModal({
+      greetingId: greetingId,
+      url: props.url
+    });
   };
 
 
