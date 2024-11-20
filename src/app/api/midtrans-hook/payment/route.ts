@@ -84,11 +84,11 @@ export async function POST(req: NextRequest) {
     );
   } else if (["expire", "cancel", "deny", "failure"].includes(body.transactionStatus)) {
     await prismaServer.$transaction(async (tr) => {
-      const old = await tr.transactionPending.findUniqueOrThrow({
+      const old = await tr.transactionPending.findUnique({
         where: {
           orderId: body.orderId,
         },
-        include: {
+        select: {
           items: {
             select: {
               url: true
@@ -98,7 +98,7 @@ export async function POST(req: NextRequest) {
       });
 
       // update invitation status
-      for (const item of old.items) {
+      for (const item of (old?.items ?? [])) {
         tr.invitation.update({
           where: {
             url: item.url,
