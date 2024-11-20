@@ -1,12 +1,12 @@
 "use server";
-import {currentSession} from "@/helpers/current-session";
-import {prismaServer} from "@/helpers/db";
-import {isForbidden} from "@/helpers/is-forbidden";
-import {cancelSnap, createSnap} from "@/helpers/midtrans";
-import {STATUS} from "@/helpers/status";
-import {checkoutSchema} from "@/schemas/checkout-schema";
-import {redirect} from "next/navigation";
-import {parseAsync} from "valibot";
+import { currentSession } from "@/helpers/current-session";
+import { prismaServer } from "@/helpers/db";
+import { isForbidden } from "@/helpers/is-forbidden";
+import { cancelSnap, createSnap } from "@/helpers/midtrans";
+import { STATUS } from "@/helpers/status";
+import { checkoutSchema } from "@/schemas/checkout-schema";
+import { redirect } from "next/navigation";
+import { parseAsync } from "valibot";
 
 export async function checkoutAction(data: number[]) {
   try {
@@ -20,7 +20,7 @@ export async function checkoutAction(data: number[]) {
   // check caller access
   const session = await currentSession();
 
-  if(!session) {
+  if (!session) {
     throw new Error();
   }
 
@@ -40,9 +40,9 @@ export async function checkoutAction(data: number[]) {
     }
   });
 
-  for(const invData of invDatas) {
-    if(invData.status >= STATUS.PAID) throw new Error();
-    if(invData.trashedAt) throw new Error();
+  for (const invData of invDatas) {
+    if (invData.status >= STATUS.PAID) throw new Error();
+    if (invData.trashedAt) throw new Error();
   }
 
   // Get User
@@ -80,6 +80,36 @@ export async function checkoutAction(data: number[]) {
 
   if (!checkoutPage) return "Terjadi kesalahan pembayaran";
 
+  // cancel old pending transaction
+  try {
+    await prismaServer.$transaction(async (trs) => {
+
+      // get old transaction
+      const olds = await trs.transactionPending.findMany({
+        where: {
+          status: 1,
+          creator: session.id,
+        }
+      });
+
+      // delete old transaction
+      await trs.transactionPending.deleteMany({
+        where: {
+          creator: session.id,
+        },
+      });
+
+      if (olds.length > 0) {
+        // cancel transaction on midtrans server
+        for (const old of olds) {
+          await cancelSnap(old.orderId);
+        }
+      }
+    });
+  } catch {
+    // do nothing
+  }
+
   await prismaServer.$transaction(async (trs) => {
     // save invoice to pending
     const createdTransaction = await trs.transactionPending.create({
@@ -104,37 +134,7 @@ export async function checkoutAction(data: number[]) {
     });
   });
 
-  // cancel old pending transaction
-  try {
-    await prismaServer.$transaction(async (trs) => {
-
-      // get old transaction
-      const olds = await trs.transactionPending.findMany({
-        where: {
-          status: 1,
-          creator: session.id,
-        }
-      });
-
-      // delete old transaction
-      await trs.transactionPending.deleteMany({
-        where: {
-          creator: session.id,
-        },
-      });
-
-      if(olds.length > 0) {
-        // cancel transaction on midtrans server
-        for(const old of olds) {
-          await cancelSnap(old.orderId);
-        }
-      }
-    });
-  } catch {
-    // do nothing
-  }
-
-  if(checkoutPage) {
+  if (checkoutPage) {
     redirect(checkoutPage);
   }
 }
