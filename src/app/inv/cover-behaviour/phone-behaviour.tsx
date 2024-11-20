@@ -1,12 +1,13 @@
 "use client";
 
-import {IconButton} from "@/components/icon-button";
+import { IconButton } from "@/components/icon-button";
 import { PiBirdDuotone, PiBirdFill, PiChatCircleDotsDuotone, PiChatCircleDotsFill, PiConfettiDuotone, PiConfettiFill, PiEnvelopeDuotone, PiEnvelopeFill, PiGiftDuotone, PiGiftFill, PiHandshakeDuotone, PiHandshakeFill, PiHeartDuotone, PiHeartFill, PiImageDuotone, PiImageFill, PiShareFatDuotone, PiSpadeDuotone, PiSpadeFill, PiVideoDuotone, PiVideoFill, } from "react-icons/pi";
-import { useContext, useEffect } from "react";
+import { useContext, useEffect, useState } from "react";
 import { PageIndexContext, PageType } from "../context/page-index-context";
 import { FullInvitation } from "../actions/get-full-invitation-action";
 import dynamic from "next/dynamic";
 import { ShareModalContext } from "../context/share-modal-context";
+import { useStopwatch } from "react-timer-hook";
 
 const MusicPlayer = dynamic(() => import("../components/music-player").then((mod) => mod.MusicPlayer), { ssr: false });
 
@@ -25,6 +26,29 @@ type Props = {
 export function PhoneBehaviour(props: Props) {
   const { currentPage, setPageIndex, indexOfPage, pageActive, setPages, pages } = useContext(PageIndexContext)!;
   const { openModal: share } = useContext(ShareModalContext)!;
+  const [navShow, setNavShow] = useState(false);
+  const { start, reset, seconds, pause } = useStopwatch();
+
+  useEffect(() => {
+    if ((seconds >= 5) && (currentPage() === "STORY")) {
+      pause();
+      reset();
+      setNavShow(false);
+    } else if (currentPage() !== "STORY") {
+      setNavShow(true);
+      pause();
+      reset();
+    }
+  }, [seconds, currentPage]);
+
+  useEffect(() => {
+    if (currentPage() === "STORY") {
+      setNavShow(false);
+    } else {
+      setNavShow(true);
+    }
+  }, [currentPage]);
+
 
   useEffect(() => {
     const pages = [
@@ -101,13 +125,19 @@ export function PhoneBehaviour(props: Props) {
             <MusicPlayer url={props.url} edit={props.edit} music={props.data.detail!.music} />
           </div>
 
-          <div className={`transition-all duration-[1s] absolute z-30 bottom-2 left-2 h-auto w-9 p-0.5 flex-col rounded-full backdrop-blur shadow-md ${(currentPage() !== "COVER") ? "opacity-100" : "opacity-0"} ${props.navBg}`}>
+          <div className={`transition-all duration-[1s] absolute z-30 bottom-2 ${navShow ? "left-2" : "-left-32"} h-auto w-9 p-0.5 flex-col rounded-full backdrop-blur shadow-md ${(currentPage() !== "COVER") ? "opacity-100" : "opacity-0"} ${props.navBg}`}>
             {pages.map((page, index) => (
               <div key={index}>
                 {navigatorMap[page]}
               </div>
             ))}
           </div>
+
+          {!navShow && <div onClick={() => {
+            setNavShow(true);
+            start();
+          }} className="absolute z-30 bottom-0 left-0 h-view w-24 cursor-pointer" />
+          }
 
           <div>
             {props.children}
