@@ -106,7 +106,7 @@ export function ManagementClientLayout({ children, userData }: Props) {
                 <p className="line-clamp-1">Beli {userData?.eventActive?.challengeRemain} lagi gratis voucher 1 undangan</p>
                 <div className="animate-heartbeat">👏</div>
               </div>}
-              {(pathname !== "/transaction") && ((userData?.transactionPending.length ?? 0) > 0) && <Link prefetch={false} href="/transaction" className="px-4 py-1 bg-gradient-to-r from-green-300 via-lime-200 to-teal-400 flex gap-2">
+              {!pathname.includes("/transaction") && ((userData?.transactionPending.length ?? 0) > 0) && <Link prefetch={false} href="/transaction" className="px-4 py-1 bg-gradient-to-r from-green-300 via-lime-200 to-teal-400 flex gap-2">
                 <p className="line-clamp-1">Kamu memiliki transaksi aktif, klik untuk melanjutkan</p>
                 <div className="animate-heartbeat">💲</div>
               </Link>}

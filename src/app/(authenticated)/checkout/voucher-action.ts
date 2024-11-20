@@ -16,7 +16,7 @@ export async function voucherAction(invitationId: number) {
   }
 
   if (await isForbidden(session.role, "CHECKOUT_VOUCHER")) {
-    throw new Error();
+    redirect("/raise/forbidden");
   }
 
   // check has voucher

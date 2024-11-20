@@ -2,6 +2,7 @@
 import { currentSession } from "@/helpers/current-session";
 import { prismaServer } from "@/helpers/db";
 import { isForbidden } from "@/helpers/is-forbidden";
+import { redirect } from "next/navigation";
 
 const pageLimit = 10;
 
@@ -74,7 +75,7 @@ export async function getTransactionDataAction({ cursor, query }: Props): Promis
   }
 
   if (await isForbidden(session.role, "TRANSACTION_VIEW")) {
-    throw new Error();
+    redirect("/raise/forbidden");
   }
 
   const res = await getTransaction({
