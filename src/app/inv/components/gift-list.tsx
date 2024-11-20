@@ -4,12 +4,12 @@ import Image from "next/image";
 import { FullInvitation } from "../actions/get-full-invitation-action";
 import { IconButton } from "@/components/icon-button";
 import { BiTrash } from "react-icons/bi";
-import { useState } from "react";
-import { deleteGiftAction } from "../actions/delete-gift-action";
+import { useContext } from "react";
 import { toast } from "react-hot-toast";
 import Slider from "react-slick";
 import "slick-carousel/slick/slick.css";
 import "slick-carousel/slick/slick-theme.css";
+import { DeleteModalContext } from "../context/delete-modal-context";
 
 
 type Props = {
@@ -20,19 +20,16 @@ type Props = {
 }
 
 export function GiftList(props: Props) {
-  const [loading, setLoading] = useState(false);
+  const {openModal, loading} = useContext(DeleteModalContext)!;
 
   const onClick = async (id: number) => {
-    if (!confirm("Apakah Anda yakin ingin menghapus item ini?")) return;
-
-    setLoading(true);
-    const error = await deleteGiftAction(id);
-
-    if (error) {
-      toast.error(error);
-    }
-
-    setLoading(false);
+    if (!props.edit) return;
+    
+    openModal({
+      itemId: id,
+      url: "",
+      deleteType: "gift",
+    });
   };
 
   const onCopy = async (accountNumber: string) => {

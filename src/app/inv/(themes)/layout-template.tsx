@@ -38,35 +38,35 @@ export function LayoutTemplate({ children }: { children: React.ReactNode }) {
   return (
     <div className="relative w-full h-full">
       <div className="relative z-10">
-        <StoryContextProvider>
-          <ShareModalContextProvider>
-            <ShareFormProvider>
-              <DateModalContextProvider>
-                <DateModalProvider>
-                  <MusicModalContextProvider>
-                    <MusicFormProvider>
-                      <VideoModalContextProvider>
-                        <VideoFormProvider>
-                          <GreetingModalContextProvider>
-                            <GreetingFormProvider>
-                              <GiftFormModalContextProvider>
-                                <GiftFormProvider>
-                                  <StoryFormModalContextProvider>
-                                    <StoryFormProvider>
-                                      <BrideFormModalContextProvider>
-                                        <BrideFormProvider>
-                                          <GalleryFormModalContextProvider>
-                                            <GalleryFormProvider>
-                                              <CoverFormModalContextProvider>
-                                                <CoverFormProvider>
-                                                  <EditorModalContextProvider>
-                                                    <EditorModalProvider>
-                                                      <GalleryContextProvider>
-                                                        <CoverContextProvider>
-                                                          <DeleteGreetingModalContextProvider>
-                                                            <DeleteGreetingModalProvider>
-                                                              <DeleteModalContextProvider>
-                                                                <DeleteModalProvider>
+        <DeleteModalContextProvider>
+          <DeleteModalProvider>
+            <StoryContextProvider>
+              <ShareModalContextProvider>
+                <ShareFormProvider>
+                  <DateModalContextProvider>
+                    <DateModalProvider>
+                      <MusicModalContextProvider>
+                        <MusicFormProvider>
+                          <VideoModalContextProvider>
+                            <VideoFormProvider>
+                              <GreetingModalContextProvider>
+                                <GreetingFormProvider>
+                                  <GiftFormModalContextProvider>
+                                    <GiftFormProvider>
+                                      <StoryFormModalContextProvider>
+                                        <StoryFormProvider>
+                                          <BrideFormModalContextProvider>
+                                            <BrideFormProvider>
+                                              <GalleryFormModalContextProvider>
+                                                <GalleryFormProvider>
+                                                  <CoverFormModalContextProvider>
+                                                    <CoverFormProvider>
+                                                      <EditorModalContextProvider>
+                                                        <EditorModalProvider>
+                                                          <GalleryContextProvider>
+                                                            <CoverContextProvider>
+                                                              <DeleteGreetingModalContextProvider>
+                                                                <DeleteGreetingModalProvider>
                                                                   <FullscreenModalContextProvider>
                                                                     <FullscreenModalProvider>
                                                                       <PageIndexProvider>
@@ -74,35 +74,35 @@ export function LayoutTemplate({ children }: { children: React.ReactNode }) {
                                                                       </PageIndexProvider>
                                                                     </FullscreenModalProvider>
                                                                   </FullscreenModalContextProvider>
-                                                                </DeleteModalProvider>
-                                                              </DeleteModalContextProvider>
-                                                            </DeleteGreetingModalProvider>
-                                                          </DeleteGreetingModalContextProvider>
-                                                        </CoverContextProvider>
-                                                      </GalleryContextProvider>
-                                                    </EditorModalProvider>
-                                                  </EditorModalContextProvider>
-                                                </CoverFormProvider>
-                                              </CoverFormModalContextProvider>
-                                            </GalleryFormProvider>
-                                          </GalleryFormModalContextProvider>
-                                        </BrideFormProvider>
-                                      </BrideFormModalContextProvider>
-                                    </StoryFormProvider>
-                                  </StoryFormModalContextProvider>
-                                </GiftFormProvider>
-                              </GiftFormModalContextProvider>
-                            </GreetingFormProvider>
-                          </GreetingModalContextProvider>
-                        </VideoFormProvider>
-                      </VideoModalContextProvider>
-                    </MusicFormProvider>
-                  </MusicModalContextProvider>
-                </DateModalProvider>
-              </DateModalContextProvider>
-            </ShareFormProvider>
-          </ShareModalContextProvider>
-        </StoryContextProvider>
+                                                                </DeleteGreetingModalProvider>
+                                                              </DeleteGreetingModalContextProvider>
+                                                            </CoverContextProvider>
+                                                          </GalleryContextProvider>
+                                                        </EditorModalProvider>
+                                                      </EditorModalContextProvider>
+                                                    </CoverFormProvider>
+                                                  </CoverFormModalContextProvider>
+                                                </GalleryFormProvider>
+                                              </GalleryFormModalContextProvider>
+                                            </BrideFormProvider>
+                                          </BrideFormModalContextProvider>
+                                        </StoryFormProvider>
+                                      </StoryFormModalContextProvider>
+                                    </GiftFormProvider>
+                                  </GiftFormModalContextProvider>
+                                </GreetingFormProvider>
+                              </GreetingModalContextProvider>
+                            </VideoFormProvider>
+                          </VideoModalContextProvider>
+                        </MusicFormProvider>
+                      </MusicModalContextProvider>
+                    </DateModalProvider>
+                  </DateModalContextProvider>
+                </ShareFormProvider>
+              </ShareModalContextProvider>
+            </StoryContextProvider>
+          </DeleteModalProvider>
+        </DeleteModalContextProvider>
       </div>
 
       <div className="z-[500000] relative">
