@@ -6,7 +6,6 @@ import {currentSession} from "@/helpers/current-session";
 import {redirect} from "next/navigation";
 import {prismaServer} from "@/helpers/db";
 import {revalidatePath} from "next/cache";
-import {maxPhotoSize} from "@/helpers/utils";
 import sharpCompress from "../helpers/sharp-compress";
 
 export async function galleryUploadAction(formData: FormData, url: string) {
@@ -39,10 +38,6 @@ export async function galleryUploadAction(formData: FormData, url: string) {
     return "Harap pilih foto";
   }
 
-  if(file.size > maxPhotoSize) {
-    return "Ukuran foto terlalu besar, maksimal 500KB setelah kompresi.";
-  }
-  
   // compress
   const arrayBuffer = await sharpCompress(await file.arrayBuffer());
 
