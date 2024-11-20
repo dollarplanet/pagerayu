@@ -29,6 +29,8 @@ import {ShareFormProvider} from "../components/share-form-provider";
 import {StoryContextProvider} from "../context/story-context";
 import { FullscreenModalContextProvider } from "../context/fullscreen-modal-context";
 import { FullscreenModalProvider } from "../components/fullscreen-modal-provider";
+import { DeleteGreetingModalContextProvider } from "../context/delete-greeting-modal-context";
+import { DeleteGreetingModalProvider } from "../components/delete-greeting-modal-provider";
 
 export function LayoutTemplate({children}: {children: React.ReactNode}) {
   return (
@@ -59,13 +61,17 @@ export function LayoutTemplate({children}: {children: React.ReactNode}) {
                                                     <EditorModalProvider>
                                                       <GalleryContextProvider>
                                                         <CoverContextProvider>
-                                                          <FullscreenModalContextProvider>
-                                                            <FullscreenModalProvider>
-                                                              <PageIndexProvider>
-                                                                {children}
-                                                              </PageIndexProvider>
-                                                            </FullscreenModalProvider>
-                                                          </FullscreenModalContextProvider>
+                                                          <DeleteGreetingModalContextProvider>
+                                                            <DeleteGreetingModalProvider>
+                                                              <FullscreenModalContextProvider>
+                                                                <FullscreenModalProvider>
+                                                                  <PageIndexProvider>
+                                                                    {children}
+                                                                  </PageIndexProvider>
+                                                                </FullscreenModalProvider>
+                                                              </FullscreenModalContextProvider>
+                                                            </DeleteGreetingModalProvider>
+                                                          </DeleteGreetingModalContextProvider>
                                                         </CoverContextProvider>
                                                       </GalleryContextProvider>
                                                     </EditorModalProvider>
@@ -95,7 +101,7 @@ export function LayoutTemplate({children}: {children: React.ReactNode}) {
 
       <div className="z-[500000] relative">
         <Toaster toastOptions={{
-          className: "!bg-black !text-white !p-1 !text-sm",
+          className: "!bg-black !text-white !py-1 !px-2 !text-sm",
         }}/>
       </div>
     </div>
