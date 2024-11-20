@@ -31,8 +31,8 @@ import { FullscreenModalContextProvider } from "../context/fullscreen-modal-cont
 import { FullscreenModalProvider } from "../components/fullscreen-modal-provider";
 import { DeleteGreetingModalContextProvider } from "../context/delete-greeting-modal-context";
 import { DeleteGreetingModalProvider } from "../components/delete-greeting-modal-provider";
-import { DeleteGalleryModalContextProvider } from "../context/delete-gallery-modal-context";
-import { DeleteGalleryModalProvider } from "../components/delete-gallery-modal-provider";
+import { DeleteModalContextProvider } from "../context/delete-modal-context";
+import { DeleteModalProvider } from "../components/delete-modal-provider";
 
 export function LayoutTemplate({ children }: { children: React.ReactNode }) {
   return (
@@ -65,8 +65,8 @@ export function LayoutTemplate({ children }: { children: React.ReactNode }) {
                                                         <CoverContextProvider>
                                                           <DeleteGreetingModalContextProvider>
                                                             <DeleteGreetingModalProvider>
-                                                              <DeleteGalleryModalContextProvider>
-                                                                <DeleteGalleryModalProvider>
+                                                              <DeleteModalContextProvider>
+                                                                <DeleteModalProvider>
                                                                   <FullscreenModalContextProvider>
                                                                     <FullscreenModalProvider>
                                                                       <PageIndexProvider>
@@ -74,8 +74,8 @@ export function LayoutTemplate({ children }: { children: React.ReactNode }) {
                                                                       </PageIndexProvider>
                                                                     </FullscreenModalProvider>
                                                                   </FullscreenModalContextProvider>
-                                                                </DeleteGalleryModalProvider>
-                                                              </DeleteGalleryModalContextProvider>
+                                                                </DeleteModalProvider>
+                                                              </DeleteModalContextProvider>
                                                             </DeleteGreetingModalProvider>
                                                           </DeleteGreetingModalContextProvider>
                                                         </CoverContextProvider>
