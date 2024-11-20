@@ -13,6 +13,10 @@ export default async function Page({searchParams}: any) {
     redirect("/");
   }
 
+  if (((await searchParams).action === "back") && ((await searchParams).transaction_status === "pending")) {
+    redirect("/invitation");
+  }
+
   if (await isForbidden(session.role, "INVITATION_VIEW")) {
     redirect("/invitation");
   }
