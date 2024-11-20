@@ -89,6 +89,9 @@ export async function checkoutAction(data: number[]) {
         where: {
           status: 1,
           creator: session.id,
+        }, 
+        select: {
+          orderId: true,
         }
       });
 
@@ -100,8 +103,8 @@ export async function checkoutAction(data: number[]) {
       });
 
       if (olds.length > 0) {
-        // cancel transaction on midtrans server
         for (const old of olds) {
+          // cancel transaction on midtrans server
           await cancelSnap(old.orderId);
         }
       }
