@@ -2,6 +2,7 @@
 
 import {auth} from "@/helpers/auth-config";
 import {prismaServer} from "@/helpers/db";
+import { STATUS } from "@/helpers/status";
 
 export async function getUserDataAction() {
   const session = await auth();
@@ -21,6 +22,15 @@ export async function getUserDataAction() {
       address: true,
       role: true,
       voucherActive: true,
+      transactionPending: {
+        where: {
+          status: STATUS.WAITPAYMENT,
+        },
+        take: 1,
+        select: {
+          id: true,
+        }
+      },
       eventActive: {
         select: {
           challengeRemain: true,

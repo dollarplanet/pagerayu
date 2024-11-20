@@ -83,12 +83,40 @@ export async function POST(req: NextRequest) {
       },
     );
   } else if (["expire", "cancel", "deny", "failure"].includes(body.transactionStatus)) {
-    // delete invoice from pending table
-    await prismaServer.transactionPending.deleteMany({
-      where: {
-        orderId: body.orderId,
+    await prismaServer.$transaction(async (tr) => {
+      const old = await tr.transactionPending.findUniqueOrThrow({
+        where: {
+          orderId: body.orderId,
+        },
+        include: {
+          items: {
+            select: {
+              url: true
+            }
+          },
+        }
+      });
+
+      // update invitation status
+      for (const item of old.items) {
+        tr.invitation.update({
+          where: {
+            url: item.url,
+          },
+          data: {
+            status: STATUS.UNPAID,
+          }
+        });
       }
+
+      // delete invoice from pending table
+      await prismaServer.transactionPending.deleteMany({
+        where: {
+          orderId: body.orderId,
+        }
+      });
     });
+
 
     return new Response(
       JSON.stringify({ message: "Berhasil" }),
