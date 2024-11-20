@@ -6,7 +6,7 @@ type ModalProps = {
   type?: "text" | "textarea",
   field?: string,
   url: string,
-  greetingId?: number,
+  itemId?: number,
   defaultValue?: string,
   defaultTimezone?: Timezone,
   bride?: "man" | "woman",

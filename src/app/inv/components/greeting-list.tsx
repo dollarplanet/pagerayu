@@ -23,7 +23,7 @@ export function GreetingList(props: Props) {
 
   const onDelete = async (greetingId: number) => {
     openModal({
-      greetingId: greetingId,
+      itemId: greetingId,
       url: props.url
     });
   };
