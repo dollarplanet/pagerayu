@@ -8,7 +8,7 @@ import { GalleryContext } from "../context/gallery-context";
 import Slider from "react-slick";
 import "slick-carousel/slick/slick.css";
 import "slick-carousel/slick/slick-theme.css";
-import { DeleteGalleryModalContext } from "../context/delete-gallery-modal-context";
+import { DeleteModalContext } from "../context/delete-modal-context";
 
 type Props = {
   data: gallery[],
@@ -17,7 +17,7 @@ type Props = {
 
 export function Gallery(props: Props) {
   const { index, setIndex } = useContext(GalleryContext)!;
-  const { openModal } = useContext(DeleteGalleryModalContext)!;
+  const { openModal } = useContext(DeleteModalContext)!;
 
   const handleDelete = async (id: number) => {
     if (!props.edit) return;
@@ -25,6 +25,7 @@ export function Gallery(props: Props) {
     openModal({
       itemId: id,
       url: "",
+      deleteType: "gallery",
     });
   };
 
