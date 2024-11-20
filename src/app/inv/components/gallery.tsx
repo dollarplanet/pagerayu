@@ -1,7 +1,6 @@
 "use client";
 
 import { gallery } from "@prisma/client";
-import { deletePhotoAction } from "../actions/delete-photo-action";
 import { toast } from "react-hot-toast";
 import Image from "next/image";
 import { useContext } from "react";
@@ -9,6 +8,7 @@ import { GalleryContext } from "../context/gallery-context";
 import Slider from "react-slick";
 import "slick-carousel/slick/slick.css";
 import "slick-carousel/slick/slick-theme.css";
+import { DeleteGalleryModalContext } from "../context/delete-gallery-modal-context";
 
 type Props = {
   data: gallery[],
@@ -17,21 +17,19 @@ type Props = {
 
 export function Gallery(props: Props) {
   const { index, setIndex } = useContext(GalleryContext)!;
+  const { openModal } = useContext(DeleteGalleryModalContext)!;
 
   const handleDelete = async (id: number) => {
     if (!props.edit) return;
 
-    if (confirm("Apakah Anda yakin ingin menghapus foto ini?")) {
-      const error = await deletePhotoAction(id);
-
-      if (error) {
-        toast.error(error);
-      }
-    }
+    openModal({
+      itemId: id,
+      url: "",
+    });
   };
 
   const onClick = () => {
-    if(!props.edit) return;
+    if (!props.edit) return;
 
     toast("Klik 2x untuk menghapus", {
       className: "!bg-black !text-white !p-0.5 !text-xs !z-[1000000]",

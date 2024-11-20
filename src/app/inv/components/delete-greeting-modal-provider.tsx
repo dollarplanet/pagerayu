@@ -14,13 +14,13 @@ export function DeleteGreetingModalProvider({ children }: any) {
   const onSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     if (!modalProps) return;
-    if (!modalProps.greetingId) return;
+    if (!modalProps.itemId) return;
 
     const data = new FormData(e.currentTarget);
 
     try {
       setLoading(true);
-      const error =await deleteGreetingAction(modalProps.greetingId, data.get("value") as string, modalProps.url);
+      const error =await deleteGreetingAction(modalProps.itemId, data.get("value") as string, modalProps.url);
 
       if (error) {
         toast.error(error);
