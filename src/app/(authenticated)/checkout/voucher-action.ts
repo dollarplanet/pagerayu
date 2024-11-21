@@ -5,6 +5,7 @@ import {prismaServer} from "@/helpers/db";
 import {isForbidden} from "@/helpers/is-forbidden";
 import {STATUS} from "@/helpers/status";
 import {oneDay} from "@/helpers/utils";
+import { revalidatePath } from "next/cache";
 import {redirect} from "next/navigation";
 
 export async function voucherAction(invitationId: number) {
@@ -137,6 +138,10 @@ export async function voucherAction(invitationId: number) {
       });
     }
   });
+
+  revalidatePath("/checkout");
+  revalidatePath("/transaction");
+  revalidatePath("/invitation");
 
   // redirect
   redirect("/invitation/success?voucher=on");
