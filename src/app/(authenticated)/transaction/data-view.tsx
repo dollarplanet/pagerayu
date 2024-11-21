@@ -36,7 +36,7 @@ export function DataView(props: GetTransactionAction & { query?: string }) {
   return (
     <div className="flex flex-col gap-4 items-stretch">
       {props.pending && <div className="flex flex-col gap-2 items-stretch">
-        <Link prefetch={false} href={props.pending.url} className="rounded-xl max-w-lg p-2 bg-gradient-to-r from-green-300 via-lime-200 to-teal-400">
+        <Link prefetch={false} href={props.pending.url} className="rounded-xl max-w-lg p-2 bg-gradient-to-r from-yellow-300 via-yellow-200 to-orange-400">
           <div className="flex flex-col gap-0 bg-white/60 rounded-lg p-4">
             <h2 className="font-bold mb-2">Menunggu Pembayaran</h2>
             <p className="text-sm font-medium h-3">Order ID:</p>

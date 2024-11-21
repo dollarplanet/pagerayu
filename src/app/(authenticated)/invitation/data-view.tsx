@@ -114,7 +114,8 @@ export function DataView(props: GetByCreatorAction & Props) {
                   {/* UPPER LEFT */}
                   <div className='flex flex-1 gap-2 items-center'>
                     <span className='font-bold'>{value.man} & {value.woman}</span>
-                    {(timeDiff < 1) && <Badge className="bg-red-50 text-red-600 font-semibold">Kadaluarsa</Badge>}
+                    {(timeDiff < 1) && (value.status !== STATUS.WAITPAYMENT) && <Badge className="bg-red-50 text-red-600 font-semibold">Kadaluarsa</Badge>}
+                    {(value.status === STATUS.WAITPAYMENT) && <Badge className="bg-orange-50 text-orange-600 font-semibold">Pembayaran</Badge>}
                   </div>
                   {/* UPPER RIGHT */}
                   <div className="hidden md:block">
