@@ -5,6 +5,7 @@ import { isForbidden } from "@/helpers/is-forbidden";
 import { cancelSnap, createSnap } from "@/helpers/midtrans";
 import { STATUS } from "@/helpers/status";
 import { checkoutSchema } from "@/schemas/checkout-schema";
+import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { parseAsync } from "valibot";
 
@@ -136,6 +137,10 @@ export async function checkoutAction(data: number[]) {
       }))
     });
   });
+
+  revalidatePath("/checkout");
+  revalidatePath("/transaction");
+  revalidatePath("/invitation");
 
   if (checkoutPage) {
     redirect(checkoutPage);
