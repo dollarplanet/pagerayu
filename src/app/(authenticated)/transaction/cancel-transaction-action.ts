@@ -38,16 +38,16 @@ export async function cancelTransactionAction() {
       if (olds.length > 0) {
         for (const old of olds) {
           // update invitation status
-          for (const item of (old.items ?? [])) {
-            trs.invitation.update({
-              where: {
-                url: item.url,
+          await trs.invitation.updateMany({
+            where: {
+              url: {
+                in: (old.items ?? []).map((item) => item.url),
               },
-              data: {
-                status: STATUS.UNPAID,
-              }
-            });
-          }
+            },
+            data: {
+              status: STATUS.UNPAID,
+            },
+          });
 
           // cancel transaction on midtrans server
           await cancelSnap(old.orderId);
@@ -61,7 +61,7 @@ export async function cancelTransactionAction() {
         }
       });
     });
-  } catch {
+  } catch (error) {
     return "Terjadi kesalahan";
   }
 

@@ -65,11 +65,11 @@ export function Form(props: Props) {
           <div>
             <label htmlFor="url">URL</label>
             <p className="text-xs font-bold text-gray-600">Hanya boleh mengandung huruf, angka, dan tanda pemisah (-)</p>
-            <div className="flex items-center justify-start gap-0">
-              <label htmlFor="url" className="bg-gray-200 h-9 pl-2 flex items-center rounded-l font-medium text-sm">
-                {process.env.NEXT_PUBLIC_HOSTNAME}/inv/{props.themeUrl}/
+            <div className="flex items-center justify-stretch gap-0">
+              <label htmlFor="url" className="bg-gray-200 h-9 pl-2 flex flex-1 min-w-max items-center w-full rounded-l font-medium text-sm">
+                <p>{process.env.NEXT_PUBLIC_HOSTNAME}/inv/{props.themeUrl}/</p>
               </label>
-              <input {...register("url")} type="text" name="url" id="url" className={`${inputClass} !rounded-l-none border-l-0 !outline-0 !pl-1 !font-bold`} />
+              <input {...register("url")} type="text" name="url" id="url" className={`${inputClass} !rounded-l-none w-full border-l-0 !outline-0 !pl-1 !font-bold`} />
             </div>
             <InputError errors={errors} name="url" />
           </div>
