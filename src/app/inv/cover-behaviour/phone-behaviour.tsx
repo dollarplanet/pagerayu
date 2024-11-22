@@ -2,7 +2,7 @@
 
 import { IconButton } from "@/components/icon-button";
 import { PiBirdDuotone, PiBirdFill, PiChatCircleDotsDuotone, PiChatCircleDotsFill, PiConfettiDuotone, PiConfettiFill, PiEnvelopeDuotone, PiEnvelopeFill, PiGiftDuotone, PiGiftFill, PiHandshakeDuotone, PiHandshakeFill, PiHeartDuotone, PiHeartFill, PiImageDuotone, PiImageFill, PiShareFatDuotone, PiSpadeDuotone, PiSpadeFill, PiVideoDuotone, PiVideoFill, } from "react-icons/pi";
-import { useContext, useEffect, useState } from "react";
+import { Fragment, useContext, useEffect, useState } from "react";
 import { PageIndexContext, PageType } from "../context/page-index-context";
 import { FullInvitation } from "../actions/get-full-invitation-action";
 import dynamic from "next/dynamic";
@@ -23,11 +23,14 @@ type Props = {
   bg: string;
 }
 
+const EditContextProvider = dynamic(() => import("./edit-context-provider").then((mod) => mod.EditContextProvider), { ssr: false });
+
 export function PhoneBehaviour(props: Props) {
   const { currentPage, setPageIndex, indexOfPage, pageActive, setPages, pages } = useContext(PageIndexContext)!;
   const { openModal: share } = useContext(ShareModalContext)!;
   const [navShow, setNavShow] = useState(false);
   const { start, reset, seconds, pause } = useStopwatch();
+  const EditContextProviderComponent = props.edit ? EditContextProvider : Fragment;
 
   useEffect(() => {
     if ((seconds >= 5) && (currentPage() === "STORY")) {
@@ -112,42 +115,40 @@ export function PhoneBehaviour(props: Props) {
   } as { [key in PageType]: React.ReactNode };
 
   return (
-    <div className={`h-view relative ${props.bg}`}>
-      <div className={`transition-out ${(currentPage() !== "COVER") ? "duration-[2s]" : "duration-0"} ${(currentPage() !== "COVER") ? "-top-[3000px]" : "top-0"} overflow-clip h-full w-full fixed left-0 z-50 flex justify-center items-stretch`}>
-        <div className="w-full h-full md:max-w-[500px] overflow-clip">
-          <props.Cover />
-        </div>
-      </div>
-      <div className={`z-40 transition-all duration-[0.5s] fixed left-0 h-view w-full no-bar flex justify-center items-stretch`}>
-        <div className="w-full h-full md:max-w-[500px] overflow-clip relative">
-          <div className={`transition-all duration-[1s] absolute bottom-2 right-2 z-30 flex flex-col items-end gap-3`} >
-            <IconButton onClick={copyShareText} className={`!rounded-full ${props.navBg} ${props.navFg} backdrop-blur !min-h-8 !min-w-8 !max-h-8 !max-w-8`}><PiShareFatDuotone className="w-full" /></IconButton>
-            <MusicPlayer url={props.url} edit={props.edit} music={props.data.detail!.music} />
-          </div>
-
-          <div className={`transition-all duration-[1s] absolute z-30 bottom-2 ${navShow ? "left-2" : "-left-32"} h-auto w-9 p-0.5 flex-col rounded-full backdrop-blur shadow-md ${(currentPage() !== "COVER") ? "opacity-100" : "opacity-0"} ${props.navBg}`}>
-            {pages.map((page, index) => (
-              <div key={index}>
-                {navigatorMap[page]}
-              </div>
-            ))}
-          </div>
-
-          {!navShow && <div onClick={() => {
-            setNavShow(true);
-            start();
-          }} className="absolute z-30 bottom-0 left-0 h-view w-24 cursor-pointer" />
-          }
-
-          <div>
-            {props.children}
+    <EditContextProviderComponent>
+      <div className={`h-view relative ${props.bg}`}>
+        <div className={`transition-out ${(currentPage() !== "COVER") ? "duration-[2s]" : "duration-0"} ${(currentPage() !== "COVER") ? "-top-[3000px]" : "top-0"} overflow-clip h-full w-full fixed left-0 z-50 flex justify-center items-stretch`}>
+          <div className="w-full h-full md:max-w-[500px] overflow-clip">
+            <props.Cover />
           </div>
         </div>
+        <div className={`z-40 transition-all duration-[0.5s] fixed left-0 h-view w-full no-bar flex justify-center items-stretch`}>
+          <div className="w-full h-full md:max-w-[500px] overflow-clip relative">
+            <div className={`transition-all duration-[1s] absolute bottom-2 right-2 z-30 flex flex-col items-end gap-3`} >
+              <IconButton onClick={copyShareText} className={`!rounded-full ${props.navBg} ${props.navFg} backdrop-blur !min-h-8 !min-w-8 !max-h-8 !max-w-8`}><PiShareFatDuotone className="w-full" /></IconButton>
+              <MusicPlayer url={props.url} edit={props.edit} music={props.data.detail!.music} />
+            </div>
+            <div className={`transition-all duration-[1s] absolute z-30 bottom-2 ${navShow ? "left-2" : "-left-32"} h-auto w-9 p-0.5 flex-col rounded-full backdrop-blur shadow-md ${(currentPage() !== "COVER") ? "opacity-100" : "opacity-0"} ${props.navBg}`}>
+              {pages.map((page, index) => (
+                <div key={index}>
+                  {navigatorMap[page]}
+                </div>
+              ))}
+            </div>
+            {!navShow && <div onClick={() => {
+              setNavShow(true);
+              start();
+            }} className="absolute z-30 bottom-0 left-0 h-view w-24 cursor-pointer" />
+            }
+            <div>
+              {props.children}
+            </div>
+          </div>
+        </div>
+        {props.Background && <div className="fixed top-0 left-0 w-full h-full hidden md:block">
+          <props.Background />
+        </div>}
       </div>
-
-      {props.Background && <div className="fixed top-0 left-0 w-full h-full hidden md:block">
-        <props.Background />
-      </div>}
-    </div>
+    </EditContextProviderComponent>
   );
 }
