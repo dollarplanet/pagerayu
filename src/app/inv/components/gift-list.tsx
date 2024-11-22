@@ -20,11 +20,11 @@ type Props = {
 }
 
 export function GiftList(props: Props) {
-  const {openModal, loading} = useContext(DeleteModalContext)!;
+  const { openModal, loading } = useContext(DeleteModalContext)!;
 
   const onClick = async (id: number) => {
     if (!props.edit) return;
-    
+
     openModal({
       itemId: id,
       url: "",
@@ -45,16 +45,21 @@ export function GiftList(props: Props) {
     <div className="w-full self-stretch relative animate-fadeIn">
       <Slider className="w-full" centerMode={true} slidesToShow={1} adaptiveHeight={true} autoplay={true} infinite={false}>
         {props.gift.map((gift, index) => (
-          <div key={index} className="px-2 pb-4">
-            <div onDoubleClick={() => onCopy(gift.accountNumber ?? "")} className={`cursor-pointer flex shadow-lg items-center gap-4 rounded-xl w-full p-2 ${props.bg ?? "bg-gray-200"} relative h-full`}>
+          <div key={index} className={`px-2 pb-4 ${props.fg ?? "text-black"}`}>
+            <div onDoubleClick={() => onCopy(gift.accountNumber ?? "")} className={`cursor-pointer flex flex-col shadow-lg items-center gap-4 rounded-xl w-full overflow-clip ${props.bg ?? "bg-gray-200"} relative h-full`}>
+              <div className="w-full h-3 relative opacity-30">
+                <Image className="w-full object-cover bg-bottom" fill alt="payment" width={0} height={0} src={gift.payment.logo!} />
+              </div>
               {props.edit && <IconButton disabled={loading} onClick={() => onClick(gift.id)} className="absolute disabled:!bg-gray-400 -right-2 top-0 !bg-red-600 !rounded-full !text-white">
                 <BiTrash />
               </IconButton>}
-              <Image className="self-start w-auto h-auto max-w-24" alt="payment" width={0} height={0} src={gift.payment.logo!} />
-              <div className={`text-start flex-1 w-full h-full ${props.fg ?? "text-black"}`}>
-                <p className="font-bold break-all">{gift.accountNumber}</p>
-                <p className="text-xs"><span className="font-bold text-xs">a/n </span>{gift.accountName}</p>
-                <p className="text-sm">{gift.payment.name}</p>
+              <p className="font-bold break-all text-start px-4">{gift.accountNumber}</p>
+              <div className="flex gap-2 w-full items-center px-4 pb-4">
+                <Image className="w-auto h-auto max-w-16" alt="payment" width={0} height={0} src={gift.payment.logo!} />
+                <div className="text-start flex-1 w-full h-full">
+                  <p className="text-sm h-3"><span className="font-bold text-xs">a/n </span>{gift.accountName}</p>
+                  <p>{gift.payment.name}</p>
+                </div>
               </div>
             </div>
           </div>
