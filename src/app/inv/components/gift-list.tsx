@@ -47,10 +47,10 @@ export function GiftList(props: Props) {
         {props.gift.map((gift, index) => (
           <div key={index} className={`px-2 pb-4 ${props.fg ?? "text-black"}`}>
             <div onDoubleClick={() => onCopy(gift.accountNumber ?? "")} className={`cursor-pointer flex flex-col shadow-lg items-center gap-4 rounded-xl w-full overflow-clip ${props.bg ?? "bg-gray-200"} relative h-full`}>
-              <div className="w-full h-3 relative opacity-30">
-                <Image className="w-full object-cover bg-bottom" fill alt="payment" width={0} height={0} src={gift.payment.logo!} />
+              <div className="w-full h-8 relative opacity-30">
+                <Image className="w-full object-cover bg-bottom blur" fill alt="payment" width={0} height={0} src={gift.payment.logo!} />
               </div>
-              {props.edit && <IconButton disabled={loading} onClick={() => onClick(gift.id)} className="absolute disabled:!bg-gray-400 -right-2 top-0 !bg-red-600 !rounded-full !text-white">
+              {props.edit && <IconButton disabled={loading} onClick={() => onClick(gift.id)} className="absolute disabled:!bg-gray-400 right-0 top-0 !bg-red-600 !rounded-full !text-white">
                 <BiTrash />
               </IconButton>}
               <p className="font-bold break-all text-start px-4">{gift.accountNumber}</p>
