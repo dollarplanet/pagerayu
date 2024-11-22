@@ -52,7 +52,7 @@ export function GiftCard(props: Props) {
         {props.edit && <IconButton disabled={props.loading} onClick={() => props.onClick(props.gift.id)} className="absolute disabled:!bg-gray-400 right-0 top-0 !bg-red-600 !rounded-full !text-white">
           <BiTrash />
         </IconButton>}
-        <p className="text-start self-start font-medium text-xs px-[16px]">Nomor Rekening</p>
+        <p className="text-start self-start font-medium text-xs px-[16px] pb-2">Nomor Rekening</p>
         <p style={{ fontSize: fontSize() }} className="break-all self-start text-start px-[16px] pb-4">{props.gift.accountNumber}</p>
         <div className="flex gap-2 w-full items-center px-[16px] pb-4">
           <Image className="w-auto h-auto max-w-16" alt="payment" width={0} height={0} src={props.gift.payment.logo!} />
