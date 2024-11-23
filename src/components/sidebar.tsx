@@ -45,7 +45,7 @@ export function Sidebar(props: Props) {
         </Link>
 
         <SidebarMenu badge={props.badges?.unpaid} onClick={props.onClose} icon={BiCart} path="/checkout" role={props.user.role} >
-          Checkout
+          Keranjang
         </SidebarMenu>
 
         <SidebarMenu onClick={props.onClose} icon={BiTransfer} path="/transaction" role={props.user.role} >

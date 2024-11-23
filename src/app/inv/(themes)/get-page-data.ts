@@ -1,8 +1,8 @@
-import {currentSession} from "@/helpers/current-session";
-import {getFullInvitationAction} from "../actions/get-full-invitation-action";
-import {isAllowed} from "@/helpers/is-allowed";
-import {prismaServer} from "@/helpers/db";
-import {notFound, redirect} from "next/navigation";
+import { currentSession } from "@/helpers/current-session";
+import { getFullInvitationAction } from "../actions/get-full-invitation-action";
+import { isAllowed } from "@/helpers/is-allowed";
+import { prismaServer } from "@/helpers/db";
+import { notFound, redirect } from "next/navigation";
 import { getSampleInvitationAction } from "../actions/get-sample-invitation-action";
 
 export async function getPageData(fullUrl: string, isEdit: boolean, sureUrl: string) {
@@ -10,7 +10,7 @@ export async function getPageData(fullUrl: string, isEdit: boolean, sureUrl: str
   const isSample = sureUrl === "sample";
   const data = isSample ? await getSampleInvitationAction(fullUrl) : await getFullInvitationAction(fullUrl, isEdit);
 
-  if(!data) {
+  if (!data) {
     notFound();
   }
 
@@ -21,10 +21,13 @@ export async function getPageData(fullUrl: string, isEdit: boolean, sureUrl: str
     },
   }) : undefined;
 
-  if(!edit && data.expiredAt && (data.expiredAt < new Date()) && !isSample) {
-    redirect("/raise/expired");
+  if (!edit && data.trashedAt) {
+    notFound();
   }
 
+  if (!edit && data.expiredAt && (data.expiredAt < new Date()) && !isSample) {
+    redirect("/raise/expired");
+  }
 
   return {
     data,

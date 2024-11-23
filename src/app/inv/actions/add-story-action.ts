@@ -6,7 +6,6 @@ import {currentSession} from "@/helpers/current-session";
 import {redirect} from "next/navigation";
 import {prismaServer} from "@/helpers/db";
 import {revalidatePath} from "next/cache";
-import {maxPhotoSize} from "@/helpers/utils";
 import sharpCompress from "../helpers/sharp-compress";
 
 export async function addStoryAction(formData: FormData, url: string, description: string) {
@@ -42,10 +41,6 @@ export async function addStoryAction(formData: FormData, url: string, descriptio
 
   if(!invitation.storyOn) return redirect("/raise/forbidden");
   if(invitation.creator !== session.id) return redirect("/raise/forbidden");
-
-  if(file.size > maxPhotoSize) {
-    return "Ukuran foto terlalu besar, maksimal 500KB setelah kompresi.";
-  }
 
   // compress
   const arrayBuffer = await sharpCompress(await file.arrayBuffer());

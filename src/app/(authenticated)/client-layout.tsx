@@ -27,7 +27,7 @@ export function ManagementClientLayout({ children, userData }: Props) {
 
   useEffect(() => {
     if (pathname.includes('/checkout')) {
-      setTitle('Checkout');
+      setTitle('Keranjang');
     } else if (pathname.includes('/invitation')) {
       setTitle('Undangan Anda');
     } else if (pathname.includes('/comment')) {
@@ -98,7 +98,7 @@ export function ManagementClientLayout({ children, userData }: Props) {
             </div>
 
             <div className="w-full shadow-md font-medium text-sm sticky top-0 z-20">
-              {(pathname !== "/checkout") && userData?.voucherActive && <Link prefetch={false} href="/checkout" className="px-4 py-1 bg-gradient-to-r from-yellow-300 via-yellow-200 to-orange-400 flex gap-2">
+              {(pathname !== "/checkout") && userData?.voucherActive && <Link prefetch={false} href="/checkout" className="px-4 py-1 bg-gradient-to-r from-green-300 via-green-200 to-teal-400 flex gap-2">
                 <p className="line-clamp-1">Pakai voucher gratis 1 undangan</p>
                 <div className="animate-heartbeat">🎉</div>
               </Link>}
@@ -106,6 +106,10 @@ export function ManagementClientLayout({ children, userData }: Props) {
                 <p className="line-clamp-1">Beli {userData?.eventActive?.challengeRemain} lagi gratis voucher 1 undangan</p>
                 <div className="animate-heartbeat">👏</div>
               </div>}
+              {!pathname.includes("/transaction") && ((userData?.transactionPending.length ?? 0) > 0) && <Link prefetch={false} href="/transaction" className="px-4 py-1 bg-gradient-to-r from-yellow-300 via-yellow-200 to-orange-400 flex gap-2">
+                <p className="line-clamp-1">Pembayaran menunggu, klik untuk melanjutkan</p>
+                <div className="animate-heartbeat">💲</div>
+              </Link>}
             </div>
 
             {children}

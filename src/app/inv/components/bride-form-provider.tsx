@@ -7,14 +7,15 @@ import { IconButton } from "@/components/icon-button";
 import { Spinner } from "@/components/spinner";
 import { changeBridePhotoAction } from "../actions/change-bride-photo-action";
 import { BrideFormModalContext } from "../context/bride-form-modal-context";
-import { deleteBridePhotoAction } from "../actions/delete-bride-photo-action";
 import browserCompress from "../helpers/browser-compress";
+import { DeleteModalContext } from "../context/delete-modal-context";
 
 
 export function BrideFormProvider({ children }: any) {
   const galleryForm = useForm();
   const [fileSize, setFileSize] = useState(0);
   const { loading, setLoading, modalOpen, modalProps, closeModal } = useContext(BrideFormModalContext)!;
+  const { openModal } = useContext(DeleteModalContext)!;
 
   const fileOversize = useCallback(() => {
     return fileSize > maxPhotoSize;
@@ -42,6 +43,7 @@ export function BrideFormProvider({ children }: any) {
         galleryForm.reset();
         closeModal();
         setFileSize(0);
+        toast.success("Perubahan berhasil disimpan");
       }
 
     } finally {
@@ -68,16 +70,13 @@ export function BrideFormProvider({ children }: any) {
     if (!modalProps) return;
     if (!modalProps.bride) return;
 
-    const answer = confirm("Yakin ingin menghapus foto pengantin?");
-    if (!answer) return;
-
     try {
-      setLoading(true);
-      await deleteBridePhotoAction(modalProps.url, modalProps.bride);
-    } catch {
-      toast.error("Terjadi kesalahan");
+      openModal({
+        url: modalProps.url,
+        bride: modalProps.bride,
+        deleteType: "bride",
+      });
     } finally {
-      setLoading(false);
       closeModal();
     }
   };

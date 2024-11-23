@@ -37,13 +37,14 @@ export async function deleteBridePhotoAction(url: string, bride: "man" | "woman"
     // delete
     await prismaServer.$transaction(async (trs) => {
       // update invitation
+      const additional = (bride === "man") ? {manPhoto: null} : {womanPhoto: null};
+
       await trs.detail.update({
         where: {
           invId: invitation.id,
         },
         data: {
-          manPhoto: (bride === "man") ? undefined : invitation.detail?.manPhoto,
-          womanPhoto: (bride === "woman") ? undefined : invitation.detail?.womanPhoto,
+          ...additional,
           updatedAt: new Date(),
         },
       });

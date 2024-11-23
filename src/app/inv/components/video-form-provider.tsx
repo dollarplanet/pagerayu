@@ -24,6 +24,7 @@ export function VideoFormProvider({children}: any) {
         key: "video",
         value: data.get("value"),
       });
+      toast.success("Perubahan berhasil disimpan");
     } catch {
       toast.error("Terjadi kesalahan");
     } finally {

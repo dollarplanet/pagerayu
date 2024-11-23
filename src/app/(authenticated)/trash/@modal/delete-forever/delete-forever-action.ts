@@ -6,6 +6,7 @@ import {revalidatePath} from "next/cache";
 import {rm} from "fs/promises";
 import path from "path";
 import {isForbidden} from "@/helpers/is-forbidden";
+import { redirect } from "next/navigation";
 
 export async function deleteForeverAction(url: string) {
   const session = await currentSession();
@@ -15,7 +16,7 @@ export async function deleteForeverAction(url: string) {
   }
 
   if (await isForbidden(session.role, "TRASH_DELETE")) {
-    throw new Error();
+    redirect("/raise/forbidden");
   }
 
   await prismaServer.$transaction(async (trs) => {
