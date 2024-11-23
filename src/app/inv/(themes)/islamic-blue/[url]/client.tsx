@@ -47,7 +47,7 @@ export function Client(props: MainProps) {
     <PhoneBehaviour Background={Background} bg="bg-blue-950" navBg="bg-black/50" navFg="text-white/50" url={props.data.url} data={props.data} edit={props.edit} Cover={() => <Cover {...props} />}>
       <div className="font-albert flex flex-col items-stretch leading-8 w-full h-full text-center">
 
-        {(["COVER", "OPENING"].includes(currentPage())) && <Wrapper>
+        {(currentPage() === "OPENING") && <Wrapper>
           <div className="p-4">
             <TextEdit url={props.data.url} className="font-luckiestGuy text-2xl animate-fadeIn" name="title2">{detail.title2}</TextEdit>
             <div className="h-8" />
@@ -99,7 +99,7 @@ export function Client(props: MainProps) {
             <div className="absolute animate-slideInTop4 top-24 left-2 p-5% box-border bg-blue-50 blur-sm backdrop-blur rounded-full overflow-clip" />
             <div className="absolute animate-slideInBottom2 bottom-48 right-4 w-4 h-4 box-border bg-blue-50 blur-sm rounded-full overflow-clip" />
 
-            <div className="absolute animate-fadeIn top-0 left-0 flex w-full h-full items-start justify-center p-8">
+            <div className="absolute animate-fadeIn top-0 left-0 flex w-full h-full items-center justify-center p-8">
               <div className="p-4 py-16 b border-8 border-blue-50 text-white rounded-full bg-blue-950/50">
                 <TextEdit url={props.data.url} name="title5" className="font-luckiestGuy text-2xl font-medium">{detail.title5}</TextEdit>
                 <p className="font-medium text-4xl">{dayNameRel(detail.contract, detail.contractTimezone)}</p>
@@ -123,7 +123,7 @@ export function Client(props: MainProps) {
             <div className="absolute animate-slideInTop4 top-24 left-2 p-5% box-border bg-blue-50 blur-sm backdrop-blur rounded-full overflow-clip" />
             <div className="absolute animate-slideInBottom2 bottom-48 right-4 w-4 h-4 box-border bg-blue-50 blur-sm rounded-full overflow-clip" />
 
-            <div className="absolute animate-fadeIn top-0 left-0 flex w-full h-full items-start justify-center p-8">
+            <div className="absolute animate-fadeIn top-0 left-0 flex w-full h-full items-center justify-center p-8">
               <div className="p-4 py-16 b border-8 border-blue-50 text-white rounded-full bg-blue-950/50">
                 <TextEdit url={props.data.url} name="title4" className="font-luckiestGuy text-2xl font-medium">{detail.title4}</TextEdit>
                 <p className="font-medium text-4xl">{dayNameRel(detail.reception, detail.receptionTimezone)}</p>

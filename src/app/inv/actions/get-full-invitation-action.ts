@@ -1,12 +1,13 @@
 "use server";
 
-import {prismaServer} from "@/helpers/db";
-import {STATUS} from "@/helpers/status";
-import {detail, gallery, gift, greeting, payment, story} from "@prisma/client";
+import { prismaServer } from "@/helpers/db";
+import { STATUS } from "@/helpers/status";
+import { detail, gallery, gift, greeting, payment, story } from "@prisma/client";
 
 export type FullInvitation = {
   creator: number | null;
   expiredAt: Date;
+  trashedAt?: Date | null;
   man: string | null;
   themeId: number;
   woman: string | null;
@@ -34,6 +35,7 @@ export async function getFullInvitationAction(url: string, edit: boolean) {
           }
         },
         select: {
+          trashedAt: true,
           creator: true,
           visitor: true,
           expiredAt: true,
@@ -53,7 +55,7 @@ export async function getFullInvitationAction(url: string, edit: boolean) {
         },
       });
 
-      if(!edit) {
+      if (!edit) {
         await trs.invitation.update({
           where: {
             url: url,
@@ -70,9 +72,9 @@ export async function getFullInvitationAction(url: string, edit: boolean) {
     return undefined;
   }
 
-  if(temp) {
+  if (temp) {
     delete temp.visitor;
   }
-  
+
   return temp;
 }

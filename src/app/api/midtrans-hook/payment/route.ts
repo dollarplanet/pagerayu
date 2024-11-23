@@ -36,7 +36,7 @@ class MidtransRequest {
 }
 
 export async function POST(req: NextRequest) {
-  const raw  = await req.json();
+  const raw = await req.json();
   const body = new MidtransRequest(raw);
 
   // verify signature
@@ -47,14 +47,31 @@ export async function POST(req: NextRequest) {
 
   // processing
   if (body.transactionStatus === "pending") {
-    // update transaction status
-    await prismaServer.transactionPending.update({
-      where: {
-        orderId: body.orderId,
-      },
-      data: {
-        status: 1,
-      }
+    await prismaServer.$transaction(async (tr) => {
+      // update transaction status
+      const updated = await tr.transactionPending.update({
+        where: {
+          orderId: body.orderId,
+        },
+        data: {
+          status: 1,
+        },
+        select: {
+          items: true,
+        }
+      });
+
+      // updae invitation status
+      await tr.invitation.updateMany({
+        data: {
+          status: STATUS.WAITPAYMENT,
+        },
+        where: {
+          url: {
+            in: updated.items.map((val) => val.url),
+          },
+        }
+      });
     });
 
     return new Response(
@@ -66,12 +83,40 @@ export async function POST(req: NextRequest) {
       },
     );
   } else if (["expire", "cancel", "deny", "failure"].includes(body.transactionStatus)) {
-    // delete invoice from pending table
-    await prismaServer.transactionPending.deleteMany({
-      where: {
-        orderId: body.orderId,
-      }
+    await prismaServer.$transaction(async (tr) => {
+      const old = await tr.transactionPending.findUnique({
+        where: {
+          orderId: body.orderId,
+        },
+        select: {
+          items: {
+            select: {
+              url: true
+            }
+          },
+        }
+      });
+
+      // update invitation status
+      await tr.invitation.updateMany({
+        where: {
+          url: {
+            in: (old?.items ?? []).map((item) => item.url),
+          },
+        },
+        data: {
+          status: STATUS.UNPAID,
+        },
+      });
+
+      // delete invoice from pending table
+      await prismaServer.transactionPending.deleteMany({
+        where: {
+          orderId: body.orderId,
+        }
+      });
     });
+
 
     return new Response(
       JSON.stringify({ message: "Berhasil" }),

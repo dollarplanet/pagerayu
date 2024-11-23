@@ -27,6 +27,7 @@ export function DateModalProvider({children}: any) {
         value: new Date(data.get("value") as string),
         timezone: data.get("timezone") as Timezone,
       });
+      toast.success("Perubahan berhasil disimpan");
     } catch {
       toast.error("Terjadi kesalahan");
     } finally {

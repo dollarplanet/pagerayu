@@ -3,7 +3,7 @@ import {getByCreatorAction, GetByCreatorAction} from "./get-by-creator-action";
 import {useState, useRef, useEffect} from "react";
 import {Fallback} from "./fallback";
 import {IconButton} from "@/components/icon-button";
-import {BiBookmarkAltPlus, BiCart, BiCheckCircle, BiCommentDots, BiEdit, BiLock, BiShowAlt, BiSolidCreditCardAlt, BiTrash} from "react-icons/bi";
+import {BiBookmarkAltPlus, BiCart, BiCheckCircle, BiCommentDots, BiEdit, BiLock, BiShowAlt, BiSolidCreditCardAlt, BiTrash, BiWindowOpen} from "react-icons/bi";
 import {STATUS} from "@/helpers/status";
 import Link from "next/link";
 import {Badge} from "@/components/badge";
@@ -84,11 +84,16 @@ export function DataView(props: GetByCreatorAction & Props) {
                   <BiTrash />
                 </IconButton>
               </Link>}
-              {<Link prefetch={false} href={`/inv/${value.url}?edit=on`}>
+              <Link prefetch={false} href={`/inv/${value.url}?edit=on`}>
                 <IconButton className="!max-h-6 !min-h-6">
                   <BiEdit />
                 </IconButton>
-              </Link>}
+              </Link>
+              <Link prefetch={false} href={`/inv/${value.url}`}>
+                <IconButton className="!max-h-6 !min-h-6">
+                  <BiWindowOpen />
+                </IconButton>
+              </Link>
             </div>
           );
         };
@@ -109,7 +114,8 @@ export function DataView(props: GetByCreatorAction & Props) {
                   {/* UPPER LEFT */}
                   <div className='flex flex-1 gap-2 items-center'>
                     <span className='font-bold'>{value.man} & {value.woman}</span>
-                    {(timeDiff < 1) && <Badge className="bg-red-50 text-red-600 font-semibold">Kadaluarsa</Badge>}
+                    {(timeDiff < 1) && (value.status !== STATUS.WAITPAYMENT) && <Badge className="bg-red-50 text-red-600 font-semibold">Kadaluarsa</Badge>}
+                    {(value.status === STATUS.WAITPAYMENT) && <Badge className="bg-orange-50 text-orange-600 font-semibold">Pembayaran</Badge>}
                   </div>
                   {/* UPPER RIGHT */}
                   <div className="hidden md:block">

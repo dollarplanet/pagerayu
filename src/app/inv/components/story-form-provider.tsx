@@ -38,6 +38,7 @@ export function StoryFormProvider({ children }: any) {
         storyForm.reset();
         closeModal();
         setFileSize(0);
+        toast.success("Perubahan berhasil disimpan");
       }
 
     } finally {

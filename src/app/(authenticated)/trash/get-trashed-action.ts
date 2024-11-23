@@ -3,6 +3,7 @@ import {currentSession} from "@/helpers/current-session";
 import {prismaServer} from "@/helpers/db";
 import {isForbidden} from "@/helpers/is-forbidden";
 import {STATUS} from "@/helpers/status";
+import { redirect } from "next/navigation";
 
 export async function getTrashedAction() {
 
@@ -14,7 +15,7 @@ export async function getTrashedAction() {
   }
 
   if (await isForbidden(session.role, "TRASH_VIEW")) {
-    throw new Error();
+    redirect("/raise/forbidden");
   }
 
   const data = await prismaServer.invitation.findMany({

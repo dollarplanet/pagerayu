@@ -1,23 +1,24 @@
-import {useForm} from "react-hook-form";
-import {toast} from "react-hot-toast";
-import {Button} from "@/components/button";
-import {ChangeEvent, useCallback, useContext, useEffect, useState} from "react";
-import {changeCoverAction} from "@/app/inv/actions/change-cover-action";
-import {maxPhotoSize} from "@/helpers/utils";
-import {CoverFormModalContext} from "../context/cover-form-modal-context";
-import {IconButton} from "@/components/icon-button";
-import {Spinner} from "@/components/spinner";
-import {deleteCoverAction} from "../actions/delete-cover-action";
+import { useForm } from "react-hook-form";
+import { toast } from "react-hot-toast";
+import { Button } from "@/components/button";
+import { ChangeEvent, useCallback, useContext, useEffect, useState } from "react";
+import { changeCoverAction } from "@/app/inv/actions/change-cover-action";
+import { maxPhotoSize } from "@/helpers/utils";
+import { CoverFormModalContext } from "../context/cover-form-modal-context";
+import { IconButton } from "@/components/icon-button";
+import { Spinner } from "@/components/spinner";
 import browserCompress from "../helpers/browser-compress";
+import { DeleteModalContext } from "../context/delete-modal-context";
 
 
-export function CoverFormProvider({children}: any) {
+export function CoverFormProvider({ children }: any) {
   const coverForm = useForm();
   const [fileSize, setFileSize] = useState(0);
-  const {loading, setLoading, modalOpen, modalProps, closeModal} = useContext(CoverFormModalContext)!;
+  const { loading, setLoading, modalOpen, modalProps, closeModal } = useContext(CoverFormModalContext)!;
+  const { openModal } = useContext(DeleteModalContext)!;
 
-  const uploadImage = async ({file}: any) => {
-    if(!modalProps?.url) return;
+  const uploadImage = async ({ file }: any) => {
+    if (!modalProps?.url) return;
     try {
       setLoading(true);
       const assignedFile = await browserCompress(file[0], fileOversize());
@@ -26,7 +27,7 @@ export function CoverFormProvider({children}: any) {
       formData.append("file", assignedFile);
       const error = await changeCoverAction(formData, modalProps.url);
 
-      if(error) {
+      if (error) {
         toast.error(error);
       } else {
         coverForm.reset();
@@ -47,7 +48,7 @@ export function CoverFormProvider({children}: any) {
       // do nothing
     }
 
-    if(e.target.files) {
+    if (e.target.files) {
       setFileSize(e.target.files[0].size);
     } else {
       setFileSize(0);
@@ -65,18 +66,14 @@ export function CoverFormProvider({children}: any) {
   }, [modalOpen]);
 
   const onDelete = async () => {
-    if(!modalProps) return;
-    
-    const answer =  confirm("Yakin ingin menghapus foto sampul?");
-    if (!answer) return;
+    if (!modalProps) return;
 
     try {
-      setLoading(true);
-      await deleteCoverAction(modalProps.url);
-    } catch {
-      toast.error("Terjadi kesalahan");
+      openModal({
+        url: modalProps?.url,
+        deleteType: "cover",
+      });
     } finally {
-      setLoading(false);
       closeModal();
     }
   };
