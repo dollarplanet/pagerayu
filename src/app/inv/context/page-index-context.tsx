@@ -3,6 +3,7 @@
 import { TouchEvent, useRef, useState, WheelEvent, createContext, useCallback, useContext, useEffect, useLayoutEffect } from "react";
 import { MusicModalContext } from "./music-form-modal-context";
 import { FullscreenModalContext } from "./fullscreen-modal-context";
+import { ScreenContext } from "./screen-context";
 
 export type PageType = "COVER" | "OPENING" | "MAN" | "WOMAN" | "GALLERY" | "CONTRACT" | "RECEPTION" | "STORY" | "VIDEO" | "GIFT" | "GREETING";
 
@@ -16,6 +17,7 @@ function usePageIndex() {
   const [isLast, setIsLast] = useState(false);
   const [isFirst, setIsFirst] = useState(false);
   const {fullscreenConfirm, fullscreenConfirmClose} = useContext(FullscreenModalContext)!;
+  const {requestFullscreen} = useContext(ScreenContext)!;
 
   useEffect(() => {
     setIsLast((pages.length - 1) === pageIndex);
@@ -77,8 +79,7 @@ function usePageIndex() {
   const openCover = async () => {
     try {
       setPlaying(!(process.env.NEXT_PUBLIC_DEVELOPMENT));
-      await document.documentElement.requestFullscreen();
-      await screen.orientation.lock("portrait");
+      await requestFullscreen();
     } catch {
       // do nothing
     } finally {

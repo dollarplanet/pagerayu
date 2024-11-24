@@ -8,12 +8,14 @@ import { Spinner } from "@/components/spinner";
 import { galleryUploadAction } from "../actions/gallery-upload-action";
 import { GalleryFormModalContext } from "../context/gallery-form-modal-context";
 import browserCompress from "../helpers/browser-compress";
+import { ScreenContext } from "../context/screen-context";
 
 
 export function GalleryFormProvider({ children }: any) {
   const galleryForm = useForm();
   const [fileSize, setFileSize] = useState(0);
   const { loading, setLoading, modalOpen, modalProps, closeModal } = useContext(GalleryFormModalContext)!;
+  const {requestFullscreen} = useContext(ScreenContext)!;
 
   const uploadImage = async ({ file }: any) => {
     if (!modalProps?.url) return;
@@ -40,12 +42,7 @@ export function GalleryFormProvider({ children }: any) {
   };
 
   const onChange = async (e: ChangeEvent<HTMLInputElement>) => {
-    try {
-      await document.documentElement.requestFullscreen();
-      await screen.orientation.lock("portrait");
-    } catch {
-      // do nothing
-    }
+    await requestFullscreen();
 
     if (e.target.files) {
       setFileSize(e.target.files[0].size);

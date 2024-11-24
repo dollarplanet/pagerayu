@@ -9,6 +9,7 @@ import { changeBridePhotoAction } from "../actions/change-bride-photo-action";
 import { BrideFormModalContext } from "../context/bride-form-modal-context";
 import browserCompress from "../helpers/browser-compress";
 import { DeleteModalContext } from "../context/delete-modal-context";
+import { ScreenContext } from "../context/screen-context";
 
 
 export function BrideFormProvider({ children }: any) {
@@ -16,6 +17,7 @@ export function BrideFormProvider({ children }: any) {
   const [fileSize, setFileSize] = useState(0);
   const { loading, setLoading, modalOpen, modalProps, closeModal } = useContext(BrideFormModalContext)!;
   const { openModal } = useContext(DeleteModalContext)!;
+  const {requestFullscreen} = useContext(ScreenContext)!;
 
   const fileOversize = useCallback(() => {
     return fileSize > maxPhotoSize;
@@ -52,12 +54,7 @@ export function BrideFormProvider({ children }: any) {
   };
 
   const onChange = async (e: ChangeEvent<HTMLInputElement>) => {
-    try {
-      await document.documentElement.requestFullscreen();
-      await screen.orientation.lock("portrait");
-    } catch {
-      // do nothing
-    }
+    await requestFullscreen();
 
     if (e.target.files) {
       setFileSize(e.target.files[0].size);
