@@ -17,44 +17,47 @@ import { GreetingModalContextProvider } from "../context/greeting-modal-context"
 import { GreetingFormProvider } from "../components/greeting-form-provider";
 import { DeleteModalProvider } from "../components/delete-modal-provider";
 import { DeleteModalContextProvider } from "../context/delete-modal-context";
+import { ScreenContextProvider } from "../context/screen-context";
 
 export function LayoutTemplate({ children }: { children: React.ReactNode }) {
   return (
     <div className="relative w-full h-full">
       <div className="relative z-10">
-        <StoryContextProvider>
-          <ShareModalContextProvider>
-            <ShareFormProvider>
-              <MusicModalContextProvider>
-                <MusicFormProvider>
-                  <GalleryContextProvider>
-                    <DeleteGreetingModalContextProvider>
-                      <DeleteGreetingModalProvider>
-                        <FullscreenModalContextProvider>
-                          <FullscreenModalProvider>
-                            <PageIndexProvider>
-                              <GiftFormModalContextProvider>
-                                <GreetingModalContextProvider>
-                                  <GreetingFormProvider>
-                                    <DeleteModalContextProvider>
-                                      <DeleteModalProvider>
-                                        {children}
-                                      </DeleteModalProvider>
-                                    </DeleteModalContextProvider>
-                                  </GreetingFormProvider>
-                                </GreetingModalContextProvider>
-                              </GiftFormModalContextProvider>
-                            </PageIndexProvider>
-                          </FullscreenModalProvider>
-                        </FullscreenModalContextProvider>
-                      </DeleteGreetingModalProvider>
-                    </DeleteGreetingModalContextProvider>
-                  </GalleryContextProvider>
-                </MusicFormProvider>
-              </MusicModalContextProvider>
-            </ShareFormProvider>
-          </ShareModalContextProvider>
-        </StoryContextProvider>
+        <ScreenContextProvider>
+          <StoryContextProvider>
+            <ShareModalContextProvider>
+              <ShareFormProvider>
+                <MusicModalContextProvider>
+                  <MusicFormProvider>
+                    <GalleryContextProvider>
+                      <DeleteGreetingModalContextProvider>
+                        <DeleteGreetingModalProvider>
+                          <FullscreenModalContextProvider>
+                            <FullscreenModalProvider>
+                              <PageIndexProvider>
+                                <GiftFormModalContextProvider>
+                                  <GreetingModalContextProvider>
+                                    <GreetingFormProvider>
+                                      <DeleteModalContextProvider>
+                                        <DeleteModalProvider>
+                                          {children}
+                                        </DeleteModalProvider>
+                                      </DeleteModalContextProvider>
+                                    </GreetingFormProvider>
+                                  </GreetingModalContextProvider>
+                                </GiftFormModalContextProvider>
+                              </PageIndexProvider>
+                            </FullscreenModalProvider>
+                          </FullscreenModalContextProvider>
+                        </DeleteGreetingModalProvider>
+                      </DeleteGreetingModalContextProvider>
+                    </GalleryContextProvider>
+                  </MusicFormProvider>
+                </MusicModalContextProvider>
+              </ShareFormProvider>
+            </ShareModalContextProvider>
+          </StoryContextProvider>
+        </ScreenContextProvider>
       </div>
 
       <div className="z-[500000] relative">

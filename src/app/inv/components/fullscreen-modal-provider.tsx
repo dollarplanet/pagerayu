@@ -3,18 +3,15 @@
 import { useContext } from "react";
 import { FullscreenModalContext } from "../context/fullscreen-modal-context";
 import Image from "next/image";
+import { ScreenContext } from "../context/screen-context";
 
 export function FullscreenModalProvider({ children }: any) {
   const { open, setOpen } = useContext(FullscreenModalContext)!;
+  const {requestFullscreen} = useContext(ScreenContext)!;
 
   const onClick = async () => {
     setOpen(false);
-    try {
-      await document.documentElement.requestFullscreen();
-      await screen.orientation.lock("portrait");
-    } catch {
-      // do nothing
-    }
+    await requestFullscreen();
   };
 
   return (
