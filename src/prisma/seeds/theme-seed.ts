@@ -79,6 +79,12 @@ const themes: {id: number, name: string, url: string, thumb?: string}[] = [
     url: "crimson-ruby",
     thumb: "/thumbnail/crimson-ruby.png"
   },
+  {
+    id: 14,
+    name: "Celeste Ocean",
+    url: "celeste-ocean",
+    thumb: "/thumbnail/celeste-ocean.png"
+  },
 ];
 
 export async function themeSeed() {
