@@ -96,14 +96,14 @@ export default async function Page() {
             <FeatureCard title="Story">
               Tambahkan cerita perjalanan hubungan bahagia anda
             </FeatureCard>
-            <FeatureCard title="Lokasi GPS">
-              Pandu tamu anda dengan denah lokasi yang presisi
+            <FeatureCard title="Detail Acara">
+              Sertakan detail acara anda yang dapat diedit kapan saja
             </FeatureCard>
             <FeatureCard title="Hadiah Online">
               Beritahu tamu anda informasi pengiriman hadiah online ke rekening anda
             </FeatureCard>
-            <FeatureCard title="Hitung Mundur">
-              Ingatkan tamu anda tanggal dan waktu acaranya
+            <FeatureCard title="Kartu Ucapan">
+              Biarkan tamu anda mengirimkan ucapan terbaik mereka
             </FeatureCard>
           </div>
         </div>
