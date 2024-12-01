@@ -5,7 +5,7 @@ import { prismaServer } from "./db";
 /**
  * Acts as middleware to intercept routes and ensure user authentication.
  */
-export async function authenticatedRouteInterceptor(searchParams: any) {
+export async function authenticatedRouteInterceptor(searchParams: any, isInvitation: boolean = false) {
   const session = await currentSession();
 
   if (!session) {
@@ -14,7 +14,7 @@ export async function authenticatedRouteInterceptor(searchParams: any) {
 
   if (session.role === "SELLER") {
     const profileParams = (await searchParams).profile;
-    if (!profileParams) {
+    if ((!profileParams && isInvitation) || !isInvitation) {
       const user = await prismaServer.user.findUniqueOrThrow({
         where: {
           email: session.email,
@@ -27,7 +27,7 @@ export async function authenticatedRouteInterceptor(searchParams: any) {
       });
 
       if (!user.logo || !user.phoneNumber || !user.address) {
-        redirect("?profile=1");
+        redirect("/invitation?profile=1");
       }
     }
   }

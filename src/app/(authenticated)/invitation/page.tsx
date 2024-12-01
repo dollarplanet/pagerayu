@@ -11,7 +11,7 @@ import {Forbidden} from "@/components/forbidden";
 import { authenticatedRouteInterceptor } from '@/helpers/authenticated-route-interceptor';
 
 export default async function Page({searchParams}: any) {
-  const session = await authenticatedRouteInterceptor(searchParams);
+  const session = await authenticatedRouteInterceptor(searchParams, true);
 
   if (await isForbidden(session.role, "INVITATION_VIEW")) {
     return <Forbidden />;
