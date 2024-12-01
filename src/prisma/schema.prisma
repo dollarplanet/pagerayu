@@ -1,5 +1,6 @@
 generator client {
   provider        = "prisma-client-js"
+  previewFeatures = ["fullTextSearch", "fullTextIndex"]
 }
 
 datasource db {
@@ -65,6 +66,7 @@ model user {
   phoneNumber        String?
   email              String               @unique
   image              String?
+  logo               String?
   role               roleEnum             @default(CONSUMER)
   sponsor            String?
   status             Int                  @default(1)
@@ -110,59 +112,59 @@ model eventDisable {
 }
 
 model invitation {
-  id             Int        @id() @unique @default(autoincrement())
-  createdAt      DateTime   @default(now()) @db.Timestamp
-  man            String?
-  woman          String?
-  status         Int        @db.SmallInt
-  password       String
-  themeId        Int
-  thumb          String?
-  url            String     @unique
-  tag            Int
-  query          String?    @db.Text
-  visitor        Int        @default(0)
-  expiredAt      DateTime   @default(now()) @db.Timestamp
-  trashedAt      DateTime?  @db.Timestamp
-  updatedAt      DateTime   @default(now()) @db.Timestamp
-  creator        Int?       @default(1)
-  galleryOn      Boolean
-  storyOn        Boolean
-  detail         detail?
-  greeting       greeting[]
-  gallery        gallery[]
-  gift           gift[]
-  story          story[]
-  user           user?      @relation(fields: [creator], references: [id], onDelete: NoAction)
+  id        Int        @id() @unique @default(autoincrement())
+  createdAt DateTime   @default(now()) @db.Timestamp
+  man       String?
+  woman     String?
+  status    Int        @db.SmallInt
+  password  String
+  themeId   Int
+  thumb     String?
+  url       String     @unique
+  tag       Int
+  query     String?    @db.Text
+  visitor   Int        @default(0)
+  expiredAt DateTime   @default(now()) @db.Timestamp
+  trashedAt DateTime?  @db.Timestamp
+  updatedAt DateTime   @default(now()) @db.Timestamp
+  creator   Int?       @default(1)
+  galleryOn Boolean
+  storyOn   Boolean
+  detail    detail?
+  greeting  greeting[]
+  gallery   gallery[]
+  gift      gift[]
+  story     story[]
+  user      user?      @relation(fields: [creator], references: [id], onDelete: NoAction)
 
   @@fulltext(query)
 }
 
 model invitationSample {
-  id             Int              @id() @unique @default(autoincrement())
-  createdAt      DateTime         @default(now()) @db.Timestamp
-  man            String?
-  woman          String?
-  status         Int              @db.SmallInt
-  password       String
-  themeId        Int
-  thumb          String?
-  url            String           @unique
-  tag            Int
-  query          String?          @db.Text
-  visitor        Int              @default(0)
-  expiredAt      DateTime         @default(now()) @db.Timestamp
-  trashedAt      DateTime?        @db.Timestamp
-  updatedAt      DateTime         @default(now()) @db.Timestamp
-  creator        Int?             @default(1)
-  galleryOn      Boolean
-  storyOn        Boolean
-  detail         detailSample?
-  greeting       greetingSample[]
-  gallery        gallerySample[]
-  gift           giftSample[]
-  story          storySample[]
-  user           user?            @relation(fields: [creator], references: [id], onDelete: NoAction)
+  id        Int              @id() @unique @default(autoincrement())
+  createdAt DateTime         @default(now()) @db.Timestamp
+  man       String?
+  woman     String?
+  status    Int              @db.SmallInt
+  password  String
+  themeId   Int
+  thumb     String?
+  url       String           @unique
+  tag       Int
+  query     String?          @db.Text
+  visitor   Int              @default(0)
+  expiredAt DateTime         @default(now()) @db.Timestamp
+  trashedAt DateTime?        @db.Timestamp
+  updatedAt DateTime         @default(now()) @db.Timestamp
+  creator   Int?             @default(1)
+  galleryOn Boolean
+  storyOn   Boolean
+  detail    detailSample?
+  greeting  greetingSample[]
+  gallery   gallerySample[]
+  gift      giftSample[]
+  story     storySample[]
+  user      user?            @relation(fields: [creator], references: [id], onDelete: NoAction)
 }
 
 enum Timezone {
