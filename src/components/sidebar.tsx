@@ -26,12 +26,12 @@ export function Sidebar(props: Props) {
       <HorizontalLine className="hidden md:block" />
 
       {(props.user === undefined) && <div className="flex flex-col p-0 md:p-4 pt-4 gap-4 h-full items-start flex-1overflow-y-auto md:overflow-y-scroll">
-        <SkeletonRect className="h-8 mt-4"/>
-        <SkeletonRect className="h-8"/>
-        <SkeletonRect className="h-8"/>
-        <SkeletonRect className="h-8"/>
-        <SkeletonRect className="h-8"/>
-        <SkeletonRect className="h-8"/>
+        <SkeletonRect className="h-8 mt-4" />
+        <SkeletonRect className="h-8" />
+        <SkeletonRect className="h-8" />
+        <SkeletonRect className="h-8" />
+        <SkeletonRect className="h-8" />
+        <SkeletonRect className="h-8" />
       </div>}
 
       {(props.user !== undefined) && <div className="flex flex-col p-0 md:p-4 pt-4 gap-0 h-full items-start flex-1overflow-y-auto md:overflow-y-scroll">
@@ -85,16 +85,16 @@ export function Sidebar(props: Props) {
       <HorizontalLine />
 
       {(props.user === undefined) && <div className="flex flex-col gap-0.5 m-6 items-center text-center">
-        <SkeletonRect className="h-12 max-w-12 rounded-full"/>
-        <SkeletonRect className="h-4"/>
-        <SkeletonRect className="h-4"/>
+        <SkeletonRect className="h-12 max-w-12 rounded-full" />
+        <SkeletonRect className="h-4" />
+        <SkeletonRect className="h-4" />
       </div>}
 
       {(props.user !== undefined) && <div className="flex flex-col gap-0 m-6 items-center text-center">
-        {props.user.image && <Avatar alt="avatar" src={props.user.image} />}
+        <Avatar alt="avatar" className="!w-12 !h-12" src="" source={props.user.logo ? `${process.env.NEXT_PUBLIC_PHOTO_BASEURL}${props.user.logo}` : props.user.image} />
         <p className="text-sm font-bold">{props.user.name}</p>
         <p className="text-xs font-bold">{props.user.email}</p>
-        {/* <p className="text-xs">{props.user.address ?? "Alamat tidak tersedia"}</p> */}
+        <p className="text-xs">{props.user.address}</p>
       </div>}
 
     </div>

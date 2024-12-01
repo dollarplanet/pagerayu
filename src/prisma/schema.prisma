@@ -30,6 +30,7 @@ enum permissionEnum {
   SELLER_VIEW
   SELLER_ADD
   SELLER_DELETE
+  PROFILE_UPDATE
 }
 
 model role {

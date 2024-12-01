@@ -12,11 +12,7 @@ export async function voucherAction(invitationId: number) {
   // check caller access
   const session = await currentSession();
 
-  if(!session) {
-    throw new Error();
-  }
-
-  if (await isForbidden(session.role, "CHECKOUT_VOUCHER")) {
+  if (!session || (await isForbidden(session.role, "CHECKOUT_VOUCHER"))) {
     redirect("/raise/forbidden");
   }
 

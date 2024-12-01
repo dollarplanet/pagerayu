@@ -7,7 +7,7 @@ import { redirect } from "next/navigation";
 import { prismaServer } from "@/helpers/db";
 import { revalidatePath } from "next/cache";
 import { existsSync } from "fs";
-import sharpCompress from "../helpers/sharp-compress";
+import sharpCompress from "@/helpers/sharp-compress";
 
 export async function changeBridePhotoAction(formData: FormData, url: string, bride: "man" | "woman") {
   // check session
