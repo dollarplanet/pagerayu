@@ -3,6 +3,7 @@ import {currentSession} from "@/helpers/current-session";
 import {prismaServer} from "@/helpers/db";
 import {isForbidden} from "@/helpers/is-forbidden";
 import {STATUS} from "@/helpers/status";
+import { redirect } from "next/navigation";
 
 const pageLimit = 10;
 
@@ -69,7 +70,7 @@ export async function getByCreatorAction(props: Props): Promise<GetByCreatorActi
   // check caller access  
   const session = await currentSession();
   if(!session || (await isForbidden(session.role, "INVITATION_VIEW"))) {
-    throw new Error();
+    redirect("/raise/forbidden");
   }
 
   const data = await getByCreatorDb({

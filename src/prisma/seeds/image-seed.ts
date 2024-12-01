@@ -5,9 +5,16 @@ export async function imageSeed() {
   const sampleDir = `${process.env.PHOTO_PATH}/sample`;
   const assetsDir = path.join(process.cwd(), "/src/prisma/seeds/images");
 
-  // create folder
+  // create folder sample
   try {
     await mkdir(`${process.env.PHOTO_PATH}/sample`);
+  } catch {
+    // do nothing
+  }
+
+  // create folder logo
+  try {
+    await mkdir(`${process.env.PHOTO_PATH}/logo`);
   } catch {
     // do nothing
   }
