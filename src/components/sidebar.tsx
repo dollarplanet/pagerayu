@@ -7,6 +7,7 @@ import { getBadge } from "@/app/(authenticated)/get-badge-action";
 import { GetUserDataAction } from "@/app/(authenticated)/get-user-data-action";
 import { Avatar } from "./avatar";
 import { SkeletonRect } from "./skeleton-rect";
+import { PiPencil } from "react-icons/pi";
 
 type Props = {
   onClose?: () => void,
@@ -88,13 +89,21 @@ export function Sidebar(props: Props) {
         <SkeletonRect className="h-12 max-w-12 rounded-full" />
         <SkeletonRect className="h-4" />
         <SkeletonRect className="h-4" />
+        <SkeletonRect className="h-4" />
+        <SkeletonRect className="h-4" />
+        <SkeletonRect className="h-4" />
       </div>}
 
       {(props.user !== undefined) && <div className="flex flex-col gap-0 m-6 items-center text-center">
-        <Avatar alt="avatar" className="!w-12 !h-12" src="" source={props.user.logo ? `${process.env.NEXT_PUBLIC_PHOTO_BASEURL}${props.user.logo}` : props.user.image} />
+        {(props.user.logo || props.user.image) && <Avatar alt="avatar" className="!w-12 !h-12" src={props.user.logo ? `${process.env.NEXT_PUBLIC_PHOTO_BASEURL}${props.user.logo}` : props.user.image!} />}
         <p className="text-sm font-bold">{props.user.name}</p>
         <p className="text-xs font-bold">{props.user.email}</p>
+        <p className="text-xs">{`+62${props.user.phoneNumber}`}</p>
         <p className="text-xs">{props.user.address}</p>
+        {(props.user.role === "SELLER") && <div className="flex gap-2 mt-2">
+          <Link prefetch={false} href="/invitation?profile=1" className="text-sm font-bold text-blue-500">Edit Profil</Link>
+          <PiPencil color="#3b82f6" />
+        </div>}
       </div>}
 
     </div>
