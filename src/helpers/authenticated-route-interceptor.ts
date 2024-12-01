@@ -20,13 +20,13 @@ export async function authenticatedRouteInterceptor(searchParams: any, isInvitat
           email: session.email,
         },
         select: {
-          logo: true,
           phoneNumber: true,
           address: true,
+          name: true,
         },
       });
 
-      if (!user.logo || !user.phoneNumber || !user.address) {
+      if (!user.phoneNumber || !user.address || !user.name) {
         redirect("/invitation?profile=1");
       }
     }
