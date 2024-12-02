@@ -6,7 +6,7 @@ import {currentSession} from "@/helpers/current-session";
 import {redirect} from "next/navigation";
 import {prismaServer} from "@/helpers/db";
 import {revalidatePath} from "next/cache";
-import sharpCompress from "../helpers/sharp-compress";
+import sharpCompress from "../../../helpers/sharp-compress";
 
 export async function galleryUploadAction(formData: FormData, url: string) {
   // check session

@@ -12,11 +12,7 @@ export async function cancelTransactionAction() {
   // check caller access
   const session = await currentSession();
 
-  if (!session) {
-    throw new Error();
-  }
-
-  if (await isForbidden(session.role, "TRANSACTION_CANCEL")) {
+  if (!session ||(await isForbidden(session.role, "TRANSACTION_CANCEL"))) {
     redirect("/raise/forbidden");
   }
 

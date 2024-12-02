@@ -2,7 +2,7 @@
 
 import { prismaServer } from "@/helpers/db";
 import { STATUS } from "@/helpers/status";
-import { detail, gallery, gift, greeting, payment, story } from "@prisma/client";
+import { detail, gallery, gift, greeting, payment, roleEnum, story } from "@prisma/client";
 
 export type FullInvitation = {
   creator: number | null;
@@ -20,6 +20,13 @@ export type FullInvitation = {
   gallery: gallery[];
   url: string;
   visitor?: number;
+  user: {
+    logo: string | null;
+    name: string | null;
+    address: string | null;
+    role: roleEnum;
+    phoneNumber: string | null;
+  } | null
 };
 
 export async function getFullInvitationAction(url: string, edit: boolean) {
@@ -37,6 +44,15 @@ export async function getFullInvitationAction(url: string, edit: boolean) {
         select: {
           trashedAt: true,
           creator: true,
+          user: {
+            select: {
+              logo: true,
+              address: true,
+              name: true,
+              role: true,
+              phoneNumber: true,
+            }
+          },
           visitor: true,
           expiredAt: true,
           man: true,

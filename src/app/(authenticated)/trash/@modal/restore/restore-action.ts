@@ -10,11 +10,7 @@ import { redirect } from "next/navigation";
 export async function restoreAction(url: string) {
   const session = await currentSession();
 
-  if(!session) {
-    throw new Error();
-  }
-
-  if (await isForbidden(session.role, "TRASH_RESTORE")) {
+  if (!session || (await isForbidden(session.role, "TRASH_RESTORE"))) {
     redirect("/raise/forbidden");
   }
 

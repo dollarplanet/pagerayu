@@ -70,11 +70,7 @@ export async function getTransactionDataAction({ cursor, query }: Props): Promis
   // check caller access
   const session = await currentSession();
 
-  if (!session) {
-    throw new Error();
-  }
-
-  if (await isForbidden(session.role, "TRANSACTION_VIEW")) {
+  if (!session || (await isForbidden(session.role, "TRANSACTION_VIEW"))) {
     redirect("/raise/forbidden");
   }
 

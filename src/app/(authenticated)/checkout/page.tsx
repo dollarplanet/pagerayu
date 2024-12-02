@@ -1,17 +1,12 @@
-import {redirect} from 'next/navigation';
-import {currentSession} from '@/helpers/current-session';
 import {STATUS} from "@/helpers/status";
 import {prismaServer} from "@/helpers/db";
 import {Client} from "./client";
 import {isForbidden} from "@/helpers/is-forbidden";
 import {Forbidden} from "@/components/forbidden";
+import { authenticatedRouteInterceptor } from '@/helpers/authenticated-route-interceptor';
 
-export default async function Page() {
-  const session = await currentSession();
-
-  if(!session) {
-    redirect("/");
-  }
+export default async function Page({searchParams}: any) {
+  const session = await authenticatedRouteInterceptor(searchParams);
 
   if (await isForbidden(session.role, "CHECKOUT_VIEW")) {
     return <Forbidden />;

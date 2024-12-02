@@ -20,6 +20,8 @@ export async function getUserDataAction() {
       email: true,
       image: true,
       address: true,
+      phoneNumber: true,
+      logo: true,
       role: true,
       voucherActive: true,
       transactionPending: {
