@@ -14,6 +14,15 @@ export async function getSampleInvitationAction(url: string) {
     select: {
       trashedAt: true,
       creator: true,
+      user: {
+        select: {
+          logo: true,
+          address: true,
+          name: true,
+          role: true,
+          phoneNumber: true,
+        }
+      },
       visitor: true,
       expiredAt: true,
       man: true,

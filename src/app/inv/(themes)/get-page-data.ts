@@ -1,5 +1,5 @@
 import { currentSession } from "@/helpers/current-session";
-import { getFullInvitationAction } from "../actions/get-full-invitation-action";
+import { FullInvitation, getFullInvitationAction } from "../actions/get-full-invitation-action";
 import { isAllowed } from "@/helpers/is-allowed";
 import { prismaServer } from "@/helpers/db";
 import { notFound, redirect } from "next/navigation";
@@ -8,7 +8,7 @@ import { getSampleInvitationAction } from "../actions/get-sample-invitation-acti
 export async function getPageData(fullUrl: string, isEdit: boolean, sureUrl: string) {
   const session = await currentSession();
   const isSample = sureUrl === "sample";
-  const data = isSample ? await getSampleInvitationAction(fullUrl) : await getFullInvitationAction(fullUrl, isEdit);
+  const data: FullInvitation | undefined | null = isSample ? await getSampleInvitationAction(fullUrl) : await getFullInvitationAction(fullUrl, isEdit);
 
   if (!data) {
     notFound();
