@@ -6,6 +6,8 @@ import { HorizontalLine } from "@/components/line";
 import { getBadge } from "@/app/(authenticated)/get-badge-action";
 import { GetUserDataAction } from "@/app/(authenticated)/get-user-data-action";
 import { Avatar } from "./avatar";
+import { SkeletonRect } from "./skeleton-rect";
+import { PiPencil } from "react-icons/pi";
 
 type Props = {
   onClose?: () => void,
@@ -15,11 +17,6 @@ type Props = {
 };
 
 export function Sidebar(props: Props) {
-
-  if (!props.user?.role) {
-    return null;
-  }
-
   return (
     <div className="flex flex-col overflow-x-clip h-full w-full md:w-64">
 
@@ -29,8 +26,16 @@ export function Sidebar(props: Props) {
 
       <HorizontalLine className="hidden md:block" />
 
-      <div className="flex flex-col p-0 md:p-4 pt-4 gap-0 h-full items-start flex-1overflow-y-auto md:overflow-y-scroll">
+      {(props.user === undefined) && <div className="flex flex-col p-0 md:p-4 pt-4 gap-4 h-full items-start flex-1overflow-y-auto md:overflow-y-scroll">
+        <SkeletonRect className="h-8 mt-4" />
+        <SkeletonRect className="h-8" />
+        <SkeletonRect className="h-8" />
+        <SkeletonRect className="h-8" />
+        <SkeletonRect className="h-8" />
+        <SkeletonRect className="h-8" />
+      </div>}
 
+      {(props.user !== undefined) && <div className="flex flex-col p-0 md:p-4 pt-4 gap-0 h-full items-start flex-1overflow-y-auto md:overflow-y-scroll">
         <SidebarMenu onClick={props.onClose} icon={BiBookHeart} path="/invitation" role={props.user.role} >
           Undangan
         </SidebarMenu>
@@ -76,16 +81,30 @@ export function Sidebar(props: Props) {
           Pengaturan
         </SidebarMenu> */}
 
-      </div>
+      </div>}
 
       <HorizontalLine />
 
-      <div className="flex flex-col gap-0 m-6 items-center text-center">
-        {props.user.image && <Avatar alt="avatar" src={props.user.image} />}
+      {(props.user === undefined) && <div className="flex flex-col gap-0.5 m-6 items-center text-center">
+        <SkeletonRect className="h-12 max-w-12 rounded-full" />
+        <SkeletonRect className="h-4" />
+        <SkeletonRect className="h-4" />
+        <SkeletonRect className="h-4" />
+        <SkeletonRect className="h-4" />
+        <SkeletonRect className="h-4" />
+      </div>}
+
+      {(props.user !== undefined) && <div className="flex flex-col gap-0 m-6 items-center text-center">
+        {(props.user.logo || props.user.image) && <Avatar alt="avatar" className="!w-12 !h-12" src={props.user.logo ? `${process.env.NEXT_PUBLIC_PHOTO_BASEURL}${props.user.logo}` : props.user.image!} />}
         <p className="text-sm font-bold">{props.user.name}</p>
         <p className="text-xs font-bold">{props.user.email}</p>
-        {/* <p className="text-xs">{props.user.address ?? "Alamat tidak tersedia"}</p> */}
-      </div>
+        <p className="text-xs">{`+62${props.user.phoneNumber}`}</p>
+        <p className="text-xs">{props.user.address}</p>
+        {(props.user.role === "SELLER") && <div className="flex gap-2 mt-2">
+          <Link onClick={props.onClose} prefetch={false} href="/invitation?profile=1" className="text-sm font-bold text-blue-500">Edit Profil</Link>
+          <PiPencil color="#3b82f6" />
+        </div>}
+      </div>}
 
     </div>
   );

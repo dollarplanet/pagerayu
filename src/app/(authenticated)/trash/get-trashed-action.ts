@@ -10,11 +10,7 @@ export async function getTrashedAction() {
   // check caller access
   const session = await currentSession();
 
-  if(!session) {
-    throw new Error();
-  }
-
-  if (await isForbidden(session.role, "TRASH_VIEW")) {
+  if (!session || (await isForbidden(session.role, "TRASH_VIEW"))) {
     redirect("/raise/forbidden");
   }
 

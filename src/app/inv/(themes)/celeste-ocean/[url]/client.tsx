@@ -17,19 +17,20 @@ import { Background } from "./background";
 import { FlatWrapper } from "./flat-wrapper";
 import { BrideContainer } from "./bride-container";
 
-const EditableText = dynamic(() => import("@/app/inv/components/editable-text").then(mod => mod.EditableText));
-const EditableTextarea = dynamic(() => import("@/app/inv/components/editable-textarea").then(mod => mod.EditableTextarea));
-const BasicText = dynamic(() => import("@/app/inv/components/basic-text").then(mod => mod.BasicText));
-const GalleryForm = dynamic(() => import("@/app/inv/components/gallery-form").then(mod => mod.GalleryForm));
-const StoryForm = dynamic(() => import("@/app/inv/components/story-form").then(mod => mod.StoryForm));
-const BrideForm = dynamic(() => import("@/app/inv/components/bride-form").then(mod => mod.BrideForm));
-const GiftForm = dynamic(() => import("@/app/inv/components/gift-form").then(mod => mod.GiftForm));
-const VideoForm = dynamic(() => import("@/app/inv/components/video-form").then(mod => mod.VideoForm));
-const Gallery = dynamic(() => import("@/app/inv/components/gallery").then(mod => mod.Gallery));
-const Story = dynamic(() => import("@/app/inv/components/story").then(mod => mod.Story));
-const GiftList = dynamic(() => import("@/app/inv/components/gift-list").then(mod => mod.GiftList));
-const GreetingList = dynamic(() => import("@/app/inv/components/greeting-list").then(mod => mod.GreetingList));
-const ReactPlayer = dynamic(() => import("react-player/youtube"));
+const EditableText = dynamic(() => import("@/app/inv/components/editable-text").then(mod => mod.EditableText), { ssr: false });
+const EditableTextarea = dynamic(() => import("@/app/inv/components/editable-textarea").then(mod => mod.EditableTextarea), { ssr: false });
+const BasicText = dynamic(() => import("@/app/inv/components/basic-text").then(mod => mod.BasicText), { ssr: false });
+const GalleryForm = dynamic(() => import("@/app/inv/components/gallery-form").then(mod => mod.GalleryForm), { ssr: false });
+const StoryForm = dynamic(() => import("@/app/inv/components/story-form").then(mod => mod.StoryForm), { ssr: false });
+const BrideForm = dynamic(() => import("@/app/inv/components/bride-form").then(mod => mod.BrideForm), { ssr: false });
+const GiftForm = dynamic(() => import("@/app/inv/components/gift-form").then(mod => mod.GiftForm), { ssr: false });
+const VideoForm = dynamic(() => import("@/app/inv/components/video-form").then(mod => mod.VideoForm), { ssr: false });
+const Gallery = dynamic(() => import("@/app/inv/components/gallery").then(mod => mod.Gallery), { ssr: false });
+const Story = dynamic(() => import("@/app/inv/components/story").then(mod => mod.Story), { ssr: false });
+const GiftList = dynamic(() => import("@/app/inv/components/gift-list").then(mod => mod.GiftList), { ssr: false });
+const GreetingList = dynamic(() => import("@/app/inv/components/greeting-list").then(mod => mod.GreetingList), { ssr: false });
+const SellerAttribution = dynamic(() => import("@/app/inv/components/seller-attribution").then(mod => mod.SellerAttribution), { ssr: false });
+const ReactPlayer = dynamic(() => import("react-player/youtube"), { ssr: false });
 
 export function Client(props: MainProps) {
   const detail = props.data.detail;
@@ -170,6 +171,7 @@ export function Client(props: MainProps) {
             <Attribution source="https://www.freepik.com/free-vector/elegant-background-blue-gold_8156160.htm" bg="bg-blue-950/50" fg="text-white/50" />
             <TextareaEdit url={props.data.url} name="sentence5" className="mt-8 px-8 text-sm animate-fadeIn">{detail.sentence5}</TextareaEdit>
           </div>
+          {(props.data.user?.role === "SELLER") && <SellerAttribution data={props.data} />}
         </Wrapper>}
 
       </div>

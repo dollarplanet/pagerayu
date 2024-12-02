@@ -6,17 +6,12 @@ import {Fallback} from './fallback';
 import {FloatingActionButton} from '@/components/floating-action-button';
 import Link from 'next/link';
 import {BiAddToQueue} from 'react-icons/bi';
-import {currentSession} from '@/helpers/current-session';
-import {redirect} from 'next/navigation';
 import {isForbidden} from "@/helpers/is-forbidden";
 import {Forbidden} from "@/components/forbidden";
+import { authenticatedRouteInterceptor } from '@/helpers/authenticated-route-interceptor';
 
 export default async function Page({searchParams}: any) {
-  const session = await currentSession();
-
-  if(!session) {
-    redirect("/");
-  }
+  const session = await authenticatedRouteInterceptor(searchParams, true);
 
   if (await isForbidden(session.role, "INVITATION_VIEW")) {
     return <Forbidden />;

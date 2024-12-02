@@ -21,11 +21,7 @@ export async function checkoutAction(data: number[]) {
   // check caller access
   const session = await currentSession();
 
-  if (!session) {
-    throw new Error();
-  }
-
-  if (await isForbidden(session.role, "CHECKOUT_PROCESS")) {
+  if (!session || (await isForbidden(session.role, "CHECKOUT_PROCESS"))) {
     redirect("/raise/forbidden");
   }
 
