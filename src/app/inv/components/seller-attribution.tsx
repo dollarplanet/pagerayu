@@ -19,7 +19,7 @@ export function SellerAttribution(props: { data: FullInvitation }) {
 
         {isOpen && <div className="flex flex-col gap-2 items-start self-start text-start">
           <hr className="w-16 border-white self-start" />
-          <Link href={`https://wa.me/62${props.data.user?.phoneNumber}`} className="flex items-center gap-2 bg-green-600 rounded-full px-4 py-1 pt-0">
+          <Link prefetch={false} href={`https://wa.me/62${props.data.user?.phoneNumber}`} className="flex items-center gap-2 bg-green-600 rounded-full px-4 py-1 pt-0">
             <PiWhatsappLogoFill size={28} className="animate-heartbeat"/>
             <div className="flex flex-col items-start">
               <p className="font-medium">Buka Whatsapp</p>
