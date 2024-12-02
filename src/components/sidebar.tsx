@@ -101,7 +101,7 @@ export function Sidebar(props: Props) {
         <p className="text-xs">{`+62${props.user.phoneNumber}`}</p>
         <p className="text-xs">{props.user.address}</p>
         {(props.user.role === "SELLER") && <div className="flex gap-2 mt-2">
-          <Link prefetch={false} href="/invitation?profile=1" className="text-sm font-bold text-blue-500">Edit Profil</Link>
+          <Link onClick={props.onClose} prefetch={false} href="/invitation?profile=1" className="text-sm font-bold text-blue-500">Edit Profil</Link>
           <PiPencil color="#3b82f6" />
         </div>}
       </div>}
