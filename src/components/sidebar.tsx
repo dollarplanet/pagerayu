@@ -98,7 +98,7 @@ export function Sidebar(props: Props) {
         {(props.user.logo || props.user.image) && <Avatar alt="avatar" className="!w-12 !h-12" src={props.user.logo ? `${process.env.NEXT_PUBLIC_PHOTO_BASEURL}${props.user.logo}` : props.user.image!} />}
         <p className="text-sm font-bold">{props.user.name}</p>
         <p className="text-xs font-bold">{props.user.email}</p>
-        <p className="text-xs">{`+62${props.user.phoneNumber}`}</p>
+        {props.user.phoneNumber && <p className="text-xs">{`+62${props.user.phoneNumber}`}</p>}
         <p className="text-xs">{props.user.address}</p>
         {(props.user.role === "SELLER") && <div className="flex gap-2 mt-2">
           <Link onClick={props.onClose} prefetch={false} href="/invitation?profile=1" className="text-sm font-bold text-blue-500">Edit Profil</Link>
