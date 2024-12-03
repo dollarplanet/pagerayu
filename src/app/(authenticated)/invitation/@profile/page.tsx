@@ -25,6 +25,6 @@ export default async function Page({ searchParams }: any) {
   }
 
   return (
-    <Modal address={user.address ?? undefined} whatsapp={user.phoneNumber ?? undefined} name={user.name ?? undefined} closeable={![user.phoneNumber, user.address, user.name].includes(null) || ![user.phoneNumber, user.address, user.name].includes("")} />
+    <Modal address={user.address ?? undefined} whatsapp={user.phoneNumber ?? undefined} name={user.name ?? undefined} closeable={![user.phoneNumber, user.address, user.name].includes(null) && ![user.phoneNumber, user.address, user.name].includes("")} />
   );
 }
