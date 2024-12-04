@@ -23,7 +23,6 @@ Disallow: /privacy/
 Disallow: /raise/
 Disallow: /refund-policy/
 Disallow: /exception/
-Disallow: /fonts/
 Disallow: /payments/
 Disallow: /themes/
 
