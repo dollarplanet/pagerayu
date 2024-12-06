@@ -13,7 +13,7 @@ export function Footer() {
       <div className="flex flex-col items-center gap-1 mt-4">
         <h3 className="text-lg font-bold">Pagerayu.com</h3>
         <p className="text-xs">PT Wahyu Future Tech</p>
-        <p className="text-xs">Copyright © 2024 pagerayu.com All rights reserved</p>
+        <p className="text-xs">Copyright © 2024 Pagerayu.com all rights reserved</p>
       </div>
     </footer>
   );
