@@ -9,12 +9,12 @@ import {STATUS} from '@/helpers/status';
 import {oneDay} from "@/helpers/utils";
 import {isForbidden} from "@/helpers/is-forbidden";
 import {Forbidden} from "@/components/forbidden";
-import { authenticatedRouteInterceptor } from '@/helpers/authenticated-route-interceptor';
+import { currentSession } from '@/helpers/current-session';
 
-export default async function Page({searchParams}: any) {
-  const session = await authenticatedRouteInterceptor(searchParams);
+export default async function Page() {
+  const session = await currentSession();
 
-  if (await isForbidden(session.role, "TRASH_VIEW")) {
+  if (!session || await isForbidden(session.role, "TRASH_VIEW")) {
     return <Forbidden />;
   }
 

@@ -3,12 +3,12 @@ import DataLoad from "./data-load";
 import {Fallback} from "./fallback";
 import {isForbidden} from "@/helpers/is-forbidden";
 import {Forbidden} from "@/components/forbidden";
-import { authenticatedRouteInterceptor } from "@/helpers/authenticated-route-interceptor";
+import { currentSession } from "@/helpers/current-session";
 
 export default async function Page({searchParams}: any) {
-  const session = await authenticatedRouteInterceptor(searchParams);
+  const session = await currentSession();
 
-  if (await isForbidden(session.role, "TRANSACTION_VIEW")) {
+  if (!session || await isForbidden(session.role, "TRANSACTION_VIEW")) {
     return <Forbidden />;
   }
 

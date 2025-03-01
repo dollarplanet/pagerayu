@@ -3,12 +3,12 @@ import Image from "next/image";
 import {Form} from "./form";
 import {isForbidden} from "@/helpers/is-forbidden";
 import {Forbidden} from "@/components/forbidden";
-import { authenticatedRouteInterceptor } from "@/helpers/authenticated-route-interceptor";
+import { currentSession } from "@/helpers/current-session";
 
 export default async function Page({searchParams}: any) {  
-  const session = await authenticatedRouteInterceptor(searchParams);
+  const session = await currentSession();
 
-  if (await isForbidden(session.role, "INVITATION_CREATE")) {
+  if (!session || await isForbidden(session.role, "INVITATION_CREATE")) {
     return <Forbidden />;
   }
   
