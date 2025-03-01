@@ -10,10 +10,11 @@ export async function middleware(request: NextRequest) {
   const config = new MiddlewareConfig(request);
 
   // Apply middleware in order
-  return await config.withDevelopmentStatus()
+  await config.withDevelopmentStatus()
   .then((c) => c?.withProtectedRoute())
-  .then((c) => c?.withSellerProfileCheck())
-  .then((c) => c?.finishMiddleware());
+  .then((c) => c?.withSellerProfileCheck());
+
+  return config.finishMiddleware();
 }
 
 export const config = {

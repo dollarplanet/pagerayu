@@ -1,24 +1,14 @@
 import { NextRequest, NextResponse } from "next/server";
 import { currentSession } from "./helpers/current-session";
+import { prismaServer } from "./helpers/db";
 
 export class MiddlewareConfig {
-  constructor(private request: NextRequest) { }
+  constructor(private request: NextRequest) {}
 
   /**
    * URL redirect yang akan di-apply di akhir middleware
    */
   private redirectUrl: string | undefined;
- 
-  /**
-   * Mengembalikan URL relatif berdasarkan URL saat ini buat kebutuhan redirect
-   * @param pathname Pathname yang akan di-apply
-   * @returns URL relatif
-   */
-  private relativeURL(pathname: string) {
-    const url = this.request.nextUrl.clone();
-    url.pathname = pathname;
-    return url;
-  }
 
   /**
    * Dipanggil di akhir middleware untuk mengembalikan NextResponse
@@ -26,7 +16,8 @@ export class MiddlewareConfig {
    */
   public finishMiddleware(): NextResponse | undefined {
     if (this.redirectUrl) {
-      return NextResponse.redirect(this.relativeURL(this.redirectUrl));
+      const url = this.request.nextUrl.clone();
+      return NextResponse.redirect(url.origin + this.redirectUrl);
     }
   }
 
@@ -67,12 +58,12 @@ export class MiddlewareConfig {
     }
 
     const session = await currentSession();
-  
+
     if (!session) {
       this.redirectUrl = "/";
       return undefined;
     }
-    
+
     return this;
   }
 
@@ -81,6 +72,32 @@ export class MiddlewareConfig {
    * @returns MiddlewareConfig | undefined
    */
   public async withSellerProfileCheck(): Promise<MiddlewareConfig | undefined> {
+    const pathname = this.request.nextUrl.pathname;
+    const isInvitation = pathname.startsWith("/invitation");
+    const session = await currentSession();
+
+    if (!session) return this;
+
+    if (session.role !== "SELLER") return this;
+
+    if (isInvitation && this.request.nextUrl.searchParams.has("profile")) return this;
+
+    const user = await prismaServer.user.findUniqueOrThrow({
+      where: {
+        email: session.email,
+      },
+      select: {
+        phoneNumber: true,
+        address: true,
+        name: true,
+      },
+    });
+
+    if (!user.phoneNumber || !user.address || !user.name) {
+      this.redirectUrl = "/invitation?profile=1";
+      return undefined;
+    }
+
     return this;
   }
 }
