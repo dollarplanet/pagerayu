@@ -1,14 +1,6 @@
 import {Form} from "./form";
-import {isForbidden} from "@/helpers/is-forbidden";
-import {Forbidden} from "@/components/forbidden";
-import { currentSession } from "@/helpers/current-session";
 
 export default async function Page() {
-  const session = await currentSession();
-
-  if (!session || await isForbidden(session.role, "SELLER_VIEW")) {
-    return <Forbidden />;
-  }
   
   // const theme = await prismaServer.theme.findUniqueOrThrow({
   //   select: {

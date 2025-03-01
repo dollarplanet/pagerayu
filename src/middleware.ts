@@ -1,5 +1,6 @@
 import { NextRequest } from "next/server";
 import { MiddlewareConfig } from "./middleware-config";
+import { currentSession } from "./helpers/current-session";
 
 export async function middleware(request: NextRequest) {
   // Exclude home from the middleware
@@ -7,11 +8,14 @@ export async function middleware(request: NextRequest) {
     return;
   }
 
-  const config = new MiddlewareConfig(request);
+  const session = await currentSession();
+
+  const config = new MiddlewareConfig(request, session);
 
   // Apply middleware in order
   await config.withDevelopmentStatus()
   .then((c) => c?.withProtectedRoute())
+  .then((c) => c?.withPageForbiddenCheck())
   .then((c) => c?.withSellerProfileCheck());
 
   return config.finishMiddleware();

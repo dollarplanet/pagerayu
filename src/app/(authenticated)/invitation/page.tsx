@@ -6,17 +6,8 @@ import {Fallback} from './fallback';
 import {FloatingActionButton} from '@/components/floating-action-button';
 import Link from 'next/link';
 import {BiAddToQueue} from 'react-icons/bi';
-import {isForbidden} from "@/helpers/is-forbidden";
-import {Forbidden} from "@/components/forbidden";
-import { currentSession } from '@/helpers/current-session';
 
 export default async function Page({searchParams}: any) {
-  const session = await currentSession();
-
-  if (!session || await isForbidden(session.role, "INVITATION_VIEW")) {
-    return <Forbidden />;
-  }
-  
   return (
     <div className="p-4">
       <Link prefetch={false} href="/katalog">

@@ -1,9 +1,11 @@
 import { NextRequest, NextResponse } from "next/server";
 import { currentSession } from "./helpers/current-session";
 import { prismaServer } from "./helpers/db";
+import { permissionEnum } from "@prisma/client";
+import { isForbidden } from "./helpers/is-forbidden";
 
 export class MiddlewareConfig {
-  constructor(private request: NextRequest) {}
+  constructor(private request: NextRequest, private session: Awaited<ReturnType<typeof currentSession>>) {}
 
   /**
    * URL redirect yang akan di-apply di akhir middleware
@@ -57,9 +59,7 @@ export class MiddlewareConfig {
       return this;
     }
 
-    const session = await currentSession();
-
-    if (!session) {
+    if (!this.session) {
       this.redirectUrl = "/";
       return undefined;
     }
@@ -74,17 +74,16 @@ export class MiddlewareConfig {
   public async withSellerProfileCheck(): Promise<MiddlewareConfig | undefined> {
     const pathname = this.request.nextUrl.pathname;
     const isInvitation = pathname.startsWith("/invitation");
-    const session = await currentSession();
 
-    if (!session) return this;
+    if (!this.session) return this;
 
-    if (session.role !== "SELLER") return this;
+    if (this.session.role !== "SELLER") return this;
 
     if (isInvitation && this.request.nextUrl.searchParams.has("profile")) return this;
 
     const user = await prismaServer.user.findUniqueOrThrow({
       where: {
-        email: session.email,
+        email: this.session.email,
       },
       select: {
         phoneNumber: true,
@@ -95,6 +94,38 @@ export class MiddlewareConfig {
 
     if (!user.phoneNumber || !user.address || !user.name) {
       this.redirectUrl = "/invitation?profile=1";
+      return undefined;
+    }
+
+    return this;
+  }
+
+  /**
+   * Middleware yang akan mengecek apakah user memiliki permission untuk mengakses halaman
+   * @returns MiddlewareConfig | undefined
+   */
+  public async withPageForbiddenCheck(): Promise<MiddlewareConfig | undefined> {    
+    if (!this.session) return this;
+    
+    /**
+     * Daftar route yang perlu dicek permissionnya
+     */
+    const permissionRecord: Record<string, permissionEnum> = {
+      "/checkout": "CHECKOUT_VIEW",
+      "/create": "INVITATION_CREATE",
+      "/invitation": "INVITATION_VIEW",
+      "/invitation/remove": "INVITATION_DELETE",
+      "/invitation/success": "INVITATION_VIEW",
+      "/seller": "SELLER_VIEW",
+      "/transaction": "TRANSACTION_VIEW",
+      "/transaction/cancel": "TRANSACTION_CANCEL",
+      "/trash": "TRASH_VIEW",
+      "/trash/delete-forever": "TRASH_DELETE",
+      "/trash/restore": "TRASH_RESTORE",
+    };
+
+    if (await isForbidden(this.session.role, permissionRecord[this.request.nextUrl.pathname])) {
+      this.redirectUrl = "/raise/forbidden";
       return undefined;
     }
 
