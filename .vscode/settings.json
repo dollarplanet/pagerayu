@@ -1,4 +1,5 @@
 {
   "deno.enable": false,
-  "css.lint.unknownAtRules": "ignore"
+  "css.lint.unknownAtRules": "ignore",
+  "postman.settings.dotenv-detection-notification-visibility": false
 }

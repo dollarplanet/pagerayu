@@ -24,11 +24,13 @@ export class MiddlewareConfig {
   }
 
   /**
-   * Middleware yang akan di-apply jika SITE_STATUS adalah DEVELOPMENT
+   * Middleware yang akan di-apply jika dalam mode DEVELOPMENT
    * @returns MiddlewareConfig | undefined
    */
   public async withDevelopmentStatus(): Promise<MiddlewareConfig | undefined> {
-    if (process.env.SITE_STATUS === "DEVELOPMENT") {
+    const config = await prismaServer.config.findFirst();
+
+    if (config?.isDevelopment) {
       this.redirectUrl = "/raise/ongoing";
       return undefined;
     }
