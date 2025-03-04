@@ -1,3 +1,4 @@
+import { configSeed } from "./config-seed";
 import { imageSeed } from "./image-seed";
 import { invitationSeed } from "./invitation-seed";
 import {paymentSeed} from "./payment-seed";
@@ -16,6 +17,7 @@ async function main() {
   await userSeed();
   await invitationSeed();
   await imageSeed();
+  await configSeed();
 }
 
 main();

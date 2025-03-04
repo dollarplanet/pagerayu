@@ -1,17 +1,8 @@
 import {prismaServer} from "@/helpers/db";
 import Image from "next/image";
 import {Form} from "./form";
-import {isForbidden} from "@/helpers/is-forbidden";
-import {Forbidden} from "@/components/forbidden";
-import { authenticatedRouteInterceptor } from "@/helpers/authenticated-route-interceptor";
 
 export default async function Page({searchParams}: any) {  
-  const session = await authenticatedRouteInterceptor(searchParams);
-
-  if (await isForbidden(session.role, "INVITATION_CREATE")) {
-    return <Forbidden />;
-  }
-  
   const theme = await prismaServer.theme.findUniqueOrThrow({
     select: {
       name: true,

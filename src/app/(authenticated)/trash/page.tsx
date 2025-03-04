@@ -7,17 +7,8 @@ import {Button} from '@/components/button';
 import {getTrashedAction} from './get-trashed-action';
 import {STATUS} from '@/helpers/status';
 import {oneDay} from "@/helpers/utils";
-import {isForbidden} from "@/helpers/is-forbidden";
-import {Forbidden} from "@/components/forbidden";
-import { authenticatedRouteInterceptor } from '@/helpers/authenticated-route-interceptor';
 
-export default async function Page({searchParams}: any) {
-  const session = await authenticatedRouteInterceptor(searchParams);
-
-  if (await isForbidden(session.role, "TRASH_VIEW")) {
-    return <Forbidden />;
-  }
-
+export default async function Page() {
   const data = await getTrashedAction();
 
   return (

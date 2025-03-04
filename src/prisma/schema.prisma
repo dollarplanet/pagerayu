@@ -1,6 +1,5 @@
 generator client {
-  provider        = "prisma-client-js"
-  previewFeatures = ["fullTextSearch", "fullTextIndex"]
+  provider = "prisma-client-js"
 }
 
 datasource db {
@@ -517,4 +516,10 @@ model voucherDisable {
   transactionSuccess transactionSuccess[]
   eventDisable       eventDisable?        @relation(fields: [eventId], references: [id], onDelete: NoAction, onUpdate: NoAction)
   user               user?                @relation(fields: [seller], references: [id], onDelete: SetNull)
+}
+
+model config {
+  id            Int     @id @default(autoincrement())
+  isDevelopment Boolean @default(false)
+  isMaintenance Boolean @default(false)
 }

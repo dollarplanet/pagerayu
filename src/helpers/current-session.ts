@@ -3,8 +3,8 @@
 import {auth} from "./auth-config";
 import {prismaServer} from "./db";
 
-export async function currentSession() {
-  const session = await auth();
+export async function rawSession() {  
+  const raw = await auth();
   const serverUser = await prismaServer.user.findUnique({
     select: {
       role: true,
@@ -12,9 +12,15 @@ export async function currentSession() {
       id: true,
     },
     where: {
-      email: session?.user?.email ?? "",
+      email: raw?.user?.email ?? "",
     },
   });
+
+  return {serverUser, raw};
+}
+
+export async function currentSession() {
+  const {serverUser} = await rawSession();
 
   return serverUser;
 }

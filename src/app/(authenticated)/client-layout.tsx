@@ -13,13 +13,15 @@ import { Badge } from "@/components/badge";
 import { useEffect, useState } from "react";
 import Image from "next/image";
 import { Toaster } from "react-hot-toast";
+import { Session } from "next-auth";
 
 type Props = {
   children: any,
   userData: GetUserDataAction,
+  session: Session,
 }
 
-export function ManagementClientLayout({ children, userData }: Props) {
+export function ManagementClientLayout({ children, userData, session }: Props) {
   const [drawerOpen, setDrawerOpen] = useState(false);
   const badges = useBadges();
   const pathname = usePathname();
@@ -42,7 +44,7 @@ export function ManagementClientLayout({ children, userData }: Props) {
   }, [pathname]);
 
   return (
-    <SessionProvider>
+    <SessionProvider session={session} refetchOnWindowFocus={false} refetchWhenOffline={false}>
       <div className="overflow-clip h-view w-full flex flex-1">
         {/* Sidebar */}
         <div className="hidden md:block">

@@ -1,16 +1,10 @@
-import {STATUS} from "@/helpers/status";
-import {prismaServer} from "@/helpers/db";
-import {Client} from "./client";
-import {isForbidden} from "@/helpers/is-forbidden";
-import {Forbidden} from "@/components/forbidden";
-import { authenticatedRouteInterceptor } from '@/helpers/authenticated-route-interceptor';
+import { STATUS } from "@/helpers/status";
+import { prismaServer } from "@/helpers/db";
+import { Client } from "./client";
+import { currentSession } from "@/helpers/current-session";
 
-export default async function Page({searchParams}: any) {
-  const session = await authenticatedRouteInterceptor(searchParams);
-
-  if (await isForbidden(session.role, "CHECKOUT_VIEW")) {
-    return <Forbidden />;
-  }
+export default async function Page() {
+  const session = (await currentSession())!;
 
   const data = await prismaServer.invitation.findMany({
     select: {
@@ -23,7 +17,7 @@ export default async function Page({searchParams}: any) {
       expiredAt: true,
     },
     where: {
-      creator: (await prismaServer.user.findUniqueOrThrow({where: {email: session.email}, select: {id: true}})).id,
+      creator: (await prismaServer.user.findUniqueOrThrow({ where: { email: session.email }, select: { id: true } })).id,
       status: {
         lt: STATUS.PAID,
         gte: STATUS.UNPAID,
@@ -48,7 +42,7 @@ export default async function Page({searchParams}: any) {
 
   return (
     <div className="pt-4">
-      <Client hasVoucher={voucher > 0} data={data}/>
+      <Client hasVoucher={voucher > 0} data={data} />
     </div>
   );
 }

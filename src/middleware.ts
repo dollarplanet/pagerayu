@@ -1,20 +1,29 @@
-import {NextRequest, NextResponse} from "next/server";
-
-function relativeURL(req: NextRequest, pathname: string) {
-  const url = req.nextUrl.clone();
-  url.pathname = pathname;
-  return url;
-}
+import { NextRequest } from "next/server";
+import { MiddlewareConfig } from "./middleware-config";
+import { currentSession } from "./helpers/current-session";
 
 export async function middleware(request: NextRequest) {
-  if((process.env.SITE_STATUS === "DEVELOPMENT") && !["/", "/contact"].includes(request.nextUrl.pathname)) {
-    return NextResponse.redirect(relativeURL(request, "/raise/ongoing"));
+  // Exclude home from the middleware
+  if (request.nextUrl.pathname === "/") {
+    return;
   }
+
+  const session = await currentSession();
+
+  const config = new MiddlewareConfig(request, session);
+
+  // Apply middleware in order
+  await config.withDevelopmentStatus()
+  .then((c) => c?.withProtectedRoute())
+  .then((c) => c?.withPageForbiddenCheck())
+  .then((c) => c?.withSellerProfileCheck());
+
+  return config.finishMiddleware();
 }
 
 export const config = {
   matcher: [
-    '/((?!raise/ongoing|common|exception|themes|fonts|payments|_next|icon.ico|favicon.ico|sitemap.xml|robots.txt).*)',
+    '/((?!raise/ongoing|common|contact|exception|themes|fonts|payments|_next|icon.ico|favicon.ico|sitemap.xml|robots.txt).*)',
   ],
-  runtime: 'nodejs',  
+  runtime: 'nodejs',
 };
