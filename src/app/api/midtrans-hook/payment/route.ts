@@ -1,9 +1,9 @@
 import { prismaServer } from "@/helpers/db";
 import { STATUS } from "@/helpers/status";
-import { oneDay } from "@/helpers/utils";
 import { revalidatePath } from "next/cache";
 import { NextRequest } from "next/server";
 import { createHash } from "crypto";
+import dayjs from "dayjs";
 
 class MidtransRequest {
   transactionTime: Date;
@@ -144,7 +144,7 @@ export async function POST(req: NextRequest) {
           data: {
             status: STATUS.PAID,
             updatedAt: new Date(),
-            expiredAt: new Date((new Date()).getTime() + (oneDay * 365)),
+            expiredAt: dayjs().add(1, "year").toDate(),
           },
           where: {
             url: {

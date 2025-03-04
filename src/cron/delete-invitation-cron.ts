@@ -1,6 +1,6 @@
 import {prismaServer} from "@/helpers/db";
 import {STATUS} from "@/helpers/status";
-import {oneDay} from "@/helpers/utils";
+import dayjs from "dayjs";
 import {rm} from "fs/promises";
 import path from "path";
 
@@ -23,13 +23,13 @@ export async function deleteInvitationCron() {
             lt: STATUS.PAID,
           },
           expiredAt: {
-            lt: new Date((new Date()).getTime() - (oneDay * 7)),
+            lt: dayjs().subtract(7, "days").toDate(),
           },
         },
         {
           trashedAt: {
             not: null,
-            lt: new Date((new Date()).getTime() - (oneDay * 7)),
+            lt: dayjs().subtract(7, "days").toDate(),
           },
         }
       ]

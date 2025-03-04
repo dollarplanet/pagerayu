@@ -3,8 +3,8 @@ import { currentSession } from "@/helpers/current-session";
 import { prismaServer } from "@/helpers/db";
 import { isForbidden } from "@/helpers/is-forbidden";
 import { STATUS } from "@/helpers/status";
-import { oneDay } from "@/helpers/utils";
 import { createInvitationSchema } from "@/schemas/create-invitation-schema";
+import dayjs from "dayjs";
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { InferInput, safeParseAsync } from "valibot";
@@ -60,7 +60,7 @@ export async function createInvitationAction(data: InferInput<typeof createInvit
       themeId: data.theme,
       thumb: theme.thumb,
       tag: session.role === "SELLER" ? theme.seller : theme.consumer,
-      expiredAt: new Date((new Date()).getTime() + (oneDay * 2)),
+      expiredAt: dayjs().add(2, "days").toDate(),
       galleryOn: theme.galleryOn,
       storyOn: theme.storyOn,
       detail: {

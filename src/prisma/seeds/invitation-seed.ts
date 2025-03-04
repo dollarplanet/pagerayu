@@ -1,6 +1,6 @@
 import { prismaServer } from "@/helpers/db";
 import { STATUS } from "@/helpers/status";
-import { oneDay } from "@/helpers/utils";
+import dayjs from "dayjs";
 
 export async function invitationSeed() {
   const themes = await prismaServer.theme.findMany();
@@ -25,7 +25,7 @@ export async function invitationSeed() {
           themeId: theme.id,
           thumb: theme.thumb,
           tag: theme.seller,
-          expiredAt: new Date((new Date()).getTime() + (oneDay * 365)),
+          expiredAt: dayjs().add(1, "year").toDate(),
           galleryOn: theme.galleryOn,
           storyOn: theme.storyOn,
         },

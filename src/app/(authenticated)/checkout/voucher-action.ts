@@ -4,7 +4,7 @@ import {currentSession} from "@/helpers/current-session";
 import {prismaServer} from "@/helpers/db";
 import {isForbidden} from "@/helpers/is-forbidden";
 import {STATUS} from "@/helpers/status";
-import {oneDay} from "@/helpers/utils";
+import dayjs from "dayjs";
 import { revalidatePath } from "next/cache";
 import {redirect} from "next/navigation";
 
@@ -58,7 +58,7 @@ export async function voucherAction(invitationId: number) {
       data: {
         status: STATUS.PAID,
         updatedAt: new Date(),
-        expiredAt: new Date((new Date).getTime() + (oneDay * 365)),
+        expiredAt: dayjs().add(1, "year").toDate(),
       },
       where: {
         url: invData.url,
