@@ -29,8 +29,6 @@ export const metaKeywords: Metadata["keywords"] = [
     "undangan digital elegan",
     "undangan digital gratis",
     "undangan website",
-    "wahyu future tech",
-    "pt wahyu future tech",
 ];
 
 export const metaRobots: Metadata["robots"] = {
@@ -43,6 +41,6 @@ export const metaRobots: Metadata["robots"] = {
     },
 };
 
-export const metaCreator: Metadata["creator"] = "PT Wahyu Future Tech";
+export const metaCreator: Metadata["creator"] = "Pagerayu.com";
 
 export const metaDescription: Metadata["description"] = "Buat undangan digital yang indah dan unik dengan mudah. Undangan pernikahan dapat disebarkan dengan cepat dan murah. Buat undangan kurang dari satu menit di pagerayu.";
