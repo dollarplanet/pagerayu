@@ -32,7 +32,7 @@ export default function Page() {
               <p className="font-bold text-lg">Email</p>
               <p>support@pagerayu.com</p>
             </div>
-            <div>
+            {/* <div>
               <p className="font-bold text-lg">Alamat</p>
               <p>Jalan Siban RT 1 RW 3</p>
               <p>Mekarsari, Cipari, Cilacap</p>
@@ -41,7 +41,7 @@ export default function Page() {
             <div>
               <p className="font-bold text-lg">Kami</p>
               <p>PT Wahyu Future Tech</p>
-            </div>
+            </div> */}
           </div>
         </div>
       </div>
