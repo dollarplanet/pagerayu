@@ -6,7 +6,7 @@ import { metaCreator, metaDescription, metaKeywords, metaRobots } from "@/helper
 import { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Wahyu Future Tech",
+  title: "support@pagerayu.com",
   description: metaDescription,
   keywords: metaKeywords,
   creator: metaCreator,
