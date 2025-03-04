@@ -1,3 +1,7 @@
+/* tailwind.config.js */
+/** @type {import('tailwindcss').Config} */
+
+
 const percentage = {
   "5%": "5%",
   "10%": "10%",
@@ -33,6 +37,9 @@ module.exports = {
   ],
   theme: {
     extend: {
+      minHeight: {
+        "view": ["100vh", "100dvh"],
+        ...percentage,},
       height: {
         "view": ["100vh", "100dvh"],
         ...percentage,
