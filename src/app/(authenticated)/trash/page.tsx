@@ -16,7 +16,7 @@ export default async function Page() {
     <div className="p-4">
       <div className="pb-4">
         <HelperBox>
-          Undangan yang telah dibuang ditampilkan di sini. Anda dapat membuang langsung atau mengaktifkan undangan di action menu, jika tidak, undangan akan dihapus secara otomatis. <span className="block md:hidden italic font-semibold">Klik undangan untuk menampilkan action menu.</span>
+          Undangan yang telah dibuang ditampilkan di sini. Anda dapat membuang langsung atau memulihkan undangan di action menu, jika tidak, undangan akan dihapus secara otomatis. <span className="block md:hidden italic font-semibold">Klik undangan untuk menampilkan action menu.</span>
         </HelperBox>
       </div>
 
