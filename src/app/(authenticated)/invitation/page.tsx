@@ -12,7 +12,7 @@ export default async function Page({searchParams}: any) {
     <div className="p-4">
       <Link prefetch={false} href="/katalog">
         <FloatingActionButton>
-          <Button className='flex gap-2 items-center'>
+          <Button className='flex gap-2 items-center rounded-full !text-lg !px-8 !py-6 animate-heartbeat bg-gradient-to-r from-green-600 via-green-700 to-teal-800 shadow-xl shadow-black/25'>
             <BiAddToQueue />
             Buat Undangan
           </Button>
