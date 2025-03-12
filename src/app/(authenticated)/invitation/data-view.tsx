@@ -2,10 +2,8 @@
 import {getByCreatorAction, GetByCreatorAction} from "./get-by-creator-action";
 import {useState, useRef, useEffect} from "react";
 import {Fallback} from "./fallback";
-import {IconButton} from "@/components/icon-button";
-import {BiBookmarkAltPlus, BiCart, BiCheckCircle, BiCommentDots, BiEdit, BiLock, BiShowAlt, BiSolidCreditCardAlt, BiTrash, BiWindowOpen} from "react-icons/bi";
+import {BiBookmarkAltPlus, BiCommentDots, BiLock, BiShowAlt} from "react-icons/bi";
 import {STATUS} from "@/helpers/status";
-import Link from "next/link";
 import {Badge} from "@/components/badge";
 import {EmptyData} from "@/components/empty-data";
 import {DaysRemainText} from "@/components/days-remain-text";
@@ -13,6 +11,7 @@ import {useRouter, useSearchParams} from "next/navigation";
 import {invitationCardDecoration} from "@/helpers/utils";
 import {InView} from "react-intersection-observer";
 import dayjs from "dayjs";
+import { ActionSide } from "./action-side";
 
 type Props = {
   query?: string,
@@ -62,41 +61,6 @@ export function DataView(props: GetByCreatorAction & Props) {
       </div>}
 
       {data.map(function(value) {
-        const Action = () => {
-          return (
-            <div className="flex gap-1 items-stretch max-h-6">
-              {(value.status === STATUS.UNPAID) && <Link prefetch={false} href="/checkout">
-                <IconButton className="!max-h-6 !min-h-6 !text-red-600">
-                  <BiCart />
-                </IconButton>
-              </Link>}
-              {(value.status === STATUS.WAITPAYMENT) && <Link prefetch={false} href="/transaction">
-                <IconButton className="!max-h-6 !min-h-6 !text-orange-600">
-                  <BiSolidCreditCardAlt />
-                </IconButton>
-              </Link>}
-              {(value.status === STATUS.PAID) && <IconButton className="!max-h-6 !min-h-6 !text-green-600">
-                <BiCheckCircle />
-              </IconButton>}
-              {(value.status !== STATUS.WAITPAYMENT) && <Link scroll={false} prefetch={false} href={`/invitation/remove?url=${value.url}`}>
-                <IconButton className="!max-h-6 !min-h-6">
-                  <BiTrash />
-                </IconButton>
-              </Link>}
-              <Link prefetch={false} href={`/inv/${value.url}?edit=on`}>
-                <IconButton className="!max-h-6 !min-h-6">
-                  <BiEdit />
-                </IconButton>
-              </Link>
-              <Link prefetch={false} href={`/inv/${value.url}`}>
-                <IconButton className="!max-h-6 !min-h-6">
-                  <BiWindowOpen />
-                </IconButton>
-              </Link>
-            </div>
-          );
-        };
-
         const {badgeBg, decorationBg} = invitationCardDecoration(value.status);
 
         return (
@@ -119,7 +83,7 @@ export function DataView(props: GetByCreatorAction & Props) {
                   {/* UPPER RIGHT */}
                   <div className="hidden md:block">
                     {/* ACTION */}
-                    <Action />
+                    <ActionSide status={value.status} url={value.url} />
                   </div>
                 </div>
 
@@ -153,7 +117,7 @@ export function DataView(props: GetByCreatorAction & Props) {
 
             {/* ACTION */}
             <div className={`accordion-panel w-full shadow rounded-b block md:hidden ${badgeBg}`}>
-              <Action />
+              <ActionSide status={value.status} url={value.url} />
             </div>
           </div>
         );
