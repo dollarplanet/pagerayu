@@ -6,6 +6,7 @@ import { EmptyData } from '@/components/empty-data';
 import { Button } from '@/components/button';
 import { getTrashedAction } from './get-trashed-action';
 import { DayRemains } from './day-remains';
+import dayjs from 'dayjs';
 
 export default async function Page() {
   const data = await getTrashedAction();
@@ -55,7 +56,7 @@ export default async function Page() {
                     {/* UPPER LEFT */}
                     <div className='flex flex-1 gap-2 items-center'>
                       <span className='font-bold'>{val.man} & {val.woman}</span>
-                      {(val.expiredAt < new Date()) && <Badge className="bg-red-50 text-red-600 font-semibold">Kadaluarsa</Badge>}
+                      {dayjs().isAfter(val.expiredAt) && <Badge className="bg-red-50 text-red-600 font-semibold">Kadaluarsa</Badge>}
                     </div>
                     {/* UPPER RIGHT */}
                     <div className="hidden md:block">

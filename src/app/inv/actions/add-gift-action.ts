@@ -4,6 +4,7 @@ import {currentSession} from "@/helpers/current-session";
 import {prismaServer} from "@/helpers/db";
 import {STATUS} from "@/helpers/status";
 import {addGiftSchema} from "@/schemas/add-gift-schema";
+import dayjs from "dayjs";
 import {revalidatePath} from "next/cache";
 import {redirect} from "next/navigation";
 import {safeParseAsync, InferInput} from "valibot";
@@ -39,7 +40,7 @@ export async function addGiftAction(data: InferInput<typeof addGiftSchema>) {
   if(invitation.creator !== session.id) return redirect("/raise/forbidden");
 
   // validate status
-  if(((invitation.status > STATUS.PAID) && (invitation.expiredAt < (new Date()))) || invitation.trashedAt) return "Undangan tidak aktif";
+  if(((invitation.status === STATUS.PAID) && dayjs().isAfter(invitation.expiredAt)) || invitation.trashedAt) return "Undangan tidak aktif";
 
   await prismaServer.gift.create({
     data: {

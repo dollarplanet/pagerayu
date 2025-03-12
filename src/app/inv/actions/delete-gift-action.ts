@@ -3,6 +3,7 @@
 import {currentSession} from "@/helpers/current-session";
 import {prismaServer} from "@/helpers/db";
 import {STATUS} from "@/helpers/status";
+import dayjs from "dayjs";
 import {revalidatePath} from "next/cache";
 import {redirect} from "next/navigation";
 
@@ -45,7 +46,7 @@ export async function deleteGiftAction(id: number) {
   if(invitation.creator !== session.id) return redirect("/raise/forbidden");
 
   // validate status
-  if((invitation.status > STATUS.PAID) && (invitation.expiredAt < (new Date())) || invitation.trashedAt) return "Undangan tidak aktif";
+  if(((invitation.status === STATUS.PAID) && dayjs().isAfter(invitation.expiredAt)) || invitation.trashedAt) return "Undangan tidak aktif";
 
   await prismaServer.gift.delete({
     where: {

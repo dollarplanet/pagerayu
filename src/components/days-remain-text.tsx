@@ -1,20 +1,64 @@
-import {dateOnlyFormatted} from "@/helpers/date-formatter";
-import {STATUS} from "@/helpers/status";
-import {oneDay} from "@/helpers/utils";
+import { STATUS } from "@/helpers/status";
+import dayjs from "dayjs";
 
 type Props = {
   status: number,
   expiredAt: Date,
 }
 
-export function DaysRemainText({status, expiredAt}: Props) {
-  const timeDiff = expiredAt.getTime() - (new Date()).getTime();
-  const dayLeft = Math.ceil(timeDiff / oneDay);
-  const sameDay = expiredAt.getDate() === ((new Date()).getDate());
+function paidText(expiredAt: Date): string {
+  if (dayjs().isSame(expiredAt, "day")) {
+    return "Masa aktif berakhir hari ini";
+  }
 
-  let color = "text-orange-600";
+  const diff = dayjs(expiredAt).diff(dayjs(), "day");
 
-  switch(status) {
+  if (diff < 1) {
+    return "Otomatis dihapus hari ini";
+  }
+
+  if (diff === 1) {
+    return "Aktif sampai besok";
+  }
+
+  if (diff <= 7) {
+    return `Aktif sampai ${diff} hari kedepan`;
+  }
+
+  return `Aktif sampai ${dayjs(expiredAt).locale("id").format("DD MMMM YYYY")}`;
+}
+
+function unpaidText(expiredAt: Date): string {
+  const diff = dayjs(expiredAt).diff(dayjs(), "day");
+
+  if (diff <= -7) {
+    return "Otomatis dihapus hari ini";
+  }
+
+  if (diff === -6) {
+    return "Otomatis dihapus besok";
+  }
+
+  if (diff < 1) {
+    return `Otomatis dihapus dalam ${diff + 6} hari`;
+  }
+
+  if (dayjs().isSame(expiredAt, "day")) {
+    return "Kadaluarsa hari ini";
+  }
+
+  if (diff === 1) {
+    return "Kadaluarsa besok";
+  }
+
+  return `Kadaluarsa ${diff} hari lagi`;
+}
+
+export function DaysRemainText({ status, expiredAt }: Props) {
+  let text = "";
+  let color = "";
+
+  switch (status) {
     case STATUS.WAITPAYMENT:
       color = "text-orange-600";
       break;
@@ -26,37 +70,15 @@ export function DaysRemainText({status, expiredAt}: Props) {
       break;
   }
 
-  const TheText = () => {
-    if(status === STATUS.PAID) {
-      if(dayLeft > 7) {
-        return <p>Aktif sampai {dateOnlyFormatted(expiredAt)}</p>;
-      } else if((dayLeft > 1) && (dayLeft <= 7)) {
-        return <p>Aktif sampai {dayLeft} hari kedepan</p>;
-      } else if((dayLeft === 1) && (!sameDay)) {
-        return <p>Aktif sampai besok</p>;
-      } else {
-        return <p>Masa aktif berakhir hari ini</p>;
-      }
-    } else {
-      if(dayLeft > 1) {
-        return <p>Kadaluarsa {dayLeft} hari lagi</p>;
-      } else if((dayLeft === 1) && (!sameDay)) {
-        return <p>Kadaluarsa besok</p>;
-      } else if((dayLeft === 1) && sameDay) {
-        return <p>Kadaluarsa hari ini</p>;
-      } else if((dayLeft < 1) && (dayLeft >= -5)) {
-        return <p>Otomatis dihapus dalam {dayLeft + 7} hari</p>;
-      } else if(dayLeft === -6) {
-        return <p>Otomatis dihapus besok</p>;
-      } else {
-        return <p>Otomatis dihapus hari ini</p>;
-      }
-    }
-  };
+  if (status === STATUS.PAID) {
+    text = paidText(expiredAt);
+  } else {
+    text = unpaidText(expiredAt);
+  }
 
   return (
     <div className={`text-xs ${color}`}>
-      <TheText />
+      <p>{text}</p>
     </div>
   );
 }
