@@ -1,15 +1,15 @@
 "use client";
-import {getByCreatorAction, GetByCreatorAction} from "./get-by-creator-action";
-import {useState, useRef, useEffect} from "react";
-import {Fallback} from "./fallback";
-import {BiBookmarkAltPlus, BiCommentDots, BiLock, BiShowAlt} from "react-icons/bi";
-import {STATUS} from "@/helpers/status";
-import {Badge} from "@/components/badge";
-import {EmptyData} from "@/components/empty-data";
-import {DaysRemainText} from "@/components/days-remain-text";
-import {useRouter, useSearchParams} from "next/navigation";
-import {invitationCardDecoration} from "@/helpers/utils";
-import {InView} from "react-intersection-observer";
+import { getByCreatorAction, GetByCreatorAction } from "./get-by-creator-action";
+import { useState, useRef, useEffect } from "react";
+import { Fallback } from "./fallback";
+import { BiBookmarkAltPlus, BiCommentDots, BiLock, BiShowAlt } from "react-icons/bi";
+import { STATUS } from "@/helpers/status";
+import { Badge } from "@/components/badge";
+import { EmptyData } from "@/components/empty-data";
+import { DaysRemainText } from "@/components/days-remain-text";
+import { useRouter, useSearchParams } from "next/navigation";
+import { invitationCardDecoration } from "@/helpers/utils";
+import { InView } from "react-intersection-observer";
 import dayjs from "dayjs";
 import { ActionSide } from "./action-side";
 
@@ -27,7 +27,7 @@ export function DataView(props: GetByCreatorAction & Props) {
 
   async function getData() {
     try {
-      if(loading) return;
+      if (loading) return;
       setLoading(true);
       const res = await getByCreatorAction({
         cursor: cursor.current,
@@ -45,7 +45,7 @@ export function DataView(props: GetByCreatorAction & Props) {
   }
 
   useEffect(() => {
-    if(searchParams.get("refresh") === "true") {
+    if (searchParams.get("refresh") === "true") {
       setData([]);
       cursor.current = 0;
       setIsDone(false);
@@ -60,8 +60,8 @@ export function DataView(props: GetByCreatorAction & Props) {
         <EmptyData />
       </div>}
 
-      {data.map(function(value) {
-        const {badgeBg, decorationBg} = invitationCardDecoration(value.status);
+      {data.map(function (value) {
+        const { badgeBg, decorationBg } = invitationCardDecoration(value.status);
 
         return (
           <div key={value.url} className="w-full">

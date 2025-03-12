@@ -12,6 +12,7 @@ import { Spinner } from "@/components/spinner";
 import { voucherAction } from "./voucher-action";
 import { toast } from "react-hot-toast";
 import dayjs from "dayjs";
+import { HelperBox } from "@/components/helper-box";
 
 export function closeJokul() {
   document.getElementById("jokul_checkout_modal")!.style.display = "none";
@@ -91,13 +92,19 @@ export function Client(props: Props) {
 
   return (
     <>
+      <div className="px-4 pb-4">
+        <HelperBox>
+          Bayar undangan anda disini. Pilih undangan yang ingin dibayar, kemudian klik tombol bayar. Anda juga dapat menggunakan voucher jika tersedia.
+        </HelperBox>
+      </div>
+
       {props.hasVoucher && <div className="mb-4 sticky z-[25] top-0 w-full p-4 bg-gradient-to-r from-green-300 via-green-200 to-teal-400">
         <div className="flex gap-2">
           <h2 className="font-bold text-lg">Voucher Undangan Gratis</h2>
           <div className="animate-heartbeat">🎉</div>
         </div>
         <div className="flex gap-2">
-          <BiInfoCircle color="blue"/>
+          <BiInfoCircle color="blue" />
           <p className="text-xs italic text-blue-700 font-semibold">Pilih satu undangan untuk menggunakan voucher</p>
         </div>
       </div>}

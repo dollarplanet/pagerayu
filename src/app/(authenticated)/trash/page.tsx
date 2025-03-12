@@ -7,12 +7,19 @@ import { Button } from '@/components/button';
 import { getTrashedAction } from './get-trashed-action';
 import { DayRemains } from './day-remains';
 import dayjs from 'dayjs';
+import { HelperBox } from '@/components/helper-box';
 
 export default async function Page() {
   const data = await getTrashedAction();
 
   return (
     <div className="p-4">
+      <div className="pb-4">
+        <HelperBox>
+          Undangan yang telah dibuang ditampilkan di sini. Anda dapat membuang langsung atau mengaktifkan undangan di action menu, jika tidak, undangan akan dihapus secara otomatis. <span className="block md:hidden italic font-semibold">Klik undangan untuk menampilkan action menu.</span>
+        </HelperBox>
+      </div>
+
       {(data.length === 0) && <div className="flex flex-col items-center gap-12">
         <EmptyData />
         <Link prefetch={false} href="/invitation">

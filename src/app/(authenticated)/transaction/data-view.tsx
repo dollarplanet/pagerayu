@@ -10,6 +10,7 @@ import { Input } from "@/components/input";
 import { Button } from "@/components/button";
 import Link from "next/link";
 import { InView } from "react-intersection-observer";
+import { HelperBox } from "@/components/helper-box";
 
 export function DataView(props: GetTransactionAction & { query?: string }) {
   const [data, setData] = useState(props.success ?? []);
@@ -35,6 +36,10 @@ export function DataView(props: GetTransactionAction & { query?: string }) {
 
   return (
     <div className="flex flex-col gap-4 items-stretch">
+      <HelperBox>
+        Riwayat transaksi undangan yang telah dibayar akan tampil di sini. Anda juga dapat melanjutkan transaksi yang tertunda jika tersedia.
+      </HelperBox>
+
       {props.pending && <div className="flex flex-col gap-2 items-stretch">
         <Link prefetch={false} href={props.pending.url} className="rounded-xl max-w-lg p-2 bg-gradient-to-r from-yellow-300 via-yellow-200 to-orange-400">
           <div className="flex flex-col gap-0 bg-white/60 rounded-lg p-4">
