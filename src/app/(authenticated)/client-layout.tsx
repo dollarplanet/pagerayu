@@ -48,7 +48,7 @@ export function ManagementClientLayout({ children, userData, session }: Props) {
       <div className="overflow-clip h-view w-full flex flex-1">
         {/* Sidebar */}
         <div className="hidden md:block">
-          <Sidebar title={title} badges={badges} user={userData} />
+          <Sidebar pathname={pathname} title={title} badges={badges} user={userData} />
         </div>
         <VerticalLine />
         {/* Body */}
@@ -56,20 +56,20 @@ export function ManagementClientLayout({ children, userData, session }: Props) {
           <div className="flex max-h-12 z-[60] bg-white fixed md:hidden items-center justify-between px-4 py-1 shadow-md w-full">
             <Pagerayu title={title} />
             <div className="flex gap-2">
-              <div className={`relative ${pathname === '/checkout' ? 'hidden' : 'block'}`}>
+              <div className={`relative ${(pathname === '/checkout') ? 'hidden' : 'block'}`}>
                 <Link prefetch={false} onClick={() => setDrawerOpen(false)} href='/checkout'>
                   <IconButton><BiCart size="1.5rem" /></IconButton>
                 </Link>
                 {(badges.unpaid > 0) && <Badge className="top-0 right-0 bg-red-600 text-white absolute h-4">
-                  {badges.all}
+                  {badges.unpaid}
                 </Badge>}
               </div>
 
               <div className="relative">
                 <IconButton onClick={() => setDrawerOpen(prev => !prev)}><BiCategory size="1.5rem" /></IconButton>
-                {(badges.all > 0) && <Badge className="top-0 right-0 bg-red-600 text-white absolute h-4">
-                  {badges.all}
-                </Badge>}
+                {/* {((pathname !== '/checkout') && (badges.unpaid > 0)) && <Badge className="top-0 right-0 bg-red-600 text-white absolute h-4">
+                  {badges.unpaid}
+                </Badge>} */}
               </div>
             </div>
           </div>
@@ -78,7 +78,7 @@ export function ManagementClientLayout({ children, userData, session }: Props) {
             <div onClick={() => setDrawerOpen(false)} className={`transition-all ease-in-out duration-1000 bg-gray-600 w-full h-view ${drawerOpen ? 'opacity-50' : 'opacity-0'}`} />
           </div>
           <div className={`md:hidden transition-all ease-in-out duration-300 w-full max-w-72 fixed ${drawerOpen ? 'right-0' : '-right-full'} overflow-x-hidden h-full top-0 bg-white z-40 p-4 pt-8`}>
-            <Sidebar title={title} badges={badges} onClose={() => setDrawerOpen(false)} user={userData} />
+            <Sidebar pathname={pathname} title={title} badges={badges} onClose={() => setDrawerOpen(false)} user={userData} />
           </div>
           <div className="overflow-y-auto overflow-x-clip h-full w-full flex-1 pt-12 md:pt-0">
             <div className="p-4 md:flex gap-2 items-center hidden text-gray-700">

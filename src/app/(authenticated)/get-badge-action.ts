@@ -32,6 +32,5 @@ export async function getBadge() {
 
   return {
     unpaid: unpaid,
-    all: unpaid,
   };
 }

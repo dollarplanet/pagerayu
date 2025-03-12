@@ -14,6 +14,7 @@ type Props = {
   user: GetUserDataAction,
   badges: Awaited<ReturnType<typeof getBadge>>,
   title: string,
+  pathname: string,
 };
 
 export function Sidebar(props: Props) {
@@ -49,7 +50,7 @@ export function Sidebar(props: Props) {
           </div>
         </Link>
 
-        <SidebarMenu badge={props.badges?.unpaid} onClick={props.onClose} icon={BiCart} path="/checkout" role={props.user.role} >
+        <SidebarMenu badge={props.pathname !== "/checkout" ? props.badges?.unpaid : undefined} onClick={props.onClose} icon={BiCart} path="/checkout" role={props.user.role} >
           Keranjang
         </SidebarMenu>
 
