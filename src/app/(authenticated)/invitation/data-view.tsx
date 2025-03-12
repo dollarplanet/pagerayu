@@ -12,6 +12,7 @@ import {DaysRemainText} from "@/components/days-remain-text";
 import {useRouter, useSearchParams} from "next/navigation";
 import {invitationCardDecoration} from "@/helpers/utils";
 import {InView} from "react-intersection-observer";
+import dayjs from "dayjs";
 
 type Props = {
   query?: string,
@@ -61,8 +62,6 @@ export function DataView(props: GetByCreatorAction & Props) {
       </div>}
 
       {data.map(function(value) {
-        const timeDiff = value.expiredAt.getTime() - (new Date()).getTime();
-
         const Action = () => {
           return (
             <div className="flex gap-1 items-stretch max-h-6">
@@ -114,7 +113,7 @@ export function DataView(props: GetByCreatorAction & Props) {
                   {/* UPPER LEFT */}
                   <div className='flex flex-1 gap-2 items-center'>
                     <span className='font-bold'>{value.man} & {value.woman}</span>
-                    {(timeDiff < 1) && (value.status !== STATUS.WAITPAYMENT) && <Badge className="bg-red-50 text-red-600 font-semibold">Kadaluarsa</Badge>}
+                    {dayjs().isAfter(value.expiredAt) && (value.status !== STATUS.WAITPAYMENT) && <Badge className="bg-red-50 text-red-600 font-semibold">Kadaluarsa</Badge>}
                     {(value.status === STATUS.WAITPAYMENT) && <Badge className="bg-orange-50 text-orange-600 font-semibold">Pembayaran</Badge>}
                   </div>
                   {/* UPPER RIGHT */}

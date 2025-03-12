@@ -11,6 +11,7 @@ import { GetUnpaid } from "./get-unpaid";
 import { Spinner } from "@/components/spinner";
 import { voucherAction } from "./voucher-action";
 import { toast } from "react-hot-toast";
+import dayjs from "dayjs";
 
 export function closeJokul() {
   document.getElementById("jokul_checkout_modal")!.style.display = "none";
@@ -143,8 +144,6 @@ export function Client(props: Props) {
 
       <div className="flex flex-col items-stretch pb-16 gap-2">
         {props.data.map((val) => {
-          const timeDiff = val.expiredAt.getTime() - (new Date()).getTime();
-
           const { decorationBg } = invitationCardDecoration(val.status);
 
           return (
@@ -159,7 +158,7 @@ export function Client(props: Props) {
                 {/* UPPER */}
                 <div className='flex flex-1 gap-2 items-center'>
                   <span className='font-bold'>{val.man} & {val.woman}</span>
-                  {(timeDiff < 1) && <Badge className="bg-red-50 text-red-600 font-semibold">Kadaluarsa</Badge>}
+                  {(dayjs().isAfter(val.expiredAt)) && <Badge className="bg-red-50 text-red-600 font-semibold">Kadaluarsa</Badge>}
                 </div>
                 {/* FOOTER */}
                 <div className="flex flex-col md:flex-row items-start md:items-end gap-1 justify-between">

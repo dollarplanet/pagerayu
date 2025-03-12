@@ -1,12 +1,11 @@
 import Link from 'next/link';
-import {IconButton} from '@/components/icon-button';
-import {BiCloudUpload, BiEnvelope, BiTrashAlt} from 'react-icons/bi';
-import {Badge} from '@/components/badge';
-import {EmptyData} from '@/components/empty-data';
-import {Button} from '@/components/button';
-import {getTrashedAction} from './get-trashed-action';
-import {STATUS} from '@/helpers/status';
-import {oneDay} from "@/helpers/utils";
+import { IconButton } from '@/components/icon-button';
+import { BiCloudUpload, BiEnvelope, BiTrashAlt } from 'react-icons/bi';
+import { Badge } from '@/components/badge';
+import { EmptyData } from '@/components/empty-data';
+import { Button } from '@/components/button';
+import { getTrashedAction } from './get-trashed-action';
+import { DayRemains } from './day-remains';
 
 export default async function Page() {
   const data = await getTrashedAction();
@@ -25,23 +24,6 @@ export default async function Page() {
 
       <div className="flex flex-col items-stretch pb-16 gap-2">
         {data.map((val) => {
-          const dateBegin = val.trashedAt!;
-          const addedCompare = dateBegin.getTime() + (oneDay * 7);
-          let added = dateBegin.getTime() + (oneDay * 7);
-          
-          const expiredAdded = val.expiredAt.getTime() + (oneDay * 7);
-          if ((val.status < STATUS.PAID) && (addedCompare > expiredAdded)) {
-            added = expiredAdded;
-          }
-          
-          if ((val.status >= STATUS.PAID) && (addedCompare > val.expiredAt.getTime())) {
-            added = val.expiredAt.getTime();
-          }
-          
-          const timeDiff = added - (new Date()).getTime();
-          const dayLeft = Math.ceil(timeDiff / oneDay);
-          const sameDay = (new Date(added)).getDate() === ((new Date()).getDate());
-
           const Action = () => {
             return (
               <div className="flex gap-1 items-stretch max-h-6">
@@ -57,16 +39,6 @@ export default async function Page() {
                 </Link>
               </div>
             );
-          };
-
-          const DayRemains = () => {
-            if(dayLeft > 1) {
-              return <p>Otomatis dihapus {dayLeft} hari lagi</p>;
-            } else if((dayLeft === 1) && (!sameDay)) {
-              return <p>Otomatis dihapus besok</p>;
-            } else {
-              return <p>Otomatis dihapus hari ini</p>;
-            }
           };
 
           return (
@@ -96,7 +68,7 @@ export default async function Page() {
                     <p className="text-xs">{process.env.NEXT_PUBLIC_HOSTNAME}/inv/<span className='text-sm font-bold text-teal-600'>{val.url}</span></p>
 
                     <div className="text-xs text-blue-600">
-                      <DayRemains />
+                      <DayRemains expiredAt={val.expiredAt} status={val.status} trashedAt={val.trashedAt} />
                     </div>
                   </div>
                 </div>
