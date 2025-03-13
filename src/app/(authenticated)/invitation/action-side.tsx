@@ -30,10 +30,11 @@ export function ActionSide(props: Props) {
           <BiTrash />
         </IconButton>
       </Link>}
-      <Link prefetch={false} href={`/inv/${props.url}?edit=on`}>
+      <Link className="flex gap-0 rounded-full bg-gray-200 pr-2 text-sm justify-center items-center font-medium" prefetch={false} href={`/inv/${props.url}?edit=on`}>
         <IconButton className="!max-h-6 !min-h-6">
           <BiEdit />
         </IconButton>
+        <p>Edit</p>
       </Link>
       <Link prefetch={false} href={`/inv/${props.url}`}>
         <IconButton className="!max-h-6 !min-h-6">
