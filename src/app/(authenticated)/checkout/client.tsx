@@ -154,7 +154,7 @@ export function Client(props: Props) {
           const { decorationBg } = invitationCardDecoration(val.status);
 
           return (
-            <div key={val.url} onClick={() => (val.status < 15) && select(val.id)} className={`relative cursor-pointer mx-4 rounded overflow-hidden shadow flex py-3 px-4 gap-2 ${selected.includes(val.id) ? ((props.hasVoucher && (selected.length === 1)) ? "bg-green-100" : "bg-blue-100") : "bg-white"}`}>
+            <div key={val.url} onClick={() => (val.status < 15) && select(val.id)} className={`relative cursor-pointer mx-4 rounded overflow-hidden  shadow shadow-black/30 flex py-3 px-4 gap-2 ${selected.includes(val.id) ? ((props.hasVoucher && (selected.length === 1)) ? "bg-green-100" : "bg-blue-100") : "bg-white"}`}>
               {/* INDEX */}
               {selected.includes(val.id) && <div className="absolute top-1 right-1 shadow shadow-black/50  bg-white rounded-full flex flex-col items-center justify-center">
                 <BiSolidCheckCircle color={(props.hasVoucher && (selected.length === 1)) ? "green" : "blue"} size="2rem" />

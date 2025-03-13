@@ -61,12 +61,12 @@ export function DataView(props: GetByCreatorAction & Props) {
       </div>}
 
       {data.map(function (value) {
-        const { badgeBg, decorationBg } = invitationCardDecoration(value.status);
+        const { decorationBg } = invitationCardDecoration(value.status);
 
         return (
-          <div key={value.url} className="w-full">
-            <input className="accordion-input" type="radio" name="accordion-1" id={`tab-${value.url}`} />
-            <label htmlFor={`tab-${value.url}`} className="rounded overflow-hidden shadow flex py-3 px-4 gap-2">
+          <div key={value.url} className="w-full shadow shadow-black/30 rounded overflow-clip">
+            <input className="accordion-input peer" type="radio" name="accordion-1" id={`tab-${value.url}`} />
+            <label htmlFor={`tab-${value.url}`} className="overflow-hidden flex py-3 px-4 gap-2">
               {/* INDEX */}
               {/* <Badge className={badgeBg}>{index + 1}</Badge> */}
               <div className={`w-[1px] md:w-0.5 h-auto rounded ${decorationBg}`} />
@@ -116,7 +116,10 @@ export function DataView(props: GetByCreatorAction & Props) {
             </label>
 
             {/* ACTION */}
-            <div className={`accordion-panel w-full shadow rounded-b block md:hidden ${badgeBg}`}>
+            <div className="peer-checked:hidden text-[0.5rem] bg-blue-500 text-white w-full px-4 md:hidden">
+              Klik untuk membuka action menu
+            </div>
+            <div className={`accordion-panel w-full block md:hidden`}>
               <ActionSide status={value.status} url={value.url} />
             </div>
           </div>
