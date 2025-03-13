@@ -67,9 +67,9 @@ export function ManagementClientLayout({ children, userData, session }: Props) {
 
               <div className="relative">
                 <IconButton onClick={() => setDrawerOpen(prev => !prev)}><BiCategory size="1.5rem" /></IconButton>
-                {/* {((pathname !== '/checkout') && (badges.unpaid > 0)) && <Badge className="top-0 right-0 bg-red-600 text-white absolute h-4">
-                  {badges.unpaid}
-                </Badge>} */}
+                {((pathname !== '/transaction') && (badges.pending > 0)) && <Badge className="top-0 right-0 bg-red-600 text-white absolute h-4">
+                  {badges.pending}
+                </Badge>}
               </div>
             </div>
           </div>

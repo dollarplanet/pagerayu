@@ -54,7 +54,7 @@ export function Sidebar(props: Props) {
           Keranjang
         </SidebarMenu>
 
-        <SidebarMenu onClick={props.onClose} icon={BiTransfer} path="/transaction" role={props.user.role} >
+        <SidebarMenu badge={props.pathname !== "/transaction" ? props.badges?.pending : undefined} onClick={props.onClose} icon={BiTransfer} path="/transaction" role={props.user.role} >
           Transaksi
         </SidebarMenu>
 

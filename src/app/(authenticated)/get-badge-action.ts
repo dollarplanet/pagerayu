@@ -1,13 +1,13 @@
 "use server";
 
-import {currentSession} from "@/helpers/current-session";
-import {prismaServer} from "@/helpers/db";
-import {STATUS} from "@/helpers/status";
+import { currentSession } from "@/helpers/current-session";
+import { prismaServer } from "@/helpers/db";
+import { STATUS } from "@/helpers/status";
 
 export async function getBadge() {
   const session = await currentSession();
 
-  if(!session) return undefined;
+  if (!session) return undefined;
 
   // Get User
   const user = await prismaServer.user.findUniqueOrThrow({
@@ -30,7 +30,14 @@ export async function getBadge() {
     },
   });
 
+  const pending = await prismaServer.transactionPending.count({
+    where: {
+      creator: user.id,
+    }
+  });
+
   return {
     unpaid: unpaid,
+    pending: pending,
   };
 }

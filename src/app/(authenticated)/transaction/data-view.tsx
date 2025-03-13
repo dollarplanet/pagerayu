@@ -64,8 +64,8 @@ export function DataView(props: GetTransactionAction & { query?: string }) {
           </div>
         </Link>
 
-        <Link prefetch={false} href="/transaction/cancel">
-          <Button className='flex gap-2 items-center !bg-red-600 self-start'>
+        <Link prefetch={false} href="/transaction/cancel" className="self-start">
+          <Button className='flex gap-2 items-center !bg-red-600'>
             <BiExit />
             Batalkan Transaksi
           </Button>

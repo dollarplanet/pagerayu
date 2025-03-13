@@ -22,7 +22,7 @@ export default async function Page({ searchParams }: any) {
 
       <div className="pb-4">
         <HelperBox>
-          Undangan yang telah dibuat ditampilkan di sini. Anda dapat mengedit, membuang, atau mengakses undangan melalui action menu. <span className="block md:hidden italic font-semibold">Klik undangan untuk menampilkan action menu.</span>
+          Undangan yang telah dibuat ditampilkan di sini. Anda dapat mengedit, membuang, atau mengakses undangan melalui action menu.
         </HelperBox>
       </div>
 
