@@ -43,11 +43,10 @@ export async function addStoryAction(formData: FormData, url: string, descriptio
   if(invitation.creator !== session.id) return redirect("/raise/forbidden");
 
   // compress
-  const arrayBuffer = await sharpCompress(await file.arrayBuffer());
+  const buffer = await sharpCompress(await file.arrayBuffer());
 
   // file save
-  const dimension = sizeOf(new Uint8Array(arrayBuffer));
-  const buffer = Buffer.from(arrayBuffer);
+  const dimension = sizeOf(new Uint8Array(buffer));
   const folderName = url.replace("/", "_");
   const fileName = `${folderName}/story_${dimension.width}x${dimension.height}_${Date.now()}.jpeg`;
 

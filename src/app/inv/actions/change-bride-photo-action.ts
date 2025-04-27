@@ -43,11 +43,10 @@ export async function changeBridePhotoAction(formData: FormData, url: string, br
   }
 
   // compress
-  const arrayBuffer = await sharpCompress(await file.arrayBuffer());
+  const buffer = await sharpCompress(await file.arrayBuffer());
 
   // file save
-  const dimension = sizeOf(new Uint8Array(arrayBuffer));
-  const buffer = Buffer.from(arrayBuffer);
+  const dimension = sizeOf(new Uint8Array(buffer));
   const folderName = url.replace("/", "_");
   const fileName = `${folderName}/${bride}_${dimension.width}x${dimension.height}_${Date.now()}.jpeg`;
 

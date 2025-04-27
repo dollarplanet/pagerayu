@@ -42,8 +42,7 @@ export async function updateProfileAction(formData: FormData, address: string, w
 
       if (changeLogo && file) {
         // compress
-        const arrayBuffer = await sharpCompress(await file.arrayBuffer());
-        const buffer = Buffer.from(arrayBuffer);
+        const buffer = await sharpCompress(await file.arrayBuffer());
 
         try {
           await mkdir(`${process.env.PHOTO_PATH}/logo`);
