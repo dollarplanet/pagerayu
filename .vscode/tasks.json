@@ -10,13 +10,6 @@
 			],
 			"group": "build",
 			"label": "tsc: watch - tsconfig.json"
-		},
-		{
-			"type": "eslint",
-			"problemMatcher": [
-				"$eslint-stylish"
-			],
-			"label": "eslint: lint whole folder"
 		}
 	]
 }
