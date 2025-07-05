@@ -21,6 +21,12 @@ export const metadata: Metadata = {
     description: "Sebarkan momen bahagia anda dengan undangan yang istimewa",
     images: metaOGImage,
   },
+  twitter: {
+    card: "summary_large_image",
+    title: "Pagerayu - Undangan Pernikahan Digital",
+    description: "Sebarkan momen bahagia anda dengan undangan yang istimewa",
+    images: metaOGImage,
+  },
   description: metaDescription,
   keywords: metaKeywords,
   creator: metaCreator,

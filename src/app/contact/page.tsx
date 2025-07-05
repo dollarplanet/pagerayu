@@ -14,6 +14,12 @@ export const metadata: Metadata = {
     description: "Terhubung dengan kami melalui email support@pagerayu.com",
     images: metaOGImage,
   },
+  twitter: {
+    card: "summary_large_image",
+    title: "Contact Pagerayu Support",
+    description: "Terhubung dengan kami melalui email support@pagerayu.com",
+    images: metaOGImage,
+  },
   description: metaDescription,
   keywords: metaKeywords,
   creator: metaCreator,
