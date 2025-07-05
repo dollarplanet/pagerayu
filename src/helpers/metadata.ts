@@ -57,7 +57,7 @@ export const metaIcon: Metadata["icons"] = "/common/favicon.ico";
 export const metaOGImage =
 {
     url: "https://pagerayu.com/common/og.jpeg",
-    width: 1080,
-    height: 192,
+    width: 1200,
+    height: 630,
     alt: "Pagerayu - Undangan Pernikahan Digital",
 };
