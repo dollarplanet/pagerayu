@@ -32,6 +32,7 @@ export const metadata: Metadata = {
   authors: metaAuthor,
   publisher: metaPublisher,
   icons: metaIcon,
+  
 };
 
 export default async function Page() {

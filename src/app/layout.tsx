@@ -6,7 +6,7 @@ type Props = {
 
 export default async function RootLayout(props: Props) {
   return (
-    <html lang="en">
+    <html lang="id">
       <body className="font-albert relative">
         <link rel="icon" href="/common/favicon.ico" sizes="32x32" />
         {props.children}
