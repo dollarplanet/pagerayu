@@ -2,15 +2,13 @@ import { BiCategoryAlt, BiNavigation } from "react-icons/bi";
 import { FeatureCard } from "@/components/feature-card";
 import { Pagerayu } from "@/components/pagerayu";
 import Link from "next/link";
-import {GoogleLogin} from "@/components/google-login";
-import {Button} from "@/components/button";
-import {Footer} from "@/components/footer";
+import { GoogleLogin } from "@/components/google-login";
+import { Footer } from "@/components/footer";
 import { metaAuthor, metaCreator, metaDescription, metaIcon, metaKeywords, metaOGImage, metaPublisher, metaRobots } from "@/helpers/metadata";
 import { Metadata } from "next";
-import {currentSession} from "@/helpers/current-session";
-import { GoogleLogo } from "@/components/google-logo";
+import { currentSession } from "@/helpers/current-session";
 import { prismaServer } from "@/helpers/db";
-import {Avatar} from "@/components/avatar";
+import { Avatar } from "@/components/avatar";
 
 export const metadata: Metadata = {
   title: "Pagerayu Undangan Pernikahan Digital, Website, Online",
@@ -40,7 +38,7 @@ export default async function Page() {
   const session = await currentSession();
   let image: string | null | undefined = undefined;
 
-  if(session) {
+  if (session) {
     image = (await prismaServer.user.findUnique({
       where: {
         id: session.id,
@@ -60,26 +58,30 @@ export default async function Page() {
         </Link>
       </div>
 
-      <div className="grid grid-cols-1 md:grid-cols-2 p-10 pt-6 md:p-32 md:pt-6">
+      <div className="grid grid-cols-1 md:grid-cols-2 p-10 pt-6 md:px-32 md:pt-6">
         <div className="flex flex-col gap-10 items-start">
           <Pagerayu />
           <h1 className="font-black text-3xl">Undangan Pernikahan Digital</h1>
-          <p className="text-gray-600">Sebarkan momen bahagia anda dengan undangan yang istimewa hanya <span className="font-bold">Rp 70k</span> (1 harga untuk semua tema), masuk dan buat sekarang!</p>
+          <article className="flex flex-col gap-4 items-start">
+            <p className="text-gray-600">Sebarkan momen bahagia anda dengan undangan yang istimewa hanya <span className="font-bold">Rp 70k</span> (1 harga untuk semua tema), masuk dan buat sekarang!</p>
+            <Link prefetch={true} href="/katalog" className="text-white self-start font-bold h-10 flex gap-2 items-center rounded-full !text-lg !px-8 !py-6 animate-heartbeat bg-gradient-to-r from-green-600 via-green-700 to-teal-800 shadow-xl shadow-black/25">
+              <BiCategoryAlt />
+              Katalog Tema
+            </Link>
+          </article>
+
           <div className="flex flex-col items-center md:items-start w-full gap-2">
-            {session && <Link prefetch={false} href="/invitation" className="border h-10 border-gray-300 flex gap-2 rounded p-2 font-medium">
-              {image ? <Avatar alt="avatar" src={image} className="!w-6 !h-6"/> : <GoogleLogo />}
-              <div className="flex flex-col items-start gap-0">
-                <p className="text-[0.5rem] font-bold h-1.5">Lanjutkan sebagai</p>
-                <p className="text-sm">{session.email}</p>
-              </div>
-            </Link>}
             <div className="flex flex-col flex-wrap md:flex-row w-full items-center gap-2">
-              <GoogleLogin />
-              <Link prefetch={false} href="/katalog">
-                <Button className="flex gap-2 items-center h-10"><BiCategoryAlt /> <span>Lihat Katalog</span></Button>
-              </Link>
+              {session && <Link prefetch={false} href="/invitation" className="border h-10 border-gray-300 flex gap-2 rounded p-2 font-medium">
+                <Avatar title={session?.email} alt="avatar" src={image ?? ""} className="!w-6 !h-6" />
+                <div className="flex flex-col items-start gap-0">
+                  <p className="text-[0.5rem] font-bold h-1.5">Lanjutkan sebagai</p>
+                  <p className="text-sm">{session.email}</p>
+                </div>
+              </Link>}
+              <GoogleLogin title={session ? "Masuk dengan akun lain" : undefined} />
             </div>
-            <Link prefetch={false} href="/privacy" className="text-gray-600 text-sm">Kebijakan Privasi</Link>
+            <Link prefetch={false} href="/privacy" className="text-blue-400 text-sm">Kebijakan Privasi</Link>
           </div>
         </div>
         <div>
@@ -87,7 +89,7 @@ export default async function Page() {
         </div>
       </div>
 
-      <div className="mt-10 mb-20 px-10 md:px-32 py-10 bg-gradient-to-b from-white via-[#a6f6ff,#e5a6ff] to-white">
+      <div className="p-10 md:px-32 bg-gradient-to-b from-white via-[#a6f6ff,#e5a6ff] to-white">
         <div className="flex flex-col gap-14 items-center">
           <div className="flex flex-col items-center gap-4 text-center max-w-xl">
             <h1 className="font-black text-3xl">Fitur Melimpah</h1>
