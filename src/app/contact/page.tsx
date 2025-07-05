@@ -1,16 +1,26 @@
-import {Footer} from "@/components/footer";
-import {Pagerayu} from "@/components/pagerayu";
+import { Footer } from "@/components/footer";
+import { Pagerayu } from "@/components/pagerayu";
 import Link from "next/link";
-import {BiHomeAlt} from "react-icons/bi";
-import { metaCreator, metaDescription, metaKeywords, metaRobots } from "@/helpers/metadata";
+import { BiHomeAlt } from "react-icons/bi";
+import { metaAuthor, metaCreator, metaDescription, metaIcon, metaKeywords, metaOGImage, metaPublisher, metaRobots } from "@/helpers/metadata";
 import { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "support@pagerayu.com",
+  title: "support@pagerayu.com - Pagerayu Support Contact Email",
+  openGraph: {
+    type: "profile",
+    url: "https://pagerayu.com/contact",
+    title: "Contact Pagerayu Support",
+    description: "Terhubung dengan kami melalui email support@pagerayu.com",
+    images: metaOGImage,
+  },
   description: metaDescription,
   keywords: metaKeywords,
   creator: metaCreator,
   robots: metaRobots,
+  authors: metaAuthor,
+  publisher: metaPublisher,
+  icons: metaIcon,
 };
 
 export default function Page() {

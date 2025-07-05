@@ -5,7 +5,7 @@ import Link from "next/link";
 import {GoogleLogin} from "@/components/google-login";
 import {Button} from "@/components/button";
 import {Footer} from "@/components/footer";
-import { metaCreator, metaDescription, metaKeywords, metaRobots } from "@/helpers/metadata";
+import { metaAuthor, metaCreator, metaDescription, metaIcon, metaKeywords, metaOGImage, metaPublisher, metaRobots } from "@/helpers/metadata";
 import { Metadata } from "next";
 import {currentSession} from "@/helpers/current-session";
 import { GoogleLogo } from "@/components/google-logo";
@@ -13,11 +13,21 @@ import { prismaServer } from "@/helpers/db";
 import {Avatar} from "@/components/avatar";
 
 export const metadata: Metadata = {
-  title: "Pagerayu",
+  title: "Pagerayu Undangan Pernikahan Digital, Website, Online",
+  openGraph: {
+    type: "website",
+    url: "https://pagerayu.com",
+    title: "Pagerayu - Undangan Pernikahan Digital",
+    description: "Sebarkan momen bahagia anda dengan undangan yang istimewa",
+    images: metaOGImage,
+  },
   description: metaDescription,
   keywords: metaKeywords,
   creator: metaCreator,
   robots: metaRobots,
+  authors: metaAuthor,
+  publisher: metaPublisher,
+  icons: metaIcon,
 };
 
 export default async function Page() {

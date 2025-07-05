@@ -41,6 +41,23 @@ export const metaRobots: Metadata["robots"] = {
     },
 };
 
-export const metaCreator: Metadata["creator"] = "Pagerayu.com";
+export const metaCreator: Metadata["creator"] = "Pagerayu Team";
 
-export const metaDescription: Metadata["description"] = "Buat undangan digital yang indah dan unik dengan mudah. Undangan pernikahan dapat disebarkan dengan cepat dan murah. Buat undangan kurang dari satu menit di pagerayu.";
+export const metaDescription: Metadata["description"] = "Buat undangan digital yang indah dan unik dengan mudah. Undangan pernikahan dapat disebarkan dengan cepat dan murah. Buat undangan dalam menit.";
+
+export const metaAuthor: Metadata["authors"] = {
+    name: "Pagerayu Team",
+    url: "https://pagerayu.com/contact",
+};
+
+export const metaPublisher: Metadata["publisher"] = "Pagerayu Team";
+
+export const metaIcon: Metadata["icons"] = "/common/favicon.ico";
+
+export const metaOGImage =
+{
+    url: "/common/og.jpeg",
+    width: 1080,
+    height: 192,
+    alt: "Pagerayu - Undangan Pernikahan Digital",
+};
