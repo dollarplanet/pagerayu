@@ -23,7 +23,7 @@ export async function middleware(request: NextRequest) {
 
 export const config = {
   matcher: [
-    '/((?!raise/ongoing|common|contact|exception|themes|fonts|payments|_next|icon.ico|favicon.ico|sitemap.xml|robots.txt).*)',
+    '/((?!raise/ongoing|common|contact|exception|themes|fonts|payments|_next|icon.ico|favicon.ico|sitemap.xml|robots.txt|katalog|thumbnail).*)',
   ],
   runtime: 'nodejs',
 };
