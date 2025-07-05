@@ -64,7 +64,7 @@ export default async function Page() {
           <h1 className="font-black text-3xl">Undangan Pernikahan Digital</h1>
           <article className="flex flex-col gap-4 items-start">
             <p className="text-gray-600">Sebarkan momen bahagia anda dengan undangan yang istimewa hanya <span className="font-bold">Rp 70k</span> (1 harga untuk semua tema), masuk dan buat sekarang!</p>
-            <Link prefetch={true} href="/katalog" className="text-white self-start font-bold h-10 flex gap-2 items-center rounded-full !text-lg !px-8 !py-6 animate-heartbeat bg-gradient-to-r from-green-600 via-green-700 to-teal-800 shadow-xl shadow-black/25">
+            <Link prefetch={true} href="/katalog" className="text-white self-center md:self-start font-bold h-10 flex gap-2 items-center rounded-full !text-lg !px-8 !py-6 animate-heartbeat bg-gradient-to-r from-green-600 via-green-700 to-teal-800 shadow-xl shadow-black/25">
               <BiCategoryAlt />
               Katalog Tema
             </Link>
