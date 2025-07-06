@@ -6,8 +6,15 @@ import { checkoutSelectedSlice } from "../app/(authenticated)/checkout/checkout-
 import { checkoutLoadingSlice } from "@/app/(authenticated)/checkout/checkout-loading-slice";
 import { createLoadingSlice } from "@/app/(authenticated)/create/create-loading-slice";
 import { createFormSlice } from "@/app/(authenticated)/create/create-form-slice";
+import { invitationDataSlice } from "@/app/(authenticated)/invitation/zzz-slice/invitation-data-slice";
+import { invitationLoadingSlice } from "@/app/(authenticated)/invitation/zzz-slice/invitation-loading-slice";
 
 export const store = configureStore({
+  middleware(getDefaultMiddleware) {
+    return getDefaultMiddleware({
+      serializableCheck: false,
+    });
+  },
   reducer: {
     title: titleSlice.reducer,
     badge: badgeSlice.reducer,
@@ -16,5 +23,7 @@ export const store = configureStore({
     checkoutLoading: checkoutLoadingSlice.reducer,
     createLoading: createLoadingSlice.reducer,
     createForm: createFormSlice.reducer,
+    invitationData: invitationDataSlice.reducer,
+    invitationLoading: invitationLoadingSlice.reducer,
   },
 });

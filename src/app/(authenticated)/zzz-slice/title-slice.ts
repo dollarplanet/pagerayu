@@ -8,7 +8,7 @@ export const titleSlice = createSlice({
   name: "title",
   initialState,
   reducers: {
-    setTitle: (state, action: PayloadAction<string>) => {
+    setTitle(state, action: PayloadAction<string>) {
       state.value = action.payload;
     },
   }

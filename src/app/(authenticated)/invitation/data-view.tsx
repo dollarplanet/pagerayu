@@ -1,6 +1,6 @@
 "use client";
-import { getByCreatorAction, GetByCreatorAction } from "./get-by-creator-action";
-import { useState, useRef, useEffect } from "react";
+import { GetByCreatorAction } from "./get-by-creator-action";
+import { useEffect } from "react";
 import { Fallback } from "./fallback";
 import { BiBookmarkAltPlus, BiCommentDots, BiLock, BiShowAlt } from "react-icons/bi";
 import { STATUS } from "@/helpers/status";
@@ -12,55 +12,51 @@ import { invitationCardDecoration } from "@/helpers/utils";
 import { InView } from "react-intersection-observer";
 import dayjs from "dayjs";
 import { ActionSide } from "./action-side";
+import { useAppDispatch, useAppSelector } from "@/store/store-type";
+import { invitationDataSlice } from "./zzz-slice/invitation-data-slice";
+import { invitationLoadingSlice, onInvitationLoadingThunk } from "./zzz-slice/invitation-loading-slice";
 
 type Props = {
   query?: string,
 }
 
 export function DataView(props: GetByCreatorAction & Props) {
-  const [data, setData] = useState(props.data ?? []);
-  const [isDone, setIsDone] = useState(props.done ?? true);
-  const cursor = useRef(props.cursor ?? 0);
-  const [loading, setLoading] = useState(false);
   const searchParams = useSearchParams();
   const router = useRouter();
+  const dispatch = useAppDispatch();
+  const { data, isDone, loading, inView } = useAppSelector(state => ({
+    data: state.invitationData.data,
+    isDone: state.invitationData.done,
+    loading: state.invitationLoading.loading,
+    inView: state.invitationLoading.inView
+  }));
 
-  async function getData() {
-    try {
-      if (loading) return;
-      setLoading(true);
-      const res = await getByCreatorAction({
-        cursor: cursor.current,
-        query: props.query,
-      });
-
-      cursor.current = res.cursor ?? 0;
-      setIsDone(res.done ?? true);
-      setData(prev => {
-        return [...prev, ...(res.data ?? [])];
-      });
-    } finally {
-      setLoading(false);
-    }
-  }
+  useEffect(() => {
+    dispatch(invitationDataSlice.actions.set(props));
+  }, []);
 
   useEffect(() => {
     if (searchParams.get("refresh") === "true") {
-      setData([]);
-      cursor.current = 0;
-      setIsDone(false);
-      getData();
+      dispatch(invitationDataSlice.actions.clear());
+      dispatch(onInvitationLoadingThunk());
       router.push("/invitation");
     }
   }, [searchParams]);
 
+  useEffect(() => {
+    if (loading) return;
+    if (!inView) return;
+    if (isDone) return;
+    dispatch(onInvitationLoadingThunk());
+  }, [inView, inView, isDone]);
+
   return (
     <div className='flex flex-col w-full gap-2 pb-16'>
-      {(data.length === 0) && <div className="flex flex-col items-center gap-12">
+      {(data?.length === 0) && <div className="flex flex-col items-center gap-12">
         <EmptyData />
       </div>}
 
-      {data.map(function (value) {
+      {data?.map(function (value) {
         const { decorationBg } = invitationCardDecoration(value.status);
 
         return (
@@ -127,7 +123,7 @@ export function DataView(props: GetByCreatorAction & Props) {
       })}
 
       <div className='w-full'>
-        {!isDone && <InView className="w-full" onChange={inView => inView && !loading && getData()}>
+        {!isDone && <InView className="w-full" onChange={inView => dispatch(invitationLoadingSlice.actions.setInView(inView))}>
           <Fallback />
         </InView>}
       </div>

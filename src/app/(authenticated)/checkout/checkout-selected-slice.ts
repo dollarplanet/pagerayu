@@ -4,7 +4,7 @@ export const checkoutSelectedSlice = createSlice({
   name: "checkoutSelected",
   initialState: [] as number[],
   reducers: {
-    select: (state, action: PayloadAction<number>) => {
+    select(state, action: PayloadAction<number>) {
       if ((state.length > 9) && !state.includes(action.payload)) {
         return state;
       }
