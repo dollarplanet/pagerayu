@@ -13,12 +13,12 @@
     "start": "next start -p 4000",
     "lint": "next lint",
     "test": "jest",
-    "prisma-pull": "dotenv -e .env.local -- npx prisma db pull",
-    "prisma-push": "dotenv -e .env.local -- npx prisma db push",
-    "prisma-seed": "dotenv -e .env.local -- npx prisma db seed",
-    "prisma-generate": "dotenv -e .env.local -- npx prisma generate",
-    "prisma-studio": "dotenv -e .env.local -- npx prisma studio",
-    "cron": "dotenv -e .env.local -- npx tsx ./src/cron/runner.ts"
+    "prisma-pull": "npx prisma db pull",
+    "prisma-push": "npx prisma db push",
+    "prisma-seed": "npx prisma db seed",
+    "prisma-generate": "npx prisma generate",
+    "prisma-studio": "npx prisma studio",
+    "cron": "npx tsx ./src/cron/runner.ts"
   },
   "dependencies": {
     "@hookform/error-message": "^2.0.1",

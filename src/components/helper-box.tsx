@@ -7,8 +7,8 @@ type Props = {
 
 export function HelperBox(props: Props) {
   return (
-    <div className="relative text-gray-600 rounded bg-gray-100 text-xs border-gray-200 border p-2">
-      <BiSolidHelpCircle className="text-gray-600 absolute -top-2 -left-2 text-lg animate-heartbeat" />
+    <div className="relative text-blue-600 rounded bg-blue-50 text-xs border-blue-100 border p-2">
+      <BiSolidHelpCircle className="text-blue-600 absolute -top-2 -left-2 text-lg animate-heartbeat" />
       <p>{props.children}</p>
     </div>
   );
