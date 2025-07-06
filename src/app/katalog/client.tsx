@@ -1,6 +1,6 @@
 "use client";
 import Image from "next/image";
-import { BiBookAdd, BiHelpCircle, BiHomeAlt, BiSolidEnvelope } from "react-icons/bi";
+import { BiBookAdd, BiHelpCircle, BiHomeAlt, BiSolidDashboard, BiSolidEnvelope } from "react-icons/bi";
 import { money } from "@/helpers/utils";
 import { useRouter } from "next/navigation";
 import { currentSession } from "@/helpers/current-session";
@@ -29,6 +29,13 @@ export function Client({ session, data }: Props) {
 
   return (
     <>
+      <div className="py-4 px-8 top-0 right-0 flex absolute justify-end font-bold w-full">
+        <Link prefetch={false} href="/" className="flex gap-2 items-center rounded border border-gray-400 py-2 px-4">
+          <BiHomeAlt />
+          Home
+        </Link>
+      </div>
+
       <div className="min-h-view bg-gray-50 px-4 md:px-12 lg:px-20 py-8">
         <div className="flex flex-col justify-center items-center w-full">
           <PageTitle>Katalog Undangan Digital</PageTitle>
@@ -41,8 +48,8 @@ export function Client({ session, data }: Props) {
 
           {session && <div className="px-8 flex justify-end font-bold">
             <Link prefetch={false} href="/invitation" className="flex gap-2 items-center rounded border border-gray-400 py-2 px-4">
-              <BiHomeAlt />
-              Home
+              <BiSolidDashboard />
+              Dashboard
             </Link>
           </div>}
 
