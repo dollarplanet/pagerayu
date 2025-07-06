@@ -1,3 +1,5 @@
+"use client";
+
 import { SidebarMenu } from "@/components/sidebar-menu";
 import { BiBookHeart, BiBookOpen, BiCart, BiMeteor, BiTransfer, BiTrash } from "react-icons/bi";
 import { Pagerayu } from "@/components/pagerayu";
@@ -8,21 +10,22 @@ import { GetUserDataAction } from "@/app/(authenticated)/get-user-data-action";
 import { Avatar } from "./avatar";
 import { SkeletonRect } from "./skeleton-rect";
 import { PiPencil } from "react-icons/pi";
+import { usePathname } from "next/navigation";
 
 type Props = {
   onClose?: () => void,
   user: GetUserDataAction,
   badges: Awaited<ReturnType<typeof getBadge>>,
-  title: string,
-  pathname: string,
 };
 
 export function Sidebar(props: Props) {
+  const pathname = usePathname();
+
   return (
     <div className="flex flex-col overflow-x-clip h-full w-full md:w-64">
 
       <div className="p-4 hidden md:block">
-        <Pagerayu title={props.title} />
+        <Pagerayu />
       </div>
 
       <HorizontalLine className="hidden md:block" />
@@ -50,11 +53,11 @@ export function Sidebar(props: Props) {
           </div>
         </Link>
 
-        <SidebarMenu badge={props.pathname !== "/checkout" ? props.badges?.unpaid : undefined} onClick={props.onClose} icon={BiCart} path="/checkout" role={props.user.role} >
+        <SidebarMenu badge={pathname !== "/checkout" ? props.badges?.unpaid : undefined} onClick={props.onClose} icon={BiCart} path="/checkout" role={props.user.role} >
           Keranjang
         </SidebarMenu>
 
-        <SidebarMenu badge={props.pathname !== "/transaction" ? props.badges?.pending : undefined} onClick={props.onClose} icon={BiTransfer} path="/transaction" role={props.user.role} >
+        <SidebarMenu badge={pathname !== "/transaction" ? props.badges?.pending : undefined} onClick={props.onClose} icon={BiTransfer} path="/transaction" role={props.user.role} >
           Transaksi
         </SidebarMenu>
 
