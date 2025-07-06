@@ -2,7 +2,7 @@
 
 import { Provider } from "react-redux";
 import "./global.css";
-import { store } from "@/app/store";
+import { store } from "@/store/store";
 
 type Props = {
   children: any,

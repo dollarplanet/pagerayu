@@ -13,7 +13,7 @@ import Image from "next/image";
 import { Toaster } from "react-hot-toast";
 import { Session } from "next-auth";
 import { usePathname } from "next/navigation";
-import { useAppDispatch, useAppSelector } from "../store";
+import { useAppDispatch, useAppSelector } from "../../store/store-type";
 import { getBadgeThunk } from "./zzz-slice/badge-slice";
 import { drawerSlice } from "./zzz-slice/drawer-slice";
 

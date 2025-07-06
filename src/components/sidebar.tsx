@@ -10,7 +10,7 @@ import { Avatar } from "./avatar";
 import { SkeletonRect } from "./skeleton-rect";
 import { PiPencil } from "react-icons/pi";
 import { usePathname } from "next/navigation";
-import { useAppSelector } from "@/app/store";
+import { useAppSelector } from "@/store/store-type";
 
 type Props = {
   onClose?: () => void,

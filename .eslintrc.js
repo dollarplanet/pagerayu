@@ -61,5 +61,14 @@ module.exports = {
     "guard-for-in": ["off"],
     "@typescript-eslint/ban-types": ["off"],
     "no-console": ["warn"],
+    "@typescript-eslint/no-unused-vars": [
+      "error",
+      {
+        "vars": "all",
+        "args": "after-used",
+        "argsIgnorePattern": "^_",
+        "caughtErrors": "none",
+      },
+    ],
   },
 };

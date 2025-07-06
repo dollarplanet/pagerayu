@@ -1,7 +1,7 @@
 "use client";
 
 import { titleSlice } from "@/app/(authenticated)/zzz-slice/title-slice";
-import { useAppDispatch, useAppSelector } from "@/app/store";
+import { useAppDispatch, useAppSelector } from "@/store/store-type";
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";

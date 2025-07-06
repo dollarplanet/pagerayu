@@ -1,16 +1,5 @@
-import { configureStore } from "@reduxjs/toolkit";
-import { titleSlice } from "./(authenticated)/zzz-slice/title-slice";
 import { useDispatch, useSelector, useStore } from "react-redux";
-import { badgeSlice } from "./(authenticated)/zzz-slice/badge-slice";
-import { drawerSlice } from "./(authenticated)/zzz-slice/drawer-slice";
-
-export const store = configureStore({
-  reducer: {
-    title: titleSlice.reducer,
-    badge: badgeSlice.reducer,
-    drawer: drawerSlice.reducer,
-  },
-});
+import { store } from "./store";
 
 export type RootState = ReturnType<typeof store.getState>;
 export type AppDispatch = typeof store.dispatch;
