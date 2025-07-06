@@ -4,16 +4,17 @@ import { Pagerayu } from "@/components/pagerayu";
 import { BiCart, BiCategory, BiSolidChevronRight } from "react-icons/bi";
 import { VerticalLine } from "@/components/line";
 import { SessionProvider } from "next-auth/react";
-import { useBadges } from "./use-badges";
 import { GetUserDataAction } from "./get-user-data-action";
 import Link from "next/link";
 import { IconButton } from "@/components/icon-button";
 import { Badge } from "@/components/badge";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Image from "next/image";
 import { Toaster } from "react-hot-toast";
 import { Session } from "next-auth";
 import { usePathname } from "next/navigation";
+import { useAppDispatch, useAppSelector } from "../store";
+import { getBadgeThunk } from "./zzz-slice/badge-slice";
 
 type Props = {
   children: any,
@@ -23,15 +24,20 @@ type Props = {
 
 export function ManagementClientLayout({ children, userData, session }: Props) {
   const [drawerOpen, setDrawerOpen] = useState(false);
-  const badges = useBadges();
   const pathname = usePathname();
+  const dispatch = useAppDispatch();
+  const badge = useAppSelector(state => state.badge);
+
+  useEffect(() => {
+    dispatch(getBadgeThunk());
+  }, [pathname]);
 
   return (
     <SessionProvider session={session} refetchOnWindowFocus={false} refetchWhenOffline={false}>
       <div className="overflow-clip h-view w-full flex flex-1">
         {/* Sidebar */}
         <div className="hidden md:block">
-          <Sidebar badges={badges} user={userData} />
+          <Sidebar user={userData} />
         </div>
         <VerticalLine />
         {/* Body */}
@@ -43,15 +49,15 @@ export function ManagementClientLayout({ children, userData, session }: Props) {
                 <Link prefetch={false} onClick={() => setDrawerOpen(false)} href='/checkout'>
                   <IconButton><BiCart size="1.5rem" /></IconButton>
                 </Link>
-                {(badges.unpaid > 0) && <Badge className="top-0 right-0 bg-red-600 text-white absolute h-4">
-                  {badges.unpaid}
+                {(badge.unpaid > 0) && <Badge className="top-0 right-0 bg-red-600 text-white absolute h-4">
+                  {badge.unpaid}
                 </Badge>}
               </div>
 
               <div className="relative">
                 <IconButton onClick={() => setDrawerOpen(prev => !prev)}><BiCategory size="1.5rem" /></IconButton>
-                {((pathname !== '/transaction') && (badges.pending > 0)) && <Badge className="top-0 right-0 bg-red-600 text-white absolute h-4">
-                  {badges.pending}
+                {((pathname !== '/transaction') && (badge.pending > 0)) && <Badge className="top-0 right-0 bg-red-600 text-white absolute h-4">
+                  {badge.pending}
                 </Badge>}
               </div>
             </div>
@@ -61,7 +67,7 @@ export function ManagementClientLayout({ children, userData, session }: Props) {
             <div onClick={() => setDrawerOpen(false)} className={`transition-all ease-in-out duration-1000 bg-gray-600 w-full h-view ${drawerOpen ? 'opacity-50' : 'opacity-0'}`} />
           </div>
           <div className={`md:hidden transition-all ease-in-out duration-300 w-full max-w-72 fixed ${drawerOpen ? 'right-0' : '-right-full'} overflow-x-hidden h-full top-0 bg-white z-40 p-4 pt-8`}>
-            <Sidebar badges={badges} onClose={() => setDrawerOpen(false)} user={userData} />
+            <Sidebar onClose={() => setDrawerOpen(false)} user={userData} />
           </div>
           <div className="overflow-y-auto overflow-x-clip h-full w-full flex-1 pt-12 md:pt-0">
             <div className="p-4 md:flex gap-2 items-center hidden text-gray-700">
