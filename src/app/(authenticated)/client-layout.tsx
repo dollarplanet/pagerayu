@@ -8,13 +8,14 @@ import { GetUserDataAction } from "./get-user-data-action";
 import Link from "next/link";
 import { IconButton } from "@/components/icon-button";
 import { Badge } from "@/components/badge";
-import { useEffect, useState } from "react";
+import { useEffect } from "react";
 import Image from "next/image";
 import { Toaster } from "react-hot-toast";
 import { Session } from "next-auth";
 import { usePathname } from "next/navigation";
 import { useAppDispatch, useAppSelector } from "../store";
 import { getBadgeThunk } from "./zzz-slice/badge-slice";
+import { drawerSlice } from "./zzz-slice/drawer-slice";
 
 type Props = {
   children: any,
@@ -23,10 +24,10 @@ type Props = {
 }
 
 export function ManagementClientLayout({ children, userData, session }: Props) {
-  const [drawerOpen, setDrawerOpen] = useState(false);
   const pathname = usePathname();
   const dispatch = useAppDispatch();
   const badge = useAppSelector(state => state.badge);
+  const drawerOpen = useAppSelector(state => state.drawer);
 
   useEffect(() => {
     dispatch(getBadgeThunk());
@@ -46,7 +47,7 @@ export function ManagementClientLayout({ children, userData, session }: Props) {
             <Pagerayu />
             <div className="flex gap-2">
               <div className={`relative ${(pathname === '/checkout') ? 'hidden' : 'block'}`}>
-                <Link prefetch={false} onClick={() => setDrawerOpen(false)} href='/checkout'>
+                <Link prefetch={false} onClick={() => dispatch(drawerSlice.actions.closeDrawer())} href='/checkout'>
                   <IconButton><BiCart size="1.5rem" /></IconButton>
                 </Link>
                 {(badge.unpaid > 0) && <Badge className="top-0 right-0 bg-red-600 text-white absolute h-4">
@@ -55,7 +56,7 @@ export function ManagementClientLayout({ children, userData, session }: Props) {
               </div>
 
               <div className="relative">
-                <IconButton onClick={() => setDrawerOpen(prev => !prev)}><BiCategory size="1.5rem" /></IconButton>
+                <IconButton onClick={() => dispatch(drawerSlice.actions.toggleDrawer())}><BiCategory size="1.5rem" /></IconButton>
                 {((pathname !== '/transaction') && (badge.pending > 0)) && <Badge className="top-0 right-0 bg-red-600 text-white absolute h-4">
                   {badge.pending}
                 </Badge>}
@@ -64,10 +65,10 @@ export function ManagementClientLayout({ children, userData, session }: Props) {
           </div>
 
           <div className={`md:hidden transition-all delay-300 duration-0 w-full h-view z-30 fixed ${drawerOpen ? 'right-0' : '-right-full'}`}>
-            <div onClick={() => setDrawerOpen(false)} className={`transition-all ease-in-out duration-1000 bg-gray-600 w-full h-view ${drawerOpen ? 'opacity-50' : 'opacity-0'}`} />
+            <div onClick={() => dispatch(drawerSlice.actions.closeDrawer())} className={`transition-all ease-in-out duration-1000 bg-gray-600 w-full h-view ${drawerOpen ? 'opacity-50' : 'opacity-0'}`} />
           </div>
           <div className={`md:hidden transition-all ease-in-out duration-300 w-full max-w-72 fixed ${drawerOpen ? 'right-0' : '-right-full'} overflow-x-hidden h-full top-0 bg-white z-40 p-4 pt-8`}>
-            <Sidebar onClose={() => setDrawerOpen(false)} user={userData} />
+            <Sidebar onClose={() => dispatch(drawerSlice.actions.closeDrawer())} user={userData} />
           </div>
           <div className="overflow-y-auto overflow-x-clip h-full w-full flex-1 pt-12 md:pt-0">
             <div className="p-4 md:flex gap-2 items-center hidden text-gray-700">
