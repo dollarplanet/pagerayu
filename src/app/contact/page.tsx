@@ -1,7 +1,7 @@
 import { Footer } from "@/components/footer";
 import { Pagerayu } from "@/components/pagerayu";
 import Link from "next/link";
-import { BiHomeAlt } from "react-icons/bi";
+import { BiHomeAlt, BiLogoGithub, BiMailSend } from "react-icons/bi";
 import { metaAuthor, metaCreator, metaDescription, metaIcon, metaKeywords, metaOGImage, metaPublisher, metaRobots } from "@/helpers/metadata";
 import { Metadata } from "next";
 
@@ -45,8 +45,18 @@ export default function Page() {
           <h1 className="font-black text-3xl">Terhubung Dengan Kami</h1>
           <div className="flex flex-col gap-4">
             <div>
+              <p className="font-bold text-lg">Github</p>
+              <a href="https://github.com/dollarplanet" target="_blank" rel="noopener noreferrer" className="text-blue-600 flex gap-1 items-center hover:underline">
+                <BiLogoGithub size={18} />
+                dollarplanet
+              </a>
+            </div>
+            <div>
               <p className="font-bold text-lg">Email</p>
-              <p>support@pagerayu.com</p>
+              <a href="mailto:support@pagerayu.com" className="text-blue-600 flex gap-1 items-center hover:underline">
+                <BiMailSend size={18} />
+                support@pagerayu.com
+              </a>
             </div>
             {/* <div>
               <p className="font-bold text-lg">Alamat</p>
