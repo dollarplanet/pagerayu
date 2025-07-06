@@ -8,7 +8,11 @@ export const invitationDataSlice = createSlice({
   initialState: initialState,
   reducers: {
     set(state, action: PayloadAction<GetByCreatorAction | undefined>) {
-      state.data = [...(state.data ?? []), ...(action.payload?.data ?? [])];
+      // Data not change if cursor not change
+      if (state.cursor !== action.payload?.cursor) {
+        state.data = [...(state.data ?? []), ...(action.payload?.data ?? [])];
+      }
+
       state.cursor = action.payload?.cursor;
       state.done = action.payload?.done;
     },
