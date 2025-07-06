@@ -16,6 +16,7 @@ export const onCheckoutLoadingThunk = createAsyncThunk(
 
       if (error) {
         toast.error(error);
+        throw error;
       }
     }
   },
@@ -24,10 +25,7 @@ export const onCheckoutLoadingThunk = createAsyncThunk(
 export const checkoutLoadingSlice = createSlice({
   name: "checkoutLoading",
   initialState: false,
-  reducers: {
-    on: () => true,
-    off: () => false,
-  },
+  reducers: {},
   extraReducers: (builder) => {
     builder.addCase(onCheckoutLoadingThunk.pending, () => true);
     builder.addCase(onCheckoutLoadingThunk.fulfilled, () => false);

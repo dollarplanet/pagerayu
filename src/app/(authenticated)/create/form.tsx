@@ -4,12 +4,12 @@ import { Button } from "@/components/button";
 import { InputError } from "@/components/input-error";
 import { createInvitationFormSchema } from "@/schemas/create-invitation-schema";
 import { valibotResolver } from "@hookform/resolvers/valibot";
-import { useState } from "react";
-import { useForm } from "react-hook-form";
-import { createInvitationAction } from "./create-invitation-action";
-import { toast } from "react-hot-toast";
-import { currentIndonesianTimzone } from "@/helpers/date-formatter";
+import { useForm, useWatch } from "react-hook-form";
 import { BiSolidInfoCircle } from "react-icons/bi";
+import { useAppDispatch, useAppSelector } from "@/store/store-type";
+import { createOnSubmitThunk } from "./create-loading-slice";
+import { useEffect } from "react";
+import { createFormSlice } from "./create-form-slice";
 
 
 type Props = {
@@ -18,35 +18,29 @@ type Props = {
 }
 
 export function Form(props: Props) {
-  const [loading, setLoading] = useState(false);
-  const { register, handleSubmit, formState: { errors }, reset } = useForm({
+  const { register, handleSubmit, formState: { errors }, reset, control } = useForm({
     resolver: valibotResolver(createInvitationFormSchema),
   });
+  const dispatch = useAppDispatch();
+  const loading = useAppSelector(state => state.createLoading);
+  const formData = useWatch({control});
 
-  const onSubmit = async (data: any) => {
-    try {
-      setLoading(true);
-      const error = await createInvitationAction({
-        theme: parseInt(props.theme),
-        timezone: currentIndonesianTimzone(),
-        ...data,
-      });
+  useEffect(() => {
+    reset();
+  }, []);
 
-      if (error) {
-        toast.error(error);
-      } else {
-        reset();
-      }
-    } finally {
-      setLoading(false);
-    }
-  };
+  useEffect(() => {
+    dispatch(createFormSlice.actions.update({
+      data: formData as any,
+      theme: parseInt(props.theme),
+    }));
+  }, [formData]);
 
   const inputClass = "block w-full rounded border-0 py-1.5 px-3 text-gray-900 ring-1 ring-inset ring-gray-300 placeholder:text-gray-400 sm:text-sm sm:leading-6";
 
   return (
     <>
-      <form onSubmit={handleSubmit(onSubmit)}>
+      <form onSubmit={handleSubmit(() => dispatch(createOnSubmitThunk()))}>
         <div className="flex gap-2 items-start">
           <BiSolidInfoCircle className="text-red-600" />
           <p className="text-sm font-medium text-red-600 mb-2">Semua data dibawah ini tidak bisa diubah setelah undangan dibuat!</p>

@@ -4,6 +4,8 @@ import { badgeSlice } from "../app/(authenticated)/zzz-slice/badge-slice";
 import { drawerSlice } from "../app/(authenticated)/zzz-slice/drawer-slice";
 import { checkoutSelectedSlice } from "../app/(authenticated)/checkout/checkout-selected-slice";
 import { checkoutLoadingSlice } from "@/app/(authenticated)/checkout/checkout-loading-slice";
+import { createLoadingSlice } from "@/app/(authenticated)/create/create-loading-slice";
+import { createFormSlice } from "@/app/(authenticated)/create/create-form-slice";
 
 export const store = configureStore({
   reducer: {
@@ -12,5 +14,7 @@ export const store = configureStore({
     drawer: drawerSlice.reducer,
     checkoutSelected: checkoutSelectedSlice.reducer,
     checkoutLoading: checkoutLoadingSlice.reducer,
+    createLoading: createLoadingSlice.reducer,
+    createForm: createFormSlice.reducer,
   },
 });
