@@ -13,10 +13,8 @@ type Props = {
 export function Modal(props: Props) {
   const router = useRouter();
   const dispatch = useAppDispatch();
-  const { loading, success } = useAppSelector(state => ({
-    loading: state.invitationRemoveLoading === "loading",
-    success: state.invitationRemoveLoading === "success"
-  }));
+  const loading = useAppSelector(state => state.invitationRemoveLoading === "loading");
+  const success = useAppSelector(state => state.invitationRemoveLoading === "success");
 
   useEffect(() => {
     if (success) {

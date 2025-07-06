@@ -20,10 +20,8 @@ type Props = {
 
 export function Client(props: Props) {
   const dispatch = useAppDispatch();
-  const { selected, loading } = useAppSelector(state => ({
-    selected: state.checkoutSelected,
-    loading: state.checkoutLoading
-  }));
+  const selected = useAppSelector(state => state.checkoutSelected);
+  const loading = useAppSelector(state => state.checkoutLoading);
 
   const totalPrice = useAppSelector(state => {
     let price = 0;

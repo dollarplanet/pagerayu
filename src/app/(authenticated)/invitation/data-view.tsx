@@ -24,12 +24,10 @@ export function DataView(props: GetByCreatorAction & Props) {
   const searchParams = useSearchParams();
   const router = useRouter();
   const dispatch = useAppDispatch();
-  const { data, isDone, loading, inView } = useAppSelector(state => ({
-    data: state.invitationData.data,
-    isDone: state.invitationData.done,
-    loading: state.invitationLoading.loading,
-    inView: state.invitationLoading.inView
-  }));
+  const loading = useAppSelector(state => state.invitationLoading.loading);
+  const data = useAppSelector(state => state.invitationData.data);
+  const isDone = useAppSelector(state => state.invitationData.done);
+  const inView = useAppSelector(state => state.invitationLoading.inView);
 
   useEffect(() => {
     dispatch(invitationDataSlice.actions.set(props));
