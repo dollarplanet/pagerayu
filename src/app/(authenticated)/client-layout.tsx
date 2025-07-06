@@ -26,8 +26,10 @@ type Props = {
 export function ManagementClientLayout({ children, userData, session }: Props) {
   const pathname = usePathname();
   const dispatch = useAppDispatch();
-  const badge = useAppSelector(state => state.badge);
-  const drawerOpen = useAppSelector(state => state.drawer);
+  const { badge, drawerOpen } = useAppSelector(state => ({
+    badge: state.badge,
+    drawerOpen: state.drawer
+  }));
 
   useEffect(() => {
     dispatch(getBadgeThunk());
