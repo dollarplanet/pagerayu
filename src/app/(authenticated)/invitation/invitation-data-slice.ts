@@ -1,5 +1,5 @@
 import { createSlice, PayloadAction } from "@reduxjs/toolkit";
-import { GetByCreatorAction } from "../get-by-creator-action";
+import { GetByCreatorAction } from "./get-by-creator-action";
 
 const initialState: GetByCreatorAction = { data: undefined, cursor: 0, done: false };
 

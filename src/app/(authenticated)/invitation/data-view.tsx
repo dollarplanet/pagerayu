@@ -13,8 +13,8 @@ import { InView } from "react-intersection-observer";
 import dayjs from "dayjs";
 import { ActionSide } from "./action-side";
 import { useAppDispatch, useAppSelector } from "@/store/store-type";
-import { invitationDataSlice } from "./zzz-slice/invitation-data-slice";
-import { invitationLoadingSlice, onInvitationLoadingThunk } from "./zzz-slice/invitation-loading-slice";
+import { invitationDataSlice } from "./invitation-data-slice";
+import { invitationLoadingSlice, onInvitationLoadingThunk } from "./invitation-loading-slice";
 
 type Props = {
   query?: string,

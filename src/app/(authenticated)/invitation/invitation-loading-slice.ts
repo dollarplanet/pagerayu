@@ -1,6 +1,6 @@
 import { RootState } from "@/store/store-type";
 import { createAsyncThunk, createSlice, PayloadAction } from "@reduxjs/toolkit";
-import { getByCreatorAction } from "../get-by-creator-action";
+import { getByCreatorAction } from "./get-by-creator-action";
 import { invitationDataSlice } from "./invitation-data-slice";
 
 export const onInvitationLoadingThunk = createAsyncThunk(

@@ -1,5 +1,5 @@
 import { createAsyncThunk, createSlice } from "@reduxjs/toolkit";
-import { getBadge } from "../get-badge-action";
+import { getBadge } from "./get-badge-action";
 
 export const getBadgeThunk = createAsyncThunk(
   "getBadgeThunk",
