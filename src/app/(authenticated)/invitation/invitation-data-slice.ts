@@ -11,6 +11,8 @@ export const invitationDataSlice = createSlice({
       // Data not change if cursor not change
       if (state.cursor !== action.payload?.cursor) {
         state.data = [...(state.data ?? []), ...(action.payload?.data ?? [])];
+      } else if (state.data?.length !== action.payload?.data?.length) {
+        state.data = action.payload?.data;
       }
 
       state.cursor = action.payload?.cursor;
