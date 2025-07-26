@@ -53,9 +53,9 @@ export default function Page() {
             </div>
             <div>
               <p className="font-bold text-lg">Email</p>
-              <a href="mailto:support@pagerayu.com" className="text-blue-600 flex gap-1 items-center hover:underline">
+              <a href="mailto:support@mekarweb.com" className="text-blue-600 flex gap-1 items-center hover:underline">
                 <BiMailSend size={18} />
-                support@pagerayu.com
+                support@mekarweb.com
               </a>
             </div>
             {/* <div>
