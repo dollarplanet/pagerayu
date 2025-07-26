@@ -13,20 +13,20 @@ export async function updateProfileAction(formData: FormData, address: string, w
   const file = formData.get("file") as File | null | undefined;
   if (changeLogo) {
     if (!file) {
-      return "Harap pilih logo";
+      throw new Error("Harap pilih logo");
     }
   }
 
   if (!whatsapp) {
-    return "Harap isi nomor whatsapp";
+    throw new Error("Harap isi nomor whatsapp");
   }
 
   if (!address) {
-    return "Harap isi alamat";
+    throw new Error("Harap isi alamat");
   }
 
   if (!name) {
-    return "Harap isi nama";
+    throw new Error("Harap isi nama");
   }
 
   // check session
@@ -78,9 +78,7 @@ export async function updateProfileAction(formData: FormData, address: string, w
 
     });
   } catch (err: any) {
-    // eslint-disable-next-line no-console
-    console.error(err);
-    return "Terjadi kesalahan, silahkan coba lagi.";
+    throw new Error("Terjadi kesalahan, silahkan coba lagi.");
   }
 
   revalidatePath("/invitation", "layout");

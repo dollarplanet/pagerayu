@@ -9,6 +9,7 @@ import { createFormSlice } from "@/app/(authenticated)/create/create-form-slice"
 import { invitationDataSlice } from "@/app/(authenticated)/invitation/invitation-data-slice";
 import { invitationLoadingSlice } from "@/app/(authenticated)/invitation/invitation-loading-slice";
 import { invitationRemoveLoadingSlice } from "@/app/(authenticated)/invitation/@modal/remove/invitation-remove-loading-slice";
+import { invitationProfileModalSlice } from "@/app/(authenticated)/invitation/@profile/invitation-profile-modal-slice";
 
 export const store = configureStore({
   middleware(getDefaultMiddleware) {
@@ -27,5 +28,6 @@ export const store = configureStore({
     invitationData: invitationDataSlice.reducer,
     invitationLoading: invitationLoadingSlice.reducer,
     invitationRemoveLoading: invitationRemoveLoadingSlice.reducer,
+    invitationProfileModal: invitationProfileModalSlice.reducer,
   },
 });

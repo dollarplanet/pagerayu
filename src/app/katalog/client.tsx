@@ -36,7 +36,7 @@ export function Client({ session, data }: Props) {
         </Link>
       </div>
 
-      <div className="min-h-view bg-gray-50 px-4 md:px-12 lg:px-20 py-8">
+      <div className="min-h-view bg-gray-50 px-4 md:px-12 lg:px-20 pb-8 pt-24 lg:pt-8">
         <div className="flex flex-col justify-center items-center w-full">
           <PageTitle>Katalog Undangan Digital</PageTitle>
           <div className="flex mb-2">
