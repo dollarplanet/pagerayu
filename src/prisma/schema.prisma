@@ -1,9 +1,10 @@
 generator client {
   provider = "prisma-client-js"
+  previewFeatures = ["fullTextSearchPostgres"]
 }
 
 datasource db {
-  provider = "mysql"
+  provider = "postgres"
   url      = env("DATABASE_URL")
 }
 
@@ -136,8 +137,6 @@ model invitation {
   gift      gift[]
   story     story[]
   user      user?      @relation(fields: [creator], references: [id], onDelete: NoAction)
-
-  @@fulltext(query)
 }
 
 model invitationSample {
@@ -429,8 +428,6 @@ model transactionSuccess {
   items          itemSuccess[]
   voucherDisable voucherDisable? @relation(fields: [voucherId], references: [id], onDelete: NoAction, onUpdate: NoAction)
   user           user?           @relation(fields: [creator], references: [id], onDelete: SetNull)
-
-  @@fulltext(query)
 }
 
 model successMessage {
